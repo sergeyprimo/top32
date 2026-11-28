@@ -4706,7 +4706,7 @@ if (!window.AC_TOP32_DATA) {
           'top32': (currentData && (currentData.custom_stage_title || (currentData.custom_stage_titles && currentData.custom_stage_titles.top32))) || 'СЕТКА ТОП-32',
           'top24': (currentData && currentData.custom_stage_titles && currentData.custom_stage_titles.top24) || 'СЕТКА ТОП-24',
           'top16': (currentData && currentData.custom_stage_titles && currentData.custom_stage_titles.top16) || 'СЕТКА ТОП-16',
-          'top8': (currentData && currentData.custom_stage_titles && currentData.custom_stage_titles.top8) || '\u0421\u0415\u0422\u041A\u0410 \u0422\u041E\u041F-8 (GREAT 8)',
+          'top8': (currentData && currentData.custom_stage_titles && currentData.custom_stage_titles.top8 && currentData.custom_stage_titles.top8 !== 'СЕТКА ТОП-8 (GREAT 8)') ? currentData.custom_stage_titles.top8 : 'СЕТКА ТОП-8',
           'top4': (currentData && currentData.custom_stage_titles && currentData.custom_stage_titles.top4) || '\u0422\u041E\u041F-4 \u0418 \u0424\u0418\u041D\u0410\u041B'
         };
         pill.textContent = names[stage] || stage.toUpperCase();
@@ -6586,7 +6586,7 @@ if (!window.AC_TOP32_DATA) {
         if (data.custom_stage_titles.top32) setTabSpanText('tab_top32', data.custom_stage_titles.top32);
         if (data.custom_stage_titles.top24) setTabSpanText('tab_top24', data.custom_stage_titles.top24);
         if (data.custom_stage_titles.top16) setTabSpanText('tab_top16', data.custom_stage_titles.top16);
-        if (data.custom_stage_titles.top8) setTabSpanText('tab_top8', data.custom_stage_titles.top8);
+        if (data.custom_stage_titles.top8) setTabSpanText('tab_top8', data.custom_stage_titles.top8 === 'СЕТКА ТОП-8 (GREAT 8)' ? 'СЕТКА ТОП-8' : data.custom_stage_titles.top8);
         if (data.custom_stage_titles.top4) setTabSpanText('tab_top4', data.custom_stage_titles.top4);
       }
 
@@ -6666,7 +6666,7 @@ if (!window.AC_TOP32_DATA) {
           'top32': 'СЕТКА ТОП-32',
           'top24': 'СЕТКА ТОП-24',
           'top16': 'СЕТКА ТОП-16',
-          'top8': 'СЕТКА ТОП-8 (GREAT 8)',
+          'top8': 'СЕТКА ТОП-8',
           'top4': 'ТОП-4 И ФИНАЛ'
         };
         pill.textContent = customTitle || defaultNames[currentStage] || currentStage.toUpperCase();
