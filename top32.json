@@ -7,9 +7,9 @@
   "public_url": "https://sergeyprimo.github.io/top32/",
   "backup_sheet_webhook": "https://script.google.com/macros/s/AKfycbwiJ6dGQyGtrHhoi5Ri1OOJD5RuPbkQAF8JfgAGZ3RiObIXpbBywmFEJmyGVjpJ6G_6uQ/exec",
   "stage": "top4",
-  "active_battle_id": 302,
+  "active_battle_id": 303,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1hb7HCRr4IHFVkWJQx5Ud_v9-am2d7UwDyb_bImFKiCQ/export?format=csv",
-  "last_updated": 1795906294932,
+  "last_updated": 1795906296389,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -2071,20 +2071,20 @@
         "is_placeholder": false,
         "best": 94
       },
-      "winner": null,
-      "status": "live",
+      "winner": "chase",
+      "status": "finished",
       "judges": [
         {
           "name": "С1",
-          "vote": null
+          "vote": "chase"
         },
         {
           "name": "С2",
-          "vote": null
+          "vote": "chase"
         },
         {
           "name": "С3",
-          "vote": null
+          "vote": "chase"
         }
       ]
     },
@@ -2095,6 +2095,15 @@
       "stage": "bronze",
       "pair_title": "🥉 ЗАЕЗД ЗА 3-Е МЕСТО (БРОНЗА)",
       "lead": {
+        "seed": 2,
+        "name": "Павел Чупраков",
+        "car": "Vedro",
+        "number": "2",
+        "quali_score": 98.5,
+        "is_placeholder": false,
+        "best": 98.5
+      },
+      "chase": {
         "seed": 21,
         "name": "Игорь рыжий",
         "car": "Vedro",
@@ -2103,14 +2112,8 @@
         "is_placeholder": false,
         "best": 80.5
       },
-      "chase": {
-        "seed": "—",
-        "name": "Проигравший ПФ 2",
-        "car": "Ожидание заезда",
-        "is_placeholder": true
-      },
       "winner": null,
-      "status": "waiting",
+      "status": "live",
       "judges": [
         {
           "name": "С1",
@@ -2133,6 +2136,15 @@
       "stage": "final",
       "pair_title": "🥇 ГЛАВНЫЙ ФИНАЛ (1-Е И 2-Е МЕСТО) 🏆",
       "lead": {
+        "seed": 6,
+        "name": "Юра Каримов",
+        "car": "Vedro",
+        "number": "6",
+        "quali_score": 94,
+        "is_placeholder": false,
+        "best": 94
+      },
+      "chase": {
         "seed": 8,
         "name": "Кирилл Зайнуллин",
         "car": "Vedro",
@@ -2140,12 +2152,6 @@
         "quali_score": 92,
         "is_placeholder": false,
         "best": 92
-      },
-      "chase": {
-        "seed": "—",
-        "name": "Победитель ПФ 2",
-        "car": "Ожидание заезда",
-        "is_placeholder": true
       },
       "winner": null,
       "status": "waiting",
