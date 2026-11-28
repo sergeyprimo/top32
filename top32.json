@@ -7,9 +7,9 @@
   "public_url": "https://sergeyprimo.github.io/top32/",
   "backup_sheet_webhook": "https://script.google.com/macros/s/AKfycbwiJ6dGQyGtrHhoi5Ri1OOJD5RuPbkQAF8JfgAGZ3RiObIXpbBywmFEJmyGVjpJ6G_6uQ/exec",
   "stage": "top4",
-  "active_battle_id": 204,
+  "active_battle_id": 302,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1hb7HCRr4IHFVkWJQx5Ud_v9-am2d7UwDyb_bImFKiCQ/export?format=csv",
-  "last_updated": 1795906291633,
+  "last_updated": 1795906294932,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -2030,20 +2030,20 @@
         "is_placeholder": false,
         "best": 80.5
       },
-      "winner": null,
-      "status": "waiting",
+      "winner": "lead",
+      "status": "finished",
       "judges": [
         {
           "name": "С1",
-          "vote": null
+          "vote": "lead"
         },
         {
           "name": "С2",
-          "vote": null
+          "vote": "lead"
         },
         {
           "name": "С3",
-          "vote": null
+          "vote": "lead"
         }
       ]
     },
@@ -2072,7 +2072,7 @@
         "best": 94
       },
       "winner": null,
-      "status": "waiting",
+      "status": "live",
       "judges": [
         {
           "name": "С1",
@@ -2095,10 +2095,13 @@
       "stage": "bronze",
       "pair_title": "🥉 ЗАЕЗД ЗА 3-Е МЕСТО (БРОНЗА)",
       "lead": {
-        "seed": "—",
-        "name": "Проигравший ПФ 1",
-        "car": "Ожидание заезда",
-        "is_placeholder": true
+        "seed": 21,
+        "name": "Игорь рыжий",
+        "car": "Vedro",
+        "number": "21",
+        "quali_score": 80.5,
+        "is_placeholder": false,
+        "best": 80.5
       },
       "chase": {
         "seed": "—",
@@ -2130,10 +2133,13 @@
       "stage": "final",
       "pair_title": "🥇 ГЛАВНЫЙ ФИНАЛ (1-Е И 2-Е МЕСТО) 🏆",
       "lead": {
-        "seed": "—",
-        "name": "Победитель ПФ 1",
-        "car": "Ожидание заезда",
-        "is_placeholder": true
+        "seed": 8,
+        "name": "Кирилл Зайнуллин",
+        "car": "Vedro",
+        "number": "8",
+        "quali_score": 92,
+        "is_placeholder": false,
+        "best": 92
       },
       "chase": {
         "seed": "—",
