@@ -2092,7 +2092,7 @@
     "metaTrack": "РУССКИЕ ГОРКИ",
     "headerFontSize": 24,
     "tickerLead": "📢 ИНФОРМАЦИЯ",
-    "tickerText": "💬 ПИШИТЕ В ЧАТ: Поддерживайте своих фаворитов! | 🔔",
+    "tickerText": "💬 ПИШИТЕ В ЧАТ: Поддерживайте своих фаворитов! |",
     "tickerFontSize": 15,
     "timerLabel": "🏁 ДО НАЧАЛА КВАЛИФИКАЦИИ",
     "showTimerLabel": true,
@@ -2149,7 +2149,7 @@
     "showPilot": false,
     "showQr": true,
     "showTicker": true,
-    "lastUpdated": 1795900701978,
+    "lastUpdated": 1795900703733,
     "timerTargetTimestamp": 1795272860852,
     "timerRemainingOnPause": 300
   },
