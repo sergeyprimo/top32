@@ -2119,6 +2119,10 @@
       {
         "name": "VSXXRPS",
         "logo": ""
+      },
+      {
+        "name": "VEDRO DRIFT CUP",
+        "logo": ""
       }
     ],
     "featuredStage": "quali",
@@ -2140,7 +2144,7 @@
     "showPilot": false,
     "showQr": true,
     "showTicker": true,
-    "lastUpdated": 1795895609385,
+    "lastUpdated": 1795895620403,
     "timerTargetTimestamp": 1795272860852,
     "timerRemainingOnPause": 300
   },
