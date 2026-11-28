@@ -240,21 +240,25 @@
       grid-template-rows: 1.25fr 1fr;
     }
 
-    /* 4. Layout: Compact (Timer + Battle Duel only) */
+    /* 4. Layout: Compact (Timer + Battle Duel + optional QR) */
     .intro-grid.layout-compact {
       grid-template-areas:
-        "timer"
-        "battle";
-      grid-template-columns: 1fr;
+        "timer timer"
+        "battle qr";
+      grid-template-columns: 1fr auto;
       grid-template-rows: 1.35fr 1fr;
       max-width: 1200px;
       margin: 0 auto;
       width: 100%;
     }
 
-    .intro-grid.layout-compact #cardPilotSpotlight,
-    .intro-grid.layout-compact #cardQrCode {
+    .intro-grid.layout-compact #cardPilotSpotlight {
       display: none !important;
+    }
+
+    .intro-grid.layout-compact #cardQrCode {
+      min-width: 360px;
+      max-width: 440px;
     }
 
     #cardHeroTimer {
