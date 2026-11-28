@@ -4637,7 +4637,17 @@
             <th style="width: 65px;">Посев</th>
             <th style="width: 70px; text-align:center;">Группа</th>
             <th>Пилот (ФИО / Никнейм)</th>
-            <th>Автомобиль</th>
+            <th>
+              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                <span>Автомобиль</span>
+                <select id="qualiBulkCarSelect" class="admin-only" onchange="applyBulkQualiCar(this.value)" title="Установить выбранный автомобиль сразу всем пилотам в квалификации" style="background:rgba(15,23,42,0.92); color:#38bdf8; border:1px solid rgba(56,189,248,0.4); border-radius:6px; padding:3px 8px; font-size:11px; font-weight:800; cursor:pointer; outline:none; text-transform:none;">
+                  <option value="">🚗 Всем авто...</option>
+                  <option value="VDC 5.0">VDC 5.0</option>
+                  <option value="Vedro">Vedro</option>
+                  <option value="DRIFT CAR">DRIFT CAR</option>
+                </select>
+              </div>
+            </th>
             <th style="width: 100px; text-align:center;">Попытка 1</th>
             <th style="width: 100px; text-align:center;">Попытка 2</th>
             <th style="width: 110px; text-align:center;" id="qualiScoreHeader" title="По лучшей попытке. При равенстве — тай-брейк по худшей/второй попытке">★ Лучший балл</th>
@@ -10236,6 +10246,28 @@ function applyQualiPreset(type) {
         if (isReal) tourneyData.qualification_cleared = false;
       }
       autoSave();
+    }
+
+    function applyBulkQualiCar(carName) {
+      var sel = document.getElementById('qualiBulkCarSelect');
+      if (!carName) return;
+      if (!requireJudgeAuth()) {
+        if (sel) sel.value = '';
+        return;
+      }
+      if (!tourneyData || !Array.isArray(tourneyData.qualification)) {
+        if (sel) sel.value = '';
+        return;
+      }
+      tourneyData.qualification.forEach(function(p) {
+        if (p) p.car = carName;
+      });
+      if (sel) sel.value = '';
+      renderQualiTable();
+      autoSave(true);
+      if (typeof showSyncToast === 'function') {
+        showSyncToast('🚗 Всем пилотам установлен автомобиль: ' + carName);
+      }
     }
 
     var isQualiAutoSortOn = (function() {
