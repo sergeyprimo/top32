@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OBS OMT Animation (Авто-появление и исчезновение)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,800;0,900;1,900&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: transparent !important;
+      overflow: hidden;
+      font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      user-select: none;
+    }
+
+    .omt-stage {
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      pointer-events: none;
+    }
+
+    .omt-card {
+      position: relative;
+      background: linear-gradient(135deg, rgba(24, 16, 36, 0.96) 0%, rgba(11, 17, 32, 0.97) 50%, rgba(30, 19, 10, 0.96) 100%);
+      border: 3px solid #f59e0b;
+      border-radius: 16px;
+      padding: 36px 64px;
+      text-align: center;
+      box-shadow: 0 0 45px rgba(245, 158, 11, 0.55), 0 20px 60px rgba(0, 0, 0, 0.85);
+      transform: skewX(-10deg) scale(0.8);
+      opacity: 0;
+      overflow: hidden;
+    }
+
+    .omt-card.is-entering {
+      animation:
+        omtEnter 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards,
+        omtPulse 1.1s ease-in-out 0.45s infinite alternate;
+    }
+
+    .omt-card.is-leaving {
+      animation: omtLeave 0.55s cubic-bezier(0.4, 0, 1, 1) forwards;
+    }
+
+    .omt-card.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    @keyframes omtEnter {
+      0% {
+        opacity: 0;
+        transform: skewX(-10deg) scale(0.65) translateY(30px);
+      }
+      70% {
+        opacity: 1;
+        transform: skewX(-10deg) scale(1.04) translateY(-4px);
+      }
+      100% {
+        opacity: 1;
+        transform: skewX(-10deg) scale(1) translateY(0);
+      }
+    }
+
+    @keyframes omtPulse {
+      0% {
+        box-shadow: 0 0 32px rgba(245, 158, 11, 0.45), 0 20px 60px rgba(0, 0, 0, 0.85);
+        transform: skewX(-10deg) scale(1);
+      }
+      100% {
+        box-shadow: 0 0 65px rgba(245, 158, 11, 0.85), 0 20px 60px rgba(0, 0, 0, 0.85);
+        transform: skewX(-10deg) scale(1.025);
+      }
+    }
+
+    @keyframes omtLeave {
+      0% {
+        opacity: 1;
+        transform: skewX(-10deg) scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: skewX(-10deg) scale(0.85) translateY(-20px);
+      }
+    }
+
+    .omt-shine {
+      position: absolute;
+      top: -60%;
+      left: -80%;
+      width: 45%;
+      height: 220%;
+      background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.1) 35%,
+        rgba(255, 255, 255, 0.45) 50%,
+        rgba(255, 255, 255, 0.1) 65%,
+        rgba(255, 255, 255, 0) 100%
+      );
+      transform: rotate(25deg);
+      pointer-events: none;
+      animation: omtSweep 2.4s ease-in-out infinite;
+    }
+
+    @keyframes omtSweep {
+      0% { left: -100%; }
+      45% { left: 220%; }
+      100% { left: 220%; }
+    }
+
+    .omt-inner {
+      position: relative;
+      z-index: 2;
+      transform: skewX(10deg);
+    }
+
+    .omt-sub {
+      font-size: 14px;
+      font-weight: 900;
+      color: #fbbf24;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .omt-title {
+      font-size: 58px;
+      font-weight: 900;
+      font-style: italic;
+      color: #ffffff;
+      letter-spacing: 3px;
+      line-height: 1;
+      text-shadow: 0 0 24px rgba(245, 158, 11, 0.75);
+      margin-bottom: 12px;
+      white-space: nowrap;
+    }
+
+    .omt-desc {
+      font-size: 18px;
+      font-weight: 800;
+      color: #e2e8f0;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body>
+  <div class="omt-stage">
+    <div class="omt-card" id="omtCard">
+      <div class="omt-shine"></div>
+      <div class="omt-inner">
+        <div class="omt-sub">⚡ РЕШЕНИЕ СУДЕЙСКОЙ КОЛЛЕГИИ ⚡</div>
+        <div class="omt-title">ONE MORE TIME</div>
+        <div class="omt-desc">ПЕРЕЗАЕЗД ПАРНОГО ЗАЕЗДА</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // URL params: ?duration=5 (seconds visible before fade-out; ?duration=0 stays forever)
+    var params = new URLSearchParams(window.location.search);
+    var durSec = parseFloat(params.get('duration'));
+    if (isNaN(durSec)) durSec = 5;
+
+    var card = document.getElementById('omtCard');
+    var hideTimer = null;
+    var removeTimer = null;
+
+    function playOmtAnimation() {
+      if (!card) return;
+      clearTimeout(hideTimer);
+      clearTimeout(removeTimer);
+
+      card.className = 'omt-card';
+      void card.offsetWidth; // trigger reflow to restart CSS animations
+      card.classList.add('is-entering');
+
+      if (durSec > 0) {
+        hideTimer = setTimeout(function() {
+          card.classList.remove('is-entering');
+          card.classList.add('is-leaving');
+          removeTimer = setTimeout(function() {
+            card.classList.remove('is-leaving');
+            card.classList.add('is-hidden');
+          }, 560);
+        }, durSec * 1000);
+      }
+    }
+
+    // Play immediately on source activation / load
+    playOmtAnimation();
+
+    // Replay when OBS toggles visibility / scene becomes active
+    document.addEventListener('visibilitychange', function() {
+      if (!document.hidden) {
+        playOmtAnimation();
+      }
+    });
+    window.addEventListener('obsSourceActiveChanged', function(e) {
+      if (e && e.detail && e.detail.active) {
+        playOmtAnimation();
+      }
+    });
+  </script>
+</body>
+</html>
