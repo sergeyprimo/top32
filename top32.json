@@ -7,9 +7,9 @@
   "public_url": "https://sergeyprimo.github.io/top32/",
   "backup_sheet_webhook": "https://script.google.com/macros/s/AKfycbwiJ6dGQyGtrHhoi5Ri1OOJD5RuPbkQAF8JfgAGZ3RiObIXpbBywmFEJmyGVjpJ6G_6uQ/exec",
   "stage": "top32",
-  "active_battle_id": 7,
+  "active_battle_id": 8,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1hb7HCRr4IHFVkWJQx5Ud_v9-am2d7UwDyb_bImFKiCQ/export?format=csv",
-  "last_updated": 1795906244534,
+  "last_updated": 1795906245811,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -1121,21 +1121,21 @@
         "is_placeholder": false,
         "best": 73.5
       },
-      "winner": null,
-      "status": "live",
+      "winner": "lead",
+      "status": "finished",
       "is_direct_quali": true,
       "judges": [
         {
           "name": "С1",
-          "vote": null
+          "vote": "lead"
         },
         {
           "name": "С2",
-          "vote": null
+          "vote": "lead"
         },
         {
           "name": "С3",
-          "vote": null
+          "vote": "lead"
         }
       ]
     },
@@ -1163,7 +1163,7 @@
         "best": 80.5
       },
       "winner": null,
-      "status": "upcoming",
+      "status": "live",
       "is_direct_quali": true,
       "judges": [
         {
@@ -1640,10 +1640,13 @@
       "bracket": "left",
       "pair_title": "ТОП-16 • ХИТ #4",
       "lead": {
-        "seed": "—",
-        "name": "Победитель Хита #7",
-        "car": "Ожидание заезда",
-        "is_placeholder": true
+        "seed": 5,
+        "name": "Vladimir Krotov",
+        "car": "Vedro",
+        "number": "5",
+        "quali_score": 95.5,
+        "is_placeholder": false,
+        "best": 95.5
       },
       "chase": {
         "seed": "—",
