@@ -2092,7 +2092,7 @@
     "metaTrack": "РУССКИЕ ГОРКИ",
     "headerFontSize": 24,
     "tickerLead": "📢 ИНФОРМАЦИЯ",
-    "tickerText": "💬 ПИШИТЕ В ЧАТ: Поддерживайте своих фаворитов! |",
+    "tickerText": "📱 ОНЛАЙН СЕТКА: Наведите камеру смартфона на QR-код на экране | 🏆 ТУРНИРНАЯ ТАБЛИЦА: Результаты заездов и судейские баллы в реальном времени | 📊 СТАТИСТИКА: Следите за каждым хитом с мобильного",
     "tickerFontSize": 15,
     "timerLabel": "🏁 ДО НАЧАЛА КВАЛИФИКАЦИИ",
     "showTimerLabel": true,
@@ -2149,7 +2149,7 @@
     "showPilot": false,
     "showQr": true,
     "showTicker": true,
-    "lastUpdated": 1795900703733,
+    "lastUpdated": 1795900712937,
     "timerTargetTimestamp": 1795272860852,
     "timerRemainingOnPause": 300
   },
