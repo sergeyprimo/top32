@@ -2123,6 +2123,10 @@
       {
         "name": "VEDRO DRIFT CUP",
         "logo": ""
+      },
+      {
+        "name": "RACE CREW",
+        "logo": ""
       }
     ],
     "featuredStage": "quali",
@@ -2144,7 +2148,7 @@
     "showPilot": false,
     "showQr": true,
     "showTicker": true,
-    "lastUpdated": 1795895622068,
+    "lastUpdated": 1795895643217,
     "timerTargetTimestamp": 1795272860852,
     "timerRemainingOnPause": 300
   },
