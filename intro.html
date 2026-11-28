@@ -1514,15 +1514,9 @@
           if (pTrack) {
             var pList = s.partnersList || s.partners_list;
             if (!Array.isArray(pList) || pList.length === 0) {
-              pList = [
-                { name: 'AIMOL', logo: '' },
-                { name: 'TOYO TIRES', logo: '' },
-                { name: 'MOTUL', logo: '' },
-                { name: 'SPARCO', logo: '' },
-                { name: 'GAZDERZHIM', logo: '' }
-              ];
-            }
-            if (Array.isArray(pList) && pList.length > 0) {
+              pTrack.innerHTML = '';
+              pBar.style.display = 'none';
+            } else {
               pTrack.innerHTML = pList.map(function(item) {
                 if (!item) return '';
                 var name = typeof item === 'string' ? item : (item.name || '');
@@ -1539,8 +1533,6 @@
                          '</div>';
                 }
               }).join('');
-            } else {
-              pTrack.innerHTML = '';
             }
           }
         } else {

@@ -3850,14 +3850,6 @@
         <div>
           <div style="font-size:10px; color:#cbd5e1; font-weight:800; margin-bottom:4px; text-transform:uppercase;">Заголовок плашки спонсоров:</div>
           <input type="text" id="mainSettingsPartnersTitleInput" placeholder="ОФИЦИАЛЬНЫЕ ПАРТНЕРЫ ТУРНИРА" style="width:100%; padding:6px 10px; font-size:11px; font-weight:bold; background:#0f172a; color:#c084fc; border:1px solid rgba(168,85,247,0.5); border-radius:6px;" oninput="setIntroPartnersTitle(this.value)">
-          <div style="font-size:10px; color:#cbd5e1; font-weight:800; margin:8px 0 4px 0; text-transform:uppercase;">Быстрые пресеты:</div>
-          <div style="display:flex; flex-wrap:wrap; gap:4px;">
-            <button type="button" class="btn mini" style="background:#1e293b; color:#cbd5e1;" onclick="addIntroPartnerPreset('AIMOL')">+ AIMOL</button>
-            <button type="button" class="btn mini" style="background:#1e293b; color:#cbd5e1;" onclick="addIntroPartnerPreset('TOYO TIRES')">+ TOYO</button>
-            <button type="button" class="btn mini" style="background:#1e293b; color:#cbd5e1;" onclick="addIntroPartnerPreset('MOTUL')">+ MOTUL</button>
-            <button type="button" class="btn mini" style="background:#1e293b; color:#cbd5e1;" onclick="addIntroPartnerPreset('SPARCO')">+ SPARCO</button>
-            <button type="button" class="btn mini" style="background:#1e293b; color:#cbd5e1;" onclick="addIntroPartnerPreset('GAZDERZHIM')">+ GAZDERZHIM</button>
-          </div>
         </div>
         <div>
           <div style="font-size:10px; color:#cbd5e1; font-weight:800; margin-bottom:4px; text-transform:uppercase;">Активные спонсоры (отображаются в зрительской сетке):</div>
@@ -4345,17 +4337,6 @@
             <div>
               <div style="font-size:10px; color:#94a3b8; font-weight:700; margin-bottom:2px;">ЗАГОЛОВОК ПЛАШКИ:</div>
               <input type="text" id="introDrawerPartnersTitleInput" placeholder="ОФИЦИАЛЬНЫЕ ПАРТНЕРЫ ТУРНИРА" style="width:100%; padding:4px 6px; font-size:11px; font-weight:bold; background:#0f172a; color:#00f0ff; border:1px solid rgba(0,240,255,0.4); border-radius:4px;" oninput="setIntroPartnersTitle(this.value)">
-            </div>
-            <div>
-              <div style="font-size:10px; color:#94a3b8; font-weight:700; margin-bottom:2px;">БЫСТРЫЕ МОТОРСПОРТ ПРЕСЕТЫ:</div>
-              <div style="display:flex; flex-wrap:wrap; gap:3px;">
-                <button type="button" class="btn mini" style="background:#1e293b; color:#cbd5e1; font-size:9px;" onclick="addIntroPartnerPreset('AIMOL')">+ AIMOL</button>
-                <button type="button" class="btn mini" style="background:#1e293b; color:#cbd5e1; font-size:9px;" onclick="addIntroPartnerPreset('TOYO TIRES')">+ TOYO</button>
-                <button type="button" class="btn mini" style="background:#1e293b; color:#cbd5e1; font-size:9px;" onclick="addIntroPartnerPreset('MOTUL')">+ MOTUL</button>
-                <button type="button" class="btn mini" style="background:#1e293b; color:#cbd5e1; font-size:9px;" onclick="addIntroPartnerPreset('SPARCO')">+ SPARCO</button>
-                <button type="button" class="btn mini" style="background:#1e293b; color:#cbd5e1; font-size:9px;" onclick="addIntroPartnerPreset('GAZDERZHIM')">+ GAZDERZHIM</button>
-                <button type="button" class="btn mini" style="background:#1e293b; color:#cbd5e1; font-size:9px;" onclick="addIntroPartnerPreset('RED BULL')">+ RED BULL</button>
-              </div>
             </div>
             <div style="background:rgba(15,23,42,0.5); border:1px dashed rgba(255,255,255,0.15); border-radius:6px; padding:8px;">
               <div style="font-size:10px; color:#94a3b8; font-weight:700; margin-bottom:4px;">ДОБАВИТЬ ПАРТНЕРА:</div>
@@ -14967,13 +14948,7 @@ async function saveData() {
       timerLogoHeight: 70,
       partnersEnabled: true,
       partnersTitle: 'ОФИЦИАЛЬНЫЕ ПАРТНЕРЫ ТУРНИРА',
-      partnersList: [
-        { name: 'AIMOL', logo: '' },
-        { name: 'TOYO TIRES', logo: '' },
-        { name: 'MOTUL', logo: '' },
-        { name: 'SPARCO', logo: '' },
-        { name: 'GAZDERZHIM', logo: '' }
-      ],
+      partnersList: [],
       featuredStage: 'auto',
       featuredIndex: 0,
       featuredRunAttempt: 1,
@@ -15515,13 +15490,7 @@ async function saveData() {
           timerLogoHeight: 70,
           partnersEnabled: true,
           partnersTitle: 'ОФИЦИАЛЬНЫЕ ПАРТНЕРЫ ТУРНИРА',
-          partnersList: [
-            { name: 'AIMOL', logo: '' },
-            { name: 'TOYO TIRES', logo: '' },
-            { name: 'MOTUL', logo: '' },
-            { name: 'SPARCO', logo: '' },
-            { name: 'GAZDERZHIM', logo: '' }
-          ],
+          partnersList: [],
           featuredStage: 'auto',
           featuredIndex: 0,
           featuredRunAttempt: 1,
@@ -15571,14 +15540,8 @@ async function saveData() {
           }
         }
       }
-      if (!Array.isArray(obsIntroState.partnersList) || obsIntroState.partnersList.length === 0) {
-        obsIntroState.partnersList = [
-          { name: 'AIMOL', logo: '' },
-          { name: 'TOYO TIRES', logo: '' },
-          { name: 'MOTUL', logo: '' },
-          { name: 'SPARCO', logo: '' },
-          { name: 'GAZDERZHIM', logo: '' }
-        ];
+      if (!Array.isArray(obsIntroState.partnersList)) {
+        obsIntroState.partnersList = [];
       }
       if (typeof obsIntroState.partnersEnabled === 'undefined') {
         obsIntroState.partnersEnabled = true;
@@ -17439,14 +17402,6 @@ async function saveData() {
             2. ЗАГОЛОВОК ПЛАШКИ СПОНСОРОВ
           </div>
           <input type="text" id="sponsorsModalTitleInput" placeholder="ОФИЦИАЛЬНЫЕ ПАРТНЕРЫ ТУРНИРА" style="width:100%; padding:8px 12px; font-size:12px; font-weight:bold; background:#0b1120; color:#00f0ff; border:1px solid rgba(0,240,255,0.4); border-radius:6px;" oninput="setIntroPartnersTitle(this.value)">
-          <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-            <span style="font-size:11px; color:#94a3b8; font-weight:700;">Быстрые пресеты:</span>
-            <button type="button" class="btn mini" style="background:#1e293b; color:#cbd5e1;" onclick="addIntroPartnerPreset('AIMOL')">+ AIMOL</button>
-            <button type="button" class="btn mini" style="background:#1e293b; color:#cbd5e1;" onclick="addIntroPartnerPreset('TOYO TIRES')">+ TOYO TIRES</button>
-            <button type="button" class="btn mini" style="background:#1e293b; color:#cbd5e1;" onclick="addIntroPartnerPreset('MOTUL')">+ MOTUL</button>
-            <button type="button" class="btn mini" style="background:#1e293b; color:#cbd5e1;" onclick="addIntroPartnerPreset('SPARCO')">+ SPARCO</button>
-            <button type="button" class="btn mini" style="background:#1e293b; color:#cbd5e1;" onclick="addIntroPartnerPreset('GAZDERZHIM')">+ GAZDERZHIM</button>
-          </div>
         </div>
 
         <!-- Card 3: Add new partner -->
@@ -18965,17 +18920,6 @@ async function saveData() {
               <div style="margin-bottom:6px;">
                 <div style="font-size:10px; color:#94a3b8; font-weight:700; margin-bottom:2px;">ЗАГОЛОВОК ПЛАШКИ ПАРТНЕРОВ:</div>
                 <input type="text" id="introModalPartnersTitleInput" class="director-tune-select" style="width:100%; color:#00f0ff; font-weight:bold;" placeholder="ОФИЦИАЛЬНЫЕ ПАРТНЕРЫ ТУРНИРА" oninput="setIntroPartnersTitle(this.value)">
-              </div>
-              <div style="margin-bottom:6px;">
-                <div style="font-size:10px; color:#94a3b8; font-weight:700; margin-bottom:2px;">БЫСТРЫЕ МОТОРСПОРТ ПРЕСЕТЫ:</div>
-                <div style="display:flex; flex-wrap:wrap; gap:3px;">
-                  <button type="button" class="btn mini" style="background:#1e293b; color:#cbd5e1; font-size:9px;" onclick="addIntroPartnerPreset('AIMOL')">+ AIMOL</button>
-                  <button type="button" class="btn mini" style="background:#1e293b; color:#cbd5e1; font-size:9px;" onclick="addIntroPartnerPreset('TOYO TIRES')">+ TOYO</button>
-                  <button type="button" class="btn mini" style="background:#1e293b; color:#cbd5e1; font-size:9px;" onclick="addIntroPartnerPreset('MOTUL')">+ MOTUL</button>
-                  <button type="button" class="btn mini" style="background:#1e293b; color:#cbd5e1; font-size:9px;" onclick="addIntroPartnerPreset('SPARCO')">+ SPARCO</button>
-                  <button type="button" class="btn mini" style="background:#1e293b; color:#cbd5e1; font-size:9px;" onclick="addIntroPartnerPreset('GAZDERZHIM')">+ GAZDERZHIM</button>
-                  <button type="button" class="btn mini" style="background:#1e293b; color:#cbd5e1; font-size:9px;" onclick="addIntroPartnerPreset('RED BULL')">+ RED BULL</button>
-                </div>
               </div>
               <div style="background:rgba(15,23,42,0.5); border:1px dashed rgba(255,255,255,0.15); border-radius:6px; padding:8px; margin-bottom:8px;">
                 <div style="font-size:10px; color:#94a3b8; font-weight:700; margin-bottom:4px;">ДОБАВИТЬ ПАРТНЕРА:</div>
