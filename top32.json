@@ -2146,10 +2146,10 @@
     "bgTransparent": true,
     "showTimer": true,
     "showBattle": false,
-    "showPilot": false,
+    "showPilot": true,
     "showQr": true,
     "showTicker": true,
-    "lastUpdated": 1795900807190,
+    "lastUpdated": 1795900813093,
     "timerTargetTimestamp": 1795272860852,
     "timerRemainingOnPause": 300
   },
