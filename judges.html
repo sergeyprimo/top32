@@ -10933,7 +10933,7 @@ function applyQualiPreset(type) {
             if (tourneyData.intro_settings && typeof obsIntroState !== 'undefined') {
               var serverIntroTs = normalizeTimestamp(tourneyData.intro_settings.lastUpdated || 0);
               var currentIntroTs = normalizeTimestamp(obsIntroState.lastUpdated || 0);
-              if (serverIntroTs > currentIntroTs) {
+              if (currentJudgeRole !== 'admin' || serverIntroTs > currentIntroTs) {
                 obsIntroState = Object.assign(obsIntroState, tourneyData.intro_settings);
                 if (typeof updateIntroUIElements === 'function') updateIntroUIElements();
               }
@@ -12854,7 +12854,7 @@ function populateDriversIntoTourney(pilots) {
         tourneyData.tournament_name = curTitle;
         tourneyData.tournament_title = curTitle;
       }
-      if (typeof obsIntroState !== 'undefined' && obsIntroState) {
+      if (typeof obsIntroState !== 'undefined' && obsIntroState && currentJudgeRole === 'admin' && (obsIntroState.lastUpdated || 0) > 0) {
         if (curTitle) obsIntroState.tournamentTitle = curTitle;
         tourneyData.intro_settings = obsIntroState;
       }
@@ -13462,7 +13462,7 @@ function populateDriversIntoTourney(pilots) {
           }
         }
 
-        if (typeof obsIntroState !== 'undefined' && obsIntroState) {
+        if (typeof obsIntroState !== 'undefined' && obsIntroState && currentJudgeRole === 'admin' && (obsIntroState.lastUpdated || 0) > 0) {
           tourneyData.intro_settings = obsIntroState;
           if (obsIntroState.tournamentTitle) {
             tourneyData.tournament_title = obsIntroState.tournamentTitle;
@@ -13836,7 +13836,7 @@ function populateDriversIntoTourney(pilots) {
         var sUrl = document.getElementById('streamUrlInput');
         if (sUrl && sUrl.value.trim()) tourneyData.stream_url = sUrl.value.trim();
 
-        if (typeof obsIntroState !== 'undefined' && obsIntroState) {
+        if (typeof obsIntroState !== 'undefined' && obsIntroState && currentJudgeRole === 'admin' && (obsIntroState.lastUpdated || 0) > 0) {
           tourneyData.intro_settings = Object.assign({}, obsIntroState);
         }
         if (typeof getIntroCustomPresets === 'function') {
@@ -14968,7 +14968,7 @@ async function saveData() {
       showPilot: true,
       showQr: true,
       showTicker: true,
-      lastUpdated: Date.now()
+      lastUpdated: 0
     };
     var obsIntroBus = (typeof BroadcastChannel !== 'undefined') ? new BroadcastChannel('ac_obs_intro_bus') : null;
     if (obsIntroBus) {
@@ -15510,7 +15510,7 @@ async function saveData() {
           showPilot: true,
           showQr: true,
           showTicker: true,
-          lastUpdated: Date.now()
+          lastUpdated: 0
         };
       }
       var localSaved = null;
@@ -15533,9 +15533,9 @@ async function saveData() {
         if (tourneyData.intro_settings) {
           var serverTs = normalizeTimestamp(tourneyData.intro_settings.lastUpdated || tourneyData.intro_settings.last_updated || 0);
           var localTs = normalizeTimestamp(localSaved && (localSaved.lastUpdated || localSaved.last_updated) || 0);
-          if (serverTs > localTs) {
+          if (currentJudgeRole !== 'admin' || serverTs >= localTs) {
             obsIntroState = Object.assign(obsIntroState, tourneyData.intro_settings);
-          } else {
+          } else if (localTs > serverTs) {
             tourneyData.intro_settings = Object.assign({}, obsIntroState);
           }
         }
@@ -15631,7 +15631,7 @@ async function saveData() {
           }
         }
 
-        if (typeof obsIntroState !== 'undefined' && obsIntroState) {
+        if (typeof obsIntroState !== 'undefined' && obsIntroState && currentJudgeRole === 'admin' && (obsIntroState.lastUpdated || 0) > 0) {
           tourneyData.intro_settings = obsIntroState;
           if (obsIntroState.tournamentTitle) {
             tourneyData.tournament_title = obsIntroState.tournamentTitle;
