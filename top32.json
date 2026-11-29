@@ -9,7 +9,7 @@
   "stage": "top32",
   "active_battle_id": 1,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1hb7HCRr4IHFVkWJQx5Ud_v9-am2d7UwDyb_bImFKiCQ/export?format=csv",
-  "last_updated": 1795955091113,
+  "last_updated": 1795955095135,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -818,23 +818,25 @@
       "stage": "top32",
       "lead": {
         "seed": 1,
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
+        "name": "Vladimir Krotov",
+        "car": "Vedro",
         "number": "1",
-        "country": "RU",
-        "is_placeholder": true
+        "quali_score": 100,
+        "is_placeholder": false,
+        "best": 100
       },
       "chase": {
         "seed": 32,
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
+        "name": "Гриша Шведов",
+        "car": "Vedro",
         "number": "32",
-        "country": "RU",
-        "is_placeholder": true
+        "quali_score": 80,
+        "is_placeholder": false,
+        "best": 80
       },
       "winner": null,
       "status": "live",
-      "is_direct_quali": false,
+      "is_direct_quali": true,
       "judges": [
         {
           "name": "С1",
@@ -857,23 +859,25 @@
       "stage": "top32",
       "lead": {
         "seed": 16,
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
+        "name": "Царегородцев Юрий",
+        "car": "Vedro",
         "number": "16",
-        "country": "RU",
-        "is_placeholder": true
+        "quali_score": 90,
+        "is_placeholder": false,
+        "best": 90
       },
       "chase": {
         "seed": 17,
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
+        "name": "Аванесов Марат",
+        "car": "Vedro",
         "number": "17",
-        "country": "RU",
-        "is_placeholder": true
+        "quali_score": 90,
+        "is_placeholder": false,
+        "best": 90
       },
       "winner": null,
       "status": "upcoming",
-      "is_direct_quali": false,
+      "is_direct_quali": true,
       "judges": [
         {
           "name": "С1",
@@ -896,23 +900,25 @@
       "stage": "top32",
       "lead": {
         "seed": 8,
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
+        "name": "Георгий Истомин",
+        "car": "Vedro",
         "number": "8",
-        "country": "RU",
-        "is_placeholder": true
+        "quali_score": 94,
+        "is_placeholder": false,
+        "best": 94
       },
       "chase": {
         "seed": 25,
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
+        "name": "Двоеглазов Максим",
+        "car": "Vedro",
         "number": "25",
-        "country": "RU",
-        "is_placeholder": true
+        "quali_score": 87,
+        "is_placeholder": false,
+        "best": 87
       },
       "winner": null,
       "status": "upcoming",
-      "is_direct_quali": false,
+      "is_direct_quali": true,
       "judges": [
         {
           "name": "С1",
@@ -935,23 +941,25 @@
       "stage": "top32",
       "lead": {
         "seed": 9,
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
+        "name": "Ильнур Сембаев",
+        "car": "Vedro",
         "number": "9",
-        "country": "RU",
-        "is_placeholder": true
+        "quali_score": 94,
+        "is_placeholder": false,
+        "best": 94
       },
       "chase": {
         "seed": 24,
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
+        "name": "Артем Евдокимов",
+        "car": "Vedro",
         "number": "24",
-        "country": "RU",
-        "is_placeholder": true
+        "quali_score": 88,
+        "is_placeholder": false,
+        "best": 88
       },
       "winner": null,
       "status": "upcoming",
-      "is_direct_quali": false,
+      "is_direct_quali": true,
       "judges": [
         {
           "name": "С1",
@@ -974,23 +982,25 @@
       "stage": "top32",
       "lead": {
         "seed": 4,
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
+        "name": "Нещадим Алексей",
+        "car": "Vedro",
         "number": "4",
-        "country": "RU",
-        "is_placeholder": true
+        "quali_score": 98,
+        "is_placeholder": false,
+        "best": 98
       },
       "chase": {
         "seed": 29,
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
+        "name": "Даниил Пискун",
+        "car": "Vedro",
         "number": "29",
-        "country": "RU",
-        "is_placeholder": true
+        "quali_score": 85,
+        "is_placeholder": false,
+        "best": 85
       },
       "winner": null,
       "status": "upcoming",
-      "is_direct_quali": false,
+      "is_direct_quali": true,
       "judges": [
         {
           "name": "С1",
@@ -1013,23 +1023,25 @@
       "stage": "top32",
       "lead": {
         "seed": 13,
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
+        "name": "Платон Власевский",
+        "car": "Vedro",
         "number": "13",
-        "country": "RU",
-        "is_placeholder": true
+        "quali_score": 92,
+        "is_placeholder": false,
+        "best": 92
       },
       "chase": {
         "seed": 20,
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
+        "name": "Никита Демидов",
+        "car": "Vedro",
         "number": "20",
-        "country": "RU",
-        "is_placeholder": true
+        "quali_score": 89,
+        "is_placeholder": false,
+        "best": 89
       },
       "winner": null,
       "status": "upcoming",
-      "is_direct_quali": false,
+      "is_direct_quali": true,
       "judges": [
         {
           "name": "С1",
@@ -1052,23 +1064,25 @@
       "stage": "top32",
       "lead": {
         "seed": 5,
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
+        "name": "Alex Serchikov",
+        "car": "Vedro",
         "number": "5",
-        "country": "RU",
-        "is_placeholder": true
+        "quali_score": 97,
+        "is_placeholder": false,
+        "best": 97
       },
       "chase": {
         "seed": 28,
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
+        "name": "Кирилл Зайнуллин",
+        "car": "Vedro",
         "number": "28",
-        "country": "RU",
-        "is_placeholder": true
+        "quali_score": 85,
+        "is_placeholder": false,
+        "best": 85
       },
       "winner": null,
       "status": "upcoming",
-      "is_direct_quali": false,
+      "is_direct_quali": true,
       "judges": [
         {
           "name": "С1",
@@ -1091,23 +1105,25 @@
       "stage": "top32",
       "lead": {
         "seed": 12,
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
+        "name": "Мокрицкий Владислав",
+        "car": "Vedro",
         "number": "12",
-        "country": "RU",
-        "is_placeholder": true
+        "quali_score": 92,
+        "is_placeholder": false,
+        "best": 92
       },
       "chase": {
         "seed": 21,
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
+        "name": "Иван Алешко",
+        "car": "Vedro",
         "number": "21",
-        "country": "RU",
-        "is_placeholder": true
+        "quali_score": 89,
+        "is_placeholder": false,
+        "best": 89
       },
       "winner": null,
       "status": "upcoming",
-      "is_direct_quali": false,
+      "is_direct_quali": true,
       "judges": [
         {
           "name": "С1",
@@ -1130,23 +1146,25 @@
       "stage": "top32",
       "lead": {
         "seed": 2,
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
+        "name": "Ведерников Тарас",
+        "car": "Vedro",
         "number": "2",
-        "country": "RU",
-        "is_placeholder": true
+        "quali_score": 98,
+        "is_placeholder": false,
+        "best": 98
       },
       "chase": {
         "seed": 31,
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
+        "name": "Майгарин Азамат",
+        "car": "Vedro",
         "number": "31",
-        "country": "RU",
-        "is_placeholder": true
+        "quali_score": 80,
+        "is_placeholder": false,
+        "best": 80
       },
       "winner": null,
       "status": "upcoming",
-      "is_direct_quali": false,
+      "is_direct_quali": true,
       "judges": [
         {
           "name": "С1",
@@ -1169,23 +1187,25 @@
       "stage": "top32",
       "lead": {
         "seed": 15,
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
+        "name": "Анатолий Тюрин",
+        "car": "Vedro",
         "number": "15",
-        "country": "RU",
-        "is_placeholder": true
+        "quali_score": 91,
+        "is_placeholder": false,
+        "best": 91
       },
       "chase": {
         "seed": 18,
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
+        "name": "Вячеслав Леонтьев",
+        "car": "Vedro",
         "number": "18",
-        "country": "RU",
-        "is_placeholder": true
+        "quali_score": 90,
+        "is_placeholder": false,
+        "best": 90
       },
       "winner": null,
       "status": "upcoming",
-      "is_direct_quali": false,
+      "is_direct_quali": true,
       "judges": [
         {
           "name": "С1",
@@ -1208,23 +1228,25 @@
       "stage": "top32",
       "lead": {
         "seed": 7,
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
+        "name": "Юра Каримов",
+        "car": "Vedro",
         "number": "7",
-        "country": "RU",
-        "is_placeholder": true
+        "quali_score": 95,
+        "is_placeholder": false,
+        "best": 95
       },
       "chase": {
         "seed": 26,
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
+        "name": "Alikhan Kulov",
+        "car": "Vedro",
         "number": "26",
-        "country": "RU",
-        "is_placeholder": true
+        "quali_score": 86,
+        "is_placeholder": false,
+        "best": 86
       },
       "winner": null,
       "status": "upcoming",
-      "is_direct_quali": false,
+      "is_direct_quali": true,
       "judges": [
         {
           "name": "С1",
@@ -1247,23 +1269,25 @@
       "stage": "top32",
       "lead": {
         "seed": 10,
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
+        "name": "Павел Чупраков",
+        "car": "Vedro",
         "number": "10",
-        "country": "RU",
-        "is_placeholder": true
+        "quali_score": 93,
+        "is_placeholder": false,
+        "best": 93
       },
       "chase": {
         "seed": 23,
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
+        "name": "Максим Шевченко",
+        "car": "Vedro",
         "number": "23",
-        "country": "RU",
-        "is_placeholder": true
+        "quali_score": 88,
+        "is_placeholder": false,
+        "best": 88
       },
       "winner": null,
       "status": "upcoming",
-      "is_direct_quali": false,
+      "is_direct_quali": true,
       "judges": [
         {
           "name": "С1",
@@ -1286,23 +1310,25 @@
       "stage": "top32",
       "lead": {
         "seed": 3,
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
+        "name": "Николай Краевский",
+        "car": "Vedro",
         "number": "3",
-        "country": "RU",
-        "is_placeholder": true
+        "quali_score": 98,
+        "is_placeholder": false,
+        "best": 98
       },
       "chase": {
         "seed": 30,
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
+        "name": "Алексей Ушкалов",
+        "car": "Vedro",
         "number": "30",
-        "country": "RU",
-        "is_placeholder": true
+        "quali_score": 81,
+        "is_placeholder": false,
+        "best": 81
       },
       "winner": null,
       "status": "upcoming",
-      "is_direct_quali": false,
+      "is_direct_quali": true,
       "judges": [
         {
           "name": "С1",
@@ -1325,23 +1351,25 @@
       "stage": "top32",
       "lead": {
         "seed": 14,
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
+        "name": "Александр Цепелев",
+        "car": "Vedro",
         "number": "14",
-        "country": "RU",
-        "is_placeholder": true
+        "quali_score": 92,
+        "is_placeholder": false,
+        "best": 92
       },
       "chase": {
         "seed": 19,
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
+        "name": "Герман Некрасов",
+        "car": "Vedro",
         "number": "19",
-        "country": "RU",
-        "is_placeholder": true
+        "quali_score": 90,
+        "is_placeholder": false,
+        "best": 90
       },
       "winner": null,
       "status": "upcoming",
-      "is_direct_quali": false,
+      "is_direct_quali": true,
       "judges": [
         {
           "name": "С1",
@@ -1364,23 +1392,25 @@
       "stage": "top32",
       "lead": {
         "seed": 6,
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
+        "name": "Бухонин Кирилл",
+        "car": "Vedro",
         "number": "6",
-        "country": "RU",
-        "is_placeholder": true
+        "quali_score": 96,
+        "is_placeholder": false,
+        "best": 96
       },
       "chase": {
         "seed": 27,
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
+        "name": "Павел Черемисин",
+        "car": "Vedro",
         "number": "27",
-        "country": "RU",
-        "is_placeholder": true
+        "quali_score": 85,
+        "is_placeholder": false,
+        "best": 85
       },
       "winner": null,
       "status": "upcoming",
-      "is_direct_quali": false,
+      "is_direct_quali": true,
       "judges": [
         {
           "name": "С1",
@@ -1403,23 +1433,25 @@
       "stage": "top32",
       "lead": {
         "seed": 11,
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
+        "name": "Руслан Ржевский",
+        "car": "Vedro",
         "number": "11",
-        "country": "RU",
-        "is_placeholder": true
+        "quali_score": 92,
+        "is_placeholder": false,
+        "best": 92
       },
       "chase": {
         "seed": 22,
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
+        "name": "Илья Ларионов",
+        "car": "Vedro",
         "number": "22",
-        "country": "RU",
-        "is_placeholder": true
+        "quali_score": 88,
+        "is_placeholder": false,
+        "best": 88
       },
       "winner": null,
       "status": "upcoming",
-      "is_direct_quali": false,
+      "is_direct_quali": true,
       "judges": [
         {
           "name": "С1",
@@ -1445,23 +1477,18 @@
       "pair_title": "ТОП-16 • ХИТ #1",
       "lead": {
         "seed": "—",
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
-        "number": "—",
-        "country": "RU",
+        "name": "Победитель Хита #1",
+        "car": "Ожидание заезда",
         "is_placeholder": true
       },
       "chase": {
         "seed": "—",
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
-        "number": "—",
-        "country": "RU",
+        "name": "Победитель Хита #2",
+        "car": "Ожидание заезда",
         "is_placeholder": true
       },
       "winner": null,
       "status": "waiting",
-      "is_direct_quali": false,
       "judges": [
         {
           "name": "С1",
@@ -1485,23 +1512,18 @@
       "pair_title": "ТОП-16 • ХИТ #2",
       "lead": {
         "seed": "—",
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
-        "number": "—",
-        "country": "RU",
+        "name": "Победитель Хита #3",
+        "car": "Ожидание заезда",
         "is_placeholder": true
       },
       "chase": {
         "seed": "—",
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
-        "number": "—",
-        "country": "RU",
+        "name": "Победитель Хита #4",
+        "car": "Ожидание заезда",
         "is_placeholder": true
       },
       "winner": null,
       "status": "waiting",
-      "is_direct_quali": false,
       "judges": [
         {
           "name": "С1",
@@ -1525,23 +1547,18 @@
       "pair_title": "ТОП-16 • ХИТ #3",
       "lead": {
         "seed": "—",
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
-        "number": "—",
-        "country": "RU",
+        "name": "Победитель Хита #5",
+        "car": "Ожидание заезда",
         "is_placeholder": true
       },
       "chase": {
         "seed": "—",
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
-        "number": "—",
-        "country": "RU",
+        "name": "Победитель Хита #6",
+        "car": "Ожидание заезда",
         "is_placeholder": true
       },
       "winner": null,
       "status": "waiting",
-      "is_direct_quali": false,
       "judges": [
         {
           "name": "С1",
@@ -1565,23 +1582,18 @@
       "pair_title": "ТОП-16 • ХИТ #4",
       "lead": {
         "seed": "—",
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
-        "number": "—",
-        "country": "RU",
+        "name": "Победитель Хита #7",
+        "car": "Ожидание заезда",
         "is_placeholder": true
       },
       "chase": {
         "seed": "—",
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
-        "number": "—",
-        "country": "RU",
+        "name": "Победитель Хита #8",
+        "car": "Ожидание заезда",
         "is_placeholder": true
       },
       "winner": null,
       "status": "waiting",
-      "is_direct_quali": false,
       "judges": [
         {
           "name": "С1",
@@ -1605,23 +1617,18 @@
       "pair_title": "ТОП-16 • ХИТ #5",
       "lead": {
         "seed": "—",
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
-        "number": "—",
-        "country": "RU",
+        "name": "Победитель Хита #9",
+        "car": "Ожидание заезда",
         "is_placeholder": true
       },
       "chase": {
         "seed": "—",
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
-        "number": "—",
-        "country": "RU",
+        "name": "Победитель Хита #10",
+        "car": "Ожидание заезда",
         "is_placeholder": true
       },
       "winner": null,
       "status": "waiting",
-      "is_direct_quali": false,
       "judges": [
         {
           "name": "С1",
@@ -1645,23 +1652,18 @@
       "pair_title": "ТОП-16 • ХИТ #6",
       "lead": {
         "seed": "—",
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
-        "number": "—",
-        "country": "RU",
+        "name": "Победитель Хита #11",
+        "car": "Ожидание заезда",
         "is_placeholder": true
       },
       "chase": {
         "seed": "—",
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
-        "number": "—",
-        "country": "RU",
+        "name": "Победитель Хита #12",
+        "car": "Ожидание заезда",
         "is_placeholder": true
       },
       "winner": null,
       "status": "waiting",
-      "is_direct_quali": false,
       "judges": [
         {
           "name": "С1",
@@ -1685,23 +1687,18 @@
       "pair_title": "ТОП-16 • ХИТ #7",
       "lead": {
         "seed": "—",
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
-        "number": "—",
-        "country": "RU",
+        "name": "Победитель Хита #13",
+        "car": "Ожидание заезда",
         "is_placeholder": true
       },
       "chase": {
         "seed": "—",
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
-        "number": "—",
-        "country": "RU",
+        "name": "Победитель Хита #14",
+        "car": "Ожидание заезда",
         "is_placeholder": true
       },
       "winner": null,
       "status": "waiting",
-      "is_direct_quali": false,
       "judges": [
         {
           "name": "С1",
@@ -1725,23 +1722,18 @@
       "pair_title": "ТОП-16 • ХИТ #8",
       "lead": {
         "seed": "—",
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
-        "number": "—",
-        "country": "RU",
+        "name": "Победитель Хита #15",
+        "car": "Ожидание заезда",
         "is_placeholder": true
       },
       "chase": {
         "seed": "—",
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
-        "number": "—",
-        "country": "RU",
+        "name": "Победитель Хита #16",
+        "car": "Ожидание заезда",
         "is_placeholder": true
       },
       "winner": null,
       "status": "waiting",
-      "is_direct_quali": false,
       "judges": [
         {
           "name": "С1",
@@ -1767,23 +1759,18 @@
       "pair_title": "ТОП-8 • ХИТ #1",
       "lead": {
         "seed": "—",
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
-        "number": "—",
-        "country": "RU",
+        "name": "Победитель ТОП-32 #1",
+        "car": "Ожидание заезда",
         "is_placeholder": true
       },
       "chase": {
         "seed": "—",
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
-        "number": "—",
-        "country": "RU",
+        "name": "Победитель ТОП-32 #2",
+        "car": "Ожидание заезда",
         "is_placeholder": true
       },
       "winner": null,
       "status": "waiting",
-      "is_direct_quali": false,
       "judges": [
         {
           "name": "С1",
@@ -1807,23 +1794,18 @@
       "pair_title": "ТОП-8 • ХИТ #2",
       "lead": {
         "seed": "—",
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
-        "number": "—",
-        "country": "RU",
+        "name": "Победитель ТОП-32 #3",
+        "car": "Ожидание заезда",
         "is_placeholder": true
       },
       "chase": {
         "seed": "—",
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
-        "number": "—",
-        "country": "RU",
+        "name": "Победитель ТОП-32 #4",
+        "car": "Ожидание заезда",
         "is_placeholder": true
       },
       "winner": null,
       "status": "waiting",
-      "is_direct_quali": false,
       "judges": [
         {
           "name": "С1",
@@ -1847,23 +1829,18 @@
       "pair_title": "ТОП-8 • ХИТ #3",
       "lead": {
         "seed": "—",
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
-        "number": "—",
-        "country": "RU",
+        "name": "Победитель ТОП-32 #5",
+        "car": "Ожидание заезда",
         "is_placeholder": true
       },
       "chase": {
         "seed": "—",
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
-        "number": "—",
-        "country": "RU",
+        "name": "Победитель ТОП-32 #6",
+        "car": "Ожидание заезда",
         "is_placeholder": true
       },
       "winner": null,
       "status": "waiting",
-      "is_direct_quali": false,
       "judges": [
         {
           "name": "С1",
@@ -1887,23 +1864,18 @@
       "pair_title": "ТОП-8 • ХИТ #4",
       "lead": {
         "seed": "—",
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
-        "number": "—",
-        "country": "RU",
+        "name": "Победитель ТОП-32 #7",
+        "car": "Ожидание заезда",
         "is_placeholder": true
       },
       "chase": {
         "seed": "—",
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
-        "number": "—",
-        "country": "RU",
+        "name": "Победитель ТОП-32 #8",
+        "car": "Ожидание заезда",
         "is_placeholder": true
       },
       "winner": null,
       "status": "waiting",
-      "is_direct_quali": false,
       "judges": [
         {
           "name": "С1",
@@ -1929,23 +1901,18 @@
       "pair_title": "ПОЛУФИНАЛ 1",
       "lead": {
         "seed": "—",
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
-        "number": "—",
-        "country": "RU",
+        "name": "Победитель ТОП-16 #1",
+        "car": "Ожидание заезда",
         "is_placeholder": true
       },
       "chase": {
         "seed": "—",
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
-        "number": "—",
-        "country": "RU",
+        "name": "Победитель ТОП-16 #2",
+        "car": "Ожидание заезда",
         "is_placeholder": true
       },
       "winner": null,
       "status": "waiting",
-      "is_direct_quali": false,
       "judges": [
         {
           "name": "С1",
@@ -1969,23 +1936,18 @@
       "pair_title": "ПОЛУФИНАЛ 2",
       "lead": {
         "seed": "—",
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
-        "number": "—",
-        "country": "RU",
+        "name": "Победитель ТОП-16 #3",
+        "car": "Ожидание заезда",
         "is_placeholder": true
       },
       "chase": {
         "seed": "—",
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
-        "number": "—",
-        "country": "RU",
+        "name": "Победитель ТОП-16 #4",
+        "car": "Ожидание заезда",
         "is_placeholder": true
       },
       "winner": null,
       "status": "waiting",
-      "is_direct_quali": false,
       "judges": [
         {
           "name": "С1",
@@ -2009,23 +1971,18 @@
       "pair_title": "🥉 ЗАЕЗД ЗА 3-Е МЕСТО (БРОНЗА)",
       "lead": {
         "seed": "—",
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
-        "number": "—",
-        "country": "RU",
+        "name": "Проигравший ПФ 1",
+        "car": "Ожидание заезда",
         "is_placeholder": true
       },
       "chase": {
         "seed": "—",
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
-        "number": "—",
-        "country": "RU",
+        "name": "Проигравший ПФ 2",
+        "car": "Ожидание заезда",
         "is_placeholder": true
       },
       "winner": null,
       "status": "waiting",
-      "is_direct_quali": false,
       "judges": [
         {
           "name": "С1",
@@ -2049,23 +2006,18 @@
       "pair_title": "🥇 ГЛАВНЫЙ ФИНАЛ (1-Е И 2-Е МЕСТО) 🏆",
       "lead": {
         "seed": "—",
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
-        "number": "—",
-        "country": "RU",
+        "name": "Победитель ПФ 1",
+        "car": "Ожидание заезда",
         "is_placeholder": true
       },
       "chase": {
         "seed": "—",
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
-        "number": "—",
-        "country": "RU",
+        "name": "Победитель ПФ 2",
+        "car": "Ожидание заезда",
         "is_placeholder": true
       },
       "winner": null,
       "status": "waiting",
-      "is_direct_quali": false,
       "judges": [
         {
           "name": "С1",
@@ -2590,7 +2542,7 @@
       }
     }
   ],
-  "brackets_cleared": true,
+  "brackets_cleared": false,
   "force_sync_token": 1795906339109,
   "has_demo_scores": false,
   "ticker": {
