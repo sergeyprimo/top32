@@ -7,9 +7,9 @@
   "public_url": "https://sergeyprimo.github.io/top32/",
   "backup_sheet_webhook": "https://script.google.com/macros/s/AKfycbwiJ6dGQyGtrHhoi5Ri1OOJD5RuPbkQAF8JfgAGZ3RiObIXpbBywmFEJmyGVjpJ6G_6uQ/exec",
   "stage": "top8",
-  "active_battle_id": 203,
+  "active_battle_id": 204,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1hb7HCRr4IHFVkWJQx5Ud_v9-am2d7UwDyb_bImFKiCQ/export?format=csv",
-  "last_updated": 1795962412049,
+  "last_updated": 1795962557653,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -1907,8 +1907,8 @@
         "is_placeholder": false,
         "best": 92
       },
-      "winner": null,
-      "status": "omt",
+      "winner": "chase",
+      "status": "finished",
       "judges": [
         {
           "name": "С1",
@@ -1949,7 +1949,7 @@
         "best": 89
       },
       "winner": null,
-      "status": "upcoming",
+      "status": "live",
       "judges": [
         {
           "name": "С1",
@@ -2015,10 +2015,13 @@
       "stage": "semifinal",
       "pair_title": "ПОЛУФИНАЛ 2",
       "lead": {
-        "seed": "—",
-        "name": "Победитель ТОП-8 #3",
-        "car": "Ожидание заезда",
-        "is_placeholder": true
+        "seed": 15,
+        "name": "Александр Цепелев",
+        "car": "Vedro",
+        "number": "15",
+        "quali_score": 92,
+        "is_placeholder": false,
+        "best": 92
       },
       "chase": {
         "seed": "—",
