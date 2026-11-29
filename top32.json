@@ -9,7 +9,7 @@
   "stage": "top8",
   "active_battle_id": 204,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1hb7HCRr4IHFVkWJQx5Ud_v9-am2d7UwDyb_bImFKiCQ/export?format=csv",
-  "last_updated": 1795962586170,
+  "last_updated": 1795962682082,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -1948,20 +1948,20 @@
         "is_placeholder": false,
         "best": 89
       },
-      "winner": null,
-      "status": "live",
+      "winner": "lead",
+      "status": "finished",
       "judges": [
         {
           "name": "С1",
-          "vote": null
+          "vote": "lead"
         },
         {
           "name": "С2",
-          "vote": null
+          "vote": "lead"
         },
         {
           "name": "С3",
-          "vote": null
+          "vote": "lead"
         }
       ]
     }
@@ -2015,6 +2015,15 @@
       "stage": "semifinal",
       "pair_title": "ПОЛУФИНАЛ 2",
       "lead": {
+        "seed": 3,
+        "name": "Николай Краевский",
+        "car": "Vedro",
+        "number": "3",
+        "quali_score": 98,
+        "is_placeholder": false,
+        "best": 98
+      },
+      "chase": {
         "seed": 15,
         "name": "Александр Цепелев",
         "car": "Vedro",
@@ -2022,12 +2031,6 @@
         "quali_score": 92,
         "is_placeholder": false,
         "best": 92
-      },
-      "chase": {
-        "seed": "—",
-        "name": "Победитель ТОП-8 #4",
-        "car": "Ожидание заезда",
-        "is_placeholder": true
       },
       "winner": null,
       "status": "waiting",
