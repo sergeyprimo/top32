@@ -7,9 +7,9 @@
   "public_url": "https://sergeyprimo.github.io/top32/",
   "backup_sheet_webhook": "https://script.google.com/macros/s/AKfycbwiJ6dGQyGtrHhoi5Ri1OOJD5RuPbkQAF8JfgAGZ3RiObIXpbBywmFEJmyGVjpJ6G_6uQ/exec",
   "stage": "top16",
-  "active_battle_id": 105,
+  "active_battle_id": 106,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1hb7HCRr4IHFVkWJQx5Ud_v9-am2d7UwDyb_bImFKiCQ/export?format=csv",
-  "last_updated": 1795961184665,
+  "last_updated": 1795961358081,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -1659,20 +1659,20 @@
         "is_placeholder": false,
         "best": 92
       },
-      "winner": null,
-      "status": "live",
+      "winner": "chase",
+      "status": "finished",
       "judges": [
         {
           "name": "С1",
-          "vote": null
+          "vote": "chase"
         },
         {
           "name": "С2",
-          "vote": null
+          "vote": "chase"
         },
         {
           "name": "С3",
-          "vote": null
+          "vote": "chase"
         }
       ]
     },
@@ -1701,7 +1701,7 @@
         "best": 88
       },
       "winner": null,
-      "status": "upcoming",
+      "status": "live",
       "judges": [
         {
           "name": "С1",
@@ -1890,10 +1890,13 @@
       "bracket": "right",
       "pair_title": "ТОП-8 • ХИТ #3",
       "lead": {
-        "seed": "—",
-        "name": "Победитель ТОП-16 #5",
-        "car": "Ожидание заезда",
-        "is_placeholder": true
+        "seed": 15,
+        "name": "Александр Цепелев",
+        "car": "Vedro",
+        "number": "15",
+        "quali_score": 92,
+        "is_placeholder": false,
+        "best": 92
       },
       "chase": {
         "seed": "—",
