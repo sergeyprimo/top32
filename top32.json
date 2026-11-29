@@ -9,7 +9,7 @@
   "stage": "quali",
   "active_battle_id": 1,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1hb7HCRr4IHFVkWJQx5Ud_v9-am2d7UwDyb_bImFKiCQ/export?format=csv",
-  "last_updated": 1795945004571,
+  "last_updated": 1795945024016,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -451,22 +451,6 @@
     },
     {
       "rank": 28,
-      "seed": 28,
-      "name": "Артем Евдокимов",
-      "group": "C",
-      "car": "Vedro",
-      "number": "28",
-      "run1": 0,
-      "run2": 0,
-      "best": 0,
-      "status": "registered",
-      "is_placeholder": false,
-      "total": 0,
-      "single_best": 0,
-      "worse": 0
-    },
-    {
-      "rank": 29,
       "seed": 29,
       "name": "Бухонин Кирилл",
       "group": "C",
@@ -482,7 +466,7 @@
       "worse": 0
     },
     {
-      "rank": 30,
+      "rank": 29,
       "seed": 30,
       "name": "Ведерников Тарас",
       "group": "D",
@@ -498,7 +482,7 @@
       "worse": 0
     },
     {
-      "rank": 31,
+      "rank": 30,
       "seed": 31,
       "name": "Руслан Ржевский",
       "group": "C",
@@ -514,7 +498,7 @@
       "worse": 0
     },
     {
-      "rank": 32,
+      "rank": 31,
       "seed": 32,
       "name": "Алексей Ушкалов",
       "group": "C",
@@ -530,7 +514,7 @@
       "worse": 0
     },
     {
-      "rank": 33,
+      "rank": 32,
       "seed": 33,
       "name": "Илья Ларионов",
       "group": "C",
@@ -546,7 +530,7 @@
       "worse": 0
     },
     {
-      "rank": 34,
+      "rank": 33,
       "seed": 34,
       "name": "Владимир Шишкин",
       "group": "D",
@@ -562,7 +546,7 @@
       "worse": 0
     },
     {
-      "rank": 35,
+      "rank": 34,
       "seed": 35,
       "name": "Александр Цепелев",
       "group": "C",
@@ -578,7 +562,7 @@
       "worse": 0
     },
     {
-      "rank": 36,
+      "rank": 35,
       "seed": 36,
       "name": "Гриша Шведов",
       "group": "D",
@@ -594,7 +578,7 @@
       "worse": 0
     },
     {
-      "rank": 37,
+      "rank": 36,
       "seed": 37,
       "name": "Артем Дроздов",
       "group": "D",
@@ -610,7 +594,7 @@
       "worse": 0
     },
     {
-      "rank": 38,
+      "rank": 37,
       "seed": 38,
       "name": "Виктор Щеклеин",
       "group": "D",
@@ -626,7 +610,7 @@
       "worse": 0
     },
     {
-      "rank": 39,
+      "rank": 38,
       "seed": 39,
       "name": "Alex Serchikov",
       "group": "D",
@@ -642,7 +626,7 @@
       "worse": 0
     },
     {
-      "rank": 40,
+      "rank": 39,
       "seed": 40,
       "name": "Аванесов Марат",
       "group": "D",
@@ -658,7 +642,7 @@
       "worse": 0
     },
     {
-      "rank": 41,
+      "rank": 40,
       "seed": 41,
       "name": "Николай Краевский",
       "car": "Vedro",
@@ -674,12 +658,28 @@
       "group": "D"
     },
     {
-      "rank": 42,
+      "rank": 41,
       "seed": 42,
       "name": "Alikhan Kulov",
       "group": "D",
       "car": "Vedro",
       "number": "41",
+      "run1": 0,
+      "run2": 0,
+      "best": 0,
+      "status": "registered",
+      "is_placeholder": false,
+      "total": 0,
+      "single_best": 0,
+      "worse": 0
+    },
+    {
+      "rank": 42,
+      "seed": 28,
+      "name": "Артем Евдокимов",
+      "group": "HEALTH",
+      "car": "Vedro",
+      "number": "28",
       "run1": 0,
       "run2": 0,
       "best": 0,
