@@ -2141,8 +2141,8 @@
     "featuredChaseName": "",
     "featuredChaseCar": "",
     "layout": "compact",
-    "timerMinutes": 20,
-    "timerSeconds": 1200,
+    "timerMinutes": 30,
+    "timerSeconds": 1800,
     "timerPaused": false,
     "bgTransparent": true,
     "showTimer": true,
@@ -2150,9 +2150,9 @@
     "showPilot": false,
     "showQr": true,
     "showTicker": true,
-    "lastUpdated": 1795945054769,
-    "timerTargetTimestamp": 1795902082427,
-    "timerRemainingOnPause": 1200
+    "lastUpdated": 1795945779014,
+    "timerTargetTimestamp": 1795947579014,
+    "timerRemainingOnPause": 1800
   },
   "stage_mode": "quali",
   "custom_stage_titles": {
