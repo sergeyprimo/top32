@@ -9,7 +9,7 @@
   "stage": "quali",
   "active_battle_id": 1,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1hb7HCRr4IHFVkWJQx5Ud_v9-am2d7UwDyb_bImFKiCQ/export?format=csv",
-  "last_updated": 1795949178644,
+  "last_updated": 1795949180507,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -91,14 +91,15 @@
       "group": "A",
       "car": "Vedro",
       "number": "5",
-      "run1": 0,
+      "run1": 99,
       "run2": 0,
-      "best": 0,
+      "best": 99,
       "status": "registered",
       "is_placeholder": false,
-      "total": 0,
-      "single_best": 0,
-      "worse": 0
+      "total": 99,
+      "single_best": 99,
+      "worse": 0,
+      "_local_edit_time": 1795949179895
     },
     {
       "rank": 6,
