@@ -9,7 +9,7 @@
   "stage": "quali",
   "active_battle_id": 1,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1hb7HCRr4IHFVkWJQx5Ud_v9-am2d7UwDyb_bImFKiCQ/export?format=csv",
-  "last_updated": 1795954959164,
+  "last_updated": 1795954961284,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -735,16 +735,16 @@
       "name": "Арсений Цареградцев",
       "car": "",
       "number": "—",
-      "run1": 86,
+      "run1": 84,
       "run2": 0,
-      "total": 86,
-      "single_best": 86,
+      "total": 84,
+      "single_best": 84,
       "worse": 0,
-      "best": 86,
+      "best": 84,
       "status": "pending",
       "is_placeholder": false,
       "group": "HEALTH",
-      "_local_edit_time": 1795954959161
+      "_local_edit_time": 1795954961282
     },
     {
       "rank": 44,
