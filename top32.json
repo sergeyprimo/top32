@@ -9,7 +9,7 @@
   "stage": "quali",
   "active_battle_id": 1,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1hb7HCRr4IHFVkWJQx5Ud_v9-am2d7UwDyb_bImFKiCQ/export?format=csv",
-  "last_updated": 1795966078009,
+  "last_updated": 1795968233292,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -789,21 +789,21 @@
         "country": "RU",
         "is_placeholder": true
       },
-      "winner": "lead",
-      "status": "finished",
+      "winner": null,
+      "status": "live",
       "is_direct_quali": false,
       "judges": [
         {
           "name": "С1",
-          "vote": "lead"
+          "vote": null
         },
         {
           "name": "С2",
-          "vote": "lead"
+          "vote": null
         },
         {
           "name": "С3",
-          "vote": "lead"
+          "vote": null
         }
       ]
     },
@@ -828,21 +828,21 @@
         "country": "RU",
         "is_placeholder": true
       },
-      "winner": "chase",
-      "status": "finished",
+      "winner": null,
+      "status": "upcoming",
       "is_direct_quali": false,
       "judges": [
         {
           "name": "С1",
-          "vote": "chase"
+          "vote": null
         },
         {
           "name": "С2",
-          "vote": "chase"
+          "vote": null
         },
         {
           "name": "С3",
-          "vote": "chase"
+          "vote": null
         }
       ]
     },
@@ -867,21 +867,21 @@
         "country": "RU",
         "is_placeholder": true
       },
-      "winner": "lead",
-      "status": "finished",
+      "winner": null,
+      "status": "upcoming",
       "is_direct_quali": false,
       "judges": [
         {
           "name": "С1",
-          "vote": "lead"
+          "vote": null
         },
         {
           "name": "С2",
-          "vote": "lead"
+          "vote": null
         },
         {
           "name": "С3",
-          "vote": "lead"
+          "vote": null
         }
       ]
     },
@@ -906,21 +906,21 @@
         "country": "RU",
         "is_placeholder": true
       },
-      "winner": "lead",
-      "status": "finished",
+      "winner": null,
+      "status": "upcoming",
       "is_direct_quali": false,
       "judges": [
         {
           "name": "С1",
-          "vote": "lead"
+          "vote": null
         },
         {
           "name": "С2",
-          "vote": "lead"
+          "vote": null
         },
         {
           "name": "С3",
-          "vote": "lead"
+          "vote": null
         }
       ]
     },
@@ -945,21 +945,21 @@
         "country": "RU",
         "is_placeholder": true
       },
-      "winner": "lead",
-      "status": "finished",
+      "winner": null,
+      "status": "upcoming",
       "is_direct_quali": false,
       "judges": [
         {
           "name": "С1",
-          "vote": "lead"
+          "vote": null
         },
         {
           "name": "С2",
-          "vote": "lead"
+          "vote": null
         },
         {
           "name": "С3",
-          "vote": "lead"
+          "vote": null
         }
       ]
     },
@@ -984,21 +984,21 @@
         "country": "RU",
         "is_placeholder": true
       },
-      "winner": "lead",
-      "status": "finished",
+      "winner": null,
+      "status": "upcoming",
       "is_direct_quali": false,
       "judges": [
         {
           "name": "С1",
-          "vote": "lead"
+          "vote": null
         },
         {
           "name": "С2",
-          "vote": "lead"
+          "vote": null
         },
         {
           "name": "С3",
-          "vote": "lead"
+          "vote": null
         }
       ]
     },
@@ -1023,21 +1023,21 @@
         "country": "RU",
         "is_placeholder": true
       },
-      "winner": "lead",
-      "status": "finished",
+      "winner": null,
+      "status": "upcoming",
       "is_direct_quali": false,
       "judges": [
         {
           "name": "С1",
-          "vote": "lead"
+          "vote": null
         },
         {
           "name": "С2",
-          "vote": "lead"
+          "vote": null
         },
         {
           "name": "С3",
-          "vote": "lead"
+          "vote": null
         }
       ]
     },
@@ -1062,21 +1062,21 @@
         "country": "RU",
         "is_placeholder": true
       },
-      "winner": "chase",
-      "status": "finished",
+      "winner": null,
+      "status": "upcoming",
       "is_direct_quali": false,
       "judges": [
         {
           "name": "С1",
-          "vote": "chase"
+          "vote": null
         },
         {
           "name": "С2",
-          "vote": "chase"
+          "vote": null
         },
         {
           "name": "С3",
-          "vote": "chase"
+          "vote": null
         }
       ]
     },
@@ -1101,21 +1101,21 @@
         "country": "RU",
         "is_placeholder": true
       },
-      "winner": "lead",
-      "status": "finished",
+      "winner": null,
+      "status": "upcoming",
       "is_direct_quali": false,
       "judges": [
         {
           "name": "С1",
-          "vote": "lead"
+          "vote": null
         },
         {
           "name": "С2",
-          "vote": "lead"
+          "vote": null
         },
         {
           "name": "С3",
-          "vote": "lead"
+          "vote": null
         }
       ]
     },
@@ -1140,21 +1140,21 @@
         "country": "RU",
         "is_placeholder": true
       },
-      "winner": "lead",
-      "status": "finished",
+      "winner": null,
+      "status": "upcoming",
       "is_direct_quali": false,
       "judges": [
         {
           "name": "С1",
-          "vote": "lead"
+          "vote": null
         },
         {
           "name": "С2",
-          "vote": "lead"
+          "vote": null
         },
         {
           "name": "С3",
-          "vote": "lead"
+          "vote": null
         }
       ]
     },
@@ -1179,21 +1179,21 @@
         "country": "RU",
         "is_placeholder": true
       },
-      "winner": "lead",
-      "status": "finished",
+      "winner": null,
+      "status": "upcoming",
       "is_direct_quali": false,
       "judges": [
         {
           "name": "С1",
-          "vote": "lead"
+          "vote": null
         },
         {
           "name": "С2",
-          "vote": "lead"
+          "vote": null
         },
         {
           "name": "С3",
-          "vote": "lead"
+          "vote": null
         }
       ]
     },
@@ -1218,21 +1218,21 @@
         "country": "RU",
         "is_placeholder": true
       },
-      "winner": "chase",
-      "status": "finished",
+      "winner": null,
+      "status": "upcoming",
       "is_direct_quali": false,
       "judges": [
         {
           "name": "С1",
-          "vote": "chase"
+          "vote": null
         },
         {
           "name": "С2",
-          "vote": "chase"
+          "vote": null
         },
         {
           "name": "С3",
-          "vote": "chase"
+          "vote": null
         }
       ]
     },
@@ -1257,21 +1257,21 @@
         "country": "RU",
         "is_placeholder": true
       },
-      "winner": "lead",
-      "status": "finished",
+      "winner": null,
+      "status": "upcoming",
       "is_direct_quali": false,
       "judges": [
         {
           "name": "С1",
-          "vote": "lead"
+          "vote": null
         },
         {
           "name": "С2",
-          "vote": "lead"
+          "vote": null
         },
         {
           "name": "С3",
-          "vote": "lead"
+          "vote": null
         }
       ]
     },
@@ -1296,21 +1296,21 @@
         "country": "RU",
         "is_placeholder": true
       },
-      "winner": "lead",
-      "status": "finished",
+      "winner": null,
+      "status": "upcoming",
       "is_direct_quali": false,
       "judges": [
         {
           "name": "С1",
-          "vote": "lead"
+          "vote": null
         },
         {
           "name": "С2",
-          "vote": "lead"
+          "vote": null
         },
         {
           "name": "С3",
-          "vote": "lead"
+          "vote": null
         }
       ]
     },
@@ -1335,21 +1335,21 @@
         "country": "RU",
         "is_placeholder": true
       },
-      "winner": "lead",
-      "status": "finished",
+      "winner": null,
+      "status": "upcoming",
       "is_direct_quali": false,
       "judges": [
         {
           "name": "С1",
-          "vote": "lead"
+          "vote": null
         },
         {
           "name": "С2",
-          "vote": "lead"
+          "vote": null
         },
         {
           "name": "С3",
-          "vote": "lead"
+          "vote": null
         }
       ]
     },
@@ -1374,21 +1374,21 @@
         "country": "RU",
         "is_placeholder": true
       },
-      "winner": "chase",
-      "status": "finished",
+      "winner": null,
+      "status": "upcoming",
       "is_direct_quali": false,
       "judges": [
         {
           "name": "С1",
-          "vote": "omt"
+          "vote": null
         },
         {
           "name": "С2",
-          "vote": "omt"
+          "vote": null
         },
         {
           "name": "С3",
-          "vote": "omt"
+          "vote": null
         }
       ]
     }
@@ -1416,21 +1416,21 @@
         "country": "RU",
         "is_placeholder": true
       },
-      "winner": "lead",
-      "status": "finished",
+      "winner": null,
+      "status": "waiting",
       "is_direct_quali": false,
       "judges": [
         {
           "name": "С1",
-          "vote": "lead"
+          "vote": null
         },
         {
           "name": "С2",
-          "vote": "lead"
+          "vote": null
         },
         {
           "name": "С3",
-          "vote": "lead"
+          "vote": null
         }
       ]
     },
@@ -1456,21 +1456,21 @@
         "country": "RU",
         "is_placeholder": true
       },
-      "winner": "lead",
-      "status": "finished",
+      "winner": null,
+      "status": "waiting",
       "is_direct_quali": false,
       "judges": [
         {
           "name": "С1",
-          "vote": "lead"
+          "vote": null
         },
         {
           "name": "С2",
-          "vote": "lead"
+          "vote": null
         },
         {
           "name": "С3",
-          "vote": "lead"
+          "vote": null
         }
       ]
     },
@@ -1496,21 +1496,21 @@
         "country": "RU",
         "is_placeholder": true
       },
-      "winner": "lead",
-      "status": "finished",
+      "winner": null,
+      "status": "waiting",
       "is_direct_quali": false,
       "judges": [
         {
           "name": "С1",
-          "vote": "lead"
+          "vote": null
         },
         {
           "name": "С2",
-          "vote": "lead"
+          "vote": null
         },
         {
           "name": "С3",
-          "vote": "lead"
+          "vote": null
         }
       ]
     },
@@ -1536,21 +1536,21 @@
         "country": "RU",
         "is_placeholder": true
       },
-      "winner": "lead",
-      "status": "finished",
+      "winner": null,
+      "status": "waiting",
       "is_direct_quali": false,
       "judges": [
         {
           "name": "С1",
-          "vote": "lead"
+          "vote": null
         },
         {
           "name": "С2",
-          "vote": "lead"
+          "vote": null
         },
         {
           "name": "С3",
-          "vote": "lead"
+          "vote": null
         }
       ]
     },
@@ -1576,21 +1576,21 @@
         "country": "RU",
         "is_placeholder": true
       },
-      "winner": "chase",
-      "status": "finished",
+      "winner": null,
+      "status": "waiting",
       "is_direct_quali": false,
       "judges": [
         {
           "name": "С1",
-          "vote": "chase"
+          "vote": null
         },
         {
           "name": "С2",
-          "vote": "chase"
+          "vote": null
         },
         {
           "name": "С3",
-          "vote": "chase"
+          "vote": null
         }
       ]
     },
@@ -1616,21 +1616,21 @@
         "country": "RU",
         "is_placeholder": true
       },
-      "winner": "lead",
-      "status": "finished",
+      "winner": null,
+      "status": "waiting",
       "is_direct_quali": false,
       "judges": [
         {
           "name": "С1",
-          "vote": "lead"
+          "vote": null
         },
         {
           "name": "С2",
-          "vote": "lead"
+          "vote": null
         },
         {
           "name": "С3",
-          "vote": "lead"
+          "vote": null
         }
       ]
     },
@@ -1656,21 +1656,21 @@
         "country": "RU",
         "is_placeholder": true
       },
-      "winner": "lead",
-      "status": "finished",
+      "winner": null,
+      "status": "waiting",
       "is_direct_quali": false,
       "judges": [
         {
           "name": "С1",
-          "vote": "lead"
+          "vote": null
         },
         {
           "name": "С2",
-          "vote": "lead"
+          "vote": null
         },
         {
           "name": "С3",
-          "vote": "lead"
+          "vote": null
         }
       ]
     },
@@ -1696,21 +1696,21 @@
         "country": "RU",
         "is_placeholder": true
       },
-      "winner": "chase",
-      "status": "finished",
+      "winner": null,
+      "status": "waiting",
       "is_direct_quali": false,
       "judges": [
         {
           "name": "С1",
-          "vote": "chase"
+          "vote": null
         },
         {
           "name": "С2",
-          "vote": "chase"
+          "vote": null
         },
         {
           "name": "С3",
-          "vote": "chase"
+          "vote": null
         }
       ]
     }
@@ -1738,21 +1738,21 @@
         "country": "RU",
         "is_placeholder": true
       },
-      "winner": "lead",
-      "status": "finished",
+      "winner": null,
+      "status": "waiting",
       "is_direct_quali": false,
       "judges": [
         {
           "name": "С1",
-          "vote": "lead"
+          "vote": null
         },
         {
           "name": "С2",
-          "vote": "lead"
+          "vote": null
         },
         {
           "name": "С3",
-          "vote": "lead"
+          "vote": null
         }
       ]
     },
@@ -1778,21 +1778,21 @@
         "country": "RU",
         "is_placeholder": true
       },
-      "winner": "chase",
-      "status": "finished",
+      "winner": null,
+      "status": "waiting",
       "is_direct_quali": false,
       "judges": [
         {
           "name": "С1",
-          "vote": "chase"
+          "vote": null
         },
         {
           "name": "С2",
-          "vote": "chase"
+          "vote": null
         },
         {
           "name": "С3",
-          "vote": "chase"
+          "vote": null
         }
       ]
     },
@@ -1818,21 +1818,21 @@
         "country": "RU",
         "is_placeholder": true
       },
-      "winner": "chase",
-      "status": "finished",
+      "winner": null,
+      "status": "waiting",
       "is_direct_quali": false,
       "judges": [
         {
           "name": "С1",
-          "vote": "omt"
+          "vote": null
         },
         {
           "name": "С2",
-          "vote": "omt"
+          "vote": null
         },
         {
           "name": "С3",
-          "vote": "omt"
+          "vote": null
         }
       ]
     },
@@ -1858,21 +1858,21 @@
         "country": "RU",
         "is_placeholder": true
       },
-      "winner": "lead",
-      "status": "finished",
+      "winner": null,
+      "status": "waiting",
       "is_direct_quali": false,
       "judges": [
         {
           "name": "С1",
-          "vote": "lead"
+          "vote": null
         },
         {
           "name": "С2",
-          "vote": "lead"
+          "vote": null
         },
         {
           "name": "С3",
-          "vote": "lead"
+          "vote": null
         }
       ]
     }
@@ -1900,21 +1900,21 @@
         "country": "RU",
         "is_placeholder": true
       },
-      "winner": "lead",
-      "status": "finished",
+      "winner": null,
+      "status": "waiting",
       "is_direct_quali": false,
       "judges": [
         {
           "name": "С1",
-          "vote": "lead"
+          "vote": null
         },
         {
           "name": "С2",
-          "vote": "lead"
+          "vote": null
         },
         {
           "name": "С3",
-          "vote": "lead"
+          "vote": null
         }
       ]
     },
@@ -1940,21 +1940,21 @@
         "country": "RU",
         "is_placeholder": true
       },
-      "winner": "chase",
-      "status": "finished",
+      "winner": null,
+      "status": "waiting",
       "is_direct_quali": false,
       "judges": [
         {
           "name": "С1",
-          "vote": "chase"
+          "vote": null
         },
         {
           "name": "С2",
-          "vote": "chase"
+          "vote": null
         },
         {
           "name": "С3",
-          "vote": "chase"
+          "vote": null
         }
       ]
     },
@@ -1980,21 +1980,21 @@
         "country": "RU",
         "is_placeholder": true
       },
-      "winner": "chase",
-      "status": "finished",
+      "winner": null,
+      "status": "waiting",
       "is_direct_quali": false,
       "judges": [
         {
           "name": "С1",
-          "vote": "chase"
+          "vote": null
         },
         {
           "name": "С2",
-          "vote": "chase"
+          "vote": null
         },
         {
           "name": "С3",
-          "vote": "chase"
+          "vote": null
         }
       ]
     },
@@ -2020,21 +2020,21 @@
         "country": "RU",
         "is_placeholder": true
       },
-      "winner": "lead",
-      "status": "finished",
+      "winner": null,
+      "status": "waiting",
       "is_direct_quali": false,
       "judges": [
         {
           "name": "С1",
-          "vote": "chase"
+          "vote": null
         },
         {
           "name": "С2",
-          "vote": "chase"
+          "vote": null
         },
         {
           "name": "С3",
-          "vote": "chase"
+          "vote": null
         }
       ]
     }
@@ -2121,8 +2121,8 @@
   "custom_stage_title": "СЕТКА ТОП-32",
   "quali_capacity": 50,
   "obs_director": {
-    "mode": "grid",
-    "stage": "top32",
+    "mode": "tree",
+    "stage": "quali",
     "activeBattleIndex": 0,
     "cleanBorder": true,
     "heroPos": "top",
@@ -2131,21 +2131,21 @@
     "accentColor": "gold",
     "omtActive": false,
     "omtDuration": 8,
-    "omtTimestamp": 0,
-    "overlayTitle": "DRIFT BANDA CUP",
-    "overlaySubtitle": "ASSETTO CORSA PRO BROADCAST",
-    "overlayTicker": "🌐 ГАЗДЕРЖИМ.РФ • 📺 TWITCH / SERGEYPRIMO • 💬 VK: /DRIFTBANDA",
+    "omtTimestamp": 1795474444519,
+    "overlayTitle": "ИНФОРМАЦИЯ",
+    "overlaySubtitle": "",
+    "overlayTicker": "ТРАССА: РУССКИЕ ГОРКИ • МАШИНЫ: VERDO DRIFT CUP • ГЛАВНЫЙ ПАРТНЕР: ГАЗДЕРЖИМ.РФ • ТГ КАНАЛ: Virtual_Drift_Challenge • ОНЛАЙН СЕТКА: ПИШИ В ЧАТ !top32",
     "nextBattleCustomText": "",
     "showBattleBar": true,
-    "showTelemetry": true,
-    "showZones": true,
+    "showTelemetry": false,
+    "showZones": false,
     "showTower": true,
-    "showNextBattle": true,
+    "showNextBattle": false,
     "showReplayBug": false,
     "showTicker": true,
-    "headerMode": "auto",
+    "headerMode": "battle",
     "forcedRun": "auto",
-    "lastUpdated": 1795945003063
+    "lastUpdated": 1795897497354
   },
   "qualification_cleared": true,
   "battles_top24": [
