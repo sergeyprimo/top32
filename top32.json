@@ -2095,7 +2095,7 @@
     "tickerLead": "📢 ИНФОРМАЦИЯ",
     "tickerText": "📱 ОНЛАЙН СЕТКА: Наведите камеру смартфона на QR-код на экране | 🏆 ТУРНИРНАЯ ТАБЛИЦА: Результаты заездов и судейские баллы в реальном времени | 📊 СТАТИСТИКА: Следите за каждым хитом с мобильного",
     "tickerFontSize": 15,
-    "timerLabel": "🏁 ДО НАЧАЛА КВАЛИФИКАЦИИ",
+    "timerLabel": "⚔️ ДО ПАРНЫХ ЗАЕЗДОВ ТОП-32",
     "showTimerLabel": true,
     "timerLabelFontSize": 17,
     "timerLabelColor": "gold",
@@ -2150,7 +2150,7 @@
     "showPilot": false,
     "showQr": true,
     "showTicker": true,
-    "lastUpdated": 1795955064675,
+    "lastUpdated": 1795955067810,
     "timerTargetTimestamp": 1795956264675,
     "timerRemainingOnPause": 1200
   },
