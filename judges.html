@@ -6899,6 +6899,7 @@ function submitJudgePin() {
     }
 
     function generateTop8FromQuali() {
+  if (typeof confirmAndBackupBeforeBracketOverwrite === 'function' && !confirmAndBackupBeforeBracketOverwrite()) return;
   if (tourneyData) tourneyData.brackets_cleared = false;
   if (!tourneyData) initFallbackBattles();
   tourneyData.top24_enabled = false;
@@ -6965,6 +6966,7 @@ function submitJudgePin() {
 }
 
 function generateTop16FromQuali() {
+  if (typeof confirmAndBackupBeforeBracketOverwrite === 'function' && !confirmAndBackupBeforeBracketOverwrite()) return;
   if (tourneyData) tourneyData.brackets_cleared = false;
   if (!tourneyData) initFallbackBattles();
   tourneyData.top24_enabled = false;
@@ -7054,6 +7056,7 @@ function refreshCurrentStageFromQuali() {
 }
 
 function generateTop32FromQuali() {
+  if (typeof confirmAndBackupBeforeBracketOverwrite === 'function' && !confirmAndBackupBeforeBracketOverwrite()) return;
   if (tourneyData) tourneyData.brackets_cleared = false;
   if (!tourneyData) initFallbackBattles();
   tourneyData.bracket_mode = 'top32';
@@ -7129,6 +7132,7 @@ function generateTop32FromQuali() {
 }
 
 function generateTop4FromQuali() {
+  if (typeof confirmAndBackupBeforeBracketOverwrite === 'function' && !confirmAndBackupBeforeBracketOverwrite()) return;
   if (tourneyData) tourneyData.brackets_cleared = false;
   if (!tourneyData) initFallbackBattles();
   tourneyData.top24_enabled = false;
@@ -13200,7 +13204,194 @@ function populateDriversIntoTourney(pilots) {
       }
 
       if (modal) modal.style.display = 'flex';
+      if (typeof renderArchiveStageHistoryList === 'function') renderArchiveStageHistoryList();
       checkBackupWebhookVersion('archiveModalVersionBadge');
+    }
+
+    var STAGE_HISTORY_KEY = 'AC_STAGE_HISTORY_V1';
+    var lastAutoArchivedFinalSig = '';
+
+    function hasActiveBracketWinners() {
+      if (!tourneyData || tourneyData.brackets_cleared) return false;
+      var keys = ['battles', 'battles_top24', 'battles_top16', 'battles_top8', 'battles_top4'];
+      for (var k = 0; k < keys.length; k++) {
+        var arr = tourneyData[keys[k]];
+        if (Array.isArray(arr)) {
+          for (var i = 0; i < arr.length; i++) {
+            if (arr[i] && arr[i].winner) return true;
+          }
+        }
+      }
+      return false;
+    }
+
+    function computeCurrentPodium() {
+      var podium = { first: null, second: null, third: null, fourth: null };
+      if (tourneyData && Array.isArray(tourneyData.battles_top4) && tourneyData.battles_top4.length >= 4) {
+        var bBronze = tourneyData.battles_top4[2];
+        var bFinal = tourneyData.battles_top4[3];
+        if (bFinal && bFinal.winner) {
+          var wLead = (bFinal.winner === 'lead');
+          podium.first = wLead ? bFinal.lead : bFinal.chase;
+          podium.second = wLead ? bFinal.chase : bFinal.lead;
+        }
+        if (bBronze && bBronze.winner) {
+          var wLeadB = (bBronze.winner === 'lead');
+          podium.third = wLeadB ? bBronze.lead : bBronze.chase;
+          podium.fourth = wLeadB ? bBronze.chase : bBronze.lead;
+        }
+      }
+      return podium;
+    }
+
+    function getStageHistoryList() {
+      try {
+        var raw = localStorage.getItem(STAGE_HISTORY_KEY);
+        var arr = raw ? JSON.parse(raw) : [];
+        return Array.isArray(arr) ? arr : [];
+      } catch(e) {
+        return [];
+      }
+    }
+
+    function saveStageSnapshotToHistory(reasonLabel) {
+      if (!tourneyData || !hasActiveBracketWinners()) return null;
+      try {
+        var list = getStageHistoryList();
+        var podium = computeCurrentPodium();
+        var p1Name = (podium.first && podium.first.name) || '';
+        var p3Name = (podium.third && podium.third.name) || '';
+        var sig = p1Name + '|' + p3Name + '|' + (tourneyData.battles ? tourneyData.battles.filter(function(b){return b && b.winner;}).length : 0);
+        if (list.length > 0 && list[0].sig === sig && (Date.now() - (list[0].ts || 0)) < 60000) {
+          return list[0];
+        }
+        var snap = {
+          id: 'stg_' + Date.now(),
+          ts: Date.now(),
+          sig: sig,
+          savedAt: new Date().toLocaleString('ru-RU', { timeZone: 'Europe/Moscow' }),
+          reason: reasonLabel || 'Автосохранение этапа',
+          tournament_name: tourneyData.tournament_name || tourneyData.tournament_title || 'DRIFT BANDA',
+          podium: JSON.parse(JSON.stringify(podium)),
+          qualification: JSON.parse(JSON.stringify(tourneyData.qualification || [])),
+          battles: JSON.parse(JSON.stringify(tourneyData.battles || [])),
+          battles_top24: JSON.parse(JSON.stringify(tourneyData.battles_top24 || [])),
+          battles_top16: JSON.parse(JSON.stringify(tourneyData.battles_top16 || [])),
+          battles_top8: JSON.parse(JSON.stringify(tourneyData.battles_top8 || [])),
+          battles_top4: JSON.parse(JSON.stringify(tourneyData.battles_top4 || []))
+        };
+        list.unshift(snap);
+        if (list.length > 10) list = list.slice(0, 10);
+        localStorage.setItem(STAGE_HISTORY_KEY, JSON.stringify(list));
+        if (typeof renderArchiveStageHistoryList === 'function') renderArchiveStageHistoryList();
+        return snap;
+      } catch(e) {
+        return null;
+      }
+    }
+
+    function confirmAndBackupBeforeBracketOverwrite() {
+      if (!hasActiveBracketWinners()) return true;
+      saveStageSnapshotToHistory('Авто-бэкап перед пересборкой сетки');
+      return confirm('⚠️ В текущей сетке уже есть завершённые заезды!\n\nАвтоматическая копия результатов уже сохранена в «Сохранённые этапы» (кнопка «📁 Сохранить этап»).\n\nПерезаписать текущую сетку новой?');
+    }
+
+    function renderArchiveStageHistoryList() {
+      var box = document.getElementById('archiveStageHistoryList');
+      if (!box) return;
+      var list = getStageHistoryList();
+      if (list.length === 0) {
+        box.innerHTML = '<div style="font-size:11px; color:#64748b;">Сохранённых этапов пока нет. Снимки сохраняются автоматически при завершении Финала или перед пересборкой сетки.</div>';
+        return;
+      }
+      function esc(s) {
+        return String(s || '—').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+      }
+      box.innerHTML = list.map(function(item, idx) {
+        var p = item.podium || {};
+        var p1 = (p.first && p.first.name) ? ('🥇 ' + esc(p.first.name)) : 'Без финала';
+        var p2 = (p.second && p.second.name) ? (' | 🥈 ' + esc(p.second.name)) : '';
+        var p3 = (p.third && p.third.name) ? (' | 🥉 ' + esc(p.third.name)) : '';
+        return '<div style="background:#0f172a; border:1px solid #334155; border-radius:6px; padding:8px 10px; display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">' +
+          '<div style="min-width:200px; flex:1;">' +
+            '<div style="font-size:11px; font-weight:800; color:#f8fafc;">' + esc(item.tournament_name) + ' <span style="color:#94a3b8; font-weight:600;">(' + esc(item.savedAt) + ')</span></div>' +
+            '<div style="font-size:11px; color:#fbbf24; margin-top:2px;">' + p1 + p2 + p3 + '</div>' +
+            '<div style="font-size:10px; color:#64748b; margin-top:1px;">' + esc(item.reason) + '</div>' +
+          '</div>' +
+          '<div style="display:flex; gap:5px; align-items:center;">' +
+            '<button type="button" class="btn small" style="background:#0284c7; color:#fff; font-size:10px; padding:4px 8px;" onclick="restoreStageSnapshot(' + idx + ')" title="Вернуть результаты этого этапа в интерфейс">📥 Восстановить</button>' +
+            '<button type="button" class="btn small" style="background:#7c3aed; color:#fff; font-size:10px; padding:4px 8px;" onclick="exportStageSnapshotToSheet(' + idx + ')" title="Выгрузить этот снимок в Google Таблицу">☁️ В таблицу</button>' +
+            '<button type="button" class="btn small danger" style="font-size:10px; padding:4px 7px;" onclick="deleteStageSnapshot(' + idx + ')" title="Удалить из истории">✕</button>' +
+          '</div>' +
+        '</div>';
+      }).join('');
+    }
+
+    function restoreStageSnapshot(idx) {
+      var list = getStageHistoryList();
+      var item = list[idx];
+      if (!item || !tourneyData) return;
+      if (!confirm('Восстановить результаты этапа от ' + item.savedAt + ' в текущий интерфейс?\n\nТекущая сетка на экране будет заменена на сохранённую.')) return;
+      if (Array.isArray(item.qualification) && item.qualification.length > 0) tourneyData.qualification = JSON.parse(JSON.stringify(item.qualification));
+      tourneyData.battles = JSON.parse(JSON.stringify(item.battles || []));
+      tourneyData.battles_top24 = JSON.parse(JSON.stringify(item.battles_top24 || []));
+      tourneyData.battles_top16 = JSON.parse(JSON.stringify(item.battles_top16 || []));
+      tourneyData.battles_top8 = JSON.parse(JSON.stringify(item.battles_top8 || []));
+      tourneyData.battles_top4 = JSON.parse(JSON.stringify(item.battles_top4 || []));
+      tourneyData.brackets_cleared = false;
+      if (typeof renderAllBrackets === 'function') renderAllBrackets();
+      if (typeof renderQualiTable === 'function') renderQualiTable();
+      autoSave(true);
+      closeArchiveStageModal();
+      showSyncToast('📥 Результаты этапа от ' + item.savedAt + ' восстановлены!');
+    }
+
+    async function exportStageSnapshotToSheet(idx) {
+      var webhook = getBackupSheetWebhookUrl();
+      if (!webhook || !webhook.startsWith('http')) {
+        alert('Укажите URL вебхука Google Таблицы.');
+        return;
+      }
+      var list = getStageHistoryList();
+      var item = list[idx];
+      if (!item) return;
+      var tabName = '🏆 Архив ' + String(item.savedAt || '').split(',')[0].trim();
+      var payload = {
+        action: 'archive_stage',
+        archive_tab_name: tabName,
+        meta: {
+          tournament_name: item.tournament_name || 'DRIFT BANDA',
+          author: currentJudgeRole || 'Администратор',
+          stage: 'Финал',
+          archived_at: item.savedAt
+        },
+        podium: item.podium || { first: null, second: null, third: null, fourth: null },
+        qualification: item.qualification || [],
+        battles: item.battles || [],
+        battles_top24: item.battles_top24 || [],
+        battles_top16: item.battles_top16 || [],
+        battles_top8: item.battles_top8 || [],
+        battles_top4: item.battles_top4 || []
+      };
+      try {
+        await fetch(webhook, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        showSyncToast('☁️ Снимок этапа отправлен в Google Таблицу («' + tabName + '»)');
+      } catch(e) {
+        alert('Ошибка выгрузки в Google Таблицу: ' + (e.message || e));
+      }
+    }
+
+    function deleteStageSnapshot(idx) {
+      var list = getStageHistoryList();
+      if (!list[idx]) return;
+      list.splice(idx, 1);
+      try { localStorage.setItem(STAGE_HISTORY_KEY, JSON.stringify(list)); } catch(e) {}
+      renderArchiveStageHistoryList();
     }
 
     function closeArchiveStageModal() {
@@ -13265,6 +13456,9 @@ function populateDriversIntoTourney(pilots) {
       };
 
       try {
+        if (typeof saveStageSnapshotToHistory === 'function') {
+          saveStageSnapshotToHistory('Сохранено в Google Таблицу');
+        }
         // 1. Предварительно обновляем tourney_snapshot
         syncTourneyToBackupSheet(false);
 
@@ -13850,6 +14044,15 @@ function populateDriversIntoTourney(pilots) {
 
       // 3. Save to localStorage
       try {
+        if (tourneyData && tourneyData.battles_top4 && tourneyData.battles_top4[3] && tourneyData.battles_top4[3].winner && typeof saveStageSnapshotToHistory === 'function') {
+          var fWin = tourneyData.battles_top4[3].winner;
+          var bWin = (tourneyData.battles_top4[2] && tourneyData.battles_top4[2].winner) || '';
+          var sigCheck = fWin + '|' + bWin;
+          if (sigCheck !== lastAutoArchivedFinalSig) {
+            lastAutoArchivedFinalSig = sigCheck;
+            saveStageSnapshotToHistory('Автосохранение после завершения Финала');
+          }
+        }
         if (tourneyData) localStorage.setItem('AC_TOP32_DATA', JSON.stringify(tourneyData));
         if (typeof obsIntroState !== 'undefined') localStorage.setItem('AC_OBS_INTRO_STATE', JSON.stringify(obsIntroState));
         if (typeof getIntroCustomPresets === 'function') localStorage.setItem('AC_OBS_INTRO_PRESETS', JSON.stringify(getIntroCustomPresets()));
@@ -17659,6 +17862,15 @@ async function saveData() {
 
         <div id="archiveStagePodiumPreview" style="font-size:12px; background:#020617; border:1px solid #1e293b; border-radius:8px; padding:10px;">
           <!-- Auto-filled by JS -->
+        </div>
+
+        <div style="margin-top:12px;">
+          <div style="font-size:11px; font-weight:800; color:#38bdf8; text-transform:uppercase; margin-bottom:6px; letter-spacing:0.4px;">
+            📚 Сохранённые этапы в интерфейсе (авто-бэкапы и финалы):
+          </div>
+          <div id="archiveStageHistoryList" style="max-height:190px; overflow-y:auto; display:flex; flex-direction:column; gap:6px; background:#020617; border:1px solid #1e293b; border-radius:8px; padding:8px;">
+            <div style="font-size:11px; color:#64748b;">Нет сохранённых этапов</div>
+          </div>
         </div>
       </div>
 
