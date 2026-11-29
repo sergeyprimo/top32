@@ -9,7 +9,7 @@
   "stage": "quali",
   "active_battle_id": 1,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1hb7HCRr4IHFVkWJQx5Ud_v9-am2d7UwDyb_bImFKiCQ/export?format=csv",
-  "last_updated": 1795941259706,
+  "last_updated": 1795941293665,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -2176,7 +2176,7 @@
     "omtTimestamp": 1795474444519,
     "overlayTitle": "ИНФОРМАЦИЯ",
     "overlaySubtitle": "",
-    "overlayTicker": "ТРАССА: РУССКИЕ ГОРКИ • МАШИНЫ: VERDO DRIFT CUP • ГЛАВНЫЙ ПАРТНЕР: ГАЗДЕРЖИМ.РФ • ТГ КАНАЛ: Virtual_Drift_Challenge",
+    "overlayTicker": "ТРАССА: РУССКИЕ ГОРКИ • МАШИНЫ: VERDO DRIFT CUP • ГЛАВНЫЙ ПАРТНЕР: ГАЗДЕРЖИМ.РФ • ТГ КАНАЛ: Virtual_Drift_Challenge • ОНЛАЙН СЕТКА: ПИШИ В ЧАТ !top32",
     "nextBattleCustomText": "",
     "showBattleBar": true,
     "showTelemetry": false,
@@ -2598,8 +2598,8 @@
     "speed": "medium",
     "theme": "carbon",
     "pos": "bottom",
-    "text": "ТРАССА: РУССКИЕ ГОРКИ\nМАШИНЫ: VERDO DRIFT CUP\nГЛАВНЫЙ ПАРТНЕР: ГАЗДЕРЖИМ.РФ\nТГ КАНАЛ: Virtual_Drift_Challenge",
-    "lastUpdated": 1795941259706
+    "text": "ТРАССА: РУССКИЕ ГОРКИ\nМАШИНЫ: VERDO DRIFT CUP\nГЛАВНЫЙ ПАРТНЕР: ГАЗДЕРЖИМ.РФ\nТГ КАНАЛ: Virtual_Drift_Challenge\nОНЛАЙН СЕТКА: ПИШИ В ЧАТ !top32",
+    "lastUpdated": 1795941293664
   },
   "is_bracket_cleared": true,
   "auth_salt": "drift_banda_salt_2026",
