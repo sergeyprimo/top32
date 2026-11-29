@@ -9,7 +9,7 @@
   "stage": "top32",
   "active_battle_id": 1,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1hb7HCRr4IHFVkWJQx5Ud_v9-am2d7UwDyb_bImFKiCQ/export?format=csv",
-  "last_updated": 1795955210882,
+  "last_updated": 1795955217332,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -829,7 +829,7 @@
       },
       "chase": {
         "seed": 32,
-        "name": "Гриша Шведов",
+        "name": "Майгарин Азамат",
         "car": "Vedro",
         "number": "32",
         "quali_score": 80,
@@ -861,16 +861,16 @@
       "stage": "top32",
       "lead": {
         "seed": 16,
-        "name": "Царегородцев Юрий",
+        "name": "Анатолий Тюрин",
         "car": "Vedro",
         "number": "16",
-        "quali_score": 90,
+        "quali_score": 91,
         "is_placeholder": false,
-        "best": 90
+        "best": 91
       },
       "chase": {
         "seed": 17,
-        "name": "Аванесов Марат",
+        "name": "Царегородцев Юрий",
         "car": "Vedro",
         "number": "17",
         "quali_score": 90,
@@ -902,21 +902,21 @@
       "stage": "top32",
       "lead": {
         "seed": 8,
-        "name": "Георгий Истомин",
+        "name": "Юра Каримов",
         "car": "Vedro",
         "number": "8",
-        "quali_score": 94,
+        "quali_score": 95,
         "is_placeholder": false,
-        "best": 94
+        "best": 95
       },
       "chase": {
         "seed": 25,
-        "name": "Двоеглазов Максим",
+        "name": "Артем Евдокимов",
         "car": "Vedro",
         "number": "25",
-        "quali_score": 87,
+        "quali_score": 88,
         "is_placeholder": false,
-        "best": 87
+        "best": 88
       },
       "winner": null,
       "status": "upcoming",
@@ -943,7 +943,7 @@
       "stage": "top32",
       "lead": {
         "seed": 9,
-        "name": "Ильнур Сембаев",
+        "name": "Георгий Истомин",
         "car": "Vedro",
         "number": "9",
         "quali_score": 94,
@@ -952,7 +952,7 @@
       },
       "chase": {
         "seed": 24,
-        "name": "Артем Евдокимов",
+        "name": "Максим Шевченко",
         "car": "Vedro",
         "number": "24",
         "quali_score": 88,
@@ -993,7 +993,7 @@
       },
       "chase": {
         "seed": 29,
-        "name": "Даниил Пискун",
+        "name": "Кирилл Зайнуллин",
         "car": "Vedro",
         "number": "29",
         "quali_score": 85,
@@ -1025,7 +1025,7 @@
       "stage": "top32",
       "lead": {
         "seed": 13,
-        "name": "Платон Власевский",
+        "name": "Мокрицкий Владислав",
         "car": "Vedro",
         "number": "13",
         "quali_score": 92,
@@ -1034,12 +1034,12 @@
       },
       "chase": {
         "seed": 20,
-        "name": "Никита Демидов",
+        "name": "Герман Некрасов",
         "car": "Vedro",
         "number": "20",
-        "quali_score": 89,
+        "quali_score": 90,
         "is_placeholder": false,
-        "best": 89
+        "best": 90
       },
       "winner": null,
       "status": "upcoming",
@@ -1075,7 +1075,7 @@
       },
       "chase": {
         "seed": 28,
-        "name": "Кирилл Зайнуллин",
+        "name": "Павел Черемисин",
         "car": "Vedro",
         "number": "28",
         "quali_score": 85,
@@ -1107,7 +1107,7 @@
       "stage": "top32",
       "lead": {
         "seed": 12,
-        "name": "Мокрицкий Владислав",
+        "name": "Руслан Ржевский",
         "car": "Vedro",
         "number": "12",
         "quali_score": 92,
@@ -1116,7 +1116,7 @@
       },
       "chase": {
         "seed": 21,
-        "name": "Иван Алешко",
+        "name": "Никита Демидов",
         "car": "Vedro",
         "number": "21",
         "quali_score": 89,
@@ -1157,12 +1157,12 @@
       },
       "chase": {
         "seed": 31,
-        "name": "Майгарин Азамат",
+        "name": "Алексей Ушкалов",
         "car": "Vedro",
         "number": "31",
-        "quali_score": 80,
+        "quali_score": 81,
         "is_placeholder": false,
-        "best": 80
+        "best": 81
       },
       "winner": null,
       "status": "upcoming",
@@ -1189,16 +1189,16 @@
       "stage": "top32",
       "lead": {
         "seed": 15,
-        "name": "Анатолий Тюрин",
+        "name": "Александр Цепелев",
         "car": "Vedro",
         "number": "15",
-        "quali_score": 91,
+        "quali_score": 92,
         "is_placeholder": false,
-        "best": 91
+        "best": 92
       },
       "chase": {
         "seed": 18,
-        "name": "Вячеслав Леонтьев",
+        "name": "Аванесов Марат",
         "car": "Vedro",
         "number": "18",
         "quali_score": 90,
@@ -1230,7 +1230,7 @@
       "stage": "top32",
       "lead": {
         "seed": 7,
-        "name": "Юра Каримов",
+        "name": "Арсений Цареградцев",
         "car": "Vedro",
         "number": "7",
         "quali_score": 95,
@@ -1239,12 +1239,12 @@
       },
       "chase": {
         "seed": 26,
-        "name": "Alikhan Kulov",
+        "name": "Двоеглазов Максим",
         "car": "Vedro",
         "number": "26",
-        "quali_score": 86,
+        "quali_score": 87,
         "is_placeholder": false,
-        "best": 86
+        "best": 87
       },
       "winner": null,
       "status": "upcoming",
@@ -1271,16 +1271,16 @@
       "stage": "top32",
       "lead": {
         "seed": 10,
-        "name": "Павел Чупраков",
+        "name": "Ильнур Сембаев",
         "car": "Vedro",
         "number": "10",
-        "quali_score": 93,
+        "quali_score": 94,
         "is_placeholder": false,
-        "best": 93
+        "best": 94
       },
       "chase": {
         "seed": 23,
-        "name": "Максим Шевченко",
+        "name": "Илья Ларионов",
         "car": "Vedro",
         "number": "23",
         "quali_score": 88,
@@ -1321,12 +1321,12 @@
       },
       "chase": {
         "seed": 30,
-        "name": "Алексей Ушкалов",
+        "name": "Даниил Пискун",
         "car": "Vedro",
         "number": "30",
-        "quali_score": 81,
+        "quali_score": 85,
         "is_placeholder": false,
-        "best": 81
+        "best": 85
       },
       "winner": null,
       "status": "upcoming",
@@ -1353,7 +1353,7 @@
       "stage": "top32",
       "lead": {
         "seed": 14,
-        "name": "Александр Цепелев",
+        "name": "Платон Власевский",
         "car": "Vedro",
         "number": "14",
         "quali_score": 92,
@@ -1362,7 +1362,7 @@
       },
       "chase": {
         "seed": 19,
-        "name": "Герман Некрасов",
+        "name": "Вячеслав Леонтьев",
         "car": "Vedro",
         "number": "19",
         "quali_score": 90,
@@ -1403,12 +1403,12 @@
       },
       "chase": {
         "seed": 27,
-        "name": "Павел Черемисин",
+        "name": "Alikhan Kulov",
         "car": "Vedro",
         "number": "27",
-        "quali_score": 85,
+        "quali_score": 86,
         "is_placeholder": false,
-        "best": 85
+        "best": 86
       },
       "winner": null,
       "status": "upcoming",
@@ -1435,21 +1435,21 @@
       "stage": "top32",
       "lead": {
         "seed": 11,
-        "name": "Руслан Ржевский",
+        "name": "Павел Чупраков",
         "car": "Vedro",
         "number": "11",
-        "quali_score": 92,
+        "quali_score": 93,
         "is_placeholder": false,
-        "best": 92
+        "best": 93
       },
       "chase": {
         "seed": 22,
-        "name": "Илья Ларионов",
+        "name": "Иван Алешко",
         "car": "Vedro",
         "number": "22",
-        "quali_score": 88,
+        "quali_score": 89,
         "is_placeholder": false,
-        "best": 88
+        "best": 89
       },
       "winner": null,
       "status": "upcoming",
