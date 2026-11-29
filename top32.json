@@ -9,7 +9,7 @@
   "stage": "quali",
   "active_battle_id": 1,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1hb7HCRr4IHFVkWJQx5Ud_v9-am2d7UwDyb_bImFKiCQ/export?format=csv",
-  "last_updated": 1795954961284,
+  "last_updated": 1795954962485,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -736,15 +736,15 @@
       "car": "",
       "number": "—",
       "run1": 84,
-      "run2": 0,
-      "total": 84,
+      "run2": 9,
+      "total": 93,
       "single_best": 84,
-      "worse": 0,
+      "worse": 9,
       "best": 84,
       "status": "pending",
       "is_placeholder": false,
       "group": "HEALTH",
-      "_local_edit_time": 1795954961282
+      "_local_edit_time": 1795954962485
     },
     {
       "rank": 44,
