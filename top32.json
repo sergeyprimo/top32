@@ -9,7 +9,7 @@
   "stage": "quali",
   "active_battle_id": 1,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1hb7HCRr4IHFVkWJQx5Ud_v9-am2d7UwDyb_bImFKiCQ/export?format=csv",
-  "last_updated": 1796164979478,
+  "last_updated": 1796164982993,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -19,7 +19,7 @@
     {
       "rank": 1,
       "seed": 1,
-      "name": "",
+      "name": "gfhfgh",
       "car": "",
       "number": "—",
       "run1": 0,
@@ -29,7 +29,7 @@
       "worse": 0,
       "best": 0,
       "status": "pending",
-      "is_placeholder": true
+      "is_placeholder": false
     },
     {
       "rank": 2,
@@ -2147,7 +2147,7 @@
     "forcedRun": "auto",
     "lastUpdated": 1795897497354
   },
-  "qualification_cleared": true,
+  "qualification_cleared": false,
   "battles_top24": [
     {
       "id": 51,
