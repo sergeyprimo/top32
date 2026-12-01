@@ -9,7 +9,7 @@
   "stage": "quali",
   "active_battle_id": 1,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1hb7HCRr4IHFVkWJQx5Ud_v9-am2d7UwDyb_bImFKiCQ/export?format=csv",
-  "last_updated": 1796163950052,
+  "last_updated": 1796163980717,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -2562,9 +2562,9 @@
   "is_bracket_cleared": true,
   "auth_salt": "drift_banda_salt_2026",
   "admin_pin_hash": "b0c351e31ee73024808401ae8a8860b2601631dfef3cd8eb68e1907b427f83d5",
-  "judge_pin_hash": "f6daf295bee22e3b0924647bcfdc0f1933af81f3d89867daac28f126b1be6512",
-  "auth_epoch": 4,
+  "judge_pin_hash": "8e9881a769203a61537d19a8b00405c93b1e156b77456c26eaf41c12ac70fc95",
+  "auth_epoch": 5,
   "stage_status": "completed",
-  "auth_revoked_at": 1796163950052,
+  "auth_revoked_at": 1796163980717,
   "quali_scores_reset_at": 1795906339109
 }
