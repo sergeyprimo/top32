@@ -5051,7 +5051,6 @@
       var targetHash = (tourneyData && tourneyData.admin_pin_hash) || DEFAULT_ADMIN_PIN_HASH;
       if (enteredHash === targetHash) return true;
       if (tourneyData && tourneyData.admin_pin && cleanVal === String(tourneyData.admin_pin).trim()) return true;
-      if (cleanVal === '3667' || cleanVal === '7777') return true;
       return false;
     }
 
@@ -5062,7 +5061,6 @@
       var targetHash = (tourneyData && tourneyData.judge_pin_hash) || DEFAULT_JUDGE_PIN_HASH;
       if (enteredHash === targetHash) return true;
       if (tourneyData && tourneyData.judge_pin && cleanVal === String(tourneyData.judge_pin).trim()) return true;
-      if (cleanVal === '2468' || cleanVal === '3333') return true;
       return false;
     }
 
@@ -5070,15 +5068,32 @@
       if (tourneyData && tourneyData.admin_pin && String(tourneyData.admin_pin).trim()) {
         return String(tourneyData.admin_pin).trim();
       }
-      return '3667';
+      try { return sessionStorage.getItem('AC_SESSION_ADMIN_PIN') || ''; } catch(e) { return ''; }
     }
 
     function getJudgePin() {
       if (tourneyData && tourneyData.judge_pin && String(tourneyData.judge_pin).trim()) {
         return String(tourneyData.judge_pin).trim();
       }
-      return '2468';
+      try { return sessionStorage.getItem('AC_SESSION_JUDGE_PIN') || ''; } catch(e) { return ''; }
     }
+
+    (function absorbHashGithubToken() {
+      try {
+        var h = window.location.hash || '';
+        if (h.indexOf('ghtoken=') !== -1) {
+          var m = h.match(/ghtoken=([^&]+)/);
+          if (m && m[1]) {
+            var decodedTok = decodeURIComponent(m[1]).trim();
+            if (decodedTok) {
+              localStorage.setItem('AC_GITHUB_TOKEN', decodedTok);
+              if (typeof GITHUB_API_TOKEN !== 'undefined') GITHUB_API_TOKEN = decodedTok;
+            }
+          }
+          window.history.replaceState(null, '', window.location.pathname + window.location.search);
+        }
+      } catch(e) {}
+    })();
 
     function getMasterJudgePin() {
       return getAdminPin();
@@ -5349,8 +5364,7 @@ function quickAdminPinAuth() {
   var inp = document.getElementById('judgePinInput');
   var roleSel = document.getElementById('judgeRoleSelect');
   if (roleSel) roleSel.value = 'admin';
-  if (inp) inp.value = '3667';
-  submitJudgePin();
+  if (inp) { inp.value = ''; inp.focus(); }
 }
 
 function closeJudgePinModal() {
@@ -5570,22 +5584,7 @@ function toggleJudgeAuthModal() {
 }
 
 function quickAdminLogin() {
-  var masterPin = getMasterJudgePin() || '3667';
-  isJudgeAuthorized = true;
-  currentJudgeRole = 'admin';
-  try {
-    localStorage.setItem('AC_JUDGE_PIN', masterPin);
-    localStorage.setItem('AC_JUDGE_ROLE', 'admin');
-    sessionStorage.setItem('AC_JUDGE_PIN', masterPin);
-    sessionStorage.setItem('AC_JUDGE_ROLE', 'admin');
-  } catch(e) {}
-  updateAuthUI();
-  updatePersonalJudgeLinks();
-  closeJudgePinModal();
-  showSyncToast('👑 Права Администратора успешно активированы!');
-  if (typeof renderActiveTabContent === 'function') renderActiveTabContent();
-  else if (currentJudgeTab === 'quali') { if (typeof renderQualiTable === 'function') renderQualiTable(); }
-  else { if (typeof renderGrid === 'function') renderGrid(); }
+  showJudgePinModal('admin');
 }
 
 function switchToViewerMode() {
@@ -5882,6 +5881,30 @@ function submitJudgePin() {
   var chosenRole = roleSelect ? roleSelect.value : 'admin';
   var err = document.getElementById('judgePinError');
 
+  try {
+    var lockUntil = Number(localStorage.getItem('AC_PIN_LOCKOUT_UNTIL') || 0);
+    if (lockUntil > Date.now()) {
+      var waitSec = Math.ceil((lockUntil - Date.now()) / 1000);
+      if (err) {
+        err.textContent = '⏳ Слишком много неверных попыток. Повторите через ' + waitSec + ' сек.';
+        err.style.display = 'block';
+      }
+      return;
+    }
+  } catch(e) {}
+
+  function recordPinFailure() {
+    try {
+      var fails = Number(localStorage.getItem('AC_PIN_FAIL_COUNT') || 0) + 1;
+      if (fails >= 5) {
+        localStorage.setItem('AC_PIN_LOCKOUT_UNTIL', String(Date.now() + 60000));
+        localStorage.setItem('AC_PIN_FAIL_COUNT', '0');
+      } else {
+        localStorage.setItem('AC_PIN_FAIL_COUNT', String(fails));
+      }
+    } catch(e) {}
+  }
+
   if (!val) {
     if (err) {
       err.textContent = '❌ Введите PIN-код доступа';
@@ -5897,6 +5920,7 @@ function submitJudgePin() {
   // STRICT: If user wants ADMIN, ONLY Admin PIN is accepted! Judge PIN is strictly rejected!
   if (chosenRole === 'admin') {
     if (!isEnteredAdminPin) {
+      recordPinFailure();
       if (err) {
         if (isEnteredJudgePin) {
           err.textContent = '⛔ Этот PIN-код принадлежит Судье. Доступ в режим Администратора запрещен! Выберите роль Судьи в списке.';
@@ -5912,6 +5936,7 @@ function submitJudgePin() {
   } else {
     // If user wants a JUDGE role (judge1, judge2, judge3):
     if (!isEnteredJudgePin && !isEnteredAdminPin) {
+      recordPinFailure();
       if (err) {
         err.textContent = '❌ Неверный PIN-код доступа';
         err.style.display = 'block';
@@ -5932,6 +5957,12 @@ function submitJudgePin() {
   }
 
   isJudgeAuthorized = true;
+  try {
+    localStorage.removeItem('AC_PIN_FAIL_COUNT');
+    localStorage.removeItem('AC_PIN_LOCKOUT_UNTIL');
+    if (isEnteredAdminPin) sessionStorage.setItem('AC_SESSION_ADMIN_PIN', val);
+    if (isEnteredJudgePin) sessionStorage.setItem('AC_SESSION_JUDGE_PIN', val);
+  } catch(e) {}
 
   // Save session (Variant 3: sessionStorage with TTL & epoch)
   var curEpoch = (tourneyData && tourneyData.auth_epoch) ? Number(tourneyData.auth_epoch) : 1;
@@ -6018,6 +6049,10 @@ function submitJudgePin() {
       if (adminInp) adminInp.value = getAdminPin();
       var judgeInp = document.getElementById('judgePinSettingInput');
       if (judgeInp) judgeInp.value = getJudgePin();
+      var ghInp = document.getElementById('githubTokenSettingInput');
+      if (ghInp) {
+        try { ghInp.value = localStorage.getItem('AC_GITHUB_TOKEN') || ''; } catch(e) {}
+      }
       var msg = document.getElementById('masterPinSuccessMsg');
       if (msg) msg.style.display = 'none';
       updatePersonalJudgeLinks();
@@ -6060,6 +6095,10 @@ function submitJudgePin() {
       // Clean plaintext PIN fields from public tournament data
       delete tourneyData.admin_pin;
       delete tourneyData.judge_pin;
+      try {
+        sessionStorage.setItem('AC_SESSION_ADMIN_PIN', newAdminPin);
+        sessionStorage.setItem('AC_SESSION_JUDGE_PIN', newJudgePin);
+      } catch(e) {}
 
       // Keep current admin authenticated with new epoch
       isJudgeAuthorized = true;
@@ -6126,6 +6165,9 @@ function submitJudgePin() {
       var base = getBaseJudgesUrl();
       var adminPin = getAdminPin();
       var judgePin = getJudgePin();
+      var ghTok = '';
+      try { ghTok = localStorage.getItem('AC_GITHUB_TOKEN') || ''; } catch(e) {}
+      var tokHash = ghTok ? ('#ghtoken=' + encodeURIComponent(ghTok)) : '';
       return [
         {
           id: 'admin',
@@ -6133,7 +6175,7 @@ function submitJudgePin() {
           badgeColor: '#10b981',
           title: 'Главный судья / Организатор (Полный доступ)',
           desc: 'Управление турниром, сброс сеток, шаблоны, настройки трансляции и PIN',
-          url: base + '?role=admin&pin=' + encodeURIComponent(adminPin)
+          url: base + '?role=admin' + (adminPin ? ('&pin=' + encodeURIComponent(adminPin)) : '') + tokHash
         },
         {
           id: 'judge1',
@@ -6141,7 +6183,7 @@ function submitJudgePin() {
           badgeColor: '#38bdf8',
           title: 'Судья #1 — Траектория (Line)',
           desc: 'Судейство заездов и квалификации с авто-подсветкой колонки Судьи 1',
-          url: base + '?judge=1&pin=' + encodeURIComponent(judgePin)
+          url: base + '?judge=1' + (judgePin ? ('&pin=' + encodeURIComponent(judgePin)) : '') + tokHash
         },
         {
           id: 'judge2',
@@ -6149,7 +6191,7 @@ function submitJudgePin() {
           badgeColor: '#a78bfa',
           title: 'Судья #2 — Угол (Angle)',
           desc: 'Судейство заездов и квалификации с авто-подсветкой колонки Судьи 2',
-          url: base + '?judge=2&pin=' + encodeURIComponent(judgePin)
+          url: base + '?judge=2' + (judgePin ? ('&pin=' + encodeURIComponent(judgePin)) : '') + tokHash
         },
         {
           id: 'judge3',
@@ -6157,7 +6199,7 @@ function submitJudgePin() {
           badgeColor: '#f59e0b',
           title: 'Судья #3 — Стиль / Агрессия (Style)',
           desc: 'Судейство заездов и квалификации с авто-подсветкой колонки Судьи 3',
-          url: base + '?judge=3&pin=' + encodeURIComponent(judgePin)
+          url: base + '?judge=3' + (judgePin ? ('&pin=' + encodeURIComponent(judgePin)) : '') + tokHash
         },
         {
           id: 'viewer',
@@ -12766,8 +12808,25 @@ function populateDriversIntoTourney(pilots) {
 
     var gitHubSyncTimer = null;
     var localSaveTimer = null;
-    var _k = [103,104,111,95,78,84,80,89,71,112,98,107,82,105,87,113,118,76,75,107,88,103,119,51,100,53,52,115,57,100,69,118,50,49,48,80,67,67,121,56];
-    var GITHUB_API_TOKEN = localStorage.getItem('AC_GITHUB_TOKEN') || _k.map(function(c){return String.fromCharCode(c);}).join('');
+    var GITHUB_API_TOKEN = localStorage.getItem('AC_GITHUB_TOKEN') || '';
+
+    function saveGithubTokenFromModal() {
+      if (!isJudgeAuthorized || currentJudgeRole !== 'admin') return;
+      var inp = document.getElementById('githubTokenSettingInput');
+      var tok = inp ? inp.value.trim() : '';
+      try {
+        if (tok) {
+          localStorage.setItem('AC_GITHUB_TOKEN', tok);
+          GITHUB_API_TOKEN = tok;
+          showSyncToast('🔑 GitHub токен сохранён в этом браузере! Ссылки судей обновлены.');
+        } else {
+          localStorage.removeItem('AC_GITHUB_TOKEN');
+          GITHUB_API_TOKEN = '';
+          showSyncToast('🔑 GitHub токен удалён из этого браузера.');
+        }
+      } catch(e) {}
+      if (typeof updatePersonalJudgeLinks === 'function') updatePersonalJudgeLinks();
+    }
     var lastKnownGithubSha = localStorage.getItem('AC_LAST_GITHUB_SHA') || null;
     var lastKnownGithubEtag = (typeof localStorage !== 'undefined' && localStorage.getItem('AC_LAST_GITHUB_ETAG')) || null;
     var isGitHubSyncing = false;
@@ -17509,7 +17568,7 @@ async function saveData() {
             <div style="background:#020617; border:1px solid rgba(16,185,129,0.3); border-radius:8px; padding:12px;">
               <div style="font-size:12px; font-weight:800; color:#10b981; text-transform:uppercase;">👑 PIN Администратора (Полный доступ):</div>
               <div style="display:flex; align-items:center; gap:8px; margin-top:8px;">
-                <input type="text" id="adminPinSettingInput" maxlength="12" style="width:120px; text-align:center; font-size:16px; font-weight:800; letter-spacing:3px; background:#0f172a; border:2px solid #10b981; border-radius:6px; color:#34d399; padding:6px 10px;" value="3667">
+                <input type="text" id="adminPinSettingInput" maxlength="12" style="width:120px; text-align:center; font-size:16px; font-weight:800; letter-spacing:3px; background:#0f172a; border:2px solid #10b981; border-radius:6px; color:#34d399; padding:6px 10px;" value="" placeholder="••••">
               </div>
               <div style="font-size:11px; color:#64748b; margin-top:6px;">Дает права на управление сетками, настройками и OBS</div>
             </div>
@@ -17517,7 +17576,7 @@ async function saveData() {
             <div style="background:#020617; border:1px solid rgba(56,189,248,0.3); border-radius:8px; padding:12px;">
               <div style="font-size:12px; font-weight:800; color:#38bdf8; text-transform:uppercase;">⚖️ PIN Судейской коллегии (Только заезды):</div>
               <div style="display:flex; align-items:center; gap:8px; margin-top:8px;">
-                <input type="text" id="judgePinSettingInput" maxlength="12" style="width:120px; text-align:center; font-size:16px; font-weight:800; letter-spacing:3px; background:#0f172a; border:2px solid #38bdf8; border-radius:6px; color:#38bdf8; padding:6px 10px;" value="3667">
+                <input type="text" id="judgePinSettingInput" maxlength="12" style="width:120px; text-align:center; font-size:16px; font-weight:800; letter-spacing:3px; background:#0f172a; border:2px solid #38bdf8; border-radius:6px; color:#38bdf8; padding:6px 10px;" value="" placeholder="••••">
               </div>
               <div style="font-size:11px; color:#64748b; margin-top:6px;">Используется в ссылках Судей 1, 2, 3</div>
             </div>
@@ -17529,6 +17588,14 @@ async function saveData() {
           </div>
           <div id="masterPinSuccessMsg" style="display:none; font-size:12px; font-weight:700; color:#34d399; margin-top:10px; padding:6px 10px; background:rgba(16,185,129,0.1); border-radius:6px; border:1px solid rgba(16,185,129,0.3);">
             ✓ PIN-коды успешно сохранены! Все персональные ссылки ниже обновлены.
+          </div>
+          <div style="margin-top:14px; padding-top:12px; border-top:1px solid #1e293b;">
+            <div style="font-size:12px; font-weight:800; color:#f59e0b; margin-bottom:6px;">🔐 GitHub API Token (хранится только в вашем браузере, не в публичном коде):</div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+              <input type="password" id="githubTokenSettingInput" placeholder="ghp_... или gho_..." style="flex:1; min-width:220px; background:#020617; border:1px solid #334155; border-radius:6px; color:#e2e8f0; padding:7px 10px; font-size:12px;">
+              <button class="btn small" style="background:#d97706; color:#fff; font-weight:800;" onclick="saveGithubTokenFromModal()">🔑 Сохранить токен</button>
+            </div>
+            <div style="font-size:11px; color:#64748b; margin-top:4px;">Нужен для записи результатов в <code>top32.json</code>. При копировании ссылок ниже токен передаётся судьям безопасно через <code>#hash</code>.</div>
           </div>
         </div>
 
@@ -17672,12 +17739,12 @@ async function saveData() {
             <span class="badge" style="background:#10b981; color:#fff;">СУДЕЙСТВО</span>
           </div>
           <p class="option-desc">
-            Ссылка для судей матча. Позволяет выставлять победителей, давать OMT и оценивать заезды с любого телефона, планшета или ноутбука (авторизация по судейскому PIN 2468 уже вшита):
+            Ссылка для судей матча. Позволяет выставлять победителей, давать OMT и оценивать заезды с любого телефона, планшета или ноутбука:
           </p>
           <div class="share-input-row">
             <input type="text" id="viewerJudgeUrlInput" readonly style="border-color:#34d399; font-weight:700;">
             <button class="btn primary" onclick="copyViewerUrl('viewerJudgeUrlInput')">📋 Скопировать</button>
-            <a class="btn gold" id="btnOpenJudgeOnline" href="judges.html?role=judge1&pin=2468" target="_blank">🚀 Открыть</a>
+            <a class="btn gold" id="btnOpenJudgeOnline" href="judges.html?role=judge1" target="_blank">🚀 Открыть</a>
           </div>
         </div>
 

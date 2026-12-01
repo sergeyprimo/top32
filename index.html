@@ -7282,8 +7282,7 @@ if (!window.AC_TOP32_DATA) {
       }
     });
 
-        var _k = [103,104,111,95,78,84,80,89,71,112,98,107,82,105,87,113,118,76,75,107,88,103,119,51,100,53,52,115,57,100,69,118,50,49,48,80,67,67,121,56];
-    var GITHUB_API_TOKEN = (typeof localStorage !== 'undefined' && localStorage.getItem('AC_GITHUB_TOKEN')) || _k.map(function(c){return String.fromCharCode(c);}).join('');
+    var GITHUB_API_TOKEN = (typeof localStorage !== 'undefined' && localStorage.getItem('AC_GITHUB_TOKEN')) || '';
     var lastGithubEtag = null;
     var isGithubFetching = false;
 
@@ -7293,15 +7292,21 @@ if (!window.AC_TOP32_DATA) {
       var isGithubHost = (window.location.hostname && window.location.hostname.indexOf('github.io') !== -1);
       var shouldPollGithub = (isGithubHost || window.location.protocol === 'file:' || (window.location.hostname && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1')) && !customSheetUrl;
       
-      // Poll GitHub REST API for live tournament data
+      // Poll live tournament data (API with ETag if token is configured locally, otherwise raw.githubusercontent.com)
       if (shouldPollGithub) {
         isGithubFetching = true;
-        var headers = {
-          'Accept': 'application/vnd.github.v3.raw'
-        };
-        if (GITHUB_API_TOKEN) {
-          headers['Authorization'] = 'Bearer ' + GITHUB_API_TOKEN;
+        if (!GITHUB_API_TOKEN) {
+          fetch('https://raw.githubusercontent.com/sergeyprimo/top32/main/top32.json?nocache=' + Date.now(), { cache: 'no-store' })
+            .then(function(r) { return r.ok ? r.json() : null; })
+            .then(function(parsed) { if (parsed) applyTournamentData(parsed); })
+            .catch(function() {})
+            .finally(function() { isGithubFetching = false; });
+          return;
         }
+        var headers = {
+          'Accept': 'application/vnd.github.v3.raw',
+          'Authorization': 'Bearer ' + GITHUB_API_TOKEN
+        };
         if (lastGithubEtag) {
           headers['If-None-Match'] = lastGithubEtag;
         }

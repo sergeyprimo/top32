@@ -1893,21 +1893,31 @@
       }
     }
 
-    // 1. FAST GITHUB REST API POLLER (BYPASSES CDN CACHE COMPLETELY, 1-2 SEC DELAY)
-    var _k = [103,104,111,95,78,84,80,89,71,112,98,107,82,105,87,113,118,76,75,107,88,103,119,51,100,53,52,115,57,100,69,118,50,49,48,80,67,67,121,56];
-    var GITHUB_API_TOKEN = (typeof localStorage !== 'undefined' && localStorage.getItem('AC_GITHUB_TOKEN')) || _k.map(function(c){return String.fromCharCode(c);}).join('');
+    // 1. LIVE DATA POLLER (GITHUB REST API IF TOKEN SET LOCALLY, OTHERWISE RAW.GITHUB)
+    var GITHUB_API_TOKEN = (typeof localStorage !== 'undefined' && localStorage.getItem('AC_GITHUB_TOKEN')) || '';
     var lastGithubEtag = null;
     var isGithubFetching = false;
 
     function fetchLatestLiveTop32() {
       if (isGithubFetching) return;
       isGithubFetching = true;
-      var headers = {
-        'Accept': 'application/vnd.github.v3+json'
-      };
-      if (GITHUB_API_TOKEN) {
-        headers['Authorization'] = 'Bearer ' + GITHUB_API_TOKEN;
+      if (!GITHUB_API_TOKEN) {
+        fetch('https://raw.githubusercontent.com/sergeyprimo/top32/main/top32.json?nocache=' + Date.now(), { cache: 'no-store' })
+          .then(function(r) { return r.ok ? r.json() : null; })
+          .then(function(parsed) { if (parsed) applyTournamentData(parsed); })
+          .catch(function() {
+            fetch('top32.json?nocache=' + Date.now(), { cache: 'no-store' })
+              .then(function(r) { return r.json(); })
+              .then(function(parsed) { if (parsed) applyTournamentData(parsed); })
+              .catch(function() {});
+          })
+          .finally(function() { isGithubFetching = false; });
+        return;
       }
+      var headers = {
+        'Accept': 'application/vnd.github.v3+json',
+        'Authorization': 'Bearer ' + GITHUB_API_TOKEN
+      };
       if (lastGithubEtag) {
         headers['If-None-Match'] = lastGithubEtag;
       }
