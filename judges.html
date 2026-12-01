@@ -3707,6 +3707,10 @@
       <!-- Save / Archive Stage to Google Sheet Button -->
       <button class="btn" id="btnArchiveStageHeader" style="background:linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%); color:#fff; border-color:#a78bfa; font-weight:900; box-shadow:0 0 16px rgba(139,92,246,0.45); font-size:12px; padding:7px 15px;" onclick="openArchiveStageModal()" title="Зафиксировать и сохранить результаты этапа в отдельную постоянную вкладку Google Таблицы">📁 СОХРАНИТЬ ЭТАП</button>
 
+      <!-- Undo & Audit Log Buttons (Admin Only) -->
+      <button class="btn admin-only" id="btnUndoLastAction" onclick="undoLastJudgeAction()" disabled style="background:#1e293b; color:#cbd5e1; border:1px solid rgba(255,255,255,0.2); font-weight:800; font-size:12px; padding:7px 12px; opacity:0.5;" title="Отменить последнее изменение в сетке или квалификации">↩️ Отменить</button>
+      <button class="btn admin-only" id="btnAuditLogHeader" onclick="openAuditLogModal()" style="background:#1e293b; color:#38bdf8; border:1px solid rgba(56,189,248,0.35); font-weight:800; font-size:12px; padding:7px 12px;" title="Открыть журнал действий судей и администратора">📜 Журнал</button>
+
       <!-- Force Pull From Admin Server (Judges Only) -->
       <button class="btn judge-only" id="btnJudgeForceRefresh" style="background:#1e293b; color:#38bdf8; border:1px solid #38bdf8; font-weight:800; font-size:12px; padding:7px 14px;" onclick="forceJudgePullFromServer()" title="Загрузить актуальную сетку и квалификацию от Администратора">🔄 Обновить сетку</button>
 
@@ -12907,9 +12911,152 @@ function populateDriversIntoTourney(pilots) {
       return { data: parsed2 };
     }
 
+    var judgeUndoStack = [];
+    var lastUndoableSnapshotStr = '';
+    var _isPerformingUndo = false;
+    var AUDIT_LOG_STORAGE_KEY = 'AC_JUDGE_AUDIT_LOG_V1';
+
+    function buildUndoableStateSnapshot() {
+      if (!tourneyData) return null;
+      return {
+        stage: tourneyData.stage || 'quali',
+        stage_mode: tourneyData.stage_mode || 'quali',
+        active_battle_id: tourneyData.active_battle_id || 1,
+        qualification: tourneyData.qualification || [],
+        battles: tourneyData.battles || [],
+        battles_top24: tourneyData.battles_top24 || [],
+        battles_top16: tourneyData.battles_top16 || [],
+        battles_top8: tourneyData.battles_top8 || [],
+        battles_top4: tourneyData.battles_top4 || []
+      };
+    }
+
+    function updateUndoButtonState() {
+      var btn = document.getElementById('btnUndoLastAction');
+      if (!btn) return;
+      var hasUndo = judgeUndoStack.length > 0;
+      btn.disabled = !hasUndo;
+      btn.style.opacity = hasUndo ? '1' : '0.5';
+      btn.title = hasUndo ? ('Отменить: ' + (judgeUndoStack[judgeUndoStack.length - 1].label || 'последнее действие') + ' (' + judgeUndoStack.length + ')') : 'Нет действий для отмены';
+    }
+
+    function appendAuditLogEntry(actionText, roleOverride) {
+      try {
+        var raw = localStorage.getItem(AUDIT_LOG_STORAGE_KEY);
+        var list = raw ? JSON.parse(raw) : [];
+        if (!Array.isArray(list)) list = [];
+        var roleMap = { admin: 'Админ', judge1: 'Судья #1', judge2: 'Судья #2', judge3: 'Судья #3', viewer: 'Наблюдатель' };
+        var r = roleOverride || (typeof currentJudgeRole !== 'undefined' ? currentJudgeRole : 'admin');
+        list.unshift({
+          ts: Date.now(),
+          time: new Date().toLocaleTimeString('ru-RU', { timeZone: 'Europe/Moscow', hour: '2-digit', minute: '2-digit', second: '2-digit' }),
+          date: new Date().toLocaleDateString('ru-RU', { timeZone: 'Europe/Moscow' }),
+          role: roleMap[r] || r,
+          stage: (tourneyData && (tourneyData.stage || tourneyData.stage_mode)) || 'quali',
+          action: actionText
+        });
+        if (list.length > 100) list = list.slice(0, 100);
+        localStorage.setItem(AUDIT_LOG_STORAGE_KEY, JSON.stringify(list));
+        var modal = document.getElementById('auditLogModal');
+        if (modal && modal.style.display === 'flex') renderAuditLogModal();
+      } catch(e) {}
+    }
+
+    function undoLastJudgeAction() {
+      if (!requireJudgeAuth()) return;
+      if (!judgeUndoStack.length || !tourneyData) {
+        showSyncToast('ℹ️ Нет изменений для отмены');
+        return;
+      }
+      var prev = judgeUndoStack.pop();
+      try {
+        var parsed = JSON.parse(prev.json);
+        _isPerformingUndo = true;
+        tourneyData.stage = parsed.stage;
+        tourneyData.stage_mode = parsed.stage_mode;
+        tourneyData.active_battle_id = parsed.active_battle_id;
+        tourneyData.qualification = parsed.qualification;
+        tourneyData.battles = parsed.battles;
+        tourneyData.battles_top24 = parsed.battles_top24;
+        tourneyData.battles_top16 = parsed.battles_top16;
+        tourneyData.battles_top8 = parsed.battles_top8;
+        tourneyData.battles_top4 = parsed.battles_top4;
+        lastUndoableSnapshotStr = prev.json;
+        appendAuditLogEntry('↩️ Отмена действия (' + (prev.label || 'откат') + ')');
+        if (typeof renderAllBrackets === 'function') renderAllBrackets();
+        if (typeof renderQualiTable === 'function') renderQualiTable();
+        autoSave(true);
+        showSyncToast('↩️ Последнее действие отменено');
+      } catch(e) {
+      } finally {
+        _isPerformingUndo = false;
+        updateUndoButtonState();
+      }
+    }
+
+    function openAuditLogModal() {
+      var modal = document.getElementById('auditLogModal');
+      if (!modal) return;
+      renderAuditLogModal();
+      modal.style.display = 'flex';
+    }
+
+    function closeAuditLogModal() {
+      var modal = document.getElementById('auditLogModal');
+      if (modal) modal.style.display = 'none';
+    }
+
+    function clearAuditLogHistory() {
+      if (!confirm('Очистить весь журнал действий?')) return;
+      try { localStorage.removeItem(AUDIT_LOG_STORAGE_KEY); } catch(e) {}
+      renderAuditLogModal();
+    }
+
+    function renderAuditLogModal() {
+      var box = document.getElementById('auditLogContainer');
+      if (!box) return;
+      var list = [];
+      try {
+        var raw = localStorage.getItem(AUDIT_LOG_STORAGE_KEY);
+        list = raw ? JSON.parse(raw) : [];
+      } catch(e) { list = []; }
+      if (!Array.isArray(list) || list.length === 0) {
+        box.innerHTML = '<div style="color:#64748b; font-size:12px; text-align:center; padding:24px;">Журнал действий пока пуст.</div>';
+        return;
+      }
+      function esc(s) {
+        return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+      }
+      box.innerHTML = list.map(function(item) {
+        return '<div style="display:flex; justify-content:space-between; align-items:center; gap:10px; background:#0f172a; border:1px solid #1e293b; border-radius:6px; padding:8px 10px; font-size:12px;">' +
+          '<div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">' +
+            '<span style="color:#64748b; font-family:monospace; font-size:11px;">' + esc(item.date) + ' ' + esc(item.time) + '</span>' +
+            '<span style="background:rgba(56,189,248,0.15); color:#38bdf8; border:1px solid rgba(56,189,248,0.3); padding:1px 7px; border-radius:4px; font-weight:800; font-size:10px;">' + esc(item.role) + '</span>' +
+            '<span style="color:#f1f5f9; font-weight:600;">' + esc(item.action) + '</span>' +
+          '</div>' +
+          '<span style="color:#94a3b8; font-size:10px; text-transform:uppercase;">' + esc(item.stage) + '</span>' +
+        '</div>';
+      }).join('');
+    }
+
     function autoSave(immediate) {
       if (tourneyData && tourneyData.qualification) {
         compactQualiRoster(tourneyData);
+      }
+      var snapObj = buildUndoableStateSnapshot();
+      var snapStr = snapObj ? JSON.stringify(snapObj) : '';
+      if (!_isPerformingUndo && snapStr) {
+        if (lastUndoableSnapshotStr && lastUndoableSnapshotStr !== snapStr) {
+          var curStage = (tourneyData && (tourneyData.stage || tourneyData.stage_mode)) || 'quali';
+          var actionDesc = (curStage === 'quali')
+            ? 'Изменение в квалификации'
+            : ('Обновление сетки (' + String(curStage).toUpperCase() + ', хит #' + ((tourneyData && tourneyData.active_battle_id) || 1) + ')');
+          judgeUndoStack.push({ json: lastUndoableSnapshotStr, label: actionDesc });
+          if (judgeUndoStack.length > 15) judgeUndoStack.shift();
+          appendAuditLogEntry(actionDesc);
+        }
+        lastUndoableSnapshotStr = snapStr;
+        updateUndoButtonState();
       }
       tourneyData.last_updated = Date.now();
       var curTitle = tourneyData.tournament_name || tourneyData.tournament_title || (typeof obsIntroState !== 'undefined' && obsIntroState ? obsIntroState.tournamentTitle : '') || '';
@@ -17944,6 +18091,29 @@ async function saveData() {
       <div class="share-modal-footer" style="padding:12px 20px; background:#0f172a; border-top:1px solid #334155; display:flex; justify-content:flex-end; gap:10px;">
         <button type="button" class="btn" style="background:#334155; color:#cbd5e1;" onclick="closeArchiveStageModal()">Отмена</button>
         <button type="button" class="btn" id="btnConfirmArchiveStage" style="background:linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%); color:#fff; border-color:#a78bfa; font-weight:800; box-shadow:0 0 14px rgba(139,92,246,0.4);" onclick="submitArchiveCurrentStage()">📁 СОХРАНИТЬ ЭТАП В ТАБЛИЦУ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Журнал действий судей и администратора -->
+  <div class="share-modal-overlay" id="auditLogModal" style="display:none;" onclick="if(event.target===this)closeAuditLogModal()">
+    <div class="share-modal-card" style="max-width:660px; width:95%; background:#0f172a; border:2px solid #38bdf8; box-shadow:0 0 30px rgba(56,189,248,0.3);">
+      <div class="share-modal-header" style="background:linear-gradient(135deg, #0c4a6e 0%, #0f172a 100%); border-bottom:1px solid #334155; padding:14px 18px; display:flex; justify-content:space-between; align-items:center;">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <span style="font-size:22px;">📜</span>
+          <div>
+            <h3 style="margin:0; font-size:16px; font-weight:800; color:#f8fafc;">ЖУРНАЛ ДЕЙСТВИЙ СУДЕЙ И АДМИНА</h3>
+            <p style="margin:2px 0 0; font-size:11px; color:#94a3b8;">Последние 100 изменений в квалификации, хитах и сетках (МСК)</p>
+          </div>
+        </div>
+        <button class="close-btn" onclick="closeAuditLogModal()">✕</button>
+      </div>
+      <div class="share-modal-body" style="padding:14px 18px;">
+        <div id="auditLogContainer" style="max-height:380px; overflow-y:auto; display:flex; flex-direction:column; gap:6px; background:#020617; border:1px solid #1e293b; border-radius:8px; padding:10px;"></div>
+      </div>
+      <div class="share-modal-footer" style="padding:12px 18px; background:#0f172a; border-top:1px solid #334155; display:flex; justify-content:space-between; gap:10px;">
+        <button type="button" class="btn small danger" onclick="clearAuditLogHistory()">🗑️ Очистить журнал</button>
+        <button type="button" class="btn" style="background:#334155; color:#cbd5e1;" onclick="closeAuditLogModal()">Закрыть</button>
       </div>
     </div>
   </div>

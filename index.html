@@ -2811,8 +2811,8 @@ body.is-browser #top32Container {
 
 body:not(.is-obs) #liveHeroBanner,
 body.is-browser #liveHeroBanner {
-  position: relative !important;
-  top: auto !important;
+  position: sticky !important;
+  top: 6px !important;
   bottom: auto !important;
   left: auto !important;
   right: auto !important;
@@ -2821,7 +2821,42 @@ body.is-browser #liveHeroBanner {
   max-width: 100% !important;
   box-sizing: border-box !important;
   margin: 0 0 14px 0 !important;
-  z-index: 10 !important;
+  z-index: 85 !important;
+  cursor: pointer;
+}
+
+.fav-star-btn {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #64748b;
+  border-radius: 5px;
+  padding: 2px 6px;
+  font-size: 12px;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  flex-shrink: 0;
+}
+.fav-star-btn:hover {
+  border-color: #fbbf24;
+  color: #fbbf24;
+  transform: scale(1.08);
+}
+.fav-star-btn.active {
+  background: rgba(251, 191, 36, 0.18);
+  border-color: #fbbf24;
+  color: #fbbf24;
+  box-shadow: 0 0 8px rgba(251, 191, 36, 0.35);
+}
+.pilot-row.is-favorite-pilot {
+  background: linear-gradient(90deg, rgba(251, 191, 36, 0.14), transparent) !important;
+}
+.battle-card.has-favorite {
+  border-color: rgba(251, 191, 36, 0.65) !important;
+  box-shadow: 0 0 18px rgba(251, 191, 36, 0.22) !important;
+}
+body.favorites-only-active .battle-card:not(.has-favorite) {
+  display: none !important;
 }
 
 @media (max-width: 900px) {
@@ -3724,7 +3759,19 @@ body.clean-style .battle-card {
         -ms-overflow-style: none !important;
       }
       .stage-nav-controls {
+        display: flex !important;
+        width: 100% !important;
+        justify-content: flex-start !important;
+        gap: 6px !important;
+        padding: 4px 2px 2px 2px !important;
+      }
+      #btnCarousel {
         display: none !important;
+      }
+      body:not(.is-obs) #liveHeroBanner,
+      body.is-browser #liveHeroBanner {
+        max-width: calc(100vw - 16px) !important;
+        overflow: hidden !important;
       }
       .spectator-partners-inner {
         flex-direction: column !important;
@@ -3748,7 +3795,7 @@ body.clean-style .battle-card {
       .nav-tab span {
         transform: none !important;
       }
-      .carousel-btn, .fs-btn {
+      #btnCarousel, .fs-btn {
         display: none !important;
       }
       .share-btn {
@@ -4037,7 +4084,9 @@ body.clean-style .battle-card {
         <div class="nav-tab" id="tab_top4" onclick="setStage('top4')"><span>ТОП-4 / ФИНАЛ</span></div>
         <div class="nav-tab tree-tab" id="tab_tree" onclick="toggleTreeView()"><span>🌳 ТУРНИРНОЕ ДРЕВО</span></div>
       </nav>
-      <div class="stage-nav-controls">
+      <div class="stage-nav-controls" style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+        <button class="carousel-btn" id="btnFilterFavorites" onclick="toggleFavoritesFilter()" title="Показать только пары с избранными пилотами"><span>⭐ Избранное</span></button>
+        <button class="carousel-btn" id="btnViewModeToggle" onclick="toggleTreeView()" title="Переключить между карточками раунда и турнирным древом"><span>🌳 Древо</span></button>
         <button class="carousel-btn" id="btnCarousel" onclick="toggleCarousel()"><span>▶ Авто: Выкл</span></button>
       </div>
     </div>
@@ -4082,7 +4131,7 @@ body.clean-style .battle-card {
     </div>
 
     <!-- LIVE BATTLE HERO BANNER (Показывается зрителям вверху экрана) -->
-    <section class="top32-live-hero" id="liveHeroBanner">
+    <section class="top32-live-hero" id="liveHeroBanner" onclick="scrollToActiveLiveBattle(event)" title="Нажмите, чтобы перейти к текущей паре в сетке">
       <div class="top32-live-hero-inner">
         <div class="hero-status-tag">
           <span class="hero-live-pill" id="heroLivePill">🔴 В ЗАЕЗДЕ</span>
@@ -4748,6 +4797,13 @@ if (!window.AC_TOP32_DATA) {
         setStage(currentStage || 'top32');
       }
 
+      var viewToggleBtn = document.getElementById('btnViewModeToggle');
+      if (viewToggleBtn) {
+        viewToggleBtn.classList.toggle('active', !!isTreeView);
+        var vSpan = viewToggleBtn.querySelector('span');
+        if (vSpan) vSpan.textContent = isTreeView ? '📋 Карточки' : '🌳 Древо';
+      }
+
       if (currentData) {
         renderBracket(currentData);
         lastRenderedHash = computeDataHash(currentData);
@@ -5405,6 +5461,61 @@ if (!window.AC_TOP32_DATA) {
       return syncTournamentStages(arg || currentData);
     }
 
+    var SPECTATOR_FAV_KEY = 'AC_SPECTATOR_FAVORITES_V1';
+    var isFavoritesFilterOn = false;
+
+    function getFavoritePilots() {
+      try {
+        var raw = localStorage.getItem(SPECTATOR_FAV_KEY);
+        var arr = raw ? JSON.parse(raw) : [];
+        return Array.isArray(arr) ? arr : [];
+      } catch(e) { return []; }
+    }
+
+    function isFavoritePilot(name) {
+      if (!name) return false;
+      var norm = String(name).trim().toLowerCase();
+      if (!norm || norm === 'ожидание пилота' || norm === '---') return false;
+      return getFavoritePilots().indexOf(norm) !== -1;
+    }
+
+    function toggleFavoritePilot(name, ev) {
+      if (ev) { ev.stopPropagation(); ev.preventDefault(); }
+      if (!name) return;
+      var norm = String(name).trim().toLowerCase();
+      if (!norm || norm === 'ожидание пилота' || norm === '---') return;
+      var favs = getFavoritePilots();
+      var idx = favs.indexOf(norm);
+      if (idx === -1) favs.push(norm);
+      else favs.splice(idx, 1);
+      try { localStorage.setItem(SPECTATOR_FAV_KEY, JSON.stringify(favs)); } catch(e) {}
+      if (currentData) renderBracket(currentData);
+    }
+
+    function toggleFavoritesFilter() {
+      isFavoritesFilterOn = !isFavoritesFilterOn;
+      document.body.classList.toggle('favorites-only-active', isFavoritesFilterOn);
+      var btn = document.getElementById('btnFilterFavorites');
+      if (btn) {
+        btn.classList.toggle('active', isFavoritesFilterOn);
+        var sp = btn.querySelector('span');
+        if (sp) sp.textContent = isFavoritesFilterOn ? '⭐ Все пары' : '⭐ Избранное';
+      }
+    }
+
+    function scrollToActiveLiveBattle(ev) {
+      if (ev && ev.target && ev.target.closest && ev.target.closest('#heroCloseBtn')) return;
+      if (!currentData) return;
+      var activeId = currentData.active_battle_id;
+      var el = activeId ? document.getElementById('battleCard_' + activeId) : document.querySelector('.battle-card.is-live');
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        el.style.transition = 'box-shadow 0.3s ease';
+        el.style.boxShadow = '0 0 28px rgba(0, 240, 255, 0.8)';
+        setTimeout(function() { if (el) el.style.boxShadow = ''; }, 1400);
+      }
+    }
+
     // Renders the Live Hero Banner (СЕЙЧАС НА ТРАССЕ)
     function dismissLiveHeroBanner(e) {
       if (e) e.stopPropagation();
@@ -5555,8 +5666,11 @@ if (!window.AC_TOP32_DATA) {
       var isLeadLoser = isFinished && (battle.winner === 'chase') && !isLeadEmpty;
       var isChaseLoser = isFinished && (battle.winner === 'lead') && !isChaseEmpty;
 
+      var isLeadFav = !isLeadEmpty && battle.lead && isFavoritePilot(battle.lead.name);
+      var isChaseFav = !isChaseEmpty && battle.chase && isFavoritePilot(battle.chase.name);
+
       var card = document.createElement('div');
-      card.className = 'battle-card' + (isLive ? ' is-live' : '') + (isOmt ? ' is-omt' : '');
+      card.className = 'battle-card' + (isLive ? ' is-live' : '') + (isOmt ? ' is-omt' : '') + ((isLeadFav || isChaseFav) ? ' has-favorite' : '');
       card.id = 'battleCard_' + battle.id;
 
       var inner = document.createElement('div');
@@ -5636,7 +5750,8 @@ if (!window.AC_TOP32_DATA) {
       var leadRow = document.createElement('div');
       leadRow.className = 'pilot-row lead-pilot' + 
         (isLeadWinner ? ' is-winner' : (isLeadLoser ? (isFinalStage ? ' is-runnerup' : ' is-loser') : '')) +
-        (isLeadEmpty ? ' is-empty' : '');
+        (isLeadEmpty ? ' is-empty' : '') +
+        (isLeadFav ? ' is-favorite-pilot' : '');
       
       var leadInfo = document.createElement('div');
       leadInfo.className = 'pilot-info';
@@ -5662,6 +5777,16 @@ if (!window.AC_TOP32_DATA) {
 
       var leadMeta = document.createElement('div');
       leadMeta.className = 'pilot-meta';
+
+      if (!isLeadEmpty && battle.lead && battle.lead.name) {
+        var lFavBtn = document.createElement('button');
+        lFavBtn.type = 'button';
+        lFavBtn.className = 'fav-star-btn' + (isLeadFav ? ' active' : '');
+        lFavBtn.textContent = isLeadFav ? '⭐' : '☆';
+        lFavBtn.title = isLeadFav ? 'Убрать из избранного' : 'Добавить пилота в избранное';
+        lFavBtn.onclick = function(ev) { toggleFavoritePilot(battle.lead.name, ev); };
+        leadMeta.appendChild(lFavBtn);
+      }
 
       var leadQualiScore = getPilotQualiScore(battle.lead, (currentData && currentData.qualification));
       if (leadQualiScore && !isLeadEmpty) {
@@ -5716,7 +5841,8 @@ if (!window.AC_TOP32_DATA) {
       var chaseRow = document.createElement('div');
       chaseRow.className = 'pilot-row chase-pilot' + 
         (isChaseWinner ? ' is-winner' : (isChaseLoser ? (isFinalStage ? ' is-runnerup' : ' is-loser') : '')) +
-        (isChaseEmpty ? ' is-empty' : '');
+        (isChaseEmpty ? ' is-empty' : '') +
+        (isChaseFav ? ' is-favorite-pilot' : '');
 
       var chaseInfo = document.createElement('div');
       chaseInfo.className = 'pilot-info';
@@ -5742,6 +5868,16 @@ if (!window.AC_TOP32_DATA) {
 
       var chaseMeta = document.createElement('div');
       chaseMeta.className = 'pilot-meta';
+
+      if (!isChaseEmpty && battle.chase && battle.chase.name) {
+        var cFavBtn = document.createElement('button');
+        cFavBtn.type = 'button';
+        cFavBtn.className = 'fav-star-btn' + (isChaseFav ? ' active' : '');
+        cFavBtn.textContent = isChaseFav ? '⭐' : '☆';
+        cFavBtn.title = isChaseFav ? 'Убрать из избранного' : 'Добавить пилота в избранное';
+        cFavBtn.onclick = function(ev) { toggleFavoritePilot(battle.chase.name, ev); };
+        chaseMeta.appendChild(cFavBtn);
+      }
 
       var chaseQualiScore = getPilotQualiScore(battle.chase, (currentData && currentData.qualification));
       if (chaseQualiScore && !isChaseEmpty) {
