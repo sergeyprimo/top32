@@ -9,7 +9,7 @@
   "stage": "quali",
   "active_battle_id": 1,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1hb7HCRr4IHFVkWJQx5Ud_v9-am2d7UwDyb_bImFKiCQ/export?format=csv",
-  "last_updated": 1796165087456,
+  "last_updated": 1796165091395,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -23,15 +23,15 @@
       "car": "VDC 5.0",
       "number": "—",
       "run1": 50,
-      "run2": 70,
-      "total": 120,
-      "single_best": 70,
-      "worse": 50,
-      "best": 70,
+      "run2": 0,
+      "total": 50,
+      "single_best": 50,
+      "worse": 0,
+      "best": 50,
       "status": "pending",
       "is_placeholder": false,
       "group": "A",
-      "_local_edit_time": 1796165058691
+      "_local_edit_time": 1796165057086
     },
     {
       "rank": 2,
