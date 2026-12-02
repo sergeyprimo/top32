@@ -4504,6 +4504,21 @@
           </div>
         </div>
       </div>
+
+      <!-- 2D Live Track & Trajectory Canvas -->
+      <div id="jtTrackMapWrap" style="margin-top:10px; background:#020617; border:1px solid #1e293b; border-radius:10px; padding:8px 10px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; gap:8px; flex-wrap:wrap;">
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span style="font-size:11px; font-weight:800; color:#38bdf8;">🗺️ ТРАЕКТОРИЯ ПРОЕЗДА (LIVE 2D)</span>
+            <span id="jtMapTrackLabel" style="font-size:10px; color:#64748b; font-weight:700;">—</span>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="btn small" id="btnJtMapZoom" onclick="toggleJtMapZoom()" style="background:#0f172a; color:#38bdf8; border:1px solid #334155; font-size:10px; padding:3px 8px;">🔍 Фокус на авто</button>
+            <button type="button" class="btn small" onclick="clearJtTrails()" style="background:#0f172a; color:#94a3b8; border:1px solid #334155; font-size:10px; padding:3px 8px;">🧹 Сбросить след</button>
+          </div>
+        </div>
+        <canvas id="jtTrackCanvas" width="1200" height="230" style="width:100%; height:220px; display:block; border-radius:6px; background:#060a12;"></canvas>
+      </div>
     </div>
   </section>
 
@@ -19927,6 +19942,191 @@ async function saveData() {
       }
 
       var jtSelectedPilotName = '';
+      var jtTrackMap = { track_id: '', points: [] };
+      var jtMapZoomFocus = false;
+      var jtTrails = { lead: [], chase: [], solo: [] };
+      var jtLastMapFetchTrack = '';
+
+      window.toggleJtMapZoom = function() {
+        jtMapZoomFocus = !jtMapZoomFocus;
+        var btn = document.getElementById('btnJtMapZoom');
+        if (btn) btn.textContent = jtMapZoomFocus ? '🗺️ Вся трасса' : '🔍 Фокус на авто';
+      };
+
+      window.clearJtTrails = function() {
+        jtTrails = { lead: [], chase: [], solo: [] };
+      };
+
+      function pushTrailPoint(arr, x, z) {
+        if (!isFinite(x) || !isFinite(z) || (x === 0 && z === 0)) return;
+        if (arr.length > 0) {
+          var last = arr[arr.length - 1];
+          var d = Math.hypot(x - last[0], z - last[1]);
+          if (d < 0.8) return;
+          if (d > 45) arr.length = 0; // teleported to pits / restart
+        }
+        arr.push([x, z]);
+        if (arr.length > 180) arr.shift();
+      }
+
+      function fetchTrackMapIfNeeded(baseUrl, trackId) {
+        if (!trackId || jtLastMapFetchTrack === trackId) return;
+        jtLastMapFetchTrack = trackId;
+        var mapUrl = (baseUrl || 'http://127.0.0.1:8080') + '/track_map.json?nocache=' + Date.now();
+        fetch(mapUrl, { cache: 'no-store' })
+          .then(function(r) { return r.ok ? r.json() : null; })
+          .then(function(m) {
+            if (m && Array.isArray(m.points)) {
+              jtTrackMap = m;
+              var lbl = document.getElementById('jtMapTrackLabel');
+              if (lbl) lbl.textContent = (m.track_id || trackId) + ' (' + m.points.length + ' точек)';
+            }
+          })
+          .catch(function() {});
+      }
+
+      function drawJtTrackCanvas(data, isQuali, soloCar, leadCar, chaseCar) {
+        var canvas = document.getElementById('jtTrackCanvas');
+        if (!canvas || !canvas.getContext) return;
+        var ctx = canvas.getContext('2d');
+        var W = canvas.width;
+        var H = canvas.height;
+        ctx.clearRect(0, 0, W, H);
+
+        if (isQuali && soloCar) {
+          pushTrailPoint(jtTrails.solo, Number(soloCar.world_x), Number(soloCar.world_z));
+        } else {
+          if (leadCar) pushTrailPoint(jtTrails.lead, Number(leadCar.world_x), Number(leadCar.world_z));
+          if (chaseCar) pushTrailPoint(jtTrails.chase, Number(chaseCar.world_x), Number(chaseCar.world_z));
+        }
+
+        // Compute world bounds
+        var pts = (jtTrackMap && Array.isArray(jtTrackMap.points)) ? jtTrackMap.points : [];
+        var minX = Infinity, maxX = -Infinity, minZ = Infinity, maxZ = -Infinity;
+        var focusCar = isQuali ? soloCar : (leadCar || chaseCar);
+        if (jtMapZoomFocus && focusCar && isFinite(Number(focusCar.world_x)) && (focusCar.world_x !== 0 || focusCar.world_z !== 0)) {
+          var cx = Number(focusCar.world_x);
+          var cz = Number(focusCar.world_z);
+          var radius = 95;
+          minX = cx - radius; maxX = cx + radius;
+          minZ = cz - radius * (H / W); maxZ = cz + radius * (H / W);
+        } else {
+          pts.forEach(function(p) {
+            if (p[0] < minX) minX = p[0]; if (p[0] > maxX) maxX = p[0];
+            if (p[1] < minZ) minZ = p[1]; if (p[1] > maxZ) maxZ = p[1];
+          });
+          var allCars = Array.isArray(data.drivers) ? data.drivers : [];
+          allCars.forEach(function(c) {
+            var x = Number(c && c.world_x), z = Number(c && c.world_z);
+            if (!isFinite(x) || !isFinite(z) || (x === 0 && z === 0)) return;
+            if (x < minX) minX = x; if (x > maxX) maxX = x;
+            if (z < minZ) minZ = z; if (z > maxZ) maxZ = z;
+          });
+        }
+
+        if (!isFinite(minX) || minX === maxX || minZ === maxZ) {
+          ctx.fillStyle = '#64748b';
+          ctx.font = 'bold 13px Segoe UI, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('Ожидание координат трассы и машин...', W / 2, H / 2);
+          return;
+        }
+
+        var pad = 20;
+        var spanX = Math.max(20, maxX - minX);
+        var spanZ = Math.max(20, maxZ - minZ);
+        var scale = Math.min((W - pad * 2) / spanX, (H - pad * 2) / spanZ);
+        var offX = (W - spanX * scale) / 2 - minX * scale;
+        var offZ = (H - spanZ * scale) / 2 - minZ * scale;
+        function tx(x) { return x * scale + offX; }
+        function tz(z) { return z * scale + offZ; }
+
+        // 1. Draw track asphalt & centerline
+        if (pts.length > 2) {
+          ctx.save();
+          ctx.lineJoin = 'round';
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(tx(pts[0][0]), tz(pts[0][1]));
+          for (var i = 1; i < pts.length; i++) ctx.lineTo(tx(pts[i][0]), tz(pts[i][1]));
+          ctx.closePath();
+          ctx.strokeStyle = '#1e293b';
+          ctx.lineWidth = Math.max(10, Math.min(26, 12 * scale));
+          ctx.stroke();
+
+          ctx.strokeStyle = 'rgba(148, 163, 184, 0.25)';
+          ctx.lineWidth = 1.5;
+          ctx.setLineDash([6, 6]);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // 2. Draw trajectory trails
+        function drawTrail(arr, color) {
+          if (!arr || arr.length < 2) return;
+          ctx.save();
+          ctx.lineJoin = 'round';
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(tx(arr[0][0]), tz(arr[0][1]));
+          for (var i = 1; i < arr.length; i++) ctx.lineTo(tx(arr[i][0]), tz(arr[i][1]));
+          ctx.strokeStyle = color;
+          ctx.lineWidth = 3;
+          ctx.shadowColor = color;
+          ctx.shadowBlur = 8;
+          ctx.stroke();
+          ctx.restore();
+        }
+        if (isQuali) {
+          drawTrail(jtTrails.solo, '#00f0ff');
+        } else {
+          drawTrail(jtTrails.lead, '#00f0ff');
+          drawTrail(jtTrails.chase, '#f43f5e');
+        }
+
+        // 3. Draw other cars dimly + tracked car(s) brightly
+        var drivers = Array.isArray(data.drivers) ? data.drivers : [];
+        drivers.forEach(function(c) {
+          if (!c || (c.world_x === 0 && c.world_z === 0)) return;
+          var isTracked = (isQuali && soloCar && c.name === soloCar.name) ||
+                          (!isQuali && ((leadCar && c.name === leadCar.name) || (chaseCar && c.name === chaseCar.name)));
+          if (isTracked) return;
+          ctx.fillStyle = c.in_pit ? 'rgba(100,116,139,0.45)' : 'rgba(148,163,184,0.75)';
+          ctx.beginPath();
+          ctx.arc(tx(c.world_x), tz(c.world_z), 3.5, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        function drawCarMarker(c, color, label) {
+          if (!c || !isFinite(Number(c.world_x)) || (c.world_x === 0 && c.world_z === 0)) return;
+          var cx = tx(Number(c.world_x));
+          var cz = tz(Number(c.world_z));
+          var hd = Number(c.heading) || 0;
+          ctx.save();
+          ctx.translate(cx, cz);
+          ctx.rotate(hd);
+          ctx.fillStyle = color;
+          ctx.shadowColor = color;
+          ctx.shadowBlur = 10;
+          ctx.fillRect(-9, -4.5, 18, 9);
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(5, -3.5, 3, 7);
+          ctx.restore();
+
+          ctx.save();
+          ctx.font = 'bold 11px Segoe UI, sans-serif';
+          ctx.fillStyle = color;
+          ctx.fillText(label + ' (' + sanitizeAngle(c.angle) + '°)', cx + 12, cz - 6);
+          ctx.restore();
+        }
+
+        if (isQuali && soloCar) {
+          drawCarMarker(soloCar, '#00f0ff', soloCar.name || 'PILOT');
+        } else {
+          if (leadCar) drawCarMarker(leadCar, '#00f0ff', 'LEAD: ' + (leadCar.name || ''));
+          if (chaseCar) drawCarMarker(chaseCar, '#f43f5e', 'CHASE: ' + (chaseCar.name || ''));
+        }
+      }
 
       window.onJudgeTelemetryPilotChange = function(val) {
         jtSelectedPilotName = val || '';
@@ -20068,6 +20268,17 @@ async function saveData() {
           var bProg = (lead && lead.progress_pct) ? lead.progress_pct : ((chase && chase.progress_pct) || 0);
           setT('jtBProg', 'Участок: ' + bProg + '%');
         }
+
+        fetchTrackMapIfNeeded(getTelemetryBaseUrl(), data.track_id || '');
+        var soloTarget = null;
+        if (isQuali) {
+          if (jtSelectedPilotName && Array.isArray(data.drivers)) {
+            soloTarget = data.drivers.find(function(d) { return d && d.name === jtSelectedPilotName; }) || null;
+          }
+          if (!soloTarget) soloTarget = data.quali || (data.drivers && data.drivers[0]) || null;
+        }
+        var bObj = data.battle || {};
+        drawJtTrackCanvas(data, isQuali, soloTarget, bObj.lead || null, bObj.chase || null);
       }
 
       function pollJudgeTelemetry() {
