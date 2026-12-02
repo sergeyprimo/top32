@@ -4414,6 +4414,7 @@
         <select id="jtPilotSelect" onchange="onJudgeTelemetryPilotChange(this.value)" title="Выберите пилота с сервера для отслеживания его телеметрии" style="background:#020617; color:#38bdf8; border:1px solid rgba(56,189,248,0.45); border-radius:6px; padding:4px 8px; font-size:11px; font-weight:800; cursor:pointer; max-width:220px;">
           <option value="">🎯 Авто (активный на трассе)</option>
         </select>
+        <button type="button" class="btn small admin-only" id="btnLaunchTelemetryTunnel" onclick="launchTelemetryTunnelFromAdmin()" style="background:linear-gradient(135deg,#059669,#047857); color:#fff; border:1px solid #10b981; font-size:11px; padding:4px 10px; font-weight:800;" title="Запустить туннель телеметрии и автоматически раздать ссылку судьям">🚀 Запустить туннель</button>
         <button type="button" class="btn small admin-only" onclick="toggleTelemetryTunnelConfig()" style="background:#1e293b; color:#fbbf24; border:1px solid rgba(251,191,36,0.4); font-size:11px; padding:4px 10px;">🔗 Туннель телеметрии</button>
         <button type="button" class="btn small" id="btnToggleJtBody" onclick="toggleJudgeTelemetryBody()" style="background:#1e293b; color:#cbd5e1; border:1px solid #334155; font-size:11px; padding:4px 10px;">▾ Свернуть</button>
       </div>
@@ -19869,6 +19870,38 @@ async function saveData() {
         maxAngle: 0,
         speedSum: 0,
         speedCnt: 0
+      };
+
+      window.launchTelemetryTunnelFromAdmin = async function() {
+        if (typeof requireJudgeAuth === 'function' && !requireJudgeAuth()) return;
+        var btn = document.getElementById('btnLaunchTelemetryTunnel');
+        if (btn) { btn.disabled = true; btn.textContent = '⏳ Запуск туннеля...'; }
+        try {
+          var res = await fetch('http://127.0.0.1:8080/api/start_telemetry_tunnel?t=' + Date.now(), {
+            method: 'POST',
+            cache: 'no-store'
+          });
+          var data = await res.json();
+          if (data && data.status === 'ok' && data.url) {
+            var inp = document.getElementById('jtTunnelUrlInput');
+            if (inp) inp.value = data.url;
+            try { localStorage.setItem(TELEMETRY_URL_KEY, data.url); } catch(e) {}
+            if (typeof tourneyData !== 'undefined' && tourneyData) {
+              tourneyData.telemetry_url = data.url;
+              if (typeof autoSave === 'function') autoSave(true);
+            }
+            if (typeof showSyncToast === 'function') {
+              showSyncToast('🚀 Туннель запущен и сохранён для всех судей:\n' + data.url);
+            }
+            pollJudgeTelemetry();
+          } else {
+            alert('Не удалось запустить туннель: ' + ((data && data.message) || 'неизвестная ошибка'));
+          }
+        } catch(err) {
+          alert('⚠️ Локальный сервер (порт 8080) не запущен на этом ПК.\n\nЗапустите один раз файл ЗАПУСТИТЬ_ТЕЛЕМЕТРИЮ_СУДЬЯМ.bat или server.ps1.');
+        } finally {
+          if (btn) { btn.disabled = false; btn.textContent = '🚀 Запустить туннель'; }
+        }
       };
 
       window.toggleTelemetryTunnelConfig = function() {
