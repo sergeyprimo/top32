@@ -4,7 +4,6 @@
   <meta charset="UTF-8">
   <title>Assetto Corsa Drift Qualification HUD (RDS / Formula Drift Style)</title>
   <link rel="stylesheet" href="battle.css">
-  <script src="top32_data.js"></script>
   <script src="drivers_data.js"></script>
   <style>
     /* Qualification Container Positioning */
@@ -68,30 +67,22 @@
 
             <div class="pilot-identity">
               <div class="name-line">
-                <span class="seed-pill" id="qualiSeed">#01</span>
-                <span class="pilot-name" id="qualiName">SERGEY PRIMO</span>
+                <span class="pilot-name" id="qualiName">ОЖИДАЕМ ПИЛОТА...</span>
                 <span class="you-pill" id="qualiYou" style="display:none;">ВЫ</span>
-                <span class="run-badge" id="qualiRun">ПОПЫТКА #1</span>
                 <span class="status-pill ready" id="qualiStatus">
                   <span class="status-dot"></span>
                   <span class="status-text">НА СТАРТЕ</span>
                 </span>
               </div>
               <div class="sub-meta-line">
-                <span class="pilot-car" id="qualiCar">RCDC DODGE VIPER</span>
+                <span class="pilot-car" id="qualiCar">ОЖИДАНИЕ В БОКСАХ</span>
                 <span class="progress-pill" id="qualiProgress" style="display:none;">0%</span>
-                <span class="history-text" id="qualiHistory">П1: <b>—</b> | П2: <b>—</b> | ЛУЧШИЙ: <b>—</b></span>
               </div>
             </div>
           </div>
 
-          <!-- Right: Judges Score Box & Digital Speedometer -->
+          <!-- Right: Digital Speedometer -->
           <div class="pilot-telemetry">
-            <div class="quali-score-block">
-              <span class="score-value" id="qualiScore">—</span>
-              <span class="score-label">БАЛЛЫ</span>
-            </div>
-
             <div class="telemetry-block">
               <span class="speed-value" id="qualiSpeed">0</span>
               <span class="speed-unit">КМ/Ч</span>
@@ -122,19 +113,14 @@
     }
 
     var isPreview = urlParams.get('preview') === '1' || urlParams.get('always_names') === '1';
-    var forcedRun = urlParams.get('run');
 
     // DOM Elements
     var qualiPlate = document.getElementById('qualiPlate');
-    var qualiSeed = document.getElementById('qualiSeed');
     var qualiName = document.getElementById('qualiName');
     var qualiYou = document.getElementById('qualiYou');
-    var qualiRun = document.getElementById('qualiRun');
     var qualiStatus = document.getElementById('qualiStatus');
     var qualiCar = document.getElementById('qualiCar');
     var qualiProgress = document.getElementById('qualiProgress');
-    var qualiHistory = document.getElementById('qualiHistory');
-    var qualiScore = document.getElementById('qualiScore');
     var qualiSpeed = document.getElementById('qualiSpeed');
 
     // Unicode-safe status dictionary
@@ -146,80 +132,7 @@
       "transit": "ДО СТАРТА"
     };
 
-    // Qualification Database cache from top32.json
-    var qualiList = [];
-    var qualiTop32Etag = null;
-    var isTop32Fetching = false;
-
-    function pollTop32() {
-      if (isTop32Fetching) return;
-      isTop32Fetching = true;
-
-      if (window.TOP32_DATA && (!qualiList || qualiList.length === 0)) {
-        applyTop32Data(window.TOP32_DATA);
-      }
-      try {
-        var saved = localStorage.getItem('AC_TOP32_DATA');
-        if (saved && (!qualiList || qualiList.length === 0)) applyTop32Data(JSON.parse(saved));
-      } catch(e) {}
-
-      var isGhPages = window.location.hostname.indexOf('github.io') !== -1;
-      if (isGhPages) {
-        fetch('https://raw.githubusercontent.com/sergeyprimo/top32/main/top32.json?nocache=' + Date.now(), { cache: 'no-store' })
-          .then(function(res) { return res.ok ? res.json() : null; })
-          .then(function(parsed) {
-            if (parsed) applyTop32Data(parsed);
-          })
-          .catch(function() {})
-          .finally(function() { isTop32Fetching = false; });
-      } else {
-        var isFile = (window.location.protocol === 'file:');
-        var tUrl = isFile ? 'top32.json' : ('top32.json?nocache=' + Date.now());
-        fetch(tUrl, { cache: 'no-store' })
-          .then(function(r) { return r.ok ? r.json() : null; })
-          .then(function(data) {
-            if (data) {
-              applyTop32Data(data);
-            } else {
-              pollTop32ScriptFallback();
-            }
-          })
-          .catch(function() {
-            pollTop32ScriptFallback();
-          })
-          .finally(function() { isTop32Fetching = false; });
-      }
-    }
-
-    var top32ScriptPending = false;
-    function pollTop32ScriptFallback() {
-      if (top32ScriptPending) return;
-      top32ScriptPending = true;
-      var old = document.getElementById('top32-data-script');
-      if (old) old.remove();
-      var s = document.createElement('script');
-      s.id = 'top32-data-script';
-      s.src = (window.location.protocol === 'file:') ? 'top32_data.js' : ('top32_data.js?nocache=' + Date.now());
-      s.onload = function() {
-        top32ScriptPending = false;
-        if (window.TOP32_DATA) applyTop32Data(window.TOP32_DATA);
-      };
-      s.onerror = function() { top32ScriptPending = false; };
-      document.head.appendChild(s);
-    }
-
-    var activeQualiPilot = null;
-    function applyTop32Data(data) {
-      if (!data) return;
-      if (Array.isArray(data.qualification)) {
-        qualiList = data.qualification;
-      }
-      activeQualiPilot = (data.active_quali_pilot && data.active_quali_pilot.name) ? data.active_quali_pilot : null;
-    }
-    setInterval(pollTop32, 1000);
-    pollTop32();
-
-    // Render Qualification Plate
+    // Render Qualification Plate (Pure Assetto Corsa Start/Finish Telemetry)
     function renderQuali(pilot) {
       if (!qualiPlate) return;
 
@@ -241,21 +154,6 @@
       var isAtStart = (statusCode === 'ready' || statusCode === 'track' || statusCode === 'finish');
 
       // WAITING STATE: Pilot is in pits or transit before start area
-      if ((!pilot || !isAtStart) && !isPreview) {
-        if (activeQualiPilot && activeQualiPilot.name) {
-          pilot = {
-            name: activeQualiPilot.name,
-            car: activeQualiPilot.car || (pilot && pilot.car) || 'DRIFT CAR',
-            speed: (pilot && pilot.name && pilot.name.toLowerCase().trim() === activeQualiPilot.name.toLowerCase().trim() && pilot.speed) ? pilot.speed : 0,
-            status_code: (statusCode === 'transit') ? 'transit' : 'ready',
-            status: (statusCode === 'transit') ? 'ПОДЪЕЗД' : 'В БОКСАХ',
-            progress_pct: 0,
-            is_player: !!(pilot && pilot.is_player)
-          };
-          statusCode = pilot.status_code;
-          isAtStart = true;
-        }
-      }
       if ((!pilot || !isAtStart) && !isPreview) {
         qualiPlate.classList.add('is-waiting');
         qualiPlate.classList.remove('is-player');
@@ -279,25 +177,19 @@
         }
 
         if (qualiProgress) qualiProgress.style.display = 'none';
-        if (qualiSeed) qualiSeed.textContent = "#—";
-        if (qualiRun) qualiRun.textContent = "КВАЛИФИКАЦИЯ";
-        if (qualiHistory) qualiHistory.innerHTML = "П1: <b>—</b> | П2: <b>—</b> | ЛУЧШИЙ: <b>—</b>";
-        if (qualiScore) qualiScore.textContent = "—";
         if (qualiSpeed) {
-          // Show live transit speed if car is in motion on the way to start, otherwise 0
           qualiSpeed.textContent = (pilot && pilot.speed !== undefined && pilot.speed !== null && statusCode === 'transit') ? pilot.speed : 0;
         }
         return;
       }
 
-      // ACTIVE PILOT AT START LINE OR IN RUN
+      // ACTIVE PILOT AT START LINE, ON TRACK, OR FINISH
       qualiPlate.classList.remove('is-waiting');
       if (qualiName) {
         qualiName.classList.remove('waiting-pilot');
         qualiName.textContent = (pilot.name || 'PILOT').toUpperCase();
       }
 
-      // Streamer highlight
       if (pilot.is_player) {
         qualiPlate.classList.add('is-player');
         if (qualiYou) qualiYou.style.display = 'inline-block';
@@ -308,12 +200,10 @@
 
       if (qualiCar) qualiCar.textContent = (pilot.car || 'DRIFT CAR').toUpperCase();
 
-      // Live speed in real time from Assetto Corsa
       if (qualiSpeed) {
         qualiSpeed.textContent = (pilot.speed !== undefined && pilot.speed !== null) ? pilot.speed : 0;
       }
 
-      // Status pill
       var statusText = pilot.status || STATUS_MAP[statusCode] || "НА СТАРТЕ";
       if (qualiStatus) {
         qualiStatus.className = "status-pill " + statusCode;
@@ -321,72 +211,16 @@
         if (stText) stText.textContent = statusText;
       }
 
-      // Section progress %
+      // Section progress % (Start -> Finish)
       if (qualiProgress) {
-        if (pilot.progress_pct && pilot.progress_pct > 0 && statusCode === 'track') {
+        if (statusCode === 'finish') {
+          qualiProgress.style.display = 'inline-block';
+          qualiProgress.textContent = "100%";
+        } else if (pilot.progress_pct && pilot.progress_pct > 0 && statusCode === 'track') {
           qualiProgress.style.display = 'inline-block';
           qualiProgress.textContent = pilot.progress_pct + "%";
         } else {
           qualiProgress.style.display = 'none';
-        }
-      }
-
-      // Match pilot in Tournament Qualification standings
-      var driverNameLower = (pilot.name || '').toLowerCase().trim();
-      var qMatch = null;
-      for (var i = 0; i < qualiList.length; i++) {
-        var qItem = qualiList[i];
-        if (qItem && qItem.name && qItem.name.toLowerCase().trim() === driverNameLower) {
-          qMatch = qItem;
-          break;
-        }
-      }
-
-      // Seed / Pilot Number
-      if (qualiSeed) {
-        if (qMatch && (qMatch.seed || qMatch.rank)) {
-          var num = qMatch.seed || qMatch.rank;
-          qualiSeed.textContent = "#" + (num < 10 ? '0' : '') + num;
-        } else {
-          qualiSeed.textContent = "#01";
-        }
-      }
-
-      // Qualification attempts breakdown
-      var r1 = (qMatch && qMatch.run1 !== undefined && qMatch.run1 !== null && qMatch.run1 > 0) ? qMatch.run1 : null;
-      var r2 = (qMatch && qMatch.run2 !== undefined && qMatch.run2 !== null && qMatch.run2 > 0) ? qMatch.run2 : null;
-      var best = (qMatch && qMatch.best !== undefined && qMatch.best !== null && qMatch.best > 0) ? qMatch.best : null;
-
-      var currentRunNum = 1;
-      if (forcedRun === '2') {
-        currentRunNum = 2;
-      } else if (forcedRun === '1') {
-        currentRunNum = 1;
-      } else if (r1 !== null && r2 === null) {
-        currentRunNum = 2;
-      } else if (r1 !== null && r2 !== null) {
-        currentRunNum = 2;
-      }
-
-      if (qualiRun) {
-        qualiRun.textContent = "ПОПЫТКА #" + currentRunNum;
-      }
-
-      if (qualiHistory) {
-        qualiHistory.innerHTML = "П1: <b>" + (r1 !== null ? r1 : "—") + "</b> | П2: <b>" + (r2 !== null ? r2 : "—") + "</b> | ЛУЧШИЙ: <b>" + (best !== null ? best : "—") + "</b>";
-      }
-
-      // Hero Score calculation
-      var currentRunScore = currentRunNum === 1 ? r1 : r2;
-      if (qualiScore) {
-        if (statusCode === 'finish' && currentRunScore !== null) {
-          qualiScore.textContent = currentRunScore;
-        } else if (best !== null) {
-          qualiScore.textContent = best;
-        } else if (currentRunScore !== null) {
-          qualiScore.textContent = currentRunScore;
-        } else {
-          qualiScore.textContent = "—";
         }
       }
     }
@@ -474,38 +308,7 @@
         activeDriver = data.battle.lead;
       }
 
-      lastRenderedQualiDriver = activeDriver;
       renderQuali(activeDriver);
-    }
-
-    var lastRenderedQualiDriver = null;
-    var isOnlineTourneyFetching = false;
-    function pollOnlineTourneyData() {
-      if (isOnlineTourneyFetching) return;
-      isOnlineTourneyFetching = true;
-      var url = 'https://raw.githubusercontent.com/sergeyprimo/top32/main/top32.json?nocache=' + Date.now();
-      fetch(url, { cache: 'no-store' })
-        .then(function(r) { return r.ok ? r.json() : null; })
-        .then(function(parsed) {
-          if (parsed) {
-            applyTop32Data(parsed);
-            if (lastRenderedQualiDriver) renderQuali(lastRenderedQualiDriver);
-          }
-        })
-        .catch(function() {
-          if (window.location.protocol !== 'file:') {
-            fetch('top32.json?nocache=' + Date.now(), { cache: 'no-store' })
-              .then(function(r) { return r.ok ? r.json() : null; })
-              .then(function(parsed) {
-                if (parsed) {
-                  applyTop32Data(parsed);
-                  if (lastRenderedQualiDriver) renderQuali(lastRenderedQualiDriver);
-                }
-              })
-              .catch(function() {});
-          }
-        })
-        .finally(function() { isOnlineTourneyFetching = false; });
     }
 
     var scriptTagPending = false;
@@ -535,14 +338,10 @@
     }
 
     // High frequency 80ms poll (12.5 updates per second) for ultra-smooth real-time speed in OBS
-    // Initial instant bootstrap from loaded scripts
-    if (window.TOP32_DATA) applyTop32Data(window.TOP32_DATA);
     if (window.AC_OBS_DATA) extractAndRender(window.AC_OBS_DATA);
 
     pollLiveTelemetry();
     setInterval(pollLiveTelemetry, 80);
-    pollOnlineTourneyData();
-    setInterval(pollOnlineTourneyData, 1500);
   </script>
 </body>
 </html>
