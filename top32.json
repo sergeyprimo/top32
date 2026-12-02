@@ -9,7 +9,7 @@
   "stage": "quali",
   "active_battle_id": 1,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1hb7HCRr4IHFVkWJQx5Ud_v9-am2d7UwDyb_bImFKiCQ/export?format=csv",
-  "last_updated": 1796243846884,
+  "last_updated": 1796243935419,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -19,18 +19,17 @@
     {
       "rank": 1,
       "seed": 1,
-      "name": "Sergey Primo",
-      "car": "VDC 5.0",
+      "name": "",
+      "car": "",
       "number": "—",
-      "run1": 50,
-      "run2": 70,
-      "total": 120,
-      "single_best": 70,
-      "worse": 50,
-      "best": 70,
+      "run1": 0,
+      "run2": 0,
+      "total": 0,
+      "single_best": 0,
+      "worse": 0,
+      "best": 0,
       "status": "pending",
-      "is_placeholder": false,
-      "_local_edit_time": 1796243846883
+      "is_placeholder": true
     },
     {
       "rank": 2,
@@ -2148,7 +2147,7 @@
     "forcedRun": "auto",
     "lastUpdated": 1795897497354
   },
-  "qualification_cleared": false,
+  "qualification_cleared": true,
   "battles_top24": [
     {
       "id": 51,
