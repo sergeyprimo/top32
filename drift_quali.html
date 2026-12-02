@@ -165,25 +165,10 @@
 
       var isGhPages = window.location.hostname.indexOf('github.io') !== -1;
       if (isGhPages) {
-        var headers = {};
-        if (qualiTop32Etag) headers['If-None-Match'] = qualiTop32Etag;
-        fetch('https://api.github.com/repos/sergeyprimo/top32/contents/top32.json', { headers: headers, cache: 'no-store' })
-          .then(function(res) {
-            if (res.status === 304) return null;
-            if (res.ok) {
-              var et = res.headers.get('ETag');
-              if (et) qualiTop32Etag = et;
-              return res.json();
-            }
-          })
-          .then(function(meta) {
-            if (meta && meta.content) {
-              var binStr = atob(meta.content.replace(/\s/g, ''));
-              var bytes = new Uint8Array(binStr.length);
-              for (var i = 0; i < binStr.length; i++) bytes[i] = binStr.charCodeAt(i);
-              var decoded = new TextDecoder('utf-8').decode(bytes);
-              applyTop32Data(JSON.parse(decoded));
-            }
+        fetch('https://raw.githubusercontent.com/sergeyprimo/top32/main/top32.json?nocache=' + Date.now(), { cache: 'no-store' })
+          .then(function(res) { return res.ok ? res.json() : null; })
+          .then(function(parsed) {
+            if (parsed) applyTop32Data(parsed);
           })
           .catch(function() {})
           .finally(function() { isTop32Fetching = false; });
@@ -223,11 +208,13 @@
       document.head.appendChild(s);
     }
 
+    var activeQualiPilot = null;
     function applyTop32Data(data) {
       if (!data) return;
       if (Array.isArray(data.qualification)) {
         qualiList = data.qualification;
       }
+      activeQualiPilot = (data.active_quali_pilot && data.active_quali_pilot.name) ? data.active_quali_pilot : null;
     }
     setInterval(pollTop32, 1000);
     pollTop32();
@@ -254,6 +241,21 @@
       var isAtStart = (statusCode === 'ready' || statusCode === 'track' || statusCode === 'finish');
 
       // WAITING STATE: Pilot is in pits or transit before start area
+      if ((!pilot || !isAtStart) && !isPreview) {
+        if (activeQualiPilot && activeQualiPilot.name) {
+          pilot = {
+            name: activeQualiPilot.name,
+            car: activeQualiPilot.car || (pilot && pilot.car) || 'DRIFT CAR',
+            speed: (pilot && pilot.name && pilot.name.toLowerCase().trim() === activeQualiPilot.name.toLowerCase().trim() && pilot.speed) ? pilot.speed : 0,
+            status_code: (statusCode === 'transit') ? 'transit' : 'ready',
+            status: (statusCode === 'transit') ? 'ПОДЪЕЗД' : 'В БОКСАХ',
+            progress_pct: 0,
+            is_player: !!(pilot && pilot.is_player)
+          };
+          statusCode = pilot.status_code;
+          isAtStart = true;
+        }
+      }
       if ((!pilot || !isAtStart) && !isPreview) {
         qualiPlate.classList.add('is-waiting');
         qualiPlate.classList.remove('is-player');
