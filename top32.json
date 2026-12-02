@@ -9,7 +9,7 @@
   "stage": "quali",
   "active_battle_id": 1,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1hb7HCRr4IHFVkWJQx5Ud_v9-am2d7UwDyb_bImFKiCQ/export?format=csv",
-  "last_updated": 1796243804430,
+  "last_updated": 1796243806202,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -2568,15 +2568,15 @@
   "auth_revoked_at": 1796163980717,
   "quali_scores_reset_at": 1795906339109,
   "active_quali_pilot": {
-    "name": "Sergey Primo",
-    "car": "VDC 5.0",
+    "name": "",
+    "car": "",
     "number": "—",
-    "seed": 1,
+    "seed": 2,
     "group": "",
     "runAttempt": 1,
     "run1": 0,
     "run2": 0,
     "best": 0,
-    "timestamp": 1796243804423
+    "timestamp": 1796243806194
   }
 }
