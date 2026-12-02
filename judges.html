@@ -4411,6 +4411,9 @@
         <span id="jtStatusBadge" style="font-size:11px; font-weight:800; padding:3px 9px; border-radius:12px; background:rgba(100,116,139,0.2); color:#94a3b8; border:1px solid #334155;">⏳ Ожидание туннеля</span>
       </div>
       <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+        <select id="jtPilotSelect" onchange="onJudgeTelemetryPilotChange(this.value)" title="Выберите пилота с сервера для отслеживания его телеметрии" style="background:#020617; color:#38bdf8; border:1px solid rgba(56,189,248,0.45); border-radius:6px; padding:4px 8px; font-size:11px; font-weight:800; cursor:pointer; max-width:220px;">
+          <option value="">🎯 Авто (активный на трассе)</option>
+        </select>
         <button type="button" class="btn small admin-only" onclick="toggleTelemetryTunnelConfig()" style="background:#1e293b; color:#fbbf24; border:1px solid rgba(251,191,36,0.4); font-size:11px; padding:4px 10px;">🔗 Туннель телеметрии</button>
         <button type="button" class="btn small" id="btnToggleJtBody" onclick="toggleJudgeTelemetryBody()" style="background:#1e293b; color:#cbd5e1; border:1px solid #334155; font-size:11px; padding:4px 10px;">▾ Свернуть</button>
       </div>
@@ -19923,6 +19926,43 @@ async function saveData() {
         return '';
       }
 
+      var jtSelectedPilotName = '';
+
+      window.onJudgeTelemetryPilotChange = function(val) {
+        jtSelectedPilotName = val || '';
+        jtRunStats = { pilot: jtSelectedPilotName, inRun: false, entrySpeed: null, maxSpeed: 0, maxAngle: 0, speedSum: 0, speedCnt: 0 };
+        pollJudgeTelemetry();
+      };
+
+      function sanitizeSpeed(v) {
+        var n = Number(v);
+        if (!isFinite(n) || n < 0 || n > 350) return 0;
+        return Math.round(n);
+      }
+
+      function sanitizeAngle(v) {
+        var n = Number(v);
+        if (!isFinite(n) || n < 0 || n > 95) return 0;
+        return Math.round(n);
+      }
+
+      function updateTelemetryPilotOptions(drivers) {
+        var sel = document.getElementById('jtPilotSelect');
+        if (!sel || !Array.isArray(drivers)) return;
+        var sig = drivers.map(function(d) { return (d && d.name) || ''; }).join('|');
+        if (sel.dataset.lastSig === sig) return;
+        sel.dataset.lastSig = sig;
+        var prev = jtSelectedPilotName;
+        var html = '<option value="">🎯 Авто (активный на трассе)</option>';
+        drivers.forEach(function(d) {
+          if (!d || !d.name) return;
+          var safe = String(d.name).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+          var st = d.in_pit ? ' [Боксы]' : (' [' + (d.status || 'Трасса') + ']');
+          html += '<option value="' + safe + '"' + (prev === d.name ? ' selected' : '') + '>🏎️ ' + safe + st + '</option>';
+        });
+        sel.innerHTML = html;
+      }
+
       function renderJudgeTelemetry(data) {
         var dock = document.getElementById('judgeTelemetryDock');
         if (!dock) return;
@@ -19932,6 +19972,8 @@ async function saveData() {
         }
         dock.style.display = 'block';
 
+        updateTelemetryPilotOptions(data.drivers || []);
+
         var badge = document.getElementById('jtStatusBadge');
         if (badge) {
           badge.textContent = '🟢 LIVE AC (' + (data.drivers_count || 0) + ' авто)';
@@ -19940,23 +19982,29 @@ async function saveData() {
           badge.style.background = 'rgba(16,185,129,0.15)';
         }
 
-        var isQuali = (typeof currentJudgeTab !== 'undefined' && currentJudgeTab === 'quali');
+        var isQuali = (typeof currentJudgeTab !== 'undefined' && currentJudgeTab === 'quali') || !!jtSelectedPilotName;
         var qView = document.getElementById('jtQualiView');
         var bView = document.getElementById('jtBattleView');
         if (qView) qView.style.display = isQuali ? 'block' : 'none';
         if (bView) bView.style.display = isQuali ? 'none' : 'block';
 
         if (isQuali) {
-          var q = data.quali || (data.drivers && data.drivers[0]) || null;
+          var q = null;
+          if (jtSelectedPilotName && Array.isArray(data.drivers)) {
+            q = data.drivers.find(function(d) { return d && d.name === jtSelectedPilotName; }) || null;
+          }
+          if (!q) {
+            q = data.quali || (data.drivers && data.drivers[0]) || null;
+          }
           var qName = q && q.name ? q.name : 'ОЖИДАНИЕ ПИЛОТА...';
           var qCar = q && q.car ? q.car : '—';
           var qCode = (q && q.status_code) || 'pit';
-          var qSpd = (q && q.speed) ? Number(q.speed) : 0;
-          var qAng = (q && q.angle) ? Number(q.angle) : 0;
-          var qGas = (q && q.gas) ? Number(q.gas) : 0;
-          var qBrk = (q && q.brake) ? Number(q.brake) : 0;
+          var qSpd = sanitizeSpeed(q && q.speed);
+          var qAng = sanitizeAngle(q && q.angle);
+          var qGas = Math.max(0, Math.min(100, Number(q && q.gas) || 0));
+          var qBrk = Math.max(0, Math.min(100, Number(q && q.brake) || 0));
           var qGear = (q && q.gear !== undefined) ? q.gear : 0;
-          var qProg = (qCode === 'finish') ? 100 : ((q && q.progress_pct) ? Number(q.progress_pct) : 0);
+          var qProg = (qCode === 'finish') ? 100 : Math.max(0, Math.min(100, Number(q && q.progress_pct) || 0));
 
           if (jtRunStats.pilot !== qName || qCode === 'ready' || qCode === 'pit') {
             if (qCode === 'pit' || jtRunStats.pilot !== qName) {
@@ -19966,16 +20014,19 @@ async function saveData() {
           if (qCode === 'track') {
             if (!jtRunStats.inRun) {
               jtRunStats.inRun = true;
-              jtRunStats.entrySpeed = qSpd;
+              jtRunStats.entrySpeed = qSpd > 0 ? qSpd : null;
               jtRunStats.maxSpeed = qSpd;
               jtRunStats.maxAngle = qAng;
               jtRunStats.speedSum = qSpd;
-              jtRunStats.speedCnt = 1;
+              jtRunStats.speedCnt = qSpd > 0 ? 1 : 0;
             } else {
+              if (jtRunStats.entrySpeed === null && qSpd >= 10) jtRunStats.entrySpeed = qSpd;
               if (qSpd > jtRunStats.maxSpeed) jtRunStats.maxSpeed = qSpd;
               if (qAng > jtRunStats.maxAngle) jtRunStats.maxAngle = qAng;
-              jtRunStats.speedSum += qSpd;
-              jtRunStats.speedCnt += 1;
+              if (qSpd > 0) {
+                jtRunStats.speedSum += qSpd;
+                jtRunStats.speedCnt += 1;
+              }
             }
           }
 
@@ -20003,16 +20054,17 @@ async function saveData() {
           var chase = b.chase || null;
           var setT = function(id, v) { var el = document.getElementById(id); if (el) el.textContent = v; };
           setT('jtBLeadName', (lead && lead.name) ? lead.name : 'ОЖИДАНИЕ LEAD...');
-          setT('jtBLeadSpeed', (lead && lead.speed !== undefined) ? lead.speed : 0);
-          setT('jtBLeadAngle', ((lead && lead.angle !== undefined) ? lead.angle : 0) + '°');
+          setT('jtBLeadSpeed', sanitizeSpeed(lead && lead.speed));
+          setT('jtBLeadAngle', sanitizeAngle(lead && lead.angle) + '°');
           setT('jtBLeadPedals', ((lead && lead.gas) || 0) + '/' + ((lead && lead.brake) || 0) + '%');
 
           setT('jtBChaseName', (chase && chase.name) ? chase.name : 'ОЖИДАНИЕ CHASE...');
-          setT('jtBChaseSpeed', (chase && chase.speed !== undefined) ? chase.speed : 0);
-          setT('jtBChaseAngle', ((chase && chase.angle !== undefined) ? chase.angle : 0) + '°');
+          setT('jtBChaseSpeed', sanitizeSpeed(chase && chase.speed));
+          setT('jtBChaseAngle', sanitizeAngle(chase && chase.angle) + '°');
           setT('jtBChasePedals', ((chase && chase.gas) || 0) + '/' + ((chase && chase.brake) || 0) + '%');
 
-          setT('jtBGap', (b.gap_m !== null && b.gap_m !== undefined) ? (b.gap_m + ' м') : '—');
+          var gapVal = (b.gap_m !== null && b.gap_m !== undefined && isFinite(Number(b.gap_m)) && Number(b.gap_m) < 500) ? (b.gap_m + ' м') : '—';
+          setT('jtBGap', gapVal);
           var bProg = (lead && lead.progress_pct) ? lead.progress_pct : ((chase && chase.progress_pct) || 0);
           setT('jtBProg', 'Участок: ' + bProg + '%');
         }
