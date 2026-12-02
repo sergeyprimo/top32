@@ -4411,14 +4411,14 @@
         <span id="jtStatusBadge" style="font-size:11px; font-weight:800; padding:3px 9px; border-radius:12px; background:rgba(100,116,139,0.2); color:#94a3b8; border:1px solid #334155;">⏳ Ожидание туннеля</span>
       </div>
       <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-        <button type="button" class="btn small admin-only" onclick="toggleTelemetryTunnelConfig()" style="background:#1e293b; color:#fbbf24; border:1px solid rgba(251,191,36,0.4); font-size:11px; padding:4px 10px;">🔗 Туннель Cloudflared</button>
+        <button type="button" class="btn small admin-only" onclick="toggleTelemetryTunnelConfig()" style="background:#1e293b; color:#fbbf24; border:1px solid rgba(251,191,36,0.4); font-size:11px; padding:4px 10px;">🔗 Туннель телеметрии</button>
         <button type="button" class="btn small" id="btnToggleJtBody" onclick="toggleJudgeTelemetryBody()" style="background:#1e293b; color:#cbd5e1; border:1px solid #334155; font-size:11px; padding:4px 10px;">▾ Свернуть</button>
       </div>
     </div>
 
     <div id="jtTunnelConfigBar" class="admin-only" style="display:none; margin-top:10px; padding-top:10px; border-top:1px solid #1e293b; gap:8px; align-items:center; flex-wrap:wrap;">
       <span style="font-size:11px; font-weight:700; color:#94a3b8;">URL туннеля (из ЗАПУСТИТЬ_ТЕЛЕМЕТРИЮ_СУДЬЯМ.bat):</span>
-      <input type="text" id="jtTunnelUrlInput" placeholder="https://xxxx.trycloudflare.com" style="flex:1; min-width:240px; background:#020617; border:1px solid #334155; border-radius:6px; color:#f8fafc; padding:6px 10px; font-size:12px;">
+      <input type="text" id="jtTunnelUrlInput" placeholder="https://xxxx.lhr.life" style="flex:1; min-width:240px; background:#020617; border:1px solid #334155; border-radius:6px; color:#f8fafc; padding:6px 10px; font-size:12px;">
       <button type="button" class="btn small primary" onclick="saveTelemetryTunnelUrl()" style="font-size:11px; padding:6px 12px;">💾 Сохранить для всех судей</button>
     </div>
 
@@ -20030,27 +20030,50 @@ async function saveData() {
 
         var baseUrl = getTelemetryBaseUrl();
         var badge = document.getElementById('jtStatusBadge');
-        if (!baseUrl) {
-          if (badge) {
-            badge.textContent = '⚪ Укажите URL туннеля Cloudflared';
-            badge.style.color = '#94a3b8';
-            badge.style.borderColor = '#334155';
-            badge.style.background = 'rgba(100,116,139,0.2)';
-          }
-          return;
-        }
+        var targetUrl = baseUrl ? (baseUrl + '/drivers.json?nocache=' + Date.now()) : ('http://127.0.0.1:8080/drivers.json?nocache=' + Date.now());
         jtFetching = true;
-        fetch(baseUrl + '/drivers.json?nocache=' + Date.now(), { cache: 'no-store' })
+        fetch(targetUrl, { cache: 'no-store' })
           .then(function(r) { return r.ok ? r.json() : null; })
           .then(function(data) {
-            if (data) renderJudgeTelemetry(data);
+            if (data) {
+              renderJudgeTelemetry(data);
+            } else if (baseUrl && baseUrl.indexOf('127.0.0.1') === -1) {
+              return fetch('http://127.0.0.1:8080/drivers.json?nocache=' + Date.now(), { cache: 'no-store' })
+                .then(function(r2) { return r2.ok ? r2.json() : null; })
+                .then(function(d2) { if (d2) renderJudgeTelemetry(d2); else throw new Error('no data'); });
+            } else {
+              throw new Error('no data');
+            }
           })
           .catch(function() {
+            if (baseUrl && baseUrl.indexOf('127.0.0.1') === -1) {
+              fetch('http://127.0.0.1:8080/drivers.json?nocache=' + Date.now(), { cache: 'no-store' })
+                .then(function(r2) { return r2.ok ? r2.json() : null; })
+                .then(function(d2) {
+                  if (d2) {
+                    renderJudgeTelemetry(d2);
+                  } else if (badge) {
+                    badge.textContent = '🔴 Нет связи с туннелем';
+                    badge.style.color = '#f87171';
+                    badge.style.borderColor = 'rgba(239,68,68,0.45)';
+                    badge.style.background = 'rgba(239,68,68,0.12)';
+                  }
+                })
+                .catch(function() {
+                  if (badge) {
+                    badge.textContent = '🔴 Нет связи с туннелем';
+                    badge.style.color = '#f87171';
+                    badge.style.borderColor = 'rgba(239,68,68,0.45)';
+                    badge.style.background = 'rgba(239,68,68,0.12)';
+                  }
+                });
+              return;
+            }
             if (badge) {
-              badge.textContent = '🔴 Нет связи с туннелем';
-              badge.style.color = '#f87171';
-              badge.style.borderColor = 'rgba(239,68,68,0.45)';
-              badge.style.background = 'rgba(239,68,68,0.12)';
+              badge.textContent = baseUrl ? '🔴 Нет связи с туннелем' : '⚪ Укажите URL туннеля';
+              badge.style.color = baseUrl ? '#f87171' : '#94a3b8';
+              badge.style.borderColor = baseUrl ? 'rgba(239,68,68,0.45)' : '#334155';
+              badge.style.background = baseUrl ? 'rgba(239,68,68,0.12)' : 'rgba(100,116,139,0.2)';
             }
           })
           .finally(function() { jtFetching = false; });
