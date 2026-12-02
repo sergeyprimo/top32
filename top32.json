@@ -9,7 +9,7 @@
   "stage": "quali",
   "active_battle_id": 1,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1hb7HCRr4IHFVkWJQx5Ud_v9-am2d7UwDyb_bImFKiCQ/export?format=csv",
-  "last_updated": 1796247159271,
+  "last_updated": 1796247203025,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -2578,5 +2578,6 @@
     "run2": 0,
     "best": 50,
     "timestamp": 1796243842576
-  }
+  },
+  "telemetry_url": "https://fuel-grain-programs-souls.trycloudflare.com"
 }
