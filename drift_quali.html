@@ -472,7 +472,38 @@
         activeDriver = data.battle.lead;
       }
 
+      lastRenderedQualiDriver = activeDriver;
       renderQuali(activeDriver);
+    }
+
+    var lastRenderedQualiDriver = null;
+    var isOnlineTourneyFetching = false;
+    function pollOnlineTourneyData() {
+      if (isOnlineTourneyFetching) return;
+      isOnlineTourneyFetching = true;
+      var url = 'https://raw.githubusercontent.com/sergeyprimo/top32/main/top32.json?nocache=' + Date.now();
+      fetch(url, { cache: 'no-store' })
+        .then(function(r) { return r.ok ? r.json() : null; })
+        .then(function(parsed) {
+          if (parsed) {
+            applyTop32Data(parsed);
+            if (lastRenderedQualiDriver) renderQuali(lastRenderedQualiDriver);
+          }
+        })
+        .catch(function() {
+          if (window.location.protocol !== 'file:') {
+            fetch('top32.json?nocache=' + Date.now(), { cache: 'no-store' })
+              .then(function(r) { return r.ok ? r.json() : null; })
+              .then(function(parsed) {
+                if (parsed) {
+                  applyTop32Data(parsed);
+                  if (lastRenderedQualiDriver) renderQuali(lastRenderedQualiDriver);
+                }
+              })
+              .catch(function() {});
+          }
+        })
+        .finally(function() { isOnlineTourneyFetching = false; });
     }
 
     var scriptTagPending = false;
@@ -508,6 +539,8 @@
 
     pollLiveTelemetry();
     setInterval(pollLiveTelemetry, 80);
+    pollOnlineTourneyData();
+    setInterval(pollOnlineTourneyData, 1500);
   </script>
 </body>
 </html>

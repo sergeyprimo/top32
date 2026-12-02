@@ -5,7 +5,50 @@
   <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
   <title>Assetto Corsa Drift Battle HUD</title>
   <link rel="stylesheet" href="battle.css">
+  <script src="top32_data.js"></script>
   <script src="drivers_data.js"></script>
+  <style>
+    .battle-online-hud {
+      position: fixed;
+      top: 76px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: none;
+      align-items: center;
+      gap: 8px;
+      background: rgba(9, 13, 22, 0.92);
+      border: 1px solid rgba(0, 240, 255, 0.35);
+      border-radius: 8px;
+      padding: 4px 12px;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      font-size: 11px;
+      font-weight: 800;
+      color: #e2e8f0;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55);
+      z-index: 50;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+    body.pos-bottom .battle-online-hud {
+      top: auto;
+      bottom: 76px;
+    }
+    .battle-online-stage {
+      color: #38bdf8;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .battle-judge-pill {
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #94a3b8;
+      font-size: 10px;
+    }
+    .battle-judge-pill.lead { background: rgba(0, 240, 255, 0.2); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.45); }
+    .battle-judge-pill.chase { background: rgba(244, 63, 94, 0.2); color: #fb7185; border: 1px solid rgba(244, 63, 94, 0.45); }
+    .battle-judge-pill.omt { background: rgba(245, 158, 11, 0.22); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.5); }
+  </style>
 </head>
 <body>
 
@@ -20,6 +63,7 @@
           </div>
           <div class="pilot-identity">
             <div class="name-line">
+              <span class="seed-pill" id="leadSeed" style="display:none;">#—</span>
               <span class="pilot-name" id="leadName">ОЖИДАЕМ ПИЛОТА...</span>
               <span class="you-pill" id="leadYou" style="display:none;">ВЫ</span>
               <span class="status-pill waiting" id="leadStatus">
@@ -48,6 +92,14 @@
       <span class="vs-text">VS</span>
     </div>
 
+    <!-- ONLINE BRACKET INFO HUD (No scores: stage, hit, judge votes only) -->
+    <div class="battle-online-hud" id="battleOnlineHud">
+      <span class="battle-online-stage" id="battleOnlineStage">ТОП-32 • ХИТ #1</span>
+      <span class="battle-judge-pill" id="battleJ1">С1: —</span>
+      <span class="battle-judge-pill" id="battleJ2">С2: —</span>
+      <span class="battle-judge-pill" id="battleJ3">С3: —</span>
+    </div>
+
     <!-- CHASE PLATE -->
     <div class="pilot-plate chase" id="chasePlate">
       <div class="pilot-plate-inner">
@@ -58,6 +110,7 @@
           </div>
           <div class="pilot-identity">
             <div class="name-line">
+              <span class="seed-pill" id="chaseSeed" style="display:none;">#—</span>
               <span class="pilot-name" id="chaseName">ОЖИДАНИЕ СОПЕРНИКА...</span>
               <span class="you-pill" id="chaseYou" style="display:none;">ВЫ</span>
               <span class="status-pill pit" id="chaseStatus">
@@ -294,6 +347,10 @@
 
         // Render CHASE
         renderPilot(chasePlate, chaseName, chaseYou, chaseStatus, chaseCar, chaseProgress, chaseSpeed, chase, 'chase');
+
+        // Enrich with online bracket info (seeds, stage/hit, judge votes — NO scores)
+        lastBattleSnapshot = { battleData: battleData, allDrivers: allDrivers };
+        applyOnlineBracketInfo(lead, chase);
       } catch (err) {
         console.error("renderBattle error:", err);
       }
@@ -363,6 +420,150 @@
     // High frequency 50ms poll (20 updates/sec for smooth live speed and instant start/finish response)
     pollLiveTelemetry();
     setInterval(pollLiveTelemetry, 50);
+
+    var onlineTourneyData = window.TOP32_DATA || null;
+    var lastBattleSnapshot = null;
+    var isOnlineTourneyFetching = false;
+
+    function normPilotName(n) {
+      return String(n || '').toLowerCase().replace(/\s+/g, ' ').trim();
+    }
+
+    function findMatchingOnlineBattle(lead, chase) {
+      if (!onlineTourneyData) return null;
+      var stageLists = [
+        { key: 'top4', label: 'ТОП-4 / ФИНАЛ', arr: onlineTourneyData.battles_top4 },
+        { key: 'top8', label: 'ТОП-8', arr: onlineTourneyData.battles_top8 },
+        { key: 'top16', label: 'ТОП-16', arr: onlineTourneyData.battles_top16 },
+        { key: 'top24', label: 'ТОП-24', arr: onlineTourneyData.battles_top24 },
+        { key: 'top32', label: 'ТОП-32', arr: onlineTourneyData.battles }
+      ];
+      var lName = lead && lead.name ? normPilotName(lead.name) : '';
+      var cName = chase && chase.name ? normPilotName(chase.name) : '';
+
+      if (lName || cName) {
+        for (var s = 0; s < stageLists.length; s++) {
+          var arr = stageLists[s].arr;
+          if (!Array.isArray(arr)) continue;
+          for (var i = 0; i < arr.length; i++) {
+            var b = arr[i];
+            if (!b) continue;
+            var bl = b.lead && b.lead.name ? normPilotName(b.lead.name) : '';
+            var bc = b.chase && b.chase.name ? normPilotName(b.chase.name) : '';
+            if ((lName && cName) && ((bl === lName && bc === cName) || (bl === cName && bc === lName))) {
+              return { battle: b, stageLabel: stageLists[s].label };
+            }
+          }
+        }
+      }
+      var activeId = onlineTourneyData.active_battle_id;
+      if (activeId) {
+        for (var s2 = 0; s2 < stageLists.length; s2++) {
+          var arr2 = stageLists[s2].arr;
+          if (!Array.isArray(arr2)) continue;
+          for (var j = 0; j < arr2.length; j++) {
+            if (arr2[j] && String(arr2[j].id) === String(activeId)) {
+              return { battle: arr2[j], stageLabel: stageLists[s2].label };
+            }
+          }
+        }
+      }
+      return null;
+    }
+
+    function findQualiSeedByName(name) {
+      if (!onlineTourneyData || !Array.isArray(onlineTourneyData.qualification) || !name) return null;
+      var target = normPilotName(name);
+      for (var i = 0; i < onlineTourneyData.qualification.length; i++) {
+        var q = onlineTourneyData.qualification[i];
+        if (q && q.name && normPilotName(q.name) === target) {
+          return q.seed || q.rank || (i + 1);
+        }
+      }
+      return null;
+    }
+
+    function applyOnlineBracketInfo(lead, chase) {
+      var hud = document.getElementById('battleOnlineHud');
+      var leadSeedEl = document.getElementById('leadSeed');
+      var chaseSeedEl = document.getElementById('chaseSeed');
+      var matched = findMatchingOnlineBattle(lead, chase);
+
+      var lSeed = findQualiSeedByName(lead && lead.name);
+      var cSeed = findQualiSeedByName(chase && chase.name);
+      if (!lSeed && matched && matched.battle && matched.battle.lead && lead && normPilotName(matched.battle.lead.name) === normPilotName(lead.name)) {
+        lSeed = matched.battle.lead.seed;
+      }
+      if (!cSeed && matched && matched.battle && matched.battle.chase && chase && normPilotName(matched.battle.chase.name) === normPilotName(chase.name)) {
+        cSeed = matched.battle.chase.seed;
+      }
+
+      if (leadSeedEl) {
+        if (lSeed && lead && lead.name) {
+          leadSeedEl.style.display = 'inline-block';
+          leadSeedEl.textContent = '#' + (Number(lSeed) < 10 ? '0' : '') + lSeed;
+        } else {
+          leadSeedEl.style.display = 'none';
+        }
+      }
+      if (chaseSeedEl) {
+        if (cSeed && chase && chase.name) {
+          chaseSeedEl.style.display = 'inline-block';
+          chaseSeedEl.textContent = '#' + (Number(cSeed) < 10 ? '0' : '') + cSeed;
+        } else {
+          chaseSeedEl.style.display = 'none';
+        }
+      }
+
+      if (!hud || !matched || !matched.battle || (!lead && !chase)) {
+        if (hud) hud.style.display = 'none';
+        return;
+      }
+
+      var b = matched.battle;
+      var stageEl = document.getElementById('battleOnlineStage');
+      if (stageEl) {
+        stageEl.textContent = matched.stageLabel + ' • ' + (b.pair_title || ('ХИТ #' + (b.pair_num || b.id)));
+      }
+      for (var ji = 0; ji < 3; ji++) {
+        var jEl = document.getElementById('battleJ' + (ji + 1));
+        if (!jEl) continue;
+        var v = (b.judges && b.judges[ji] && b.judges[ji].vote) ? String(b.judges[ji].vote).toLowerCase() : '';
+        jEl.className = 'battle-judge-pill' + (v ? (' ' + v) : '');
+        jEl.textContent = 'С' + (ji + 1) + ': ' + (v === 'lead' ? 'L' : (v === 'chase' ? 'C' : (v === 'omt' ? 'OMT' : '—')));
+      }
+      hud.style.display = 'flex';
+    }
+
+    function pollOnlineTourneyData() {
+      if (isOnlineTourneyFetching) return;
+      isOnlineTourneyFetching = true;
+      fetch('https://raw.githubusercontent.com/sergeyprimo/top32/main/top32.json?nocache=' + Date.now(), { cache: 'no-store' })
+        .then(function(r) { return r.ok ? r.json() : null; })
+        .then(function(parsed) {
+          if (parsed) {
+            onlineTourneyData = parsed;
+            if (lastBattleSnapshot) renderBattle(lastBattleSnapshot.battleData, lastBattleSnapshot.allDrivers);
+          }
+        })
+        .catch(function() {
+          if (window.location.protocol !== 'file:') {
+            fetch('top32.json?nocache=' + Date.now(), { cache: 'no-store' })
+              .then(function(r) { return r.ok ? r.json() : null; })
+              .then(function(parsed) {
+                if (parsed) {
+                  onlineTourneyData = parsed;
+                  if (lastBattleSnapshot) renderBattle(lastBattleSnapshot.battleData, lastBattleSnapshot.allDrivers);
+                }
+              })
+              .catch(function() {});
+          }
+        })
+        .finally(function() { isOnlineTourneyFetching = false; });
+    }
+
+    pollOnlineTourneyData();
+    setInterval(pollOnlineTourneyData, 1500);
   </script>
 </body>
 </html>
