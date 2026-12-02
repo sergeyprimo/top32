@@ -9,7 +9,7 @@
   "stage": "quali",
   "active_battle_id": 1,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1hb7HCRr4IHFVkWJQx5Ud_v9-am2d7UwDyb_bImFKiCQ/export?format=csv",
-  "last_updated": 1796243846665,
+  "last_updated": 1796243846884,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -30,7 +30,7 @@
       "best": 70,
       "status": "pending",
       "is_placeholder": false,
-      "_local_edit_time": 1796243846064
+      "_local_edit_time": 1796243846883
     },
     {
       "rank": 2,
