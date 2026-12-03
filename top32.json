@@ -2047,7 +2047,7 @@
     "tournamentSub": "ГАЗДЕРЖИМ",
     "statusText": "Скоро квалификация",
     "metaServer": "RACE CREW",
-    "metaTrack": "M",
+    "metaTrack": "Mosc",
     "headerFontSize": 24,
     "tickerLead": "📢 ИНФОРМАЦИЯ",
     "tickerText": "📱 ОНЛАЙН СЕТКА: Наведите камеру смартфона на QR-код на экране | 🏆 ТУРНИРНАЯ ТАБЛИЦА: Результаты заездов и судейские баллы в реальном времени | 📊 СТАТИСТИКА: Следите за каждым хитом с мобильного",
@@ -2103,7 +2103,7 @@
     "showPilot": false,
     "showQr": true,
     "showTicker": true,
-    "lastUpdated": 1796333229415,
+    "lastUpdated": 1796333232046,
     "timerTargetTimestamp": 1795956864675,
     "timerRemainingOnPause": 1200,
     "qrLayout": "mini-side"
