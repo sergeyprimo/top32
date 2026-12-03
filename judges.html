@@ -4292,6 +4292,14 @@
                 <option value="compact">⚡ Компактный: Таймер и Дуэль по центру (минимализм)</option>
               </select>
             </div>
+            <div>
+              <div style="font-size:10px; color:#94a3b8; font-weight:700; margin-bottom:3px;">ПОЗИЦИЯ И РАЗМЕР QR-КОДА:</div>
+              <select id="introDrawerQrLayoutSelect" style="width:100%; padding:5px 8px; font-size:11px; font-weight:800; background:#0f172a; color:#34d399; border:1px solid rgba(16,185,129,0.4); border-radius:4px;" onchange="setIntroQrLayout(this.value)">
+                <option value="default">📐 Стандартная (в сетке)</option>
+                <option value="center">🎯 По центру (под таймером)</option>
+                <option value="mini-side">📌 Минимальная сбоку (правый нижний угол)</option>
+              </select>
+            </div>
             <div style="font-size:10px; color:#94a3b8; font-weight:700;">ВИДИМОСТЬ КАРТОЧЕК НА ЭКРАНЕ:</div>
             <div style="display:grid; grid-template-columns: 1fr 1fr; gap:6px; font-size:11px; color:#cbd5e1;">
               <label style="display:flex; align-items:center; gap:6px; cursor:pointer;">
@@ -16270,6 +16278,11 @@ async function saveData() {
       broadcastIntroState();
     }
 
+    function setIntroQrLayout(qrLayoutName) {
+      obsIntroState.qrLayout = qrLayoutName || 'default';
+      broadcastIntroState();
+    }
+
     function setIntroStatusPreset(text) {
       if (!text) return;
       obsIntroState.statusText = text;
@@ -16997,6 +17010,7 @@ async function saveData() {
       setVal('introDrawerTickerLeadInput', s.tickerLead || '⚡ LIVE ЭФИР');
       setVal('introDrawerTickerTextInput', s.tickerText || '');
       setVal('introDrawerLayoutSelect', s.layout || 'split-left');
+      setVal('introDrawerQrLayoutSelect', s.qrLayout || 'default');
       setVal('introDrawerStatusInput', s.statusText || '');
       setVal('introDrawerTimerInput', s.timerMinutes || 10);
       setCheck('introDrawerCbBattle', (typeof s.showBattle !== 'undefined') ? s.showBattle : true);
@@ -17073,6 +17087,7 @@ async function saveData() {
       setVal('introModalTickerLeadInput', s.tickerLead || '⚡ LIVE ЭФИР');
       setVal('introModalTickerTextInput', s.tickerText || '');
       setVal('introModalLayoutSelect', s.layout || 'split-left');
+      setVal('introModalQrLayoutSelect', s.qrLayout || 'default');
       setVal('introModalStatusInput', s.statusText || '');
       setVal('introModalTimerInput', s.timerMinutes || 10);
       setCheck('introModalCbBattle', (typeof s.showBattle !== 'undefined') ? s.showBattle : true);
@@ -19420,6 +19435,14 @@ async function saveData() {
                   <option value="split-right">➡️ Зеркальный: Досье и QR слева, Таймер справа</option>
                   <option value="centered">🎯 По центру: Большой таймер сверху, карточки снизу</option>
                   <option value="compact">⚡ Компактный: Таймер и Дуэль по центру (минимализм)</option>
+                </select>
+              </div>
+              <div style="margin-bottom:8px;">
+                <div style="font-size:10px; color:#94a3b8; font-weight:700; margin-bottom:3px;">ПОЗИЦИЯ И РАЗМЕР QR-КОДА:</div>
+                <select id="introModalQrLayoutSelect" class="director-tune-select" style="width:100%; color:#34d399;" onchange="setIntroQrLayout(this.value)">
+                  <option value="default">📐 Стандартная (в сетке)</option>
+                  <option value="center">🎯 По центру (под таймером)</option>
+                  <option value="mini-side">📌 Минимальная сбоку (правый нижний угол)</option>
                 </select>
               </div>
               <div style="display:flex; flex-direction:column; gap:6px; font-size:12px; margin-top:4px;">

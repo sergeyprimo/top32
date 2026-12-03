@@ -261,6 +261,53 @@
       max-width: 440px;
     }
 
+    /* QR Code Position & Style Modes */
+    #cardQrCode.qr-pos-center {
+      grid-column: 1 / -1;
+      justify-self: center;
+      align-self: start;
+      width: auto;
+      min-width: 360px;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    #cardQrCode.qr-pos-mini-side {
+      position: fixed;
+      right: 24px;
+      bottom: 112px;
+      z-index: 45;
+      padding: 10px 14px;
+      gap: 12px;
+      min-width: auto !important;
+      max-width: 290px !important;
+      width: auto;
+      height: auto;
+      margin: 0;
+    }
+
+    #cardQrCode.qr-pos-mini-side .qr-visual-box {
+      width: 84px;
+      height: 84px;
+      padding: 5px;
+      border-radius: 8px;
+    }
+
+    #cardQrCode.qr-pos-mini-side .qr-visual-box canvas,
+    #cardQrCode.qr-pos-mini-side .qr-visual-box img {
+      width: 74px !important;
+      height: 74px !important;
+    }
+
+    #cardQrCode.qr-pos-mini-side .qr-info p {
+      display: none;
+    }
+
+    #cardQrCode.qr-pos-mini-side .qr-info h3 {
+      font-size: 12px;
+      margin-bottom: 4px;
+    }
+
     #cardHeroTimer {
       grid-area: timer;
     }
@@ -1707,6 +1754,15 @@
       var gridEl = document.getElementById('mainIntroGrid');
       if (gridEl) {
         gridEl.className = 'intro-grid layout-' + lay;
+      }
+
+      // 3.1 QR Position & Style Mode
+      var qrCardEl = document.getElementById('cardQrCode');
+      if (qrCardEl) {
+        qrCardEl.classList.remove('qr-pos-center', 'qr-pos-mini-side');
+        var qrPos = s.qrLayout || s.qr_layout || 'default';
+        if (qrPos === 'center') qrCardEl.classList.add('qr-pos-center');
+        else if (qrPos === 'mini-side') qrCardEl.classList.add('qr-pos-mini-side');
       }
 
       // 4. Background mode
