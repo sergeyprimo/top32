@@ -2080,10 +2080,6 @@
         "logo": ""
       },
       {
-        "name": "VEDRO DRIFT CUP",
-        "logo": ""
-      },
-      {
         "name": "RACE CREW",
         "logo": ""
       }
@@ -2107,7 +2103,7 @@
     "showPilot": false,
     "showQr": true,
     "showTicker": true,
-    "lastUpdated": 1796332778988,
+    "lastUpdated": 1796333196656,
     "timerTargetTimestamp": 1795956864675,
     "timerRemainingOnPause": 1200,
     "qrLayout": "mini-side"
