@@ -274,16 +274,26 @@
 
     #cardQrCode.qr-pos-mini-side {
       position: fixed;
-      right: 24px;
-      bottom: 112px;
+      right: 28px;
+      bottom: 118px;
       z-index: 45;
-      padding: 10px 14px;
+      padding: 10px 16px;
       gap: 12px;
       min-width: auto !important;
-      max-width: 290px !important;
+      max-width: none !important;
       width: auto;
       height: auto;
       margin: 0;
+    }
+
+    #cardQrCode.qr-pos-mini-side .qr-info {
+      white-space: nowrap;
+    }
+
+    #cardQrCode.qr-pos-mini-side .qr-url-badge,
+    #cardQrCode.qr-pos-mini-side .qr-link-pill {
+      font-size: 11px;
+      padding: 3px 8px;
     }
 
     #cardQrCode.qr-pos-mini-side .qr-visual-box {
