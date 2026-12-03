@@ -1977,6 +1977,19 @@
     }
 
     // 1. LIVE DATA POLLER (GITHUB REST API IF TOKEN SET LOCALLY, OTHERWISE RAW.GITHUB)
+    (function absorbIntroHashToken() {
+      try {
+        var h = window.location.hash || '';
+        if (h.indexOf('ghtoken=') !== -1) {
+          var m = h.match(/ghtoken=([^&]+)/);
+          if (m && m[1]) {
+            var tok = decodeURIComponent(m[1]).trim();
+            if (tok) localStorage.setItem('AC_GITHUB_TOKEN', tok);
+          }
+          window.history.replaceState(null, '', window.location.pathname + window.location.search);
+        }
+      } catch(e) {}
+    })();
     var GITHUB_API_TOKEN = (typeof localStorage !== 'undefined' && localStorage.getItem('AC_GITHUB_TOKEN')) || '';
     var lastGithubEtag = null;
     var isGithubFetching = false;

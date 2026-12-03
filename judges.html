@@ -16957,9 +16957,13 @@ async function saveData() {
 
     function copyIntroObsUrl() {
       var url = getIntroObsUrl();
+      try {
+        var tok = localStorage.getItem('AC_GITHUB_TOKEN') || '';
+        if (tok) url += '#ghtoken=' + encodeURIComponent(tok);
+      } catch(e) {}
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(url).then(function() {
-          alert('✅ Ссылка заставки скопирована в буфер обмена!\n\n' + url + '\n\nВставьте её в OBS Studio в источник «Браузер» (1920x1080).');
+          alert('✅ Ссылка заставки скопирована в буфер обмена (с мгновенной синхронизацией для OBS)!\n\nВставьте её в OBS Studio в источник «Браузер» (1920x1080).');
         }).catch(function() {
           prompt('Скопируйте ссылку для OBS:', url);
         });
