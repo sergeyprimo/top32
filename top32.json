@@ -9,7 +9,7 @@
   "stage": "quali",
   "active_battle_id": 1,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1hb7HCRr4IHFVkWJQx5Ud_v9-am2d7UwDyb_bImFKiCQ/export?format=csv",
-  "last_updated": 1796333968737,
+  "last_updated": 1796334023827,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -3369,16 +3369,16 @@
   "auth_revoked_at": 1796251524767,
   "quali_scores_reset_at": 1795906339109,
   "active_quali_pilot": {
-    "name": "Sergey Primo",
-    "car": "VDC 5.0",
+    "name": "Иван Самарин",
+    "car": "db_ft_ford_mustang_rtr_samarin",
     "number": "—",
     "seed": 1,
     "group": "",
-    "runAttempt": 2,
-    "run1": 50,
+    "runAttempt": 1,
+    "run1": 0,
     "run2": 0,
-    "best": 50,
-    "timestamp": 1796243842576
+    "best": 0,
+    "timestamp": 1796334023813
   },
   "telemetry_url": "https://d8542fc4c59ae8.app.lhr.life"
 }
