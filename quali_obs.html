@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>OBS Qualification Grid with Groups (Live)</title>
+  <style>
+    :root {
+      --bg-card: rgba(9, 13, 22, 0.88);
+      --border-cyan: rgba(56, 189, 248, 0.35);
+      --cyan: #38bdf8;
+      --gold: #fbbf24;
+      --pink: #f43f5e;
+      --green: #34d399;
+      --purple: #a78bfa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: transparent;
+      color: #f8fafc;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+    body.solid-bg {
+      background: radial-gradient(circle at 50% 0%, #0f172a 0%, #050811 100%);
+    }
+
+    .obs-shell {
+      width: 100%;
+      height: 100%;
+      padding: 20px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Top Header */
+    .obs-header {
+      background: linear-gradient(90deg, rgba(9, 13, 22, 0.94) 0%, rgba(15, 23, 42, 0.92) 50%, rgba(9, 13, 22, 0.94) 100%);
+      border: 1px solid var(--border-cyan);
+      border-radius: 12px;
+      padding: 10px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(10px);
+    }
+    .hdr-left { display: flex; align-items: center; gap: 14px; }
+    .hdr-logo {
+      background: linear-gradient(135deg, #0ea5e9, #2563eb);
+      color: #fff;
+      font-weight: 900;
+      font-size: 15px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      letter-spacing: 0.6px;
+    }
+    .hdr-title { font-size: 20px; font-weight: 900; letter-spacing: 0.6px; text-transform: uppercase; }
+    .hdr-sub { font-size: 11px; color: #94a3b8; font-weight: 700; letter-spacing: 0.8px; }
+    .hdr-right { display: flex; align-items: center; gap: 10px; }
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 900;
+      padding: 5px 12px;
+      border-radius: 20px;
+    }
+    .live-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 10px #10b981;
+      animation: pulse 1.4s infinite;
+    }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.35} }
+
+    .group-chips-bar {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .g-chip {
+      font-size: 11px;
+      font-weight: 900;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(30, 41, 59, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #cbd5e1;
+      text-transform: uppercase;
+    }
+    .g-chip.active {
+      background: linear-gradient(135deg, #0284c7, #0ea5e9);
+      border-color: #38bdf8;
+      color: #fff;
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.45);
+    }
+
+    /* Active On-Track Pilot Pin */
+    .live-pin-card {
+      background: linear-gradient(90deg, rgba(14, 165, 233, 0.16) 0%, rgba(9, 13, 22, 0.92) 45%, rgba(244, 63, 94, 0.14) 100%);
+      border: 1px solid rgba(56, 189, 248, 0.5);
+      border-radius: 12px;
+      padding: 10px 20px;
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(10px);
+    }
+    .pin-left { display: flex; align-items: center; gap: 14px; }
+    .pin-badge {
+      background: rgba(244, 63, 94, 0.22);
+      border: 1px solid rgba(244, 63, 94, 0.55);
+      color: #fb7185;
+      font-size: 11px;
+      font-weight: 900;
+      padding: 4px 10px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+    .pin-name { font-size: 20px; font-weight: 900; color: #fff; }
+    .pin-car { font-size: 12px; color: #94a3b8; font-weight: 700; }
+    .pin-scores { display: flex; align-items: center; gap: 12px; }
+    .pin-sbox {
+      background: rgba(2, 6, 23, 0.75);
+      border: 1px solid #1e293b;
+      border-radius: 8px;
+      padding: 5px 14px;
+      text-align: center;
+      min-width: 96px;
+    }
+    .pin-sbox .lbl { font-size: 9px; color: #64748b; font-weight: 800; text-transform: uppercase; }
+    .pin-sbox .val { font-size: 18px; font-weight: 900; color: #38bdf8; }
+    .pin-sbox.best { border-color: rgba(251, 191, 36, 0.5); }
+    .pin-sbox.best .val { color: var(--gold); }
+
+    /* Groups Grid Container */
+    .groups-grid {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      align-content: start;
+    }
+    .groups-grid.single-col {
+      grid-template-columns: 1fr;
+    }
+
+    .group-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      overflow: hidden;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+    .group-card-hdr {
+      padding: 8px 14px;
+      background: rgba(15, 23, 42, 0.95);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .group-title {
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .group-count {
+      font-size: 11px;
+      font-weight: 800;
+      color: #94a3b8;
+    }
+
+    .q-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .q-table th {
+      font-size: 10px;
+      font-weight: 800;
+      color: #64748b;
+      text-transform: uppercase;
+      padding: 6px 10px;
+      text-align: left;
+      background: rgba(2, 6, 23, 0.55);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .q-table th.num, .q-table td.num { text-align: center; }
+    .q-table td {
+      padding: 6px 10px;
+      font-size: 13px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      vertical-align: middle;
+    }
+    .q-table tr:last-child td { border-bottom: none; }
+    .q-table tr.is-active-pilot {
+      background: linear-gradient(90deg, rgba(16, 185, 129, 0.18), rgba(56, 189, 248, 0.08));
+    }
+    .q-table tr.cut-line td {
+      border-bottom: 2px dashed rgba(244, 63, 94, 0.65);
+    }
+
+    .rank-pill {
+      display: inline-block;
+      min-width: 28px;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 900;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #cbd5e1;
+    }
+    .rank-pill.r1 { background: rgba(251, 191, 36, 0.22); color: #fbbf24; border: 1px solid rgba(251, 191, 36, 0.5); }
+    .rank-pill.r2 { background: rgba(203, 213, 225, 0.22); color: #f1f5f9; border: 1px solid rgba(203, 213, 225, 0.45); }
+    .rank-pill.r3 { background: rgba(249, 115, 22, 0.22); color: #fdba74; border: 1px solid rgba(249, 115, 22, 0.45); }
+
+    .p-name { font-weight: 800; color: #f8fafc; font-size: 13px; }
+    .p-car { font-size: 11px; color: #94a3b8; font-weight: 600; }
+    .score-cell { font-weight: 800; color: #cbd5e1; font-variant-numeric: tabular-nums; }
+    .best-cell {
+      font-weight: 900;
+      color: var(--gold);
+      font-size: 14px;
+      font-variant-numeric: tabular-nums;
+    }
+    .grp-badge {
+      font-size: 10px;
+      font-weight: 900;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: rgba(56, 189, 248, 0.16);
+      color: #38bdf8;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+    .grp-badge.health { background: rgba(244, 63, 94, 0.18); color: #fb7185; border-color: rgba(244, 63, 94, 0.4); }
+  </style>
+</head>
+<body>
+  <div class="obs-shell">
+    <header class="obs-header">
+      <div class="hdr-left">
+        <span class="hdr-logo" id="hdrLogo">RC</span>
+        <div>
+          <div class="hdr-title" id="hdrTitle">RACE CREW DRIFT CUP — КВАЛИФИКАЦИЯ</div>
+          <div class="hdr-sub" id="hdrSub">ОФИЦИАЛЬНЫЕ РЕЗУЛЬТАТЫ • ОБНОВЛЕНИЕ В РЕАЛЬНОМ ВРЕМЕНИ</div>
+        </div>
+      </div>
+      <div class="hdr-right">
+        <div class="group-chips-bar" id="groupChipsBar"></div>
+        <div class="live-pill"><span class="live-dot"></span><span id="liveSyncTxt">LIVE КВАЛИФИКАЦИЯ</span></div>
+      </div>
+    </header>
+
+    <div class="live-pin-card" id="livePinCard">
+      <div class="pin-left">
+        <span class="pin-badge" id="pinBadge">🔴 НА ТРАССЕ</span>
+        <div>
+          <div class="pin-name" id="pinName">—</div>
+          <div class="pin-car" id="pinCar">—</div>
+        </div>
+      </div>
+      <div class="pin-scores">
+        <div class="pin-sbox"><div class="lbl">Попытка 1</div><div class="val" id="pinR1">—</div></div>
+        <div class="pin-sbox"><div class="lbl">Попытка 2</div><div class="val" id="pinR2">—</div></div>
+        <div class="pin-sbox best"><div class="lbl">★ Лучший</div><div class="val" id="pinBest">—</div></div>
+      </div>
+    </div>
+
+    <div class="groups-grid" id="groupsGrid"></div>
+  </div>
+
+  <script>
+    (function absorbHashToken() {
+      try {
+        var h = window.location.hash || '';
+        if (h.indexOf('ghtoken=') !== -1) {
+          var m = h.match(/ghtoken=([^&]+)/);
+          if (m && m[1]) {
+            var tok = decodeURIComponent(m[1]).trim();
+            if (tok) localStorage.setItem('AC_GITHUB_TOKEN', tok);
+          }
+          window.history.replaceState(null, '', window.location.pathname + window.location.search);
+        }
+      } catch(e) {}
+    })();
+
+    var urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get('bg') === 'solid') document.body.classList.add('solid-bg');
+    var filterGroupParam = (urlParams.get('group') || '').toUpperCase().trim();
+    var maxRowsPerGroup = parseInt(urlParams.get('limit') || '16', 10) || 16;
+
+    var GITHUB_API_TOKEN = (typeof localStorage !== 'undefined' && localStorage.getItem('AC_GITHUB_TOKEN')) || '';
+    var lastEtag = null;
+    var isFetching = false;
+    var lastRenderedSig = '';
+
+    function esc(s) {
+      return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    }
+
+    function fmtScore(v) {
+      var n = parseFloat(v);
+      if (!isFinite(n) || n <= 0) return '—';
+      return (Math.round(n * 10) / 10).toString();
+    }
+
+    function sortPilots(arr, mode) {
+      return arr.slice().sort(function(a, b) {
+        var r1A = parseFloat(a.run1) || 0, r2A = parseFloat(a.run2) || 0;
+        var r1B = parseFloat(b.run1) || 0, r2B = parseFloat(b.run2) || 0;
+        var maxA = Math.max(r1A, r2A), minA = Math.min(r1A, r2A), sumA = Math.round((r1A + r2A) * 10) / 10;
+        var maxB = Math.max(r1B, r2B), minB = Math.min(r1B, r2B), sumB = Math.round((r1B + r2B) * 10) / 10;
+        if (mode === 'sum') {
+          if (sumB !== sumA) return sumB - sumA;
+          if (maxB !== maxA) return maxB - maxA;
+        } else {
+          if (maxB !== maxA) return maxB - maxA;
+          if (minB !== minA) return minB - minA;
+        }
+        return (parseInt(a.seed || a.rank, 10) || 999) - (parseInt(b.seed || b.rank, 10) || 999);
+      });
+    }
+
+    function renderQualiObs(data) {
+      if (!data) return;
+      var sig = JSON.stringify({
+        q: data.qualification,
+        act: data.active_quali_pilot,
+        t: data.tournament_name || data.tournament_title,
+        cap: data.quali_capacity,
+        m: data.quali_calc_mode,
+        fg: filterGroupParam
+      });
+      if (sig === lastRenderedSig) return;
+      lastRenderedSig = sig;
+
+      var intro = data.intro_settings || {};
+      var hdrLogo = document.getElementById('hdrLogo');
+      if (hdrLogo && (intro.headerLogo || intro.header_logo)) hdrLogo.textContent = (intro.headerLogo || intro.header_logo).toUpperCase();
+      var hdrTitle = document.getElementById('hdrTitle');
+      if (hdrTitle) hdrTitle.textContent = ((data.tournament_name || data.tournament_title || 'RACE CREW DRIFT CUP') + ' — КВАЛИФИКАЦИЯ').toUpperCase();
+
+      var rawQuali = Array.isArray(data.qualification) ? data.qualification : [];
+      var pilots = rawQuali.filter(function(p) {
+        if (!p || !p.name) return false;
+        var n = String(p.name).trim();
+        return n !== '' && n !== '---' && n !== 'ОЖИДАНИЕ ПИЛОТА' && !p.is_placeholder;
+      });
+
+      var mode = data.quali_calc_mode || 'best';
+      var sortedAll = sortPilots(pilots, mode);
+      sortedAll.forEach(function(p, idx) { p._overallRank = idx + 1; });
+
+      // Active Pilot Pin
+      var pinCard = document.getElementById('livePinCard');
+      var act = data.active_quali_pilot;
+      if (act && act.name && pinCard) {
+        var match = sortedAll.find(function(p) { return p.name.trim().toLowerCase() === act.name.trim().toLowerCase(); }) || act;
+        var r1 = parseFloat(match.run1) || 0;
+        var r2 = parseFloat(match.run2) || 0;
+        var best = Math.max(r1, r2);
+        document.getElementById('pinName').textContent = '#' + (match._overallRank || match.seed || '—') + ' ' + match.name;
+        document.getElementById('pinCar').textContent = (match.car || 'DRIFT CAR') + (match.group ? (' • Группа ' + match.group) : '');
+        document.getElementById('pinR1').textContent = fmtScore(r1);
+        document.getElementById('pinR2').textContent = fmtScore(r2);
+        document.getElementById('pinBest').textContent = fmtScore(best);
+        pinCard.style.display = 'flex';
+      } else if (pinCard) {
+        pinCard.style.display = 'none';
+      }
+
+      // Group breakdown
+      var groupsOrder = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'HEALTH'];
+      var grouped = {};
+      sortedAll.forEach(function(p) {
+        var g = String(p.group || '').toUpperCase().trim();
+        if (g === 'З' || g === 'ЗДОРОВЬЕ') g = 'HEALTH';
+        if (!g) g = 'GENERAL';
+        if (!grouped[g]) grouped[g] = [];
+        grouped[g].push(p);
+      });
+
+      var activeGroups = groupsOrder.filter(function(g) { return grouped[g] && grouped[g].length > 0; });
+      if (grouped['GENERAL'] && grouped['GENERAL'].length > 0 && activeGroups.length === 0) {
+        activeGroups = ['GENERAL'];
+      } else if (grouped['GENERAL'] && grouped['GENERAL'].length > 0) {
+        activeGroups.push('GENERAL');
+      }
+
+      // Header Group Chips
+      var chipsBar = document.getElementById('groupChipsBar');
+      if (chipsBar) {
+        var chipsHtml = '<span class="g-chip' + (!filterGroupParam ? ' active' : '') + '">ВСЕ: ' + sortedAll.length + '</span>';
+        activeGroups.forEach(function(g) {
+          if (g === 'GENERAL') return;
+          var label = (g === 'HEALTH') ? '🚑 Здоровье' : ('Гр. ' + g);
+          chipsHtml += '<span class="g-chip' + (filterGroupParam === g ? ' active' : '') + '">' + label + ': ' + grouped[g].length + '</span>';
+        });
+        chipsBar.innerHTML = chipsHtml;
+      }
+
+      var displayGroups = filterGroupParam ? activeGroups.filter(function(g) { return g === filterGroupParam; }) : activeGroups;
+      var grid = document.getElementById('groupsGrid');
+      if (!grid) return;
+
+      if (displayGroups.length <= 1) {
+        grid.classList.add('single-col');
+      } else {
+        grid.classList.remove('single-col');
+      }
+
+      var passLimit = parseInt(data.quali_capacity, 10) || 32;
+      var activeNameLower = (act && act.name) ? act.name.trim().toLowerCase() : '';
+
+      grid.innerHTML = displayGroups.map(function(g) {
+        var list = (grouped[g] || []).slice(0, maxRowsPerGroup);
+        var title = (g === 'GENERAL') ? 'ОБЩИЙ ЗАЧЁТ КВАЛИФИКАЦИИ' : ((g === 'HEALTH') ? '🚑 ГРУППА ЗДОРОВЬЯ' : ('ГРУППА ' + g));
+        var rowsHtml = list.map(function(p, idx) {
+          var r = p._overallRank || (idx + 1);
+          var rCls = r === 1 ? ' r1' : (r === 2 ? ' r2' : (r === 3 ? ' r3' : ''));
+          var r1 = parseFloat(p.run1) || 0, r2 = parseFloat(p.run2) || 0;
+          var best = (mode === 'sum') ? (Math.round((r1 + r2) * 10) / 10) : Math.max(r1, r2);
+          var isAct = activeNameLower && p.name.trim().toLowerCase() === activeNameLower;
+          var isCut = (g === 'GENERAL' && r === passLimit);
+          return '<tr class="' + (isAct ? 'is-active-pilot' : '') + (isCut ? ' cut-line' : '') + '">' +
+            '<td class="num"><span class="rank-pill' + rCls + '">#' + r + '</span></td>' +
+            '<td><div class="p-name">' + esc(p.name) + '</div><div class="p-car">' + esc(p.car || 'DRIFT CAR') + '</div></td>' +
+            '<td class="num score-cell">' + fmtScore(r1) + '</td>' +
+            '<td class="num score-cell">' + fmtScore(r2) + '</td>' +
+            '<td class="num best-cell">' + fmtScore(best) + '</td>' +
+          '</tr>';
+        }).join('');
+
+        return '<div class="group-card">' +
+          '<div class="group-card-hdr">' +
+            '<div class="group-title">' +
+              '<span class="grp-badge' + (g === 'HEALTH' ? ' health' : '') + '">' + (g === 'GENERAL' ? 'TOP' : (g === 'HEALTH' ? '🚑' : g)) + '</span>' +
+              '<span>' + title + '</span>' +
+            '</div>' +
+            '<span class="group-count">Пилотов: ' + (grouped[g] ? grouped[g].length : 0) + '</span>' +
+          '</div>' +
+          '<table class="q-table">' +
+            '<thead><tr><th class="num" style="width:52px;">Место</th><th>Пилот / Авто</th><th class="num" style="width:68px;">П1</th><th class="num" style="width:68px;">П2</th><th class="num" style="width:82px;">Лучший</th></tr></thead>' +
+            '<tbody>' + rowsHtml + '</tbody>' +
+          '</table>' +
+        '</div>';
+      }).join('');
+    }
+
+    function pollData() {
+      if (isFetching) return;
+      isFetching = true;
+
+      // 1. Local server bridge (fast 0.25-0.5s if running)
+      if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' || window.location.protocol === 'file:') {
+        fetch('top32.json?nocache=' + Date.now(), { cache: 'no-store' })
+          .then(function(r) { return r.ok ? r.json() : null; })
+          .then(function(d) { if (d) renderQualiObs(d); })
+          .catch(function() {})
+          .finally(function() { isFetching = false; });
+        return;
+      }
+
+      // 2. GitHub REST API with ETag (750ms instant updates if #ghtoken is stored)
+      if (GITHUB_API_TOKEN) {
+        var headers = { 'Accept': 'application/vnd.github.v3+json', 'Authorization': 'Bearer ' + GITHUB_API_TOKEN };
+        if (lastEtag) headers['If-None-Match'] = lastEtag;
+        fetch('https://api.github.com/repos/sergeyprimo/top32/contents/top32.json', { headers: headers, cache: 'no-store' })
+          .then(function(res) {
+            if (res.status === 304) return null;
+            if (res.ok) {
+              var et = res.headers.get('ETag');
+              if (et) lastEtag = et;
+              return res.json();
+            }
+            return null;
+          })
+          .then(function(meta) {
+            if (!meta || !meta.content) return;
+            var binStr = atob(meta.content.replace(/\s/g, ''));
+            var bytes = new Uint8Array(binStr.length);
+            for (var i = 0; i < binStr.length; i++) bytes[i] = binStr.charCodeAt(i);
+            var parsed = JSON.parse(new TextDecoder('utf-8').decode(bytes));
+            if (parsed) renderQualiObs(parsed);
+          })
+          .catch(function() {})
+          .finally(function() { isFetching = false; });
+        return;
+      }
+
+      // 3. Fallback local 8080 bridge + raw.githubusercontent.com
+      fetch('http://127.0.0.1:8080/top32.json?nocache=' + Date.now(), { cache: 'no-store' })
+        .then(function(r) { return r.ok ? r.json() : null; })
+        .then(function(d) {
+          if (d) { renderQualiObs(d); return; }
+          return fetch('https://raw.githubusercontent.com/sergeyprimo/top32/main/top32.json?nocache=' + Date.now(), { cache: 'no-store' })
+            .then(function(r2) { return r2.ok ? r2.json() : null; })
+            .then(function(d2) { if (d2) renderQualiObs(d2); });
+        })
+        .catch(function() {
+          fetch('https://raw.githubusercontent.com/sergeyprimo/top32/main/top32.json?nocache=' + Date.now(), { cache: 'no-store' })
+            .then(function(r2) { return r2.ok ? r2.json() : null; })
+            .then(function(d2) { if (d2) renderQualiObs(d2); })
+            .catch(function() {});
+        })
+        .finally(function() { isFetching = false; });
+    }
+
+    pollData();
+    setInterval(pollData, 750);
+  </script>
+</body>
+</html>
