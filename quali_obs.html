@@ -29,10 +29,10 @@
     .obs-shell {
       width: 100%;
       height: 100%;
-      padding: 20px 28px;
+      padding: 14px 20px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 10px;
     }
 
     /* Top Header */
@@ -40,7 +40,7 @@
       background: linear-gradient(90deg, rgba(9, 13, 22, 0.94) 0%, rgba(15, 23, 42, 0.92) 50%, rgba(9, 13, 22, 0.94) 100%);
       border: 1px solid var(--border-cyan);
       border-radius: 12px;
-      padding: 10px 20px;
+      padding: 8px 16px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -102,69 +102,31 @@
       box-shadow: 0 0 12px rgba(56, 189, 248, 0.45);
     }
 
-    /* Active On-Track Pilot Pin */
-    .live-pin-card {
-      background: linear-gradient(90deg, rgba(14, 165, 233, 0.16) 0%, rgba(9, 13, 22, 0.92) 45%, rgba(244, 63, 94, 0.14) 100%);
-      border: 1px solid rgba(56, 189, 248, 0.5);
-      border-radius: 12px;
-      padding: 10px 20px;
-      display: none;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
-      backdrop-filter: blur(10px);
-    }
-    .pin-left { display: flex; align-items: center; gap: 14px; }
-    .pin-badge {
-      background: rgba(244, 63, 94, 0.22);
-      border: 1px solid rgba(244, 63, 94, 0.55);
-      color: #fb7185;
-      font-size: 11px;
-      font-weight: 900;
-      padding: 4px 10px;
-      border-radius: 6px;
-      white-space: nowrap;
-    }
-    .pin-name { font-size: 20px; font-weight: 900; color: #fff; }
-    .pin-car { font-size: 12px; color: #94a3b8; font-weight: 700; }
-    .pin-scores { display: flex; align-items: center; gap: 12px; }
-    .pin-sbox {
-      background: rgba(2, 6, 23, 0.75);
-      border: 1px solid #1e293b;
-      border-radius: 8px;
-      padding: 5px 14px;
-      text-align: center;
-      min-width: 96px;
-    }
-    .pin-sbox .lbl { font-size: 9px; color: #64748b; font-weight: 800; text-transform: uppercase; }
-    .pin-sbox .val { font-size: 18px; font-weight: 900; color: #38bdf8; }
-    .pin-sbox.best { border-color: rgba(251, 191, 36, 0.5); }
-    .pin-sbox.best .val { color: var(--gold); }
-
     /* Groups Grid Container */
     .groups-grid {
       flex: 1;
       min-height: 0;
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
       align-content: start;
     }
-    .groups-grid.single-col {
-      grid-template-columns: 1fr;
-    }
+    .groups-grid.cols-1 { grid-template-columns: minmax(0, 1fr); }
+    .groups-grid.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .groups-grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .groups-grid.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 
     .group-card {
       background: var(--bg-card);
       border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 12px;
+      border-radius: 10px;
       overflow: hidden;
       backdrop-filter: blur(12px);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+      min-width: 0;
     }
     .group-card-hdr {
-      padding: 8px 14px;
+      padding: 6px 10px;
       background: rgba(15, 23, 42, 0.95);
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
       display: flex;
@@ -189,27 +151,28 @@
     .q-table {
       width: 100%;
       border-collapse: collapse;
+      table-layout: fixed;
     }
     .q-table th {
-      font-size: 10px;
+      font-size: 9px;
       font-weight: 800;
       color: #64748b;
       text-transform: uppercase;
-      padding: 6px 10px;
+      padding: 4px 7px;
       text-align: left;
       background: rgba(2, 6, 23, 0.55);
       border-bottom: 1px solid rgba(255, 255, 255, 0.06);
     }
     .q-table th.num, .q-table td.num { text-align: center; }
     .q-table td {
-      padding: 6px 10px;
-      font-size: 13px;
+      padding: 4px 7px;
+      font-size: 12px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.04);
       vertical-align: middle;
     }
     .q-table tr:last-child td { border-bottom: none; }
     .q-table tr.is-active-pilot {
-      background: linear-gradient(90deg, rgba(16, 185, 129, 0.18), rgba(56, 189, 248, 0.08));
+      background: linear-gradient(90deg, rgba(16, 185, 129, 0.22), rgba(56, 189, 248, 0.1));
     }
     .q-table tr.cut-line td {
       border-bottom: 2px dashed rgba(244, 63, 94, 0.65);
@@ -217,11 +180,11 @@
 
     .rank-pill {
       display: inline-block;
-      min-width: 28px;
+      min-width: 26px;
       text-align: center;
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 900;
-      padding: 2px 6px;
+      padding: 2px 5px;
       border-radius: 5px;
       background: rgba(255, 255, 255, 0.08);
       color: #cbd5e1;
@@ -230,13 +193,29 @@
     .rank-pill.r2 { background: rgba(203, 213, 225, 0.22); color: #f1f5f9; border: 1px solid rgba(203, 213, 225, 0.45); }
     .rank-pill.r3 { background: rgba(249, 115, 22, 0.22); color: #fdba74; border: 1px solid rgba(249, 115, 22, 0.45); }
 
-    .p-name { font-weight: 800; color: #f8fafc; font-size: 13px; }
-    .p-car { font-size: 11px; color: #94a3b8; font-weight: 600; }
-    .score-cell { font-weight: 800; color: #cbd5e1; font-variant-numeric: tabular-nums; }
+    .p-name {
+      font-weight: 800;
+      color: #f8fafc;
+      font-size: 12px;
+      line-height: 1.15;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .p-car {
+      font-size: 10px;
+      line-height: 1.15;
+      color: #94a3b8;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .score-cell { font-weight: 800; color: #cbd5e1; font-size: 12px; font-variant-numeric: tabular-nums; }
     .best-cell {
       font-weight: 900;
       color: var(--gold);
-      font-size: 14px;
+      font-size: 13px;
       font-variant-numeric: tabular-nums;
     }
     .grp-badge {
@@ -267,21 +246,6 @@
       </div>
     </header>
 
-    <div class="live-pin-card" id="livePinCard">
-      <div class="pin-left">
-        <span class="pin-badge" id="pinBadge">🔴 НА ТРАССЕ</span>
-        <div>
-          <div class="pin-name" id="pinName">—</div>
-          <div class="pin-car" id="pinCar">—</div>
-        </div>
-      </div>
-      <div class="pin-scores">
-        <div class="pin-sbox"><div class="lbl">Попытка 1</div><div class="val" id="pinR1">—</div></div>
-        <div class="pin-sbox"><div class="lbl">Попытка 2</div><div class="val" id="pinR2">—</div></div>
-        <div class="pin-sbox best"><div class="lbl">★ Лучший</div><div class="val" id="pinBest">—</div></div>
-      </div>
-    </div>
-
     <div class="groups-grid" id="groupsGrid"></div>
   </div>
 
@@ -303,7 +267,7 @@
     var urlParams = new URLSearchParams(window.location.search);
     if (urlParams.get('bg') === 'solid') document.body.classList.add('solid-bg');
     var filterGroupParam = (urlParams.get('group') || '').toUpperCase().trim();
-    var maxRowsPerGroup = parseInt(urlParams.get('limit') || '16', 10) || 16;
+    var maxRowsPerGroup = parseInt(urlParams.get('limit') || '100', 10) || 100;
 
     var GITHUB_API_TOKEN = (typeof localStorage !== 'undefined' && localStorage.getItem('AC_GITHUB_TOKEN')) || '';
     var lastEtag = null;
@@ -367,23 +331,7 @@
       var sortedAll = sortPilots(pilots, mode);
       sortedAll.forEach(function(p, idx) { p._overallRank = idx + 1; });
 
-      // Active Pilot Pin
-      var pinCard = document.getElementById('livePinCard');
       var act = data.active_quali_pilot;
-      if (act && act.name && pinCard) {
-        var match = sortedAll.find(function(p) { return p.name.trim().toLowerCase() === act.name.trim().toLowerCase(); }) || act;
-        var r1 = parseFloat(match.run1) || 0;
-        var r2 = parseFloat(match.run2) || 0;
-        var best = Math.max(r1, r2);
-        document.getElementById('pinName').textContent = '#' + (match._overallRank || match.seed || '—') + ' ' + match.name;
-        document.getElementById('pinCar').textContent = (match.car || 'DRIFT CAR') + (match.group ? (' • Группа ' + match.group) : '');
-        document.getElementById('pinR1').textContent = fmtScore(r1);
-        document.getElementById('pinR2').textContent = fmtScore(r2);
-        document.getElementById('pinBest').textContent = fmtScore(best);
-        pinCard.style.display = 'flex';
-      } else if (pinCard) {
-        pinCard.style.display = 'none';
-      }
 
       // Group breakdown
       var groupsOrder = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'HEALTH'];
@@ -419,19 +367,44 @@
       var grid = document.getElementById('groupsGrid');
       if (!grid) return;
 
-      if (displayGroups.length <= 1) {
-        grid.classList.add('single-col');
+      var cards = [];
+      if (displayGroups.length === 1 && displayGroups[0] === 'GENERAL' && (grouped['GENERAL'] || []).length > 20) {
+        var genAll = grouped['GENERAL'].slice(0, maxRowsPerGroup);
+        var chunkSize = Math.ceil(genAll.length / 3);
+        for (var ci = 0; ci < genAll.length; ci += chunkSize) {
+          var slice = genAll.slice(ci, ci + chunkSize);
+          cards.push({
+            key: 'GENERAL',
+            badge: 'TOP',
+            title: 'ОБЩИЙ ЗАЧЁТ (' + (ci + 1) + '–' + (ci + slice.length) + ')',
+            totalCount: genAll.length,
+            list: slice
+          });
+        }
       } else {
-        grid.classList.remove('single-col');
+        cards = displayGroups.map(function(g) {
+          var list = (grouped[g] || []).slice(0, maxRowsPerGroup);
+          var title = (g === 'GENERAL') ? 'ОБЩИЙ ЗАЧЁТ' : ((g === 'HEALTH') ? '🚑 ГРУППА ЗДОРОВЬЯ' : ('ГРУППА ' + g));
+          return {
+            key: g,
+            badge: (g === 'GENERAL' ? 'TOP' : (g === 'HEALTH' ? '🚑' : g)),
+            title: title,
+            totalCount: grouped[g] ? grouped[g].length : 0,
+            list: list
+          };
+        });
       }
+
+      grid.classList.remove('cols-1', 'cols-2', 'cols-3', 'cols-4');
+      var colClass = cards.length <= 1 ? 'cols-1' : (cards.length === 3 ? 'cols-3' : (cards.length >= 5 ? 'cols-4' : 'cols-2'));
+      grid.classList.add(colClass);
 
       var passLimit = parseInt(data.quali_capacity, 10) || 32;
       var activeNameLower = (act && act.name) ? act.name.trim().toLowerCase() : '';
 
-      grid.innerHTML = displayGroups.map(function(g) {
-        var list = (grouped[g] || []).slice(0, maxRowsPerGroup);
-        var title = (g === 'GENERAL') ? 'ОБЩИЙ ЗАЧЁТ КВАЛИФИКАЦИИ' : ((g === 'HEALTH') ? '🚑 ГРУППА ЗДОРОВЬЯ' : ('ГРУППА ' + g));
-        var rowsHtml = list.map(function(p, idx) {
+      grid.innerHTML = cards.map(function(c) {
+        var g = c.key;
+        var rowsHtml = c.list.map(function(p, idx) {
           var r = p._overallRank || (idx + 1);
           var rCls = r === 1 ? ' r1' : (r === 2 ? ' r2' : (r === 3 ? ' r3' : ''));
           var r1 = parseFloat(p.run1) || 0, r2 = parseFloat(p.run2) || 0;
@@ -450,13 +423,13 @@
         return '<div class="group-card">' +
           '<div class="group-card-hdr">' +
             '<div class="group-title">' +
-              '<span class="grp-badge' + (g === 'HEALTH' ? ' health' : '') + '">' + (g === 'GENERAL' ? 'TOP' : (g === 'HEALTH' ? '🚑' : g)) + '</span>' +
-              '<span>' + title + '</span>' +
+              '<span class="grp-badge' + (g === 'HEALTH' ? ' health' : '') + '">' + c.badge + '</span>' +
+              '<span>' + c.title + '</span>' +
             '</div>' +
-            '<span class="group-count">Пилотов: ' + (grouped[g] ? grouped[g].length : 0) + '</span>' +
+            '<span class="group-count">Пилотов: ' + c.totalCount + '</span>' +
           '</div>' +
           '<table class="q-table">' +
-            '<thead><tr><th class="num" style="width:52px;">Место</th><th>Пилот / Авто</th><th class="num" style="width:68px;">П1</th><th class="num" style="width:68px;">П2</th><th class="num" style="width:82px;">Лучший</th></tr></thead>' +
+            '<thead><tr><th class="num" style="width:42px;">№</th><th>Пилот / Авто</th><th class="num" style="width:48px;">П1</th><th class="num" style="width:48px;">П2</th><th class="num" style="width:56px;">Лучш.</th></tr></thead>' +
             '<tbody>' + rowsHtml + '</tbody>' +
           '</table>' +
         '</div>';
