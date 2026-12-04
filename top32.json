@@ -9,7 +9,7 @@
   "stage": "quali",
   "active_battle_id": 1,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1hb7HCRr4IHFVkWJQx5Ud_v9-am2d7UwDyb_bImFKiCQ/export?format=csv",
-  "last_updated": 1796346425756,
+  "last_updated": 1796346429861,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -24,14 +24,14 @@
       "car": "db_ft_ford_mustang_rtr_samarin",
       "number": "—",
       "run1": 10,
-      "run2": 0,
-      "best": 10,
+      "run2": 30,
+      "best": 30,
       "status": "qualified",
       "is_placeholder": false,
-      "total": 10,
-      "single_best": 10,
-      "worse": 0,
-      "_local_edit_time": 1796346425755
+      "total": 40,
+      "single_best": 30,
+      "worse": 10,
+      "_local_edit_time": 1796346429222
     },
     {
       "rank": 2,
