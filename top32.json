@@ -6,10 +6,10 @@
   "badge_logo": "",
   "public_url": "https://sergeyprimo.github.io/top32/",
   "backup_sheet_webhook": "https://script.google.com/macros/s/AKfycbwiJ6dGQyGtrHhoi5Ri1OOJD5RuPbkQAF8JfgAGZ3RiObIXpbBywmFEJmyGVjpJ6G_6uQ/exec",
-  "stage": "top16",
+  "stage": "top8",
   "active_battle_id": 107,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1hb7HCRr4IHFVkWJQx5Ud_v9-am2d7UwDyb_bImFKiCQ/export?format=csv",
-  "last_updated": 1796419550904,
+  "last_updated": 1796419553237,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -2555,20 +2555,20 @@
         "is_placeholder": false,
         "best": 82.5
       },
-      "winner": null,
-      "status": "live",
+      "winner": "chase",
+      "status": "finished",
       "judges": [
         {
           "name": "С1",
-          "vote": null
+          "vote": "chase"
         },
         {
           "name": "С2",
-          "vote": null
+          "vote": "chase"
         },
         {
           "name": "С3",
-          "vote": null
+          "vote": "chase"
         }
       ]
     },
@@ -2745,6 +2745,15 @@
       "bracket": "right",
       "pair_title": "ТОП-8 • ХИТ #4",
       "lead": {
+        "seed": 19,
+        "name": "Мокрицкий Владислав",
+        "car": "VDC BMW E92 M3 Public 5.0",
+        "number": "19",
+        "quali_score": 82.5,
+        "is_placeholder": false,
+        "best": 82.5
+      },
+      "chase": {
         "seed": 22,
         "name": "Владимир Мский",
         "car": "VDC Toyota GT86 Public 5.0",
@@ -2753,14 +2762,8 @@
         "is_placeholder": false,
         "best": 79
       },
-      "chase": {
-        "seed": "—",
-        "name": "Победитель ТОП-16 #7",
-        "car": "Ожидание заезда",
-        "is_placeholder": true
-      },
       "winner": null,
-      "status": "waiting",
+      "status": "upcoming",
       "judges": [
         {
           "name": "С1",
@@ -2988,7 +2991,7 @@
     "timerRemainingOnPause": 1200,
     "qrLayout": "mini-side"
   },
-  "stage_mode": "top16",
+  "stage_mode": "top8",
   "custom_stage_titles": {
     "top32": "СЕТКА ТОП-32",
     "top16": "СЕТКА ТОП-16",
