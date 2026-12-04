@@ -9,7 +9,7 @@
   "stage": "top16",
   "active_battle_id": 103,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1hb7HCRr4IHFVkWJQx5Ud_v9-am2d7UwDyb_bImFKiCQ/export?format=csv",
-  "last_updated": 1796419542610,
+  "last_updated": 1796419543441,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -2350,7 +2350,7 @@
         "is_placeholder": false,
         "best": 77
       },
-      "winner": "lead",
+      "winner": "chase",
       "status": "finished",
       "judges": [
         {
@@ -2622,15 +2622,6 @@
       "bracket": "left",
       "pair_title": "ТОП-8 • ХИТ #1",
       "lead": {
-        "seed": 8,
-        "name": "Тимофей Никитин",
-        "car": "VDC Shelby Mustang Super Snake Public 5.0",
-        "number": "8",
-        "quali_score": 92,
-        "is_placeholder": false,
-        "best": 92
-      },
-      "chase": {
         "seed": 17,
         "name": "Степан Безуглов",
         "car": "db_bmw_m4_Stepan_Bezuglov",
@@ -2638,6 +2629,15 @@
         "quali_score": 84.5,
         "is_placeholder": false,
         "best": 84.5
+      },
+      "chase": {
+        "seed": 24,
+        "name": "Влад Трофимов",
+        "car": "DB BMW E91 Vlad Trofimov",
+        "number": "24",
+        "quali_score": 77,
+        "is_placeholder": false,
+        "best": 77
       },
       "winner": null,
       "status": "upcoming",
