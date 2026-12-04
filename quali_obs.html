@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
+  <meta name="robots" content="noindex, nofollow">
   <meta charset="UTF-8">
   <title>OBS Qualification Grid with Groups (Live)</title>
   <style>
@@ -396,7 +397,7 @@
       }
 
       grid.classList.remove('cols-1', 'cols-2', 'cols-3', 'cols-4');
-      var colClass = cards.length <= 1 ? 'cols-1' : (cards.length === 3 ? 'cols-3' : (cards.length >= 5 ? 'cols-4' : 'cols-2'));
+      var colClass = cards.length <= 1 ? 'cols-1' : (cards.length === 3 ? 'cols-3' : (cards.length >= 4 ? 'cols-4' : 'cols-2'));
       grid.classList.add(colClass);
 
       var passLimit = parseInt(data.quali_capacity, 10) || 32;
