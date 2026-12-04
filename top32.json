@@ -9,7 +9,7 @@
   "stage": "top32",
   "active_battle_id": 1,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1hb7HCRr4IHFVkWJQx5Ud_v9-am2d7UwDyb_bImFKiCQ/export?format=csv",
-  "last_updated": 1796419603334,
+  "last_updated": 1796419608560,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -3310,9 +3310,9 @@
   "auth_salt": "drift_banda_salt_2026",
   "admin_pin_hash": "b0c351e31ee73024808401ae8a8860b2601631dfef3cd8eb68e1907b427f83d5",
   "judge_pin_hash": "8e9881a769203a61537d19a8b00405c93b1e156b77456c26eaf41c12ac70fc95",
-  "auth_epoch": 8,
-  "stage_status": "in_progress",
-  "auth_revoked_at": 1796251524767,
+  "auth_epoch": 9,
+  "stage_status": "completed",
+  "auth_revoked_at": 1796419608560,
   "quali_scores_reset_at": 1795906339109,
   "active_quali_pilot": {
     "name": "Иван Самарин",
