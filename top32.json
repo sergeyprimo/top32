@@ -7,9 +7,9 @@
   "public_url": "https://sergeyprimo.github.io/top32/",
   "backup_sheet_webhook": "https://script.google.com/macros/s/AKfycbwiJ6dGQyGtrHhoi5Ri1OOJD5RuPbkQAF8JfgAGZ3RiObIXpbBywmFEJmyGVjpJ6G_6uQ/exec",
   "stage": "top16",
-  "active_battle_id": 102,
+  "active_battle_id": 103,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1hb7HCRr4IHFVkWJQx5Ud_v9-am2d7UwDyb_bImFKiCQ/export?format=csv",
-  "last_updated": 1796419541000,
+  "last_updated": 1796419542610,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -2350,20 +2350,20 @@
         "is_placeholder": false,
         "best": 77
       },
-      "winner": null,
-      "status": "live",
+      "winner": "lead",
+      "status": "finished",
       "judges": [
         {
           "name": "С1",
-          "vote": null
+          "vote": "lead"
         },
         {
           "name": "С2",
-          "vote": null
+          "vote": "lead"
         },
         {
           "name": "С3",
-          "vote": null
+          "vote": "lead"
         }
       ]
     },
@@ -2392,7 +2392,7 @@
         "best": 81
       },
       "winner": null,
-      "status": "upcoming",
+      "status": "live",
       "judges": [
         {
           "name": "С1",
@@ -2622,6 +2622,15 @@
       "bracket": "left",
       "pair_title": "ТОП-8 • ХИТ #1",
       "lead": {
+        "seed": 8,
+        "name": "Тимофей Никитин",
+        "car": "VDC Shelby Mustang Super Snake Public 5.0",
+        "number": "8",
+        "quali_score": 92,
+        "is_placeholder": false,
+        "best": 92
+      },
+      "chase": {
         "seed": 17,
         "name": "Степан Безуглов",
         "car": "db_bmw_m4_Stepan_Bezuglov",
@@ -2630,14 +2639,8 @@
         "is_placeholder": false,
         "best": 84.5
       },
-      "chase": {
-        "seed": "—",
-        "name": "Победитель ТОП-16 #2",
-        "car": "Ожидание заезда",
-        "is_placeholder": true
-      },
       "winner": null,
-      "status": "waiting",
+      "status": "upcoming",
       "judges": [
         {
           "name": "С1",
