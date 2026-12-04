@@ -6997,6 +6997,7 @@ if (!window.AC_TOP32_DATA) {
     // Live poller for Google Sheets CSV or top32.json
     function pollTop32() {
       if (isPolling) return;
+      if (!isObsMode && document.visibilityState === 'hidden') return;
       isPolling = true;
 
       var rawUrl = customSheetUrl || '';
@@ -7425,21 +7426,14 @@ if (!window.AC_TOP32_DATA) {
 
     function fetchLatestLiveTop32() {
       if (isGithubFetching) return;
-      var isOnline = (window.location.protocol.indexOf('http') === 0);
+      if (!isObsMode && document.visibilityState === 'hidden') return;
+      if (!GITHUB_API_TOKEN) return; // Without token, single pollTop32() handles raw.githubusercontent.com
       var isGithubHost = (window.location.hostname && window.location.hostname.indexOf('github.io') !== -1);
       var shouldPollGithub = (isGithubHost || window.location.protocol === 'file:' || (window.location.hostname && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1')) && !customSheetUrl;
       
-      // Poll live tournament data (API with ETag if token is configured locally, otherwise raw.githubusercontent.com)
+      // Poll live tournament data via GitHub API with conditional ETag
       if (shouldPollGithub) {
         isGithubFetching = true;
-        if (!GITHUB_API_TOKEN) {
-          fetch('https://raw.githubusercontent.com/sergeyprimo/top32/main/top32.json?nocache=' + Date.now(), { cache: 'no-store' })
-            .then(function(r) { return r.ok ? r.json() : null; })
-            .then(function(parsed) { if (parsed) applyTournamentData(parsed); })
-            .catch(function() {})
-            .finally(function() { isGithubFetching = false; });
-          return;
-        }
         var headers = {
           'Accept': 'application/vnd.github.v3.raw',
           'Authorization': 'Bearer ' + GITHUB_API_TOKEN
@@ -7494,10 +7488,10 @@ if (!window.AC_TOP32_DATA) {
     var isObsMode = (window.location.search && (window.location.search.indexOf('obs=1') !== -1 || window.location.search.indexOf('clean=1') !== -1));
     var isLocalOrFile = (window.location.protocol === 'file:' || (window.location.hostname && (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' || window.location.hostname.indexOf('192.168.') === 0 || window.location.hostname.indexOf('10.') === 0 || window.location.hostname.indexOf('26.') === 0 || window.location.hostname.indexOf('172.') === 0)));
 
-    // 1. pollTop32: For local/companion server, poll every 350ms; for remote, poll every 1200-1800ms
-    var pollInterval = isLocalOrFile ? 200 : (isObsMode ? 400 : 800);
-    // 2. fetchLatestLiveTop32: For OBS browser sources, poll GitHub REST API with conditional ETag every 750ms; for viewers 1200ms
-    var githubPollInterval = isObsMode ? 600 : 900;
+    // 1. pollTop32: local 250ms, OBS 500ms, spectators 2500ms (economical single poller)
+    var pollInterval = isLocalOrFile ? 250 : (isObsMode ? 500 : 2500);
+    // 2. fetchLatestLiveTop32: active only when #ghtoken is present (ETag conditional)
+    var githubPollInterval = isObsMode ? 600 : 1500;
 
     fetchLatestLiveTop32();
     pollTop32();

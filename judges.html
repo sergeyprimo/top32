@@ -3695,6 +3695,7 @@
       
       <!-- OBS LIVE Status -->
       <span id="ghSyncBadge" style="font-size:12px; font-weight:700; color:#34d399; background:rgba(16,185,129,0.1); border:1px solid rgba(16,185,129,0.25); padding:6px 12px; border-radius:6px;">🟢 OBS LIVE</span>
+      <span id="ghRateBadge" style="font-size:11px; font-weight:800; color:#94a3b8; background:rgba(15,23,42,0.75); border:1px solid rgba(148,163,184,0.25); padding:5px 10px; border-radius:6px;" title="Остаток запросов GitHub API в час">API: —</span>
 
       <!-- Master Save Button (Admin) -->
       <button class="btn admin-only" id="btnAdminSaveAllHeader" style="background:linear-gradient(135deg, #10b981 0%, #059669 100%); color:#fff; border-color:#34d399; font-weight:900; box-shadow:0 0 16px rgba(16,185,129,0.5); font-size:12px; padding:7px 16px;" onclick="saveAllAdminSettings(true)" title="Сохранить абсолютно все настройки турнира, сетку и параметры заставки в OBS">💾 СОХРАНИТЬ ВСЕ</button>
@@ -3708,8 +3709,8 @@
       <!-- Save / Archive Stage to Google Sheet Button -->
       <button class="btn" id="btnArchiveStageHeader" style="background:linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%); color:#fff; border-color:#a78bfa; font-weight:900; box-shadow:0 0 16px rgba(139,92,246,0.45); font-size:12px; padding:7px 15px;" onclick="openArchiveStageModal()" title="Зафиксировать и сохранить результаты этапа в отдельную постоянную вкладку Google Таблицы">📁 СОХРАНИТЬ ЭТАП</button>
 
-      <!-- Undo & Audit Log Buttons (Admin Only) -->
-      <button class="btn admin-only" id="btnUndoLastAction" onclick="undoLastJudgeAction()" disabled style="background:#1e293b; color:#cbd5e1; border:1px solid rgba(255,255,255,0.2); font-weight:800; font-size:12px; padding:7px 12px; opacity:0.5;" title="Отменить последнее изменение в сетке или квалификации">↩️ Отменить</button>
+      <!-- Undo & Audit Log Buttons -->
+      <button class="btn" id="btnUndoLastAction" onclick="undoLastJudgeAction()" disabled style="background:#1e293b; color:#cbd5e1; border:1px solid rgba(255,255,255,0.2); font-weight:800; font-size:12px; padding:7px 12px; opacity:0.5;" title="Отменить последнее изменение в сетке или квалификации">↩️ Отменить</button>
       <button class="btn admin-only" id="btnAuditLogHeader" onclick="openAuditLogModal()" style="background:#1e293b; color:#38bdf8; border:1px solid rgba(56,189,248,0.35); font-weight:800; font-size:12px; padding:7px 12px;" title="Открыть журнал действий судей и администратора">📜 Журнал</button>
 
       <!-- Force Pull From Admin Server (Judges Only) -->
@@ -13936,6 +13937,99 @@ function populateDriversIntoTourney(pilots) {
       } catch(e) {}
     }
 
+    function updateGitHubRateLimit(res) {
+      try {
+        if (!res || !res.headers) return;
+        var rem = res.headers.get('X-RateLimit-Remaining');
+        var lim = res.headers.get('X-RateLimit-Limit');
+        var badge = document.getElementById('ghRateBadge');
+        if (badge && rem !== null) {
+          var rNum = parseInt(rem, 10);
+          badge.textContent = 'API: ' + rem + (lim ? ('/' + lim) : '');
+          if (rNum < 100) {
+            badge.style.color = '#fb7185';
+            badge.style.borderColor = 'rgba(244,63,94,0.45)';
+          } else if (rNum < 500) {
+            badge.style.color = '#fbbf24';
+            badge.style.borderColor = 'rgba(245,158,11,0.45)';
+          } else {
+            badge.style.color = '#38bdf8';
+            badge.style.borderColor = 'rgba(56,189,248,0.35)';
+          }
+        }
+      } catch(e) {}
+    }
+
+    function decodeGithubContentBase64(b64) {
+      var clean = String(b64 || '').replace(/\s+/g, '');
+      var bin = atob(clean);
+      var bytes = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return new TextDecoder('utf-8').decode(bytes);
+    }
+
+    function mergeRemoteAndLocalTourneyData(remoteData, localData, role) {
+      if (!remoteData || typeof remoteData !== 'object') return localData;
+      var merged = JSON.parse(JSON.stringify(remoteData));
+      if (!localData || typeof localData !== 'object') return merged;
+
+      var isSubJudge = (role === 'judge1' || role === 'judge2' || role === 'judge3');
+      var judgeKey = (role === 'judge1') ? 'j1' : ((role === 'judge2') ? 'j2' : ((role === 'judge3') ? 'j3' : null));
+
+      if (isSubJudge && judgeKey) {
+        // Preserve remote bracket/intro/quali structure; merge only this judge's votes/scores per battle
+        var localById = {};
+        (Array.isArray(localData.battles) ? localData.battles : []).forEach(function(b) {
+          if (b && b.id !== undefined) localById[String(b.id)] = b;
+        });
+        if (Array.isArray(merged.battles)) {
+          merged.battles = merged.battles.map(function(rb) {
+            var lb = rb && rb.id !== undefined ? localById[String(rb.id)] : null;
+            if (!lb) return rb;
+            if (lb.judge_scores && typeof lb.judge_scores === 'object') {
+              if (!rb.judge_scores || typeof rb.judge_scores !== 'object') rb.judge_scores = {};
+              if (lb.judge_scores[judgeKey] !== undefined) {
+                rb.judge_scores[judgeKey] = JSON.parse(JSON.stringify(lb.judge_scores[judgeKey]));
+              }
+            }
+            if (lb.judges && typeof lb.judges === 'object') {
+              if (!rb.judges || typeof rb.judges !== 'object') rb.judges = {};
+              if (lb.judges[judgeKey] !== undefined) {
+                rb.judges[judgeKey] = JSON.parse(JSON.stringify(lb.judges[judgeKey]));
+              }
+            }
+            return rb;
+          });
+        }
+        return merged;
+      }
+
+      // Admin save on 409: keep admin's structure/settings, but preserve other judges' scores from remote
+      var adminOut = JSON.parse(JSON.stringify(localData));
+      var remoteById = {};
+      (Array.isArray(remoteData.battles) ? remoteData.battles : []).forEach(function(b) {
+        if (b && b.id !== undefined) remoteById[String(b.id)] = b;
+      });
+      if (Array.isArray(adminOut.battles)) {
+        adminOut.battles = adminOut.battles.map(function(ab) {
+          var rb = ab && ab.id !== undefined ? remoteById[String(ab.id)] : null;
+          if (!rb) return ab;
+          ['j1', 'j2', 'j3'].forEach(function(jk) {
+            if (rb.judge_scores && rb.judge_scores[jk] !== undefined && (!ab.judge_scores || ab.judge_scores[jk] === undefined)) {
+              if (!ab.judge_scores) ab.judge_scores = {};
+              ab.judge_scores[jk] = JSON.parse(JSON.stringify(rb.judge_scores[jk]));
+            }
+            if (rb.judges && rb.judges[jk] !== undefined && (!ab.judges || ab.judges[jk] === undefined)) {
+              if (!ab.judges) ab.judges = {};
+              ab.judges[jk] = JSON.parse(JSON.stringify(rb.judges[jk]));
+            }
+          });
+          return ab;
+        });
+      }
+      return adminOut;
+    }
+
     async function syncToGitHub(silent) {
       if (!silent && !requireJudgeAuth()) return;
       if (!isJudgeAuthorized) {
@@ -13969,6 +14063,7 @@ function populateDriversIntoTourney(pilots) {
             }
           });
           if (getRes.ok) {
+            updateGitHubRateLimit(getRes);
             var fileData = await getRes.json();
             currentSha = fileData.sha;
             lastKnownGithubSha = currentSha;
@@ -14013,7 +14108,9 @@ function populateDriversIntoTourney(pilots) {
           })
         });
 
-        // Конфликт SHA (409): если файл был обновлен из другого места, берем свежий SHA и повторяем 1 раз
+        updateGitHubRateLimit(putRes);
+
+        // Конфликт SHA (409): скачиваем свежую версию, делаем умный merge оценок разных судей и повторяем
         if (putRes.status === 409) {
           var freshRes = await fetch(apiUrl + '?_t=' + Date.now(), {
             cache: 'no-store',
@@ -14022,11 +14119,22 @@ function populateDriversIntoTourney(pilots) {
               'Accept': 'application/vnd.github.v3+json'
             }
           });
+          updateGitHubRateLimit(freshRes);
           if (freshRes.ok) {
             var freshData = await freshRes.json();
             currentSha = freshData.sha;
             lastKnownGithubSha = currentSha;
             try { localStorage.setItem('AC_LAST_GITHUB_SHA', currentSha); } catch(e) {}
+            if (freshData && freshData.content) {
+              try {
+                var remoteJson = JSON.parse(decodeGithubContentBase64(freshData.content));
+                tourneyData = mergeRemoteAndLocalTourneyData(remoteJson, tourneyData, currentJudgeRole);
+                jsonStr = JSON.stringify(tourneyData, null, 2);
+                base64 = utf8ToBase64(jsonStr);
+              } catch(mergeErr) {
+                console.warn('Merge fallback:', mergeErr);
+              }
+            }
             putRes = await fetch(apiUrl, {
               method: 'PUT',
               headers: {
@@ -14035,11 +14143,12 @@ function populateDriversIntoTourney(pilots) {
                 'Accept': 'application/vnd.github.v3+json'
               },
               body: JSON.stringify({
-                message: 'Обновление (' + roleName + ', повтор): ' + actionText,
+                message: 'Обновление (' + roleName + ', merge): ' + actionText,
                 content: base64,
                 sha: currentSha
               })
             });
+            updateGitHubRateLimit(putRes);
           }
         }
 
@@ -16147,6 +16256,7 @@ async function saveData() {
             }
           });
           if (getRes.ok) {
+            updateGitHubRateLimit(getRes);
             var fileData = await getRes.json();
             currentSha = fileData.sha;
             lastKnownGithubSha = currentSha;
