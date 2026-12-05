@@ -279,6 +279,32 @@
       max-width: 440px;
     }
 
+    /* When battle & pilot cards are hidden, always center the timer plate */
+    .intro-grid.timer-only-center {
+      grid-template-areas:
+        "timer"
+        "qr" !important;
+      grid-template-columns: 1fr !important;
+      grid-template-rows: 1fr auto !important;
+      align-items: center;
+      justify-items: center;
+    }
+    .intro-grid.timer-only-center #cardHeroTimer {
+      grid-column: 1 / -1;
+      justify-self: center;
+      align-self: center;
+      width: fit-content;
+      min-width: 480px;
+      max-width: 760px;
+      height: auto;
+      padding: 20px 48px 22px 48px;
+      margin: 0 auto;
+    }
+    .intro-grid.timer-only-center #cardHeroTimer .timer-progress-wrap {
+      max-width: 440px;
+      margin-top: 12px;
+    }
+
     /* QR Code Position & Style Modes */
     #cardQrCode.qr-pos-center {
       grid-column: 1 / -1;
@@ -1828,6 +1854,12 @@
       if (tickerFooter && (typeof s.showTicker !== 'undefined' || typeof s.show_ticker !== 'undefined')) {
         var showT = (typeof s.showTicker !== 'undefined') ? s.showTicker : s.show_ticker;
         tickerFooter.style.display = showT ? 'flex' : 'none';
+      }
+
+      if (gridEl) {
+        var isBattleHidden = battleCard && battleCard.style.display === 'none';
+        var isPilotHidden = pilotCard && pilotCard.style.display === 'none';
+        gridEl.classList.toggle('timer-only-center', !!(isBattleHidden && isPilotHidden));
       }
 
       // 6. QR Code Target URL
