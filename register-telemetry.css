@@ -1,0 +1,147 @@
+/* ==========================================================================
+   RACE CREW DRIFT CUP — Pilot Registration & Admin Panel (Pit Wall Telemetry)
+   Depends on: telemetry-tokens.css
+   ========================================================================== */
+
+html,
+body {
+  background: var(--bg-canvas) !important;
+  color: var(--text-primary) !important;
+  font-family: var(--font-sans) !important;
+  font-size: 14px !important;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display) !important;
+  letter-spacing: 0.03em;
+}
+
+header {
+  background: var(--bg-surface) !important;
+  border-bottom: 1px solid var(--border-hairline) !important;
+}
+
+footer {
+  border-top: 1px solid var(--border-hairline) !important;
+  color: var(--text-secondary) !important;
+}
+
+footer a,
+footer button {
+  color: var(--text-secondary) !important;
+}
+
+footer a:hover,
+footer button:hover {
+  color: var(--text-primary) !important;
+}
+
+/* Flatten neon glows & keep crisp neutral elevation */
+[class*="shadow-"] {
+  --tw-shadow-color: rgba(0, 0, 0, 0.45) !important;
+}
+
+/* Unify dark cards & admin surfaces to Pit Wall Telemetry palette */
+[class*="bg-[#0c1222]"],
+[class*="bg-[#0d1425]"],
+[class*="bg-[#0e1526]"],
+[class*="bg-[#11192c]"],
+[class*="bg-[#141d33]"] {
+  background-color: var(--bg-surface) !important;
+}
+
+[class*="bg-[#080d1a]"],
+[class*="bg-[#090e1c]"],
+[class*="bg-[#0a1020]"],
+[class*="bg-[#162138]"] {
+  background-color: var(--bg-inset) !important;
+}
+
+[class*="border-[#1b2640]"],
+[class*="border-[#1e2a45]"],
+[class*="border-[#213054]"],
+[class*="border-[#23355a]"],
+[class*="border-[#151f35]"] {
+  border-color: var(--border-hairline) !important;
+}
+
+/* Admin Preview Banner — replace purple gradient with clean amber telemetry bar */
+#adminPreviewModeBanner {
+  background: var(--bg-surface) !important;
+  border: 1px solid var(--accent-brand-border) !important;
+  border-radius: var(--radius-md) !important;
+}
+
+#adminPreviewModeBanner .text-purple-200,
+#adminPreviewModeBanner .text-purple-300 {
+  color: var(--accent-brand) !important;
+}
+
+#adminPreviewModeBanner button {
+  background: var(--accent-brand) !important;
+  color: var(--accent-brand-ink) !important;
+  border: 1px solid var(--accent-brand) !important;
+  border-radius: var(--radius-sm) !important;
+}
+
+/* Admin Panel Tabs, Tables & Badges */
+#adminPilotsTableBody,
+#adminPilotsCountBadge {
+  font-variant-numeric: tabular-nums;
+}
+
+#adminPilotsTableBody tr:hover {
+  background-color: var(--bg-elevated) !important;
+}
+
+/* Remove purple/cyan AI-slop gradients inside Admin Panel */
+[class*="from-purple-"],
+[class*="from-violet-"],
+[class*="from-indigo-"],
+[class*="from-cyan-"] {
+  background-image: none !important;
+  background-color: var(--bg-elevated) !important;
+  border-color: var(--border-strong) !important;
+  color: var(--text-primary) !important;
+}
+
+/* Keep primary amber CTA crisp */
+[class*="from-amber-"] {
+  background-image: none !important;
+  background-color: var(--accent-brand) !important;
+  color: var(--accent-brand-ink) !important;
+}
+
+[class*="from-amber-"]:hover {
+  background-color: var(--accent-brand-hover) !important;
+}
+
+/* Crisp Inputs & Selects */
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="url"],
+input[type="number"],
+input[type="password"],
+select,
+textarea {
+  background: var(--bg-inset) !important;
+  border-color: var(--border-hairline) !important;
+  color: var(--text-primary) !important;
+  font-size: 14px !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--text-muted) !important;
+  opacity: 1 !important;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--accent-brand) !important;
+  outline: none !important;
+}

@@ -10,7 +10,8 @@
   <title>Судейская Таблица ТОП-32 | Drift Battle Admin</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,700;1,800;1,900&family=Roboto+Mono:ital,wght@0,400;0,600;0,700;1,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="telemetry-tokens.css">
   <style>
     :root {
       --bg-main: #0c1017;
@@ -23,7 +24,7 @@
       --text-primary: #f8fafc;
       --text-secondary: #94a3b8;
       --lead-color: #f59e0b;
-      --chase-color: #ef4444;
+      --chase-color: #dc2626;
       --accent-gold: #fbbf24;
       --accent-green: #34d399;
       --card-radius: 8px;
@@ -32,7 +33,7 @@
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       background: var(--bg-main);
       color: var(--text-primary);
       padding: 16px 24px;
@@ -67,7 +68,7 @@
       flex-wrap: wrap;
     }
     .export-bar-label {
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 900;
       color: var(--accent-gold);
       letter-spacing: 0.5px;
@@ -99,8 +100,8 @@
       background: linear-gradient(135deg, rgba(239, 68, 68, 0.18), rgba(185, 28, 28, 0.28));
     }
     .btn-fast-export.top8:hover {
-      border-color: #ef4444;
-      box-shadow: 0 0 16px rgba(239, 68, 68, 0.45);
+      border-color: #dc2626;
+      box-shadow: none;
     }
     .btn-fast-export.top24 {
       background: linear-gradient(135deg, rgba(168,85,247,0.2) 0%, rgba(147,51,234,0.3) 100%);
@@ -110,7 +111,7 @@
     .btn-fast-export.top24:hover {
       background: linear-gradient(135deg, rgba(168,85,247,0.35) 0%, rgba(147,51,234,0.5) 100%);
       border-color: #c084fc;
-      box-shadow: 0 0 12px rgba(168,85,247,0.4);
+      box-shadow: none;
     }
     .btn-fast-export.top16 {
       border-color: rgba(236, 72, 153, 0.6);
@@ -118,7 +119,7 @@
     }
     .btn-fast-export.top16:hover {
       border-color: #ec4899;
-      box-shadow: 0 0 16px rgba(236, 72, 153, 0.45);
+      box-shadow: none;
     }
     .btn-fast-export.top32 {
       border-color: rgba(14, 165, 233, 0.6);
@@ -126,7 +127,7 @@
     }
     .btn-fast-export.top32:hover {
       border-color: #0ea5e9;
-      box-shadow: 0 0 16px rgba(14, 165, 233, 0.45);
+      box-shadow: none;
     }
     .btn-fast-export.top4 {
       border-color: rgba(245, 158, 11, 0.6);
@@ -134,10 +135,10 @@
     }
     .btn-fast-export.top4:hover {
       border-color: #f59e0b;
-      box-shadow: 0 0 16px rgba(245, 158, 11, 0.45);
+      box-shadow: none;
     }
     .exp-hint {
-      font-size: 10px;
+      font-size: 12px;
       color: var(--text-secondary);
       font-weight: 600;
     }
@@ -171,7 +172,7 @@
       color: #cbd5e1;
       padding: 4px 8px;
       border-radius: 4px;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 800;
       cursor: pointer;
       transition: all 0.15s ease;
@@ -186,10 +187,10 @@
       border-color: #fbbf24;
       color: #000;
       font-weight: 900;
-      box-shadow: 0 0 10px rgba(245, 158, 11, 0.45);
+      box-shadow: none;
     }
     .cap-label {
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 800;
       color: #94a3b8;
       margin-right: 3px;
@@ -201,7 +202,7 @@
       color: #cbd5e1;
       padding: 4px 8px;
       border-radius: 4px;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 800;
       cursor: pointer;
       transition: all 0.15s ease;
@@ -215,7 +216,7 @@
       background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
       border-color: #38bdf8;
       color: #fff;
-      box-shadow: 0 0 10px rgba(14, 165, 233, 0.45);
+      box-shadow: none;
     }
 
     /* Theme Modal & Customizer Styles */
@@ -241,7 +242,7 @@
     .theme-preset-card.active {
       border-color: var(--border-focus);
       background: rgba(0, 240, 255, 0.08);
-      box-shadow: 0 0 14px rgba(0, 240, 255, 0.25);
+      box-shadow: none;
     }
     .theme-swatch-row {
       display: flex;
@@ -262,7 +263,7 @@
       margin-bottom: 4px;
     }
     .theme-preset-desc {
-      font-size: 11px;
+      font-size: 12px;
       color: var(--text-secondary);
       line-height: 1.4;
     }
@@ -282,7 +283,7 @@
       gap: 6px;
     }
     .theme-color-field label {
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 700;
       color: var(--text-secondary);
     }
@@ -379,7 +380,7 @@
       font-weight: 900;
     }
     .btn.danger {
-      background: #ef4444;
+      background: #dc2626;
       border: none;
     }
     .btn.game {
@@ -387,12 +388,12 @@
       color: #fff;
       border: 1px solid rgba(16, 185, 129, 0.4);
       font-weight: 800;
-      box-shadow: 0 0 14px rgba(16, 185, 129, 0.35);
+      box-shadow: none;
       white-space: nowrap;
     }
     .btn.game:hover {
       background: linear-gradient(135deg, #34d399 0%, #10b981 100%);
-      box-shadow: 0 0 18px rgba(16, 185, 129, 0.55);
+      box-shadow: none;
       border-color: #34d399;
     }
     select {
@@ -410,7 +411,7 @@
     }
     .btn.small {
       padding: 4px 8px;
-      font-size: 11px;
+      font-size: 12px;
     }
 
     /* Server & Google Sheets Sync Section */
@@ -456,7 +457,7 @@
       letter-spacing: 0.5px;
     }
     .sync-status {
-      font-size: 11px;
+      font-size: 12px;
       color: #94a3b8;
     }
     .sync-input-group {
@@ -468,8 +469,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 11px;
-      color: #64748b;
+      font-size: 12px;
+      color: #94a3b8;
       flex-wrap: wrap;
       gap: 8px;
     }
@@ -521,7 +522,7 @@
     }
     .judge-pair-card.is-live {
       border: 2px solid #f59e0b;
-      box-shadow: 0 0 20px rgba(245, 158, 11, 0.35);
+      box-shadow: none;
     }
     .card-head {
       background: #1f2937;
@@ -536,7 +537,7 @@
     .live-tag {
       background: #f59e0b;
       color: #000;
-      font-size: 10px;
+      font-size: 12px;
       padding: 2px 6px;
       border-radius: 3px;
       font-weight: 900;
@@ -587,12 +588,12 @@
     .winner-crown-tag {
       background: linear-gradient(135deg, #10b981 0%, #059669 100%);
       color: #fff;
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 900;
       padding: 3px 8px;
       border-radius: 4px;
       letter-spacing: 0.5px;
-      box-shadow: 0 0 10px rgba(16, 185, 129, 0.5);
+      box-shadow: none;
       white-space: nowrap;
     }
     .seed-input {
@@ -625,7 +626,7 @@
       flex-direction: column;
       align-items: center;
       gap: 4px;
-      font-size: 10px;
+      font-size: 12px;
       color: #94a3b8;
       flex: 1;
     }
@@ -637,7 +638,7 @@
     .vote-btn {
       flex: 1;
       padding: 5px 0;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 800;
       border: 1px solid rgba(255, 255, 255, 0.12);
       background: #1e293b;
@@ -651,9 +652,9 @@
       background: #334155;
       color: #fff;
     }
-    .vote-btn.active.lead { background: #00f0ff; color: #000; border-color: #00f0ff; box-shadow: 0 0 10px rgba(0,240,255,0.6); }
-    .vote-btn.active.chase { background: #ff0055; color: #fff; border-color: #ff0055; box-shadow: 0 0 10px rgba(255,0,85,0.6); }
-    .vote-btn.active.omt { background: #f59e0b; color: #000; border-color: #f59e0b; box-shadow: 0 0 10px rgba(245,158,11,0.6); }
+    .vote-btn.active.lead { background: #00f0ff; color: #000; border-color: #00f0ff; box-shadow: none; }
+    .vote-btn.active.chase { background: #ff0055; color: #fff; border-color: #ff0055; box-shadow: none; }
+    .vote-btn.active.omt { background: #f59e0b; color: #000; border-color: #f59e0b; box-shadow: none; }
 
     /* Battle Decision Controls */
     .card-actions {
@@ -667,7 +668,7 @@
       flex: 1;
       min-width: 85px;
       padding: 8px 6px;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 900;
       border-radius: 5px;
       cursor: pointer;
@@ -684,7 +685,7 @@
     .action-btn.win-lead:hover, .action-btn.win-lead.selected {
       background: #00f0ff;
       color: #000;
-      box-shadow: 0 0 14px rgba(0, 240, 255, 0.6);
+      box-shadow: none;
       border-color: #00f0ff;
     }
     .action-btn.win-chase {
@@ -695,7 +696,7 @@
     .action-btn.win-chase:hover, .action-btn.win-chase.selected {
       background: #ff0055;
       color: #fff;
-      box-shadow: 0 0 14px rgba(255, 0, 85, 0.6);
+      box-shadow: none;
       border-color: #ff0055;
     }
     .action-btn.omt {
@@ -706,7 +707,7 @@
     .action-btn.omt:hover, .action-btn.omt.selected {
       background: #f59e0b;
       color: #000;
-      box-shadow: 0 0 14px rgba(245, 158, 11, 0.6);
+      box-shadow: none;
       border-color: #f59e0b;
     }
     .action-btn.set-live {
@@ -722,7 +723,7 @@
       background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
       color: #fff !important;
       font-weight: 900 !important;
-      box-shadow: 0 0 14px rgba(16, 185, 129, 0.7) !important;
+      box-shadow: none;
       border: 1px solid #34d399 !important;
     }
 
@@ -742,7 +743,7 @@
     .settings-drawer-toggle:hover {
       background: rgba(30, 41, 59, 0.95);
       border-color: #38bdf8;
-      box-shadow: 0 0 14px rgba(56, 189, 248, 0.25);
+      box-shadow: none;
     }
 
     /* Judges Pairs Quickbar */
@@ -763,7 +764,7 @@
       background: rgba(255, 255, 255, 0.08);
       border: 1px solid rgba(255, 255, 255, 0.16);
       color: #cbd5e1;
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 800;
       padding: 3px 8px;
       border-radius: 4px;
@@ -775,19 +776,19 @@
       background: #0284c7;
       color: #fff;
       border-color: #38bdf8;
-      box-shadow: 0 0 10px rgba(56, 189, 248, 0.4);
+      box-shadow: none;
     }
     .card-mini-btn.danger:hover {
-      background: #ef4444;
+      background: #dc2626;
       color: #fff;
       border-color: #f87171;
-      box-shadow: 0 0 10px rgba(239, 68, 68, 0.4);
+      box-shadow: none;
     }
     .slot-pick-btn {
       background: rgba(255, 255, 255, 0.07);
       border: 1px solid rgba(255, 255, 255, 0.15);
       color: #cbd5e1;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 800;
       padding: 4px 8px;
       border-radius: 4px;
@@ -799,7 +800,7 @@
       background: #38bdf8;
       color: #000;
       border-color: #38bdf8;
-      box-shadow: 0 0 10px rgba(56, 189, 248, 0.4);
+      box-shadow: none;
     }
     /* Floating Pilot Picker Menu */
     .pilot-picker-dropdown {
@@ -816,7 +817,7 @@
     }
     .pilot-picker-item {
       padding: 8px 12px;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 700;
       color: #e2e8f0;
       cursor: pointer;
@@ -847,7 +848,7 @@
       gap: 6px;
       padding: 7px 10px;
       border-radius: 5px;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 700;
       cursor: pointer;
       transition: all 0.15s;
@@ -859,7 +860,7 @@
     }
     .builder-slot-box.lead:hover {
       background: rgba(0, 240, 255, 0.2);
-      box-shadow: 0 0 10px rgba(0, 240, 255, 0.3);
+      box-shadow: none;
     }
     .builder-slot-box.chase {
       background: rgba(255, 0, 85, 0.1);
@@ -868,7 +869,7 @@
     }
     .builder-slot-box.chase:hover {
       background: rgba(255, 0, 85, 0.2);
-      box-shadow: 0 0 10px rgba(255, 0, 85, 0.3);
+      box-shadow: none;
     }
     .pilot-badge-pill {
       display: inline-flex;
@@ -879,7 +880,7 @@
       background: rgba(30, 41, 59, 0.85);
       border: 1px solid rgba(255, 255, 255, 0.12);
       border-radius: 6px;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 700;
       cursor: pointer;
       transition: all 0.15s;
@@ -890,7 +891,7 @@
       background: #0284c7;
       border-color: #38bdf8;
       color: #fff;
-      box-shadow: 0 0 10px rgba(56, 189, 248, 0.3);
+      box-shadow: none;
     }
     .pilot-badge-pill.is-assigned {
       opacity: 0.65;
@@ -923,7 +924,7 @@
       min-width: 260px;
     }
     .title-label {
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 800;
       color: #94a3b8;
       text-transform: uppercase;
@@ -968,15 +969,15 @@
       background: linear-gradient(135deg, #00f0ff 0%, #0284c7 100%);
       color: #021a28;
       border: none;
-      box-shadow: 0 0 16px rgba(0, 240, 255, 0.35);
+      box-shadow: none;
     }
     .jtab-btn.active.quali {
       background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
       color: #000;
-      box-shadow: 0 0 16px rgba(251, 191, 36, 0.35);
+      box-shadow: none;
     }
     .judge-quali-pill {
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 800;
       padding: 2px 6px;
       border-radius: 4px;
@@ -1029,7 +1030,7 @@
       background: #141b24;
       color: #94a3b8;
       font-weight: 800;
-      font-size: 11px;
+      font-size: 12px;
       text-transform: uppercase;
       letter-spacing: 0.5px;
       padding: 10px 12px;
@@ -1047,7 +1048,7 @@
     }
     .quali-rank-pill {
       font-weight: 800;
-      font-size: 11px;
+      font-size: 12px;
       padding: 2px 7px;
       border-radius: 4px;
       text-align: center;
@@ -1056,7 +1057,7 @@
       background: rgba(255, 255, 255, 0.06);
       color: #cbd5e1;
       border: 1px solid rgba(255, 255, 255, 0.12);
-      font-family: 'Roboto Mono', monospace;
+      font-family: 'JetBrains Mono', monospace;
     }
     .quali-rank-pill.rank-1 {
       background: #f59e0b;
@@ -1095,7 +1096,7 @@
       margin: 0;
     }
     .score-input::placeholder {
-      color: #64748b;
+      color: #94a3b8;
       opacity: 0.6;
     }
     .score-input:focus {
@@ -1118,7 +1119,7 @@
       color: #000;
       background: #fbbf24;
       border-color: #fbbf24;
-      box-shadow: 0 0 8px rgba(251, 191, 36, 0.4);
+      box-shadow: none;
     }
 
     /* Qualification Groups Toolbar & Chips */
@@ -1141,7 +1142,7 @@
       flex-wrap: wrap;
     }
     .quali-group-label {
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 900;
       color: #94a3b8;
       text-transform: uppercase;
@@ -1150,7 +1151,7 @@
     }
     .quali-group-chip {
       padding: 5px 12px;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 800;
       border-radius: 6px;
       cursor: pointer;
@@ -1170,7 +1171,7 @@
       background: rgba(56, 189, 248, 0.2);
       border-color: #38bdf8;
       color: #fff;
-      box-shadow: 0 0 10px rgba(56, 189, 248, 0.3);
+      box-shadow: none;
     }
     .quali-group-chip.chip-a.active {
       background: rgba(56, 189, 248, 0.25);
@@ -1181,43 +1182,43 @@
       background: rgba(244, 63, 94, 0.25);
       border-color: #f43f5e;
       color: #f43f5e;
-      box-shadow: 0 0 10px rgba(244, 63, 94, 0.3);
+      box-shadow: none;
     }
     .quali-group-chip.chip-c.active {
       background: rgba(250, 204, 21, 0.25);
       border-color: #facc15;
       color: #facc15;
-      box-shadow: 0 0 10px rgba(250, 204, 21, 0.3);
+      box-shadow: none;
     }
     .quali-group-chip.chip-d.active {
       background: rgba(52, 211, 153, 0.25);
       border-color: #34d399;
       color: #34d399;
-      box-shadow: 0 0 10px rgba(52, 211, 153, 0.3);
+      box-shadow: none;
     }
     .quali-group-chip.chip-e.active {
       background: rgba(168, 85, 247, 0.25);
       border-color: #a855f7;
       color: #c084fc;
-      box-shadow: 0 0 10px rgba(168, 85, 247, 0.3);
+      box-shadow: none;
     }
     .quali-group-chip.chip-f.active {
       background: rgba(251, 146, 60, 0.25);
       border-color: #fb923c;
       color: #fb923c;
-      box-shadow: 0 0 10px rgba(251, 146, 60, 0.3);
+      box-shadow: none;
     }
     .quali-group-chip.chip-g.active {
       background: rgba(45, 212, 191, 0.25);
       border-color: #2dd4bf;
       color: #2dd4bf;
-      box-shadow: 0 0 10px rgba(45, 212, 191, 0.3);
+      box-shadow: none;
     }
     .quali-group-chip.chip-h.active {
       background: rgba(236, 72, 153, 0.25);
       border-color: #ec4899;
       color: #f472b6;
-      box-shadow: 0 0 10px rgba(236, 72, 153, 0.3);
+      box-shadow: none;
     }
     .quali-group-chip.chip-health {
       border-color: rgba(239, 68, 68, 0.4);
@@ -1225,14 +1226,14 @@
     }
     .quali-group-chip.chip-health.active {
       background: rgba(239, 68, 68, 0.3);
-      border-color: #ef4444;
+      border-color: #dc2626;
       color: #fca5a5;
-      box-shadow: 0 0 12px rgba(239, 68, 68, 0.5);
+      box-shadow: none;
     }
     .quali-group-chip .chip-count {
       display: inline-block;
       margin-left: 6px;
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 900;
       padding: 1px 6px;
       border-radius: 10px;
@@ -1243,7 +1244,7 @@
       width: 100%;
       max-width: 58px;
       padding: 3px 4px;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 900;
       text-align: center;
       border-radius: 4px;
@@ -1295,25 +1296,25 @@
     .quali-pilot-group-select.group-health,
     .quali-pilot-group-select.group-з,
     .quali-pilot-group-select.group-здоровье {
-      border-color: #ef4444;
+      border-color: #dc2626;
       color: #fca5a5;
       background: rgba(239, 68, 68, 0.25);
       font-weight: 900;
     }
     tr.health-group-row {
       background: linear-gradient(90deg, rgba(239, 68, 68, 0.14) 0%, rgba(239, 68, 68, 0.02) 100%) !important;
-      border-left: 3px solid #ef4444 !important;
+      border-left: 3px solid #dc2626 !important;
     }
     .quali-pilot-group-select.group-none {
       border-color: rgba(255, 255, 255, 0.1);
-      color: #64748b;
+      color: #94a3b8;
     }
     .quali-group-split-btn {
       display: inline-flex;
       align-items: center;
       gap: 6px;
       padding: 6px 12px;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 800;
       border-radius: 6px;
       background: linear-gradient(135deg, rgba(56, 189, 248, 0.15) 0%, rgba(14, 165, 233, 0.25) 100%);
@@ -1327,7 +1328,7 @@
       background: rgba(56, 189, 248, 0.3);
       border-color: #38bdf8;
       color: #fff;
-      box-shadow: 0 0 10px rgba(56, 189, 248, 0.3);
+      box-shadow: none;
     }
 
     /* Share Modal */
@@ -1352,7 +1353,7 @@
     .share-modal-card {
       background: #0f172a;
       border: 1px solid rgba(0, 240, 255, 0.4);
-      box-shadow: 0 0 35px rgba(0, 240, 255, 0.25), 0 20px 40px rgba(0, 0, 0, 0.8);
+      box-shadow: none;
       border-radius: 10px;
       width: 90%;
       max-width: 680px;
@@ -1427,8 +1428,8 @@
       border: 1px solid #334155;
     }
     .option-note {
-      font-size: 11px;
-      color: #64748b;
+      font-size: 12px;
+      color: #94a3b8;
       line-height: 1.4;
     }
     .share-modal-footer {
@@ -1526,7 +1527,7 @@
       .action-btn {
         flex: 1 1 calc(50% - 4px);
         min-height: 38px;
-        font-size: 11.5px;
+        font-size: 12px;
       }
 
       /* Mobile Pilot Row: Prominent pilot name, no horizontal squashing */
@@ -1539,7 +1540,7 @@
         border-radius: 6px;
       }
       .pilot-input-row .role-label {
-        font-size: 11px;
+        font-size: 12px;
         font-weight: 900;
         flex-shrink: 0;
         min-width: 44px;
@@ -1568,20 +1569,20 @@
       }
       .pilot-input-row .judge-quali-pill {
         flex-shrink: 0;
-        font-size: 10px;
+        font-size: 12px;
         padding: 2px 6px;
         order: 3;
       }
       .pilot-input-row .winner-crown-tag {
         flex-shrink: 0;
-        font-size: 10px;
+        font-size: 12px;
         padding: 3px 6px;
         order: 4;
         margin-left: auto;
       }
       .pilot-input-row .bye-run-tag {
         flex-shrink: 0;
-        font-size: 10px;
+        font-size: 12px;
         padding: 2px 6px;
         order: 5;
       }
@@ -1590,7 +1591,7 @@
         width: 100% !important;
         order: 10;
         margin-top: 2px;
-        font-size: 11px;
+        font-size: 12px;
         padding: 5px 8px;
         color: #94a3b8;
         background: rgba(0, 0, 0, 0.25);
@@ -1603,11 +1604,11 @@
         gap: 6px;
       }
       .judge-vote-box {
-        font-size: 9.5px;
+        font-size: 12px;
       }
       .vote-btn {
         padding: 6px 0;
-        font-size: 11.5px;
+        font-size: 12px;
         font-weight: 900;
         min-height: 30px;
       }
@@ -1673,7 +1674,7 @@
       }
       .quali-table .car-input {
         min-width: 110px !important;
-        font-size: 11px !important;
+        font-size: 12px !important;
       }
       .quali-table .score-input {
         width: 46px !important;
@@ -1685,7 +1686,7 @@
     .judge-vote-box.active-my-judge {
       border: 1px solid #38bdf8 !important;
       background: rgba(14, 165, 233, 0.22) !important;
-      box-shadow: 0 0 12px rgba(56, 189, 248, 0.4);
+      box-shadow: none;
       border-radius: 6px;
       padding: 3px;
     }
@@ -1699,12 +1700,12 @@
       display: inline-block;
       background: linear-gradient(135deg, #10b981 0%, #059669 100%);
       color: #fff;
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 800;
       padding: 2px 7px;
       border-radius: 4px;
       letter-spacing: 0.5px;
-      box-shadow: 0 0 8px rgba(16, 185, 129, 0.4);
+      box-shadow: none;
       margin-left: 6px;
     }
 
@@ -1725,7 +1726,7 @@
     }
     .pilot-search-wrap:focus-within {
       border-color: #38bdf8;
-      box-shadow: 0 0 10px rgba(56, 189, 248, 0.3);
+      box-shadow: none;
     }
     .pilot-search-icon {
       font-size: 13px;
@@ -1743,7 +1744,7 @@
       outline: none !important;
     }
     .pilot-search-field::placeholder {
-      color: #64748b;
+      color: #94a3b8;
       font-weight: 500;
     }
     .pilot-search-clear-btn {
@@ -1753,7 +1754,7 @@
       border-radius: 50%;
       width: 18px;
       height: 18px;
-      font-size: 11px;
+      font-size: 12px;
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -1767,7 +1768,7 @@
       color: #fff;
     }
     .pilot-search-badge {
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 700;
       color: #38bdf8;
       background: rgba(56, 189, 248, 0.15);
@@ -1823,7 +1824,7 @@
       gap: 6px;
     }
     .presets-item-desc {
-      font-size: 11px;
+      font-size: 12px;
       color: #94a3b8;
       line-height: 1.3;
     }
@@ -1859,7 +1860,7 @@
       gap: 6px;
     }
     .access-link-url {
-      font-size: 11px;
+      font-size: 12px;
       font-family: monospace;
       color: #38bdf8;
       white-space: nowrap;
@@ -1885,8 +1886,8 @@
       width: 10px;
       height: 10px;
       border-radius: 50%;
-      background: #ef4444;
-      box-shadow: 0 0 8px #ef4444;
+      background: #dc2626;
+      box-shadow: none;
       animation: recPulse 1.2s infinite alternate;
     }
     @keyframes recPulse {
@@ -1894,13 +1895,13 @@
       100% { opacity: 1; transform: scale(1.15); }
     }
     .dock-title {
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 900;
       letter-spacing: 0.6px;
       color: #94a3b8;
     }
     .dock-mode-pill {
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 800;
       color: #fbbf24;
       background: rgba(245, 158, 11, 0.15);
@@ -1918,7 +1919,7 @@
       background: #1e293b;
       color: #cbd5e1;
       border: 1px solid rgba(255, 255, 255, 0.12);
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 800;
       padding: 6px 11px;
       border-radius: 6px;
@@ -1938,7 +1939,7 @@
       background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
       color: #fff;
       border-color: #38bdf8;
-      box-shadow: 0 0 10px rgba(56, 189, 248, 0.4);
+      box-shadow: none;
     }
     .dock-btn.dock-btn-omt {
       background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
@@ -1948,7 +1949,7 @@
     .dock-btn.dock-btn-omt:hover {
       background: #f59e0b;
       color: #000;
-      box-shadow: 0 0 12px rgba(245, 158, 11, 0.6);
+      box-shadow: none;
     }
     .dock-btn.dock-btn-hide {
       background: #27272a;
@@ -1957,8 +1958,8 @@
     .dock-btn.dock-btn-hide.active {
       background: #dc2626;
       color: #fff;
-      border-color: #ef4444;
-      box-shadow: 0 0 10px rgba(239, 68, 68, 0.5);
+      border-color: #dc2626;
+      box-shadow: none;
     }
     .dock-btn.dock-btn-tune {
       background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%);
@@ -1996,7 +1997,7 @@
       background: rgba(245, 158, 11, 0.15);
       color: #fbbf24;
       border-color: rgba(245, 158, 11, 0.4);
-      box-shadow: 0 0 12px rgba(245, 158, 11, 0.15);
+      box-shadow: none;
     }
     .director-mode-grid {
       display: grid;
@@ -2024,14 +2025,14 @@
     .director-mode-card.active {
       border-color: #f59e0b;
       background: linear-gradient(135deg, rgba(245, 158, 11, 0.15) 0%, rgba(15, 23, 42, 0.95) 100%);
-      box-shadow: 0 0 16px rgba(245, 158, 11, 0.25);
+      box-shadow: none;
     }
     .director-mode-card.active::after {
       content: "● В ЭФИРЕ";
       position: absolute;
       top: 10px;
       right: 10px;
-      font-size: 9px;
+      font-size: 12px;
       font-weight: 900;
       color: #10b981;
       background: rgba(16, 185, 129, 0.15);
@@ -2048,7 +2049,7 @@
       gap: 8px;
     }
     .director-mode-desc {
-      font-size: 11px;
+      font-size: 12px;
       color: #94a3b8;
       line-height: 1.35;
     }
@@ -2089,7 +2090,7 @@
       color: #000;
       border-color: #fbbf24;
       font-weight: 900;
-      box-shadow: 0 0 10px rgba(245, 158, 11, 0.4);
+      box-shadow: none;
     }
     .director-omt-panel {
       background: linear-gradient(135deg, rgba(245, 158, 11, 0.1) 0%, rgba(220, 38, 38, 0.1) 100%);
@@ -2127,7 +2128,7 @@
       gap: 8px;
     }
     .director-tune-desc {
-      font-size: 11px;
+      font-size: 12px;
       color: #94a3b8;
       line-height: 1.4;
     }
@@ -2195,7 +2196,7 @@
       color: #000;
     }
     .ticker-preview-brand {
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 900;
       padding: 3px 8px;
       border-radius: 4px;
@@ -2214,7 +2215,7 @@
       white-space: nowrap;
       animation: tickerPreviewScroll 24s linear infinite;
       gap: 36px;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 700;
       color: #cbd5e1;
     }
@@ -2249,7 +2250,7 @@
       flex-wrap: wrap;
     }
     .stage-tag {
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 900;
       letter-spacing: 0.8px;
       text-transform: uppercase;
@@ -2262,7 +2263,7 @@
     }
     .stage-tag.tag-top8 {
       background: rgba(239, 68, 68, 0.18);
-      border-color: #ef4444;
+      border-color: #dc2626;
       color: #f87171;
     }
     .stage-tag.tag-top16 {
@@ -2278,7 +2279,7 @@
     .quali-seed-banner {
       background: linear-gradient(135deg, rgba(30, 41, 59, 0.95), rgba(15, 23, 42, 0.95));
       border: 2px solid #38bdf8;
-      box-shadow: 0 0 25px rgba(56, 189, 248, 0.2);
+      box-shadow: none;
       border-radius: 10px;
       padding: 16px 20px;
       margin-bottom: 18px;
@@ -2332,8 +2333,8 @@
       background: linear-gradient(135deg, rgba(239, 68, 68, 0.15) 0%, rgba(30, 41, 59, 0.8) 100%);
     }
     .btn-seed-card.seed-top8:hover {
-      border-color: #ef4444;
-      box-shadow: 0 0 20px rgba(239, 68, 68, 0.4);
+      border-color: #dc2626;
+      box-shadow: none;
     }
     .btn-seed-card.seed-top24 {
       border-color: rgba(168,85,247,0.4);
@@ -2348,7 +2349,7 @@
     }
     .btn-seed-card.seed-top16:hover {
       border-color: #ec4899;
-      box-shadow: 0 0 20px rgba(236, 72, 153, 0.4);
+      box-shadow: none;
     }
     .btn-seed-card.seed-top32 {
       border-color: rgba(56, 189, 248, 0.5);
@@ -2356,7 +2357,7 @@
     }
     .btn-seed-card.seed-top32:hover {
       border-color: #38bdf8;
-      box-shadow: 0 0 20px rgba(56, 189, 248, 0.4);
+      box-shadow: none;
     }
     .btn-seed-card.seed-top4 {
       border-color: rgba(245, 158, 11, 0.5);
@@ -2364,7 +2365,7 @@
     }
     .btn-seed-card.seed-top4:hover {
       border-color: #f59e0b;
-      box-shadow: 0 0 20px rgba(245, 158, 11, 0.4);
+      box-shadow: none;
     }
     .btn-seed-card .seed-icon {
       font-size: 26px;
@@ -2382,7 +2383,7 @@
       letter-spacing: 0.3px;
     }
     .btn-seed-card .seed-desc {
-      font-size: 11px;
+      font-size: 12px;
       color: #94a3b8;
     }
     /* ============================================================
@@ -2459,7 +2460,7 @@
       line-height: 1.3;
     }
     .preset-badge {
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 800;
       padding: 3px 8px;
       border-radius: 4px;
@@ -2486,7 +2487,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
-      font-size: 11px;
+      font-size: 12px;
       color: #94a3b8;
     }
     .preset-meta-item {
@@ -2508,7 +2509,7 @@
     .pilot-chip {
       background: rgba(255, 255, 255, 0.08);
       color: #e2e8f0;
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 700;
       padding: 2px 7px;
       border-radius: 4px;
@@ -2536,18 +2537,18 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      box-shadow: 0 0 12px rgba(16, 185, 129, 0.35);
+      box-shadow: none;
       transition: all 0.2s;
     }
     .btn-apply-preset:hover {
-      box-shadow: 0 0 18px rgba(16, 185, 129, 0.6);
+      box-shadow: none;
       transform: translateY(-1px);
     }
     .jtab-btn.active.presets {
       background: linear-gradient(135deg, #a855f7 0%, #7c3aed 100%);
       color: #fff;
       border: none;
-      box-shadow: 0 0 16px rgba(168, 85, 247, 0.4);
+      box-shadow: none;
     }
     
     body.role-judge #obsDirectorDock,
@@ -2629,7 +2630,7 @@
     .focus-nav-btn:hover:not(:disabled) {
       background: #334155;
       border-color: #38bdf8;
-      box-shadow: 0 0 14px rgba(56, 189, 248, 0.3);
+      box-shadow: none;
     }
     .focus-nav-btn:disabled {
       opacity: 0.35;
@@ -2637,7 +2638,7 @@
     }
     .focus-heat-info { text-align: center; }
     .focus-heat-stage-tag {
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 900;
       color: #38bdf8;
       letter-spacing: 1px;
@@ -2654,9 +2655,9 @@
       align-items: center;
       gap: 6px;
       background: rgba(239, 68, 68, 0.2);
-      border: 1px solid #ef4444;
+      border: 1px solid #dc2626;
       color: #f87171;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 800;
       padding: 3px 12px;
       border-radius: 20px;
@@ -2675,14 +2676,14 @@
     .focus-pulse-dot {
       width: 7px;
       height: 7px;
-      background: #ef4444;
+      background: #dc2626;
       border-radius: 50%;
-      box-shadow: 0 0 8px #ef4444;
+      box-shadow: none;
       animation: focusPulse 1.5s infinite;
     }
     .focus-live-badge.omt .focus-pulse-dot {
       background: #f59e0b;
-      box-shadow: 0 0 8px #f59e0b;
+      box-shadow: none;
     }
     @keyframes focusPulse {
       0%, 100% { opacity: 1; transform: scale(1); }
@@ -2728,7 +2729,7 @@
       justify-content: flex-end;
     }
     .focus-role-tag {
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 900;
       letter-spacing: 0.8px;
       padding: 4px 10px;
@@ -2745,7 +2746,7 @@
       border: 1px solid rgba(255, 0, 85, 0.5);
     }
     .focus-seed-tag {
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 800;
       color: #94a3b8;
       background: rgba(255, 255, 255, 0.08);
@@ -2753,7 +2754,7 @@
       border-radius: 4px;
     }
     .focus-quali-pill {
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 800;
       color: #fbbf24;
       background: rgba(251, 191, 36, 0.15);
@@ -2784,7 +2785,7 @@
     .focus-vs-text {
       font-size: 18px;
       font-weight: 900;
-      color: #64748b;
+      color: #94a3b8;
       letter-spacing: 2px;
     }
     .focus-voting-section {
@@ -2825,7 +2826,7 @@
     .btn-focus-vote.vote-lead.selected {
       background: linear-gradient(135deg, #00f0ff 0%, #0284c7 100%);
       color: #070b14;
-      box-shadow: 0 0 35px rgba(0, 240, 255, 0.6);
+      box-shadow: none;
       border-color: #38bdf8;
     }
     .btn-focus-vote.vote-omt {
@@ -2837,7 +2838,7 @@
     .btn-focus-vote.vote-omt.selected {
       background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
       color: #070b14;
-      box-shadow: 0 0 35px rgba(251, 191, 36, 0.6);
+      box-shadow: none;
       border-color: #f59e0b;
     }
     .btn-focus-vote.vote-chase {
@@ -2849,7 +2850,7 @@
     .btn-focus-vote.vote-chase.selected {
       background: linear-gradient(135deg, #ff0055 0%, #e11d48 100%);
       color: #fff;
-      box-shadow: 0 0 35px rgba(255, 0, 85, 0.6);
+      box-shadow: none;
       border-color: #ff3377;
     }
     .focus-jury-bar {
@@ -2866,7 +2867,7 @@
     }
     .focus-jury-left { display: flex; align-items: center; gap: 12px; }
     .focus-jury-title {
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 800;
       color: #94a3b8;
       text-transform: uppercase;
@@ -2901,7 +2902,7 @@
       color: #ff0055;
       background: rgba(255, 0, 85, 0.15);
     }
-    .focus-judge-badge.pending { color: #64748b; }
+    .focus-judge-badge.pending { color: #94a3b8; }
     .focus-strip-container {
       width: 100%;
       background: rgba(15, 23, 42, 0.4);
@@ -2914,7 +2915,7 @@
       overflow-x: auto;
     }
     .focus-strip-label {
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 800;
       color: #94a3b8;
       white-space: nowrap;
@@ -2925,7 +2926,7 @@
       border: 1px solid rgba(255, 255, 255, 0.1);
       padding: 5px 12px;
       border-radius: 6px;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 800;
       cursor: pointer;
       white-space: nowrap;
@@ -2936,16 +2937,16 @@
       background: #0284c7;
       color: #fff;
       border-color: #38bdf8;
-      box-shadow: 0 0 10px rgba(56, 189, 248, 0.5);
+      box-shadow: none;
     }
     .focus-hit-pill.finished {
       border-color: rgba(16, 185, 129, 0.4);
       color: #34d399;
     }
     .focus-hit-pill.live {
-      border-color: #ef4444;
+      border-color: #dc2626;
       color: #f87171;
-      box-shadow: 0 0 8px rgba(239, 68, 68, 0.4);
+      box-shadow: none;
     }
     .view-mode-toggle {
       display: inline-flex;
@@ -2958,7 +2959,7 @@
     .view-mode-btn {
       padding: 5px 12px;
       border-radius: 6px;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 800;
       border: none;
       background: transparent;
@@ -2969,7 +2970,7 @@
     .view-mode-btn.active {
       background: #0284c7;
       color: #fff;
-      box-shadow: 0 0 10px rgba(2, 132, 199, 0.5);
+      box-shadow: none;
     }
     
     /* ============================================================
@@ -3011,12 +3012,12 @@
     .quali-pro-live-tag {
       background: linear-gradient(135deg, #10b981 0%, #059669 100%);
       color: #fff;
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 900;
       padding: 3px 8px;
       border-radius: 4px;
       letter-spacing: 0.5px;
-      box-shadow: 0 0 10px rgba(16, 185, 129, 0.4);
+      box-shadow: none;
     }
     .quali-pro-stats-group {
       display: flex;
@@ -3067,7 +3068,7 @@
     }
     .quali-pro-search:focus-within {
       border-color: #38bdf8;
-      box-shadow: 0 0 12px rgba(56, 189, 248, 0.3);
+      box-shadow: none;
     }
     .quali-pro-search input {
       background: transparent;
@@ -3079,7 +3080,7 @@
       width: 100%;
     }
     .quali-pro-search input::placeholder {
-      color: #64748b;
+      color: #94a3b8;
     }
     .quali-pro-btn-cluster {
       display: flex;
@@ -3095,7 +3096,7 @@
       padding: 8px 16px;
       border-radius: 8px;
       border: 1px solid #f59e0b;
-      box-shadow: 0 0 14px rgba(251, 191, 36, 0.4);
+      box-shadow: none;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -3104,7 +3105,7 @@
     }
     .btn-pro-gold:hover {
       transform: translateY(-1px);
-      box-shadow: 0 0 20px rgba(251, 191, 36, 0.6);
+      box-shadow: none;
     }
     .btn-pro-green {
       background: linear-gradient(135deg, #10b981 0%, #059669 100%);
@@ -3114,7 +3115,7 @@
       padding: 8px 16px;
       border-radius: 8px;
       border: 1px solid #34d399;
-      box-shadow: 0 0 14px rgba(16, 185, 129, 0.4);
+      box-shadow: none;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -3123,7 +3124,7 @@
     }
     .btn-pro-green:hover {
       transform: translateY(-1px);
-      box-shadow: 0 0 20px rgba(16, 185, 129, 0.6);
+      box-shadow: none;
     }
     .btn-pro-neutral {
       background: rgba(30, 41, 59, 0.9);
@@ -3151,7 +3152,7 @@
       padding: 8px 16px;
       border-radius: 8px;
       border: 1px solid #38bdf8;
-      box-shadow: 0 0 12px rgba(14, 165, 233, 0.35);
+      box-shadow: none;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -3234,7 +3235,7 @@
       font-size: 12px;
     }
     .pro-dropdown-item .item-text small {
-      font-size: 10px;
+      font-size: 12px;
       color: #94a3b8;
     }
     .pro-dropdown-divider {
@@ -3339,7 +3340,7 @@
     body, button, input, select, textarea, .btn, .jtab-btn, .stage-tag,
     .focus-heat-title, .focus-pilot-name, .dock-title, .quali-table,
     .share-modal-card h3, .settings-drawer-toggle {
-      font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+      font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
     }
 
     /* ============================================================
@@ -3395,7 +3396,7 @@
     .focus-nav-btn:hover:not(:disabled) {
       background: #334155 !important;
       border-color: #38bdf8 !important;
-      box-shadow: 0 0 16px rgba(56, 189, 248, 0.35) !important;
+      box-shadow: none;
     }
 
     .focus-nav-btn:disabled {
@@ -3408,7 +3409,7 @@
     }
 
     .focus-heat-stage-tag {
-      font-size: 11px !important;
+      font-size: 12px !important;
       font-weight: 900 !important;
       color: #38bdf8 !important;
       letter-spacing: 1px !important;
@@ -3436,7 +3437,7 @@
     }
 
     .focus-strip-label {
-      font-size: 11px !important;
+      font-size: 12px !important;
       font-weight: 900 !important;
       color: #94a3b8 !important;
       letter-spacing: 0.5px !important;
@@ -3464,11 +3465,11 @@
       background: #0284c7 !important;
       color: #fff !important;
       border-color: #38bdf8 !important;
-      box-shadow: 0 0 12px rgba(56, 189, 248, 0.4) !important;
+      box-shadow: none;
     }
 
     .focus-hit-pill.live {
-      border-color: #ef4444 !important;
+      border-color: #dc2626 !important;
       color: #f87171 !important;
     }
 
@@ -3536,7 +3537,7 @@
     .focus-vs-text {
       font-size: 20px !important;
       font-weight: 900 !important;
-      color: #64748b !important;
+      color: #94a3b8 !important;
       letter-spacing: 2px !important;
     }
 
@@ -3571,39 +3572,39 @@
       background: linear-gradient(135deg, rgba(0, 240, 255, 0.22) 0%, rgba(15, 23, 42, 0.95) 100%) !important;
       color: #00f0ff !important;
       border: 2px solid #00f0ff !important;
-      box-shadow: 0 0 20px rgba(0, 240, 255, 0.25) !important;
+      box-shadow: none;
     }
 
     .btn-focus-vote.vote-lead:hover, .btn-focus-vote.vote-lead.selected {
       background: linear-gradient(135deg, #00f0ff 0%, #0284c7 100%) !important;
       color: #000 !important;
-      box-shadow: 0 0 35px rgba(0, 240, 255, 0.6) !important;
+      box-shadow: none;
     }
 
     .btn-focus-vote.vote-omt {
       background: linear-gradient(135deg, rgba(245, 158, 11, 0.22) 0%, rgba(15, 23, 42, 0.95) 100%) !important;
       color: #fbbf24 !important;
       border: 2px solid #f59e0b !important;
-      box-shadow: 0 0 20px rgba(245, 158, 11, 0.25) !important;
+      box-shadow: none;
     }
 
     .btn-focus-vote.vote-omt:hover, .btn-focus-vote.vote-omt.selected {
       background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%) !important;
       color: #000 !important;
-      box-shadow: 0 0 35px rgba(251, 191, 36, 0.6) !important;
+      box-shadow: none;
     }
 
     .btn-focus-vote.vote-chase {
       background: linear-gradient(135deg, rgba(15, 23, 42, 0.95) 0%, rgba(255, 0, 85, 0.22) 100%) !important;
       color: #ff0055 !important;
       border: 2px solid #ff0055 !important;
-      box-shadow: 0 0 20px rgba(255, 0, 85, 0.25) !important;
+      box-shadow: none;
     }
 
     .btn-focus-vote.vote-chase:hover, .btn-focus-vote.vote-chase.selected {
       background: linear-gradient(135deg, #ff0055 0%, #be123c 100%) !important;
       color: #fff !important;
-      box-shadow: 0 0 35px rgba(255, 0, 85, 0.6) !important;
+      box-shadow: none;
     }
 
     .btn-focus-sub {
@@ -3673,16 +3674,17 @@
       background: rgba(251, 191, 36, 0.25) !important;
       color: #fbbf24 !important;
       border: 1px solid #fbbf24 !important;
-      box-shadow: 0 0 12px rgba(251, 191, 36, 0.4);
+      box-shadow: none;
     }
 
   </style>
+  <link rel="stylesheet" href="judges-telemetry.css">
 </head>
 <body>
 
   <header>
     <div class="header-left">
-      <span class="badge" style="background:linear-gradient(135deg, #f59e0b, #d97706); color:#000; font-weight:900;">🏆 СУДЕЙСТВО ДРИФТА</span>
+      <span class="badge" style=" color:#000; font-weight:900;">🏆 СУДЕЙСТВО ДРИФТА</span>
       <h1 id="headerMainTitle" style="font-size:20px; font-weight:900;">RDS GP / DRIFT CHAMPIONSHIP</h1>
     </div>
 
@@ -3695,19 +3697,19 @@
       
       <!-- OBS LIVE Status -->
       <span id="ghSyncBadge" style="font-size:12px; font-weight:700; color:#34d399; background:rgba(16,185,129,0.1); border:1px solid rgba(16,185,129,0.25); padding:6px 12px; border-radius:6px;">🟢 OBS LIVE</span>
-      <span id="ghRateBadge" style="font-size:11px; font-weight:800; color:#94a3b8; background:rgba(15,23,42,0.75); border:1px solid rgba(148,163,184,0.25); padding:5px 10px; border-radius:6px;" title="Остаток запросов GitHub API в час">API: —</span>
+      <span id="ghRateBadge" style="font-size: 12px; font-weight:800; color:#94a3b8; background:rgba(15,23,42,0.75); border:1px solid rgba(148,163,184,0.25); padding:5px 10px; border-radius:6px;" title="Остаток запросов GitHub API в час">API: —</span>
 
       <!-- Master Save Button (Admin) -->
-      <button class="btn admin-only" id="btnAdminSaveAllHeader" style="background:linear-gradient(135deg, #10b981 0%, #059669 100%); color:#fff; border-color:#34d399; font-weight:900; box-shadow:0 0 16px rgba(16,185,129,0.5); font-size:12px; padding:7px 16px;" onclick="saveAllAdminSettings(true)" title="Сохранить абсолютно все настройки турнира, сетку и параметры заставки в OBS">💾 СОХРАНИТЬ ВСЕ</button>
+      <button class="btn admin-only" id="btnAdminSaveAllHeader" style=" color:#fff; border-color:#34d399; font-weight:900;  font-size:12px; padding:7px 16px;" onclick="saveAllAdminSettings(true)" title="Сохранить абсолютно все настройки турнира, сетку и параметры заставки в OBS">💾 СОХРАНИТЬ ВСЕ</button>
 
       <!-- Force Broadcast to All Judges (Admin Only) -->
-      <button class="btn admin-only" id="btnAdminForceSyncAll" style="background:linear-gradient(135deg, #f59e0b 0%, #d97706 100%); color:#000; border-color:#fbbf24; font-weight:900; box-shadow:0 0 14px rgba(245,158,11,0.4); font-size:12px; padding:7px 14px;" onclick="forceAdminSyncAllJudges()" title="Принудительно отправить текущую сетку и список квалификации всем судьям">🔄 СИНХРОНИЗИРОВАТЬ СУДЕЙ</button>
+      <button class="btn admin-only" id="btnAdminForceSyncAll" style=" color:#000; border-color:#fbbf24; font-weight:900;  font-size:12px; padding:7px 14px;" onclick="forceAdminSyncAllJudges()" title="Принудительно отправить текущую сетку и список квалификации всем судьям">🔄 СИНХРОНИЗИРОВАТЬ СУДЕЙ</button>
 
       <!-- Save Button (Judges) -->
-      <button class="btn judge-only" id="btnJudgeSaveGridsHeader" style="background:linear-gradient(135deg, #10b981 0%, #059669 100%); color:#fff; border-color:#34d399; font-weight:900; box-shadow:0 0 16px rgba(16,185,129,0.5); font-size:12px; padding:7px 16px;" onclick="saveJudgeTourneyAndQuali(true)" title="Сохранить результаты судейства">💾 СОХРАНИТЬ СЕТКУ</button>
+      <button class="btn judge-only" id="btnJudgeSaveGridsHeader" style=" color:#fff; border-color:#34d399; font-weight:900;  font-size:12px; padding:7px 16px;" onclick="saveJudgeTourneyAndQuali(true)" title="Сохранить результаты судейства">💾 СОХРАНИТЬ СЕТКУ</button>
 
       <!-- Save / Archive Stage to Google Sheet Button -->
-      <button class="btn" id="btnArchiveStageHeader" style="background:linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%); color:#fff; border-color:#a78bfa; font-weight:900; box-shadow:0 0 16px rgba(139,92,246,0.45); font-size:12px; padding:7px 15px;" onclick="openArchiveStageModal()" title="Зафиксировать и сохранить результаты этапа в отдельную постоянную вкладку Google Таблицы">📁 СОХРАНИТЬ ЭТАП</button>
+      <button class="btn" id="btnArchiveStageHeader" style=" color:#fff; border-color:#a78bfa; font-weight:900;  font-size:12px; padding:7px 15px;" onclick="openArchiveStageModal()" title="Зафиксировать и сохранить результаты этапа в отдельную постоянную вкладку Google Таблицы">📁 СОХРАНИТЬ ЭТАП</button>
 
       <!-- Undo & Audit Log Buttons -->
       <button class="btn" id="btnUndoLastAction" onclick="undoLastJudgeAction()" disabled style="background:#1e293b; color:#cbd5e1; border:1px solid rgba(255,255,255,0.2); font-weight:800; font-size:12px; padding:7px 12px; opacity:0.5;" title="Отменить последнее изменение в сетке или квалификации">↩️ Отменить</button>
@@ -3717,16 +3719,16 @@
       <button class="btn judge-only" id="btnJudgeForceRefresh" style="background:#1e293b; color:#38bdf8; border:1px solid #38bdf8; font-weight:800; font-size:12px; padding:7px 14px;" onclick="forceJudgePullFromServer()" title="Загрузить актуальную сетку и квалификацию от Администратора">🔄 Обновить сетку</button>
 
       <!-- Update Bracket From Qualification (Judges Only) -->
-      <button class="btn judge-only" id="btnJudgeRefreshFromQualiHeader" style="background:linear-gradient(135deg, #0284c7 0%, #0369a1 100%); color:#fff; border:1px solid #38bdf8; font-weight:900; font-size:12px; padding:7px 14px; box-shadow:0 0 12px rgba(56,189,248,0.35);" onclick="refreshCurrentStageFromQuali()" title="Сформировать пары текущего этапа сетки из результатов квалификации">⚡ Обновить из квалификации</button>
+      <button class="btn judge-only" id="btnJudgeRefreshFromQualiHeader" style=" color:#fff; border:1px solid #38bdf8; font-weight:900; font-size:12px; padding:7px 14px; " onclick="refreshCurrentStageFromQuali()" title="Сформировать пары текущего этапа сетки из результатов квалификации">⚡ Обновить из квалификации</button>
 
       <!-- Sponsors & Partners Modal Button (Admin Only) -->
-      <button class="btn admin-only" id="btnSponsorsHeader" style="background:linear-gradient(135deg, #a855f7 0%, #7e22ce 100%); color:#fff; border-color:#c084fc; font-weight:900; box-shadow:0 0 14px rgba(168,85,247,0.4); font-size:12px; padding:7px 15px;" onclick="openSponsorsModal()" title="Управление спонсорами и партнерами турнира: показ в зрительской сетке и в эфире">🤝 СПОНСОРЫ</button>
+      <button class="btn admin-only" id="btnSponsorsHeader" style=" color:#fff; border-color:#c084fc; font-weight:900;  font-size:12px; padding:7px 15px;" onclick="openSponsorsModal()" title="Управление спонсорами и партнерами турнира: показ в зрительской сетке и в эфире">🤝 СПОНСОРЫ</button>
 
       <!-- Judge Links Modal (Admin Only) -->
-      <button class="btn admin-only" id="btnJudgeLinksHeader" style="background:linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%); color:#fff; border-color:#a78bfa; font-weight:900; box-shadow:0 0 14px rgba(139,92,246,0.4); font-size:12px; padding:7px 16px;" onclick="openAccessControlModal()" title="Персональные ссылки для Судьи 1, 2, 3 и настройки PIN-кода">🔐 ССЫЛКИ СУДЕЙ</button>
+      <button class="btn admin-only" id="btnJudgeLinksHeader" style=" color:#fff; border-color:#a78bfa; font-weight:900;  font-size:12px; padding:7px 16px;" onclick="openAccessControlModal()" title="Персональные ссылки для Судьи 1, 2, 3 и настройки PIN-кода">🔐 ССЫЛКИ СУДЕЙ</button>
       
       <!-- Public link (Available to everyone) -->
-      <button class="btn" style="background:linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%); color:#fff; border-color:#38bdf8; font-weight:800;" onclick="copyViewerPublicLink()" title="Скопировать ссылку для зрителей и пилотов">🌐 ЗРИТЕЛЯМ</button>
+      <button class="btn" style=" color:#fff; border-color:#38bdf8; font-weight:800;" onclick="copyViewerPublicLink()" title="Скопировать ссылку для зрителей и пилотов">🌐 ЗРИТЕЛЯМ</button>
 
       <!-- Clean Header Menu Dropdown (Admin Only) -->
       <div class="header-menu-wrap admin-only">
@@ -3778,23 +3780,23 @@
 
   <div id="settingsDrawerContent" style="display:none;">
     <!-- Admin Top Bar with Save Button and Status -->
-    <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; background:linear-gradient(90deg, rgba(16, 185, 129, 0.15) 0%, rgba(15, 23, 42, 0.8) 100%); border:1px solid rgba(16, 185, 129, 0.35); padding:10px 16px; border-radius:10px; margin-bottom:14px;">
+    <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; 0%, rgba(15, 23, 42, 0.8) 100%); border:1px solid rgba(16, 185, 129, 0.35); padding:10px 16px; border-radius:10px; margin-bottom:14px;">
       <div style="display:flex; align-items:center; gap:10px;">
         <span style="font-size:20px;">⚙️</span>
         <div>
           <div style="font-size:13px; font-weight:900; color:#fff; letter-spacing:0.5px;">ПАНЕЛЬ УПРАВЛЕНИЯ И НАСТРОЙКИ (АДМИНИСТРАТОР)</div>
-          <div style="font-size:11px; color:#94a3b8;">Все изменения турнира, таймеров и графики OBS сохраняются в один клик</div>
+          <div style="font-size: 12px; color:#94a3b8;">Все изменения турнира, таймеров и графики OBS сохраняются в один клик</div>
         </div>
       </div>
       <div style="display:flex; align-items:center; gap:10px;">
-        <span id="adminSettingsSaveBadge" style="font-size:11px; font-weight:800; color:#34d399; background:rgba(16,185,129,0.1); border:1px solid rgba(16,185,129,0.25); padding:4px 10px; border-radius:6px;">✅ Готов к сохранению</span>
-        <button class="btn" style="background:linear-gradient(135deg, #10b981 0%, #059669 100%); color:#fff; border:1px solid #34d399; font-weight:900; font-size:12px; padding:8px 18px; box-shadow:0 0 16px rgba(16,185,129,0.45); cursor:pointer;" onclick="saveAllAdminSettings(true)" title="Сохранить абсолютно все настройки турнира, сетку и параметры заставки в OBS">💾 СОХРАНИТЬ ВСЕ НАСТРОЙКИ</button>
+        <span id="adminSettingsSaveBadge" style="font-size: 12px; font-weight:800; color:#34d399; background:rgba(16,185,129,0.1); border:1px solid rgba(16,185,129,0.25); padding:4px 10px; border-radius:6px;">✅ Готов к сохранению</span>
+        <button class="btn" style=" color:#fff; border:1px solid #34d399; font-weight:900; font-size:12px; padding:8px 18px;  cursor:pointer;" onclick="saveAllAdminSettings(true)" title="Сохранить абсолютно все настройки турнира, сетку и параметры заставки в OBS">💾 СОХРАНИТЬ ВСЕ НАСТРОЙКИ</button>
         <button class="btn" style="background:#334155; color:#cbd5e1; border:1px solid rgba(255,255,255,0.2); font-weight:800; font-size:12px; padding:8px 14px; cursor:pointer;" onclick="toggleSettingsDrawer()">✕ СВЕРНУТЬ</button>
       </div>
     </div>
 
     <!-- Section 1: Tournament Titles -->
-    <div style="font-size:11px; font-weight:900; color:#38bdf8; text-transform:uppercase; letter-spacing:1px; margin-bottom:6px; display:flex; align-items:center; gap:6px;">
+    <div style="font-size: 12px; font-weight:900; color:#38bdf8; text-transform:uppercase; letter-spacing:1px; margin-bottom:6px; display:flex; align-items:center; gap:6px;">
       <span>🏆 1. ОСНОВНЫЕ НАСТРОЙКИ ТУРНИРА И ТИТРОВ</span>
     </div>
     <div class="titles-panel">
@@ -3838,7 +3840,7 @@
         <div style="display:flex; align-items:center; gap:8px;">
           <span style="font-size:18px;">🤝</span>
           <span class="sync-title" style="color:#c084fc; font-size:13px; font-weight:900;">ОФИЦИАЛЬНЫЕ СПОНСОРЫ И ПАРТНЕРЫ ТУРНИРА</span>
-          <span style="font-size:10px; background:rgba(168,85,247,0.18); border:1px solid rgba(168,85,247,0.4); color:#e9d5ff; padding:2px 8px; border-radius:10px; font-weight:800;">ЗРИТЕЛИ + ЭФИР</span>
+          <span style="font-size: 12px; background:rgba(168,85,247,0.18); border:1px solid rgba(168,85,247,0.4); color:#e9d5ff; padding:2px 8px; border-radius:10px; font-weight:800;">ЗРИТЕЛИ + ЭФИР</span>
         </div>
         <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
           <label style="display:flex; align-items:center; gap:6px; font-size:12px; color:#e2e8f0; font-weight:800; cursor:pointer; background:rgba(0,0,0,0.3); padding:4px 10px; border-radius:6px; border:1px solid rgba(168,85,247,0.3);">
@@ -3854,18 +3856,18 @@
       </div>
       <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap:12px;">
         <div>
-          <div style="font-size:10px; color:#cbd5e1; font-weight:800; margin-bottom:4px; text-transform:uppercase;">Заголовок плашки спонсоров:</div>
-          <input type="text" id="mainSettingsPartnersTitleInput" placeholder="ОФИЦИАЛЬНЫЕ ПАРТНЕРЫ ТУРНИРА" style="width:100%; padding:6px 10px; font-size:11px; font-weight:bold; background:#0f172a; color:#c084fc; border:1px solid rgba(168,85,247,0.5); border-radius:6px;" oninput="setIntroPartnersTitle(this.value)">
+          <div style="font-size: 12px; color:#cbd5e1; font-weight:800; margin-bottom:4px; text-transform:uppercase;">Заголовок плашки спонсоров:</div>
+          <input type="text" id="mainSettingsPartnersTitleInput" placeholder="ОФИЦИАЛЬНЫЕ ПАРТНЕРЫ ТУРНИРА" style="width:100%; padding:6px 10px; font-size: 12px; font-weight:bold; background:#0f172a; color:#c084fc; border:1px solid rgba(168,85,247,0.5); border-radius:6px;" oninput="setIntroPartnersTitle(this.value)">
         </div>
         <div>
-          <div style="font-size:10px; color:#cbd5e1; font-weight:800; margin-bottom:4px; text-transform:uppercase;">Активные спонсоры (отображаются в зрительской сетке):</div>
+          <div style="font-size: 12px; color:#cbd5e1; font-weight:800; margin-bottom:4px; text-transform:uppercase;">Активные спонсоры (отображаются в зрительской сетке):</div>
           <div id="mainSettingsPartnersList" style="max-height:160px; overflow-y:auto; background:rgba(0,0,0,0.25); border:1px solid rgba(255,255,255,0.08); border-radius:6px; padding:6px;"></div>
         </div>
       </div>
     </div>
 
     <!-- Section 2: Pilots & Data Import -->
-    <div style="font-size:11px; font-weight:900; color:#f59e0b; text-transform:uppercase; letter-spacing:1px; margin:14px 0 8px 0; display:flex; align-items:center; gap:6px;">
+    <div style="font-size: 12px; font-weight:900; color:#f59e0b; text-transform:uppercase; letter-spacing:1px; margin:14px 0 8px 0; display:flex; align-items:center; gap:6px;">
       <span>👥 2. УПРАВЛЕНИЕ ПИЛОТАМИ И ИМПОРТ ДАННЫХ</span>
     </div>
     <!-- Server & Google Sheets Sync Section -->
@@ -3882,7 +3884,7 @@
           <button class="btn" style="background:#0284c7; color:#fff; border-color:#38bdf8; font-weight:800;" onclick="document.getElementById('localDriversFileInput').click()" title="Загрузить файл drivers.json / drivers.txt напрямую с вашего диска в браузер">
             📂 Выбрать drivers.json с ПК
           </button>
-          <button class="btn" style="background:linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%); color:#fff; border-color:#a78bfa; font-weight:800;" onclick="openPairBuilderModal()" title="Интерактивный конструктор для ручной расстановки пилотов">
+          <button class="btn" style=" color:#fff; border-color:#a78bfa; font-weight:800;" onclick="openPairBuilderModal()" title="Интерактивный конструктор для ручной расстановки пилотов">
             👥 Конструктор пар
           </button>
           <input type="text" id="serverUrlInput" placeholder="Ссылка сервера или drivers.json" value="drivers.json">
@@ -3897,29 +3899,29 @@
             <span style="font-size:18px;">🛡️</span>
             <span class="sync-title" style="color:#f59e0b; font-weight:900;">АВАРИЙНЫЙ КОНТУР: РЕЗЕРВНАЯ GOOGLE ТАБЛИЦА</span>
           </div>
-          <span class="sync-status" id="backupSheetStatusText" style="font-size:11px; font-weight:800; color:#94a3b8; background:rgba(255,255,255,0.05); padding:3px 8px; border-radius:6px;">⚪ Вебхук не привязан</span>
+          <span class="sync-status" id="backupSheetStatusText" style="font-size: 12px; font-weight:800; color:#94a3b8; background:rgba(255,255,255,0.05); padding:3px 8px; border-radius:6px;">⚪ Вебхук не привязан</span>
         </div>
-        <p style="font-size:11px; color:#94a3b8; margin:6px 0 10px; line-height:1.4;">
+        <p style="font-size: 12px; color:#94a3b8; margin:6px 0 10px; line-height:1.4;">
           Вся квалификация, сетки ТОП-32/16/8/4/финал и аудит-лог автоматически дублируются в защищенную Google Таблицу. В случае сбоя или взлома интерфейса результаты восстанавливаются за 1 клик.
         </p>
         <div class="sync-input-group" style="display:flex; flex-wrap:wrap; gap:8px;">
           <input type="text" id="backupSheetWebhookInput" value="https://script.google.com/macros/s/AKfycbwiJ6dGQyGtrHhoi5Ri1OOJD5RuPbkQAF8JfgAGZ3RiObIXpbBywmFEJmyGVjpJ6G_6uQ/exec" placeholder="URL веб-приложения Google Apps Script (https://script.google.com/macros/s/.../exec)" style="flex:1; min-width:280px;" onchange="saveBackupWebhookFromInput()">
           <button class="btn gold" onclick="saveBackupWebhookFromInput()" title="Сохранить вебхук">💾 Привязать</button>
-          <button class="btn" style="background:linear-gradient(135deg, #10b981 0%, #059669 100%); color:#fff; font-weight:800; border-color:#34d399;" onclick="syncTourneyToBackupSheet(true)" title="Немедленно выгрузить текущее состояние сетки и квалификации в Google Таблицу">☁️ Бэкап сейчас</button>
-          <button class="btn" style="background:#b91c1c; color:#fff; font-weight:800; border-color:#ef4444;" onclick="restoreTourneyFromBackupSheet()" title="Экстренно восстановить все данные из резервной Google Таблицы">🔄 Экстренно восстановить</button>
-          <button class="btn danger" style="background:linear-gradient(135deg, #ef4444 0%, #991b1b 100%); color:#fff; font-weight:800; border-color:#f87171;" onclick="clearBackupGoogleSheet()" title="Очистить все данные заездов и квалификации в резервной Google Таблице">🗑️ Очистить Google Таблицу</button>
+          <button class="btn" style=" color:#fff; font-weight:800; border-color:#34d399;" onclick="syncTourneyToBackupSheet(true)" title="Немедленно выгрузить текущее состояние сетки и квалификации в Google Таблицу">☁️ Бэкап сейчас</button>
+          <button class="btn" style="background:#b91c1c; color:#fff; font-weight:800; border-color:#dc2626;" onclick="restoreTourneyFromBackupSheet()" title="Экстренно восстановить все данные из резервной Google Таблицы">🔄 Экстренно восстановить</button>
+          <button class="btn danger" style=" color:#fff; font-weight:800; border-color:#f87171;" onclick="clearBackupGoogleSheet()" title="Очистить все данные заездов и квалификации в резервной Google Таблице">🗑️ Очистить Google Таблицу</button>
           <button class="btn" style="background:#334155; color:#cbd5e1;" onclick="openBackupScriptHelpModal()" title="Посмотреть инструкцию и скопировать код скрипта для Google Таблицы">📋 Код скрипта</button>
         </div>
 
         <!-- Quick Reset Toolbar for Pre-Tournament Cleanup -->
         <div style="margin-top:12px; padding-top:10px; border-top:1px solid rgba(255,255,255,0.08); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-          <span style="font-size:11px; font-weight:800; color:#facc15; display:flex; align-items:center; gap:6px;">
+          <span style="font-size: 12px; font-weight:800; color:#facc15; display:flex; align-items:center; gap:6px;">
             <span>🧹</span> Подготовка к боевому турниру (Сброс тестов):
           </span>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <button class="btn small" style="background:rgba(217,119,6,0.18); border-color:#d97706; color:#fef08a; font-weight:800;" onclick="quickResetQualiScoresAndSync()" title="Обнулить все попытки 1 и 2 в 0, сохранив список пилотов, и сразу обновить Google Таблицу">🧹 Обнулить баллы квалы (в 0)</button>
             <button class="btn small" style="background:rgba(147,51,234,0.18); border-color:#9333ea; color:#f5d0fe; font-weight:800;" onclick="quickResetBattlesAndSync()" title="Сбросить победителей парных заездов и голоса судей в исходное состояние Ожидание">🧹 Сбросить победителей пар (в Ожидание)</button>
-            <button class="btn small danger" style="background:rgba(239,68,68,0.22); border-color:#ef4444; color:#fca5a5; font-weight:800;" onclick="clearBackupGoogleSheet()" title="Очистить все результаты в резервной Google Таблице">🗑️ Очистить резервную Google Таблицу</button>
+            <button class="btn small danger" style="background:rgba(239,68,68,0.22); border-color:#dc2626; color:#fca5a5; font-weight:800;" onclick="clearBackupGoogleSheet()" title="Очистить все результаты в резервной Google Таблице">🗑️ Очистить резервную Google Таблицу</button>
           </div>
         </div>
       </div>
@@ -3930,11 +3932,11 @@
           <div style="display:flex; align-items:center; gap:8px;">
             <span style="font-size:18px;">🎬</span>
             <span class="sync-title" style="color:#00f0ff; font-size:13px; font-weight:900;">3. НАСТРОЙКИ ЭФИРА И ЗАСТАВКИ OBS (INTRO 1920x1080)</span>
-            <span style="font-size:10px; background:rgba(0, 240, 255, 0.15); border:1px solid rgba(0, 240, 255, 0.3); color:#38bdf8; padding:2px 8px; border-radius:10px; font-weight:800;">1920x1080</span>
+            <span style="font-size: 12px; background:rgba(0, 240, 255, 0.15); border:1px solid rgba(0, 240, 255, 0.3); color:#38bdf8; padding:2px 8px; border-radius:10px; font-weight:800;">1920x1080</span>
           </div>
           <div style="display:flex; align-items:center; gap:8px;">
-            <span id="introDrawerSyncBadge" style="font-size:11px; font-weight:800; color:#34d399; background:rgba(16,185,129,0.1); border:1px solid rgba(16,185,129,0.3); padding:3px 8px; border-radius:6px;">🟢 Готов к синхронизации</span>
-            <button class="btn small" style="background:linear-gradient(135deg, #10b981 0%, #059669 100%); color:#fff; font-weight:800;" onclick="saveAllAdminSettings(true)" title="Сохранить и отправить изменения заставки в OBS">💾 Сохранить заставку</button>
+            <span id="introDrawerSyncBadge" style="font-size: 12px; font-weight:800; color:#34d399; background:rgba(16,185,129,0.1); border:1px solid rgba(16,185,129,0.3); padding:3px 8px; border-radius:6px;">🟢 Готов к синхронизации</span>
+            <button class="btn small" style=" color:#fff; font-weight:800;" onclick="saveAllAdminSettings(true)" title="Сохранить и отправить изменения заставки в OBS">💾 Сохранить заставку</button>
             <button class="btn small" style="background:#0ea5e9; color:#fff;" onclick="openIntroPreview()" title="Открыть заставку в новой вкладке">👁️ Превью заставки</button>
             <button class="btn small primary" onclick="copyIntroObsUrl()" title="Скопировать ссылку для Browser Source в OBS">📋 Ссылка для OBS</button>
           </div>
@@ -3943,17 +3945,17 @@
         <!-- Broadcast Presets & Quick-Save Bar -->
         <div style="background:rgba(15, 23, 42, 0.85); border:1px solid rgba(0, 240, 255, 0.35); border-radius:8px; padding:10px 14px; margin-bottom:14px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
           <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-            <span style="font-size:11px; font-weight:900; color:#00f0ff; display:flex; align-items:center; gap:5px; text-transform:uppercase; letter-spacing:0.5px;">
+            <span style="font-size: 12px; font-weight:900; color:#00f0ff; display:flex; align-items:center; gap:5px; text-transform:uppercase; letter-spacing:0.5px;">
               <span>📻</span> ПРЕСЕТЫ ЭФИРА OBS:
             </span>
-            <select id="introBroadcastPresetSelect" style="padding:6px 12px; font-size:11px; font-weight:800; background:#0b1120; color:#facc15; border:1px solid rgba(250,204,21,0.5); border-radius:6px; min-width:260px; cursor:pointer;" onchange="handleIntroPresetSelect(this.value)">
+            <select id="introBroadcastPresetSelect" style="padding:6px 12px; font-size: 12px; font-weight:800; background:#0b1120; color:#facc15; border:1px solid rgba(250,204,21,0.5); border-radius:6px; min-width:260px; cursor:pointer;" onchange="handleIntroPresetSelect(this.value)">
               <option value="">📂 Выбрать готовый пресет эфира ▾</option>
             </select>
-            <button type="button" class="btn small" style="background:linear-gradient(135deg, #0284c7 0%, #0369a1 100%); color:#fff; font-weight:800; border:1px solid #38bdf8;" onclick="saveCurrentIntroPreset()" title="Сохранить текущие параметры заставки как именованный пресет эфира">⭐ Сохранить в пресет</button>
-            <button type="button" class="btn mini" id="btnDeleteCustomIntroPreset" style="display:none; background:#7f1d1d; color:#fca5a5; border:1px solid #ef4444; padding:5px 8px;" onclick="deleteSelectedCustomIntroPreset()" title="Удалить выбранный пользовательский пресет">🗑️</button>
+            <button type="button" class="btn small" style=" color:#fff; font-weight:800; border:1px solid #38bdf8;" onclick="saveCurrentIntroPreset()" title="Сохранить текущие параметры заставки как именованный пресет эфира">⭐ Сохранить в пресет</button>
+            <button type="button" class="btn mini" id="btnDeleteCustomIntroPreset" style="display:none; background:#7f1d1d; color:#fca5a5; border:1px solid #dc2626; padding:5px 8px;" onclick="deleteSelectedCustomIntroPreset()" title="Удалить выбранный пользовательский пресет">🗑️</button>
           </div>
           <div style="display:flex; align-items:center; gap:8px;">
-            <button type="button" class="btn small" id="btnQuickSaveIntroForBroadcast" style="background:linear-gradient(135deg, #10b981 0%, #059669 100%); color:#fff; font-weight:900; padding:7px 18px; border:1px solid #34d399; box-shadow:0 0 16px rgba(16,185,129,0.45); cursor:pointer;" onclick="saveAllAdminSettings(true)" title="Сохранить все настройки заставки и сетки для прямого эфира">💾 СОХРАНИТЬ ДЛЯ ЭФИРА</button>
+            <button type="button" class="btn small" id="btnQuickSaveIntroForBroadcast" style=" color:#fff; font-weight:900; padding:7px 18px; border:1px solid #34d399;  cursor:pointer;" onclick="saveAllAdminSettings(true)" title="Сохранить все настройки заставки и сетки для прямого эфира">💾 СОХРАНИТЬ ДЛЯ ЭФИРА</button>
           </div>
         </div>
 
@@ -3961,54 +3963,54 @@
           
           <!-- Box 1: Top Header Bar Settings (Шапка экрана) -->
           <div style="background:rgba(0,0,0,0.3); border:1px solid rgba(0, 240, 255, 0.25); border-radius:8px; padding:12px; display:flex; flex-direction:column; gap:8px;">
-            <div style="font-size:11px; font-weight:900; color:#00f0ff; text-transform:uppercase; letter-spacing:0.5px; display:flex; align-items:center; gap:6px;">
+            <div style="font-size: 12px; font-weight:900; color:#00f0ff; text-transform:uppercase; letter-spacing:0.5px; display:flex; align-items:center; gap:6px;">
               <span>🏆</span> 1. ВЕРХНЯЯ СТРОКА OBS (ШАПКА И МЕТА)
             </div>
             
             <div style="display:grid; grid-template-columns: 80px 1fr; gap:6px;">
               <div>
-                <div style="font-size:10px; color:#94a3b8; font-weight:700; margin-bottom:2px;">ЛОГО / БЕЙДЖ:</div>
-                <input type="text" id="introDrawerLogoInput" placeholder="GDC" style="width:100%; padding:5px 8px; font-size:11px; font-weight:900; text-align:center; background:#0f172a; color:#00f0ff; border:1px solid rgba(0,240,255,0.4); border-radius:4px;" oninput="updateIntroLogoFromInput(this.value)">
+                <div style="font-size: 12px; color:#94a3b8; font-weight:700; margin-bottom:2px;">ЛОГО / БЕЙДЖ:</div>
+                <input type="text" id="introDrawerLogoInput" placeholder="GDC" style="width:100%; padding:5px 8px; font-size: 12px; font-weight:900; text-align:center; background:#0f172a; color:#00f0ff; border:1px solid rgba(0,240,255,0.4); border-radius:4px;" oninput="updateIntroLogoFromInput(this.value)">
               </div>
               <div>
-                <div style="font-size:10px; color:#94a3b8; font-weight:700; margin-bottom:2px;">ГЛАВНОЕ НАЗВАНИЕ ТУРНИРА:</div>
-                <input type="text" id="introDrawerTitleInput" placeholder="GAZDERZHIM DRIFT CUP 2026" style="width:100%; padding:5px 8px; font-size:11px; font-weight:700; background:#0f172a; color:#fff; border:1px solid rgba(255,255,255,0.2); border-radius:4px;" oninput="updateIntroTitleFromInput(this.value)">
+                <div style="font-size: 12px; color:#94a3b8; font-weight:700; margin-bottom:2px;">ГЛАВНОЕ НАЗВАНИЕ ТУРНИРА:</div>
+                <input type="text" id="introDrawerTitleInput" placeholder="GAZDERZHIM DRIFT CUP 2026" style="width:100%; padding:5px 8px; font-size: 12px; font-weight:700; background:#0f172a; color:#fff; border:1px solid rgba(255,255,255,0.2); border-radius:4px;" oninput="updateIntroTitleFromInput(this.value)">
               </div>
             </div>
 
             <div>
-              <div style="font-size:10px; color:#94a3b8; font-weight:700; margin-bottom:2px;">ПОДЗАГОЛОВОК / ЭТАП:</div>
-              <input type="text" id="introDrawerSubTitleInput" placeholder="OFFICIAL ASSETTO CORSA ESPORTS • LIVE STAGE" style="width:100%; padding:5px 8px; font-size:11px; font-weight:700; background:#0f172a; color:#cbd5e1; border:1px solid rgba(255,255,255,0.2); border-radius:4px;" oninput="updateIntroSubTitleFromInput(this.value)">
+              <div style="font-size: 12px; color:#94a3b8; font-weight:700; margin-bottom:2px;">ПОДЗАГОЛОВОК / ЭТАП:</div>
+              <input type="text" id="introDrawerSubTitleInput" placeholder="OFFICIAL ASSETTO CORSA ESPORTS • LIVE STAGE" style="width:100%; padding:5px 8px; font-size: 12px; font-weight:700; background:#0f172a; color:#cbd5e1; border:1px solid rgba(255,255,255,0.2); border-radius:4px;" oninput="updateIntroSubTitleFromInput(this.value)">
             </div>
 
             <div>
-              <div style="font-size:10px; color:#94a3b8; font-weight:700; margin-bottom:2px;">ТЕКУЩИЙ СТАТУС / ФАЗА (ПО ЦЕНТРУ):</div>
-              <input type="text" id="introDrawerStatusInput" placeholder="ПРЕДЭФИРНЫЙ РАЗОГРЕВ" style="width:100%; padding:5px 8px; font-size:11px; font-weight:700; background:#0f172a; color:#fff; border:1px solid rgba(255,255,255,0.2); border-radius:4px;" oninput="updateIntroStatusFromInput(this.value)">
+              <div style="font-size: 12px; color:#94a3b8; font-weight:700; margin-bottom:2px;">ТЕКУЩИЙ СТАТУС / ФАЗА (ПО ЦЕНТРУ):</div>
+              <input type="text" id="introDrawerStatusInput" placeholder="ПРЕДЭФИРНЫЙ РАЗОГРЕВ" style="width:100%; padding:5px 8px; font-size: 12px; font-weight:700; background:#0f172a; color:#fff; border:1px solid rgba(255,255,255,0.2); border-radius:4px;" oninput="updateIntroStatusFromInput(this.value)">
               <div style="display:flex; flex-wrap:wrap; gap:3px; margin-top:4px;">
-                <button class="btn mini" style="background:#1e293b; color:#cbd5e1; font-size:9px; padding:2px 5px;" onclick="setIntroStatusPreset('Предэфирный разогрев')">🔥 Разогрев</button>
-                <button class="btn mini" style="background:#1e293b; color:#cbd5e1; font-size:9px; padding:2px 5px;" onclick="setIntroStatusPreset('Разминка пилотов')">🏎️ Разминка</button>
-                <button class="btn mini" style="background:#1e293b; color:#cbd5e1; font-size:9px; padding:2px 5px;" onclick="setIntroStatusPreset('Скоро квалификация')">🏁 Квала</button>
-                <button class="btn mini" style="background:#1e293b; color:#cbd5e1; font-size:9px; padding:2px 5px;" onclick="setIntroStatusPreset('Скоро: ТОП-32')">⚔️ ТОП-32</button>
-                <button class="btn mini" style="background:#1e293b; color:#cbd5e1; font-size:9px; padding:2px 5px;" onclick="setIntroStatusPreset('Технический перерыв')">☕ Перерыв</button>
-                <button class="btn mini" style="background:#1e293b; color:#cbd5e1; font-size:9px; padding:2px 5px;" onclick="setIntroStatusPreset('Скоро: Финалы')">👑 Финалы</button>
+                <button class="btn mini" style="background:#1e293b; color:#cbd5e1; font-size: 12px; padding:2px 5px;" onclick="setIntroStatusPreset('Предэфирный разогрев')">🔥 Разогрев</button>
+                <button class="btn mini" style="background:#1e293b; color:#cbd5e1; font-size: 12px; padding:2px 5px;" onclick="setIntroStatusPreset('Разминка пилотов')">🏎️ Разминка</button>
+                <button class="btn mini" style="background:#1e293b; color:#cbd5e1; font-size: 12px; padding:2px 5px;" onclick="setIntroStatusPreset('Скоро квалификация')">🏁 Квала</button>
+                <button class="btn mini" style="background:#1e293b; color:#cbd5e1; font-size: 12px; padding:2px 5px;" onclick="setIntroStatusPreset('Скоро: ТОП-32')">⚔️ ТОП-32</button>
+                <button class="btn mini" style="background:#1e293b; color:#cbd5e1; font-size: 12px; padding:2px 5px;" onclick="setIntroStatusPreset('Технический перерыв')">☕ Перерыв</button>
+                <button class="btn mini" style="background:#1e293b; color:#cbd5e1; font-size: 12px; padding:2px 5px;" onclick="setIntroStatusPreset('Скоро: Финалы')">👑 Финалы</button>
               </div>
             </div>
 
             <div style="display:grid; grid-template-columns: 1fr 1fr; gap:6px;">
               <div>
-                <div style="font-size:10px; color:#94a3b8; font-weight:700; margin-bottom:2px;">🎮 СЕРВЕР В ШАПКЕ:</div>
-                <input type="text" id="introDrawerServerInput" placeholder="VDC DRIFT" style="width:100%; padding:4px 6px; font-size:11px; font-weight:700; background:#0f172a; color:#fff; border:1px solid rgba(255,255,255,0.2); border-radius:4px;" oninput="updateIntroServerFromInput(this.value)">
+                <div style="font-size: 12px; color:#94a3b8; font-weight:700; margin-bottom:2px;">🎮 СЕРВЕР В ШАПКЕ:</div>
+                <input type="text" id="introDrawerServerInput" placeholder="VDC DRIFT" style="width:100%; padding:4px 6px; font-size: 12px; font-weight:700; background:#0f172a; color:#fff; border:1px solid rgba(255,255,255,0.2); border-radius:4px;" oninput="updateIntroServerFromInput(this.value)">
               </div>
               <div>
-                <div style="font-size:10px; color:#94a3b8; font-weight:700; margin-bottom:2px;">🌧️ ТРАССА / ПОГОДА:</div>
-                <input type="text" id="introDrawerTrackInput" placeholder="DRY • 24°C" style="width:100%; padding:4px 6px; font-size:11px; font-weight:700; background:#0f172a; color:#fff; border:1px solid rgba(255,255,255,0.2); border-radius:4px;" oninput="updateIntroTrackFromInput(this.value)">
+                <div style="font-size: 12px; color:#94a3b8; font-weight:700; margin-bottom:2px;">🌧️ ТРАССА / ПОГОДА:</div>
+                <input type="text" id="introDrawerTrackInput" placeholder="DRY • 24°C" style="width:100%; padding:4px 6px; font-size: 12px; font-weight:700; background:#0f172a; color:#fff; border:1px solid rgba(255,255,255,0.2); border-radius:4px;" oninput="updateIntroTrackFromInput(this.value)">
               </div>
             </div>
 
             <div style="margin-top:2px;">
               <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:2px;">
-                <span style="font-size:10px; color:#94a3b8; font-weight:700;">РАЗМЕР ТЕКСТА ШАПКИ:</span>
-                <span id="introDrawerHeaderFontSizeVal" style="font-size:11px; font-weight:800; color:#00f0ff;">20px</span>
+                <span style="font-size: 12px; color:#94a3b8; font-weight:700;">РАЗМЕР ТЕКСТА ШАПКИ:</span>
+                <span id="introDrawerHeaderFontSizeVal" style="font-size: 12px; font-weight:800; color:#00f0ff;">20px</span>
               </div>
               <div style="display:flex; align-items:center; gap:8px;">
                 <input type="range" id="introDrawerHeaderFontSizeInput" min="14" max="36" value="20" style="flex:1; accent-color:#00f0ff;" oninput="setIntroHeaderFontSize(this.value)">
@@ -4023,47 +4025,47 @@
           <!-- Box 2: Bottom Scrolling Ticker (Нижняя бегущая строка) -->
           <div style="background:rgba(0,0,0,0.3); border:1px solid rgba(255, 0, 85, 0.35); border-radius:8px; padding:12px; display:flex; flex-direction:column; gap:8px;">
             <div style="display:flex; justify-content:space-between; align-items:center;">
-              <div style="font-size:11px; font-weight:900; color:#ff0055; text-transform:uppercase; letter-spacing:0.5px; display:flex; align-items:center; gap:6px;">
+              <div style="font-size: 12px; font-weight:900; color:#ff0055; text-transform:uppercase; letter-spacing:0.5px; display:flex; align-items:center; gap:6px;">
                 <span>📢</span> 2. НИЖНЯЯ БЕГУЩАЯ СТРОКА (ТИКЕР)
               </div>
-              <label style="display:flex; align-items:center; gap:5px; cursor:pointer; font-size:10px; color:#cbd5e1;">
+              <label style="display:flex; align-items:center; gap:5px; cursor:pointer; font-size: 12px; color:#cbd5e1;">
                 <input type="checkbox" id="introDrawerCbTicker" checked onchange="toggleIntroModule('showTicker', this.checked)">
                 <span>Включена</span>
               </label>
             </div>
 
             <div>
-              <div style="font-size:10px; color:#94a3b8; font-weight:700; margin-bottom:2px;">ЛЕВЫЙ БЕЙДЖ / ПРЕФИКС:</div>
-              <input type="text" id="introDrawerTickerLeadInput" placeholder="⚡ LIVE ЭФИР" style="width:100%; padding:5px 8px; font-size:11px; font-weight:800; background:#0f172a; color:#ff0055; border:1px solid rgba(255,0,85,0.4); border-radius:4px;" oninput="updateIntroTickerLeadFromInput(this.value)">
+              <div style="font-size: 12px; color:#94a3b8; font-weight:700; margin-bottom:2px;">ЛЕВЫЙ БЕЙДЖ / ПРЕФИКС:</div>
+              <input type="text" id="introDrawerTickerLeadInput" placeholder="⚡ LIVE ЭФИР" style="width:100%; padding:5px 8px; font-size: 12px; font-weight:800; background:#0f172a; color:#ff0055; border:1px solid rgba(255,0,85,0.4); border-radius:4px;" oninput="updateIntroTickerLeadFromInput(this.value)">
               <div style="display:flex; flex-wrap:wrap; gap:3px; margin-top:4px;">
-                <button class="btn mini" style="background:#1e293b; color:#cbd5e1; font-size:9px; padding:2px 5px;" onclick="setIntroTickerLeadPreset('⚡ LIVE ЭФИР')">⚡ LIVE ЭФИР</button>
-                <button class="btn mini" style="background:#1e293b; color:#cbd5e1; font-size:9px; padding:2px 5px;" onclick="setIntroTickerLeadPreset('🔥 LIVE ТАКТИКА')">🔥 LIVE ТАКТИКА</button>
-                <button class="btn mini" style="background:#1e293b; color:#cbd5e1; font-size:9px; padding:2px 5px;" onclick="setIntroTickerLeadPreset('📢 ИНФОРМАЦИЯ')">📢 ИНФО</button>
-                <button class="btn mini" style="background:#1e293b; color:#cbd5e1; font-size:9px; padding:2px 5px;" onclick="setIntroTickerLeadPreset('🏁 РАСПИСАНИЕ')">🏁 РАСПИСАНИЕ</button>
-                <button class="btn mini" style="background:#1e293b; color:#cbd5e1; font-size:9px; padding:2px 5px;" onclick="setIntroTickerLeadPreset('⚖️ СУДЕЙСТВО')">⚖️ СУДЬИ</button>
+                <button class="btn mini" style="background:#1e293b; color:#cbd5e1; font-size: 12px; padding:2px 5px;" onclick="setIntroTickerLeadPreset('⚡ LIVE ЭФИР')">⚡ LIVE ЭФИР</button>
+                <button class="btn mini" style="background:#1e293b; color:#cbd5e1; font-size: 12px; padding:2px 5px;" onclick="setIntroTickerLeadPreset('🔥 LIVE ТАКТИКА')">🔥 LIVE ТАКТИКА</button>
+                <button class="btn mini" style="background:#1e293b; color:#cbd5e1; font-size: 12px; padding:2px 5px;" onclick="setIntroTickerLeadPreset('📢 ИНФОРМАЦИЯ')">📢 ИНФО</button>
+                <button class="btn mini" style="background:#1e293b; color:#cbd5e1; font-size: 12px; padding:2px 5px;" onclick="setIntroTickerLeadPreset('🏁 РАСПИСАНИЕ')">🏁 РАСПИСАНИЕ</button>
+                <button class="btn mini" style="background:#1e293b; color:#cbd5e1; font-size: 12px; padding:2px 5px;" onclick="setIntroTickerLeadPreset('⚖️ СУДЕЙСТВО')">⚖️ СУДЬИ</button>
               </div>
             </div>
 
             <div>
-              <div style="font-size:10px; color:#94a3b8; font-weight:700; margin-bottom:2px;">ТЕКСТ БЕГУЩЕЙ СТРОКИ:</div>
-              <textarea id="introDrawerTickerTextInput" rows="3" placeholder="Введите текст. Разделяйте фразы символом | или новой строкой. Текст до двоеточия выделяется жирным." style="width:100%; padding:5px 8px; font-size:11px; font-family:inherit; line-height:1.3; background:#0f172a; color:#fff; border:1px solid rgba(255,255,255,0.2); border-radius:4px; resize:vertical;" oninput="updateIntroTickerTextFromInput(this.value)"></textarea>
+              <div style="font-size: 12px; color:#94a3b8; font-weight:700; margin-bottom:2px;">ТЕКСТ БЕГУЩЕЙ СТРОКИ:</div>
+              <textarea id="introDrawerTickerTextInput" rows="3" placeholder="Введите текст. Разделяйте фразы символом | или новой строкой. Текст до двоеточия выделяется жирным." style="width:100%; padding:5px 8px; font-size: 12px; font-family:inherit; line-height:1.3; background:#0f172a; color:#fff; border:1px solid rgba(255,255,255,0.2); border-radius:4px; resize:vertical;" oninput="updateIntroTickerTextFromInput(this.value)"></textarea>
             </div>
 
             <div>
-              <div style="font-size:10px; color:#94a3b8; font-weight:700; margin-bottom:3px;">БЫСТРЫЕ ШАБЛОНЫ ТЕКСТА (В 1 КЛИК):</div>
+              <div style="font-size: 12px; color:#94a3b8; font-weight:700; margin-bottom:3px;">БЫСТРЫЕ ШАБЛОНЫ ТЕКСТА (В 1 КЛИК):</div>
               <div style="display:flex; flex-wrap:wrap; gap:3px;">
-                <button class="btn mini" style="background:#1e293b; color:#38bdf8; font-size:9px; padding:3px 6px;" onclick="setIntroTickerPreset('regulations')" title="Регламент, судьи 30-30-40, OMT">📋 Регламент и судьи</button>
-                <button class="btn mini" style="background:#1e293b; color:#38bdf8; font-size:9px; padding:3px 6px;" onclick="setIntroTickerPreset('qr')" title="Сканируйте QR для просмотра сетки">📱 QR и онлайн-сетка</button>
-                <button class="btn mini" style="background:#1e293b; color:#38bdf8; font-size:9px; padding:3px 6px;" onclick="setIntroTickerPreset('top32')" title="Парные заезды ТОП-32 на выбывание">⚔️ Парные ТОП-32</button>
-                <button class="btn mini" style="background:#1e293b; color:#38bdf8; font-size:9px; padding:3px 6px;" onclick="setIntroTickerPreset('finals')" title="Финалы и борьба за подиум">👑 Финалы и подиум</button>
-                <button class="btn mini" style="background:#1e293b; color:#38bdf8; font-size:9px; padding:3px 6px;" onclick="setIntroTickerPreset('stream')" title="Трансляция, чат стрима, лайки">📺 Трансляция и чат</button>
+                <button class="btn mini" style="background:#1e293b; color:#38bdf8; font-size: 12px; padding:3px 6px;" onclick="setIntroTickerPreset('regulations')" title="Регламент, судьи 30-30-40, OMT">📋 Регламент и судьи</button>
+                <button class="btn mini" style="background:#1e293b; color:#38bdf8; font-size: 12px; padding:3px 6px;" onclick="setIntroTickerPreset('qr')" title="Сканируйте QR для просмотра сетки">📱 QR и онлайн-сетка</button>
+                <button class="btn mini" style="background:#1e293b; color:#38bdf8; font-size: 12px; padding:3px 6px;" onclick="setIntroTickerPreset('top32')" title="Парные заезды ТОП-32 на выбывание">⚔️ Парные ТОП-32</button>
+                <button class="btn mini" style="background:#1e293b; color:#38bdf8; font-size: 12px; padding:3px 6px;" onclick="setIntroTickerPreset('finals')" title="Финалы и борьба за подиум">👑 Финалы и подиум</button>
+                <button class="btn mini" style="background:#1e293b; color:#38bdf8; font-size: 12px; padding:3px 6px;" onclick="setIntroTickerPreset('stream')" title="Трансляция, чат стрима, лайки">📺 Трансляция и чат</button>
               </div>
             </div>
 
             <div style="margin-top:2px;">
               <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:2px;">
-                <span style="font-size:10px; color:#94a3b8; font-weight:700;">РАЗМЕР ТЕКСТА ТИКЕРА:</span>
-                <span id="introDrawerTickerFontSizeVal" style="font-size:11px; font-weight:800; color:#ff0055;">12px</span>
+                <span style="font-size: 12px; color:#94a3b8; font-weight:700;">РАЗМЕР ТЕКСТА ТИКЕРА:</span>
+                <span id="introDrawerTickerFontSizeVal" style="font-size: 12px; font-weight:800; color:#ff0055;">12px</span>
               </div>
               <div style="display:flex; align-items:center; gap:8px;">
                 <input type="range" id="introDrawerTickerFontSizeInput" min="10" max="24" value="12" style="flex:1; accent-color:#ff0055;" oninput="setIntroTickerFontSize(this.value)">
@@ -4077,9 +4079,9 @@
 
           <!-- Box 3: Timer & Live Controls -->
           <div style="background:rgba(0,0,0,0.3); border:1px solid rgba(250, 204, 21, 0.25); border-radius:8px; padding:12px; display:flex; flex-direction:column; gap:8px;">
-            <div style="font-size:11px; font-weight:900; color:#facc15; text-transform:uppercase; letter-spacing:0.5px; display:flex; justify-content:space-between; align-items:center;">
+            <div style="font-size: 12px; font-weight:900; color:#facc15; text-transform:uppercase; letter-spacing:0.5px; display:flex; justify-content:space-between; align-items:center;">
               <span style="display:flex; align-items:center; gap:6px;"><span>⏱️</span> 3. ТАЙМЕР ОБРАТНОГО ОТСЧЕТА</span>
-              <label style="display:flex; align-items:center; gap:4px; font-size:11px; color:#cbd5e1; font-weight:normal; cursor:pointer;">
+              <label style="display:flex; align-items:center; gap:4px; font-size: 12px; color:#cbd5e1; font-weight:normal; cursor:pointer;">
                 <input type="checkbox" id="introDrawerCbTimer" checked onchange="toggleIntroModule('showTimer', this.checked)">
                 <span>Вкл</span>
               </label>
@@ -4089,7 +4091,7 @@
               <button class="btn small" style="background:#f59e0b; color:#000; font-weight:800; flex:1;" onclick="controlIntroTimer('pause')" title="Поставить таймер на паузу">⏸️ Пауза</button>
               <button class="btn small" style="background:#334155; color:#cbd5e1; flex:1;" onclick="controlIntroTimer('reset')" title="Сбросить на выбранные минуты">🔄 Сброс</button>
             </div>
-            <div style="font-size:10px; color:#94a3b8; font-weight:700; margin-bottom:2px;">ШАБЛОНЫ ДЛИТЕЛЬНОСТИ:</div>
+            <div style="font-size: 12px; color:#94a3b8; font-weight:700; margin-bottom:2px;">ШАБЛОНЫ ДЛИТЕЛЬНОСТИ:</div>
             <div style="display:flex; flex-wrap:wrap; gap:4px;">
               <button class="btn mini" style="background:#1e293b; color:#fff;" onclick="setIntroTimerMinutes(5)">5м</button>
               <button class="btn mini" style="background:#1e293b; color:#fff;" onclick="setIntroTimerMinutes(10)">10м</button>
@@ -4099,11 +4101,11 @@
               <button class="btn mini" style="background:#1e293b; color:#fff;" onclick="setIntroTimerMinutes(45)">45м</button>
               <button class="btn mini" style="background:#1e293b; color:#fff;" onclick="setIntroTimerMinutes(60)">60м (1ч)</button>
               <div style="display:inline-flex; align-items:center; gap:3px; margin-left:4px;">
-                <input type="number" id="introDrawerTimerInput" min="1" max="180" value="10" style="width:52px; text-align:center; padding:2px 4px; font-weight:bold; font-size:11px; background:#0f172a; color:#fff; border:1px solid rgba(255,255,255,0.2); border-radius:4px;" onchange="setIntroTimerMinutes(this.value)">
-                <span style="font-size:10px; color:#94a3b8;">мин</span>
+                <input type="number" id="introDrawerTimerInput" min="1" max="180" value="10" style="width:52px; text-align:center; padding:2px 4px; font-weight:bold; font-size: 12px; background:#0f172a; color:#fff; border:1px solid rgba(255,255,255,0.2); border-radius:4px;" onchange="setIntroTimerMinutes(this.value)">
+                <span style="font-size: 12px; color:#94a3b8;">мин</span>
               </div>
             </div>
-            <div style="font-size:10px; color:#94a3b8; font-weight:700; margin-top:2px;">ТОЧНАЯ ПОДСТРОЙКА В ЭФИРЕ:</div>
+            <div style="font-size: 12px; color:#94a3b8; font-weight:700; margin-top:2px;">ТОЧНАЯ ПОДСТРОЙКА В ЭФИРЕ:</div>
             <div style="display:flex; flex-wrap:wrap; gap:4px;">
               <button class="btn mini" style="background:#1e293b; color:#38bdf8;" onclick="adjustIntroTimerLive(10)" title="Добавить 10 минут">+10м</button>
               <button class="btn mini" style="background:#1e293b; color:#38bdf8;" onclick="adjustIntroTimerLive(5)" title="Добавить 5 минут">+5м</button>
@@ -4116,23 +4118,23 @@
             <!-- Drawer Timer Label Styling -->
             <div style="padding-top:6px; border-top:1px solid rgba(255,255,255,0.08);">
               <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:2px;">
-                <span style="font-size:10px; color:#94a3b8; font-weight:700;">НАЗВАНИЕ ПЛАШКИ ТАЙМЕРА:</span>
-                <label style="display:flex; align-items:center; gap:4px; font-size:10px; color:#cbd5e1; cursor:pointer;">
+                <span style="font-size: 12px; color:#94a3b8; font-weight:700;">НАЗВАНИЕ ПЛАШКИ ТАЙМЕРА:</span>
+                <label style="display:flex; align-items:center; gap:4px; font-size: 12px; color:#cbd5e1; cursor:pointer;">
                   <input type="checkbox" id="introDrawerCbTimerLabel" checked onchange="toggleIntroTimerElement('showTimerLabel', this.checked)">
                   <span>Видим</span>
                 </label>
               </div>
-              <input type="text" id="introDrawerTimerLabelInput" placeholder="⏱️ ДО СТАРТА ЗАЕЗДОВ ОСТАЛОСЬ" style="width:100%; padding:4px 6px; font-size:11px; font-weight:700; background:#0f172a; color:#facc15; border:1px solid rgba(250,204,21,0.4); border-radius:4px;" oninput="setIntroTimerLabel(this.value)">
+              <input type="text" id="introDrawerTimerLabelInput" placeholder="⏱️ ДО СТАРТА ЗАЕЗДОВ ОСТАЛОСЬ" style="width:100%; padding:4px 6px; font-size: 12px; font-weight:700; background:#0f172a; color:#facc15; border:1px solid rgba(250,204,21,0.4); border-radius:4px;" oninput="setIntroTimerLabel(this.value)">
               <div style="display:flex; flex-wrap:wrap; gap:3px; margin-top:3px;">
-                <button class="btn mini" style="background:#1e293b; color:#cbd5e1; font-size:9px;" onclick="setIntroTimerLabelPreset('⏱️ ДО СТАРТА ЗАЕЗДОВ')">⏱️ До старта</button>
-                <button class="btn mini" style="background:#1e293b; color:#cbd5e1; font-size:9px;" onclick="setIntroTimerLabelPreset('🏁 ДО НАЧАЛА КВАЛИФИКАЦИИ')">🏁 До квалы</button>
-                <button class="btn mini" style="background:#1e293b; color:#cbd5e1; font-size:9px;" onclick="setIntroTimerLabelPreset('⚔️ ДО ПАРНЫХ ЗАЕЗДОВ ТОП-32')">⚔️ До ТОП-32</button>
-                <button class="btn mini" style="background:#1e293b; color:#cbd5e1; font-size:9px;" onclick="setIntroTimerLabelPreset('⏸️ ТЕХНИЧЕСКИЙ ПЕРЕРЫВ')">⏸️ Перерыв</button>
-                <button class="btn mini" style="background:#1e293b; color:#cbd5e1; font-size:9px;" onclick="setIntroTimerLabelPreset('🔥 РАЗМИНКА ПИЛОТОВ')">🔥 Разминка</button>
+                <button class="btn mini" style="background:#1e293b; color:#cbd5e1; font-size: 12px;" onclick="setIntroTimerLabelPreset('⏱️ ДО СТАРТА ЗАЕЗДОВ')">⏱️ До старта</button>
+                <button class="btn mini" style="background:#1e293b; color:#cbd5e1; font-size: 12px;" onclick="setIntroTimerLabelPreset('🏁 ДО НАЧАЛА КВАЛИФИКАЦИИ')">🏁 До квалы</button>
+                <button class="btn mini" style="background:#1e293b; color:#cbd5e1; font-size: 12px;" onclick="setIntroTimerLabelPreset('⚔️ ДО ПАРНЫХ ЗАЕЗДОВ ТОП-32')">⚔️ До ТОП-32</button>
+                <button class="btn mini" style="background:#1e293b; color:#cbd5e1; font-size: 12px;" onclick="setIntroTimerLabelPreset('⏸️ ТЕХНИЧЕСКИЙ ПЕРЕРЫВ')">⏸️ Перерыв</button>
+                <button class="btn mini" style="background:#1e293b; color:#cbd5e1; font-size: 12px;" onclick="setIntroTimerLabelPreset('🔥 РАЗМИНКА ПИЛОТОВ')">🔥 Разминка</button>
               </div>
               <div style="display:flex; justify-content:space-between; align-items:center; margin-top:5px;">
-                <span style="font-size:10px; color:#94a3b8;">Шрифт плашки:</span>
-                <span id="introDrawerTimerLabelFontSizeVal" style="font-size:10px; font-weight:bold; color:#facc15;">14px</span>
+                <span style="font-size: 12px; color:#94a3b8;">Шрифт плашки:</span>
+                <span id="introDrawerTimerLabelFontSizeVal" style="font-size: 12px; font-weight:bold; color:#facc15;">14px</span>
               </div>
               <div style="display:flex; align-items:center; gap:6px; margin-top:2px;">
                 <input type="range" id="introDrawerTimerLabelFontSizeInput" min="11" max="24" value="14" style="flex:1; accent-color:#facc15;" oninput="setIntroTimerLabelFontSize(this.value)">
@@ -4148,8 +4150,8 @@
             <!-- Drawer Clock Digits Size & Glow -->
             <div style="padding-top:6px; border-top:1px solid rgba(255,255,255,0.08);">
               <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:2px;">
-                <span style="font-size:10px; color:#94a3b8; font-weight:700;">ЦИФРЫ ТАЙМЕРА (ЧАСЫ):</span>
-                <span id="introDrawerTimerClockFontSizeVal" style="font-size:10px; font-weight:bold; color:#38bdf8;">96px</span>
+                <span style="font-size: 12px; color:#94a3b8; font-weight:700;">ЦИФРЫ ТАЙМЕРА (ЧАСЫ):</span>
+                <span id="introDrawerTimerClockFontSizeVal" style="font-size: 12px; font-weight:bold; color:#38bdf8;">96px</span>
               </div>
               <div style="display:flex; align-items:center; gap:6px;">
                 <input type="range" id="introDrawerTimerClockFontSizeInput" min="50" max="140" value="96" style="flex:1; accent-color:#38bdf8;" oninput="setIntroTimerClockFontSize(this.value)">
@@ -4165,61 +4167,61 @@
             <!-- Drawer Timer Subdesc & Finished Text -->
             <div style="padding-top:6px; border-top:1px solid rgba(255,255,255,0.08);">
               <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:2px;">
-                <span style="font-size:10px; color:#94a3b8; font-weight:700;">ПОЯСНЯЮЩИЙ ТЕКСТ (ПОД ТАЙМЕРОМ):</span>
-                <label style="display:flex; align-items:center; gap:4px; font-size:10px; color:#cbd5e1; cursor:pointer;">
+                <span style="font-size: 12px; color:#94a3b8; font-weight:700;">ПОЯСНЯЮЩИЙ ТЕКСТ (ПОД ТАЙМЕРОМ):</span>
+                <label style="display:flex; align-items:center; gap:4px; font-size: 12px; color:#cbd5e1; cursor:pointer;">
                   <input type="checkbox" id="introDrawerCbTimerDesc" checked onchange="toggleIntroTimerElement('showTimerDesc', this.checked)">
                   <span>Видим</span>
                 </label>
               </div>
-              <input type="text" id="introDrawerTimerDescInput" placeholder="Пилоты на сервере завершают последние прогревочные круги" style="width:100%; padding:4px 6px; font-size:11px; font-weight:600; background:#0f172a; color:#fff; border:1px solid rgba(255,255,255,0.2); border-radius:4px;" oninput="setIntroTimerDesc(this.value)">
+              <input type="text" id="introDrawerTimerDescInput" placeholder="Пилоты на сервере завершают последние прогревочные круги" style="width:100%; padding:4px 6px; font-size: 12px; font-weight:600; background:#0f172a; color:#fff; border:1px solid rgba(255,255,255,0.2); border-radius:4px;" oninput="setIntroTimerDesc(this.value)">
               <div style="display:flex; flex-wrap:wrap; gap:3px; margin-top:3px; margin-bottom:4px;">
-                <button class="btn mini" style="background:#1e293b; color:#cbd5e1; font-size:9px;" onclick="setIntroTimerDescPreset('Пилоты завершают прогрев резины')">Прогрев</button>
-                <button class="btn mini" style="background:#1e293b; color:#cbd5e1; font-size:9px;" onclick="setIntroTimerDescPreset('Судейская бригада проверяет телеметрию')">Судьи</button>
-                <button class="btn mini" style="background:#1e293b; color:#cbd5e1; font-size:9px;" onclick="setIntroTimerDescPreset('Скоро старт заездов ТОП-32!')">Скоро старт</button>
-                <button class="btn mini" style="background:#1e293b; color:#cbd5e1; font-size:9px;" onclick="setIntroTimerDescPreset('Оставайтесь на трансляции')">Оставайтесь</button>
+                <button class="btn mini" style="background:#1e293b; color:#cbd5e1; font-size: 12px;" onclick="setIntroTimerDescPreset('Пилоты завершают прогрев резины')">Прогрев</button>
+                <button class="btn mini" style="background:#1e293b; color:#cbd5e1; font-size: 12px;" onclick="setIntroTimerDescPreset('Судейская бригада проверяет телеметрию')">Судьи</button>
+                <button class="btn mini" style="background:#1e293b; color:#cbd5e1; font-size: 12px;" onclick="setIntroTimerDescPreset('Скоро старт заездов ТОП-32!')">Скоро старт</button>
+                <button class="btn mini" style="background:#1e293b; color:#cbd5e1; font-size: 12px;" onclick="setIntroTimerDescPreset('Оставайтесь на трансляции')">Оставайтесь</button>
               </div>
 
-              <div style="font-size:10px; color:#94a3b8; font-weight:700; margin-bottom:2px;">ТЕКСТ ПО ОКОНЧАНИИ ТАЙМЕРА (00:00):</div>
-              <input type="text" id="introDrawerTimerEndTextInput" placeholder="🏁 ЗАЕЗДЫ НАЧИНАЮТСЯ! ВНИМАНИЕ НА СТАРТОВУЮ РЕШЕТКУ!" style="width:100%; padding:4px 6px; font-size:11px; font-weight:700; background:#0f172a; color:#34d399; border:1px solid rgba(52,211,153,0.4); border-radius:4px;" oninput="setIntroTimerEndText(this.value)">
+              <div style="font-size: 12px; color:#94a3b8; font-weight:700; margin-bottom:2px;">ТЕКСТ ПО ОКОНЧАНИИ ТАЙМЕРА (00:00):</div>
+              <input type="text" id="introDrawerTimerEndTextInput" placeholder="🏁 ЗАЕЗДЫ НАЧИНАЮТСЯ! ВНИМАНИЕ НА СТАРТОВУЮ РЕШЕТКУ!" style="width:100%; padding:4px 6px; font-size: 12px; font-weight:700; background:#0f172a; color:#34d399; border:1px solid rgba(52,211,153,0.4); border-radius:4px;" oninput="setIntroTimerEndText(this.value)">
               <div style="display:flex; flex-wrap:wrap; gap:3px; margin-top:3px;">
-                <button class="btn mini" style="background:#1e293b; color:#34d399; font-size:9px;" onclick="setIntroTimerEndTextPreset('🏁 ЗАЕЗДЫ НАЧИНАЮТСЯ! ВНИМАНИЕ НА СТАРТОВУЮ РЕШЕТКУ!')">🏁 Заезды начинаются!</button>
-                <button class="btn mini" style="background:#1e293b; color:#34d399; font-size:9px;" onclick="setIntroTimerEndTextPreset('🟢 ЗЕЛЕНЫЙ ФЛАГ! Пилоты выстраиваются в зону разгона!')">🟢 Зеленый флаг!</button>
+                <button class="btn mini" style="background:#1e293b; color:#34d399; font-size: 12px;" onclick="setIntroTimerEndTextPreset('🏁 ЗАЕЗДЫ НАЧИНАЮТСЯ! ВНИМАНИЕ НА СТАРТОВУЮ РЕШЕТКУ!')">🏁 Заезды начинаются!</button>
+                <button class="btn mini" style="background:#1e293b; color:#34d399; font-size: 12px;" onclick="setIntroTimerEndTextPreset('🟢 ЗЕЛЕНЫЙ ФЛАГ! Пилоты выстраиваются в зону разгона!')">🟢 Зеленый флаг!</button>
               </div>
             </div>
 
             <!-- Drawer Progress Bar Toggle & Color -->
             <div style="padding-top:6px; border-top:1px solid rgba(255,255,255,0.08); display:flex; justify-content:space-between; align-items:center;">
-              <label style="display:flex; align-items:center; gap:5px; font-size:11px; color:#cbd5e1; cursor:pointer;">
+              <label style="display:flex; align-items:center; gap:5px; font-size: 12px; color:#cbd5e1; cursor:pointer;">
                 <input type="checkbox" id="introDrawerCbTimerProgress" checked onchange="toggleIntroTimerElement('showTimerProgress', this.checked)">
                 <span>Полоса прогресса</span>
               </label>
               <div style="display:flex; gap:3px;">
-                <button class="btn mini" style="background:linear-gradient(90deg, #00f0ff 0%, #ff0055 100%); color:#fff; font-size:8px; padding:2px 5px;" onclick="setIntroTimerProgressColor('cyan-pink')">Циан</button>
-                <button class="btn mini" style="background:linear-gradient(90deg, #f59e0b 0%, #facc15 100%); color:#000; font-size:8px; padding:2px 5px;" onclick="setIntroTimerProgressColor('gold')">Золото</button>
-                <button class="btn mini" style="background:linear-gradient(90deg, #059669 0%, #10b981 100%); color:#fff; font-size:8px; padding:2px 5px;" onclick="setIntroTimerProgressColor('green')">Зеленый</button>
+                <button class="btn mini" style=" color:#fff; font-size: 12px; padding:2px 5px;" onclick="setIntroTimerProgressColor('cyan-pink')">Циан</button>
+                <button class="btn mini" style=" color:#000; font-size: 12px; padding:2px 5px;" onclick="setIntroTimerProgressColor('gold')">Золото</button>
+                <button class="btn mini" style=" color:#fff; font-size: 12px; padding:2px 5px;" onclick="setIntroTimerProgressColor('green')">Зеленый</button>
               </div>
             </div>
 
             <!-- Drawer Timer Logo (PNG без фона в блоке с отсчетом времени) -->
             <div style="padding-top:8px; border-top:1px solid rgba(255,255,255,0.08); margin-top:4px;">
               <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
-                <span style="font-size:10px; color:#38bdf8; font-weight:800;">🖼️ ЛОГОТИП В БЛОКЕ ТАЙМЕРА (PNG БЕЗ ФОНА):</span>
-                <label style="display:flex; align-items:center; gap:4px; font-size:10px; color:#cbd5e1; cursor:pointer;">
+                <span style="font-size: 12px; color:#38bdf8; font-weight:800;">🖼️ ЛОГОТИП В БЛОКЕ ТАЙМЕРА (PNG БЕЗ ФОНА):</span>
+                <label style="display:flex; align-items:center; gap:4px; font-size: 12px; color:#cbd5e1; cursor:pointer;">
                   <input type="checkbox" id="introDrawerCbTimerLogo" checked onchange="toggleIntroTimerLogo(this.checked)">
                   <span>Показывать</span>
                 </label>
               </div>
               <input type="file" id="introDrawerTimerLogoFile" accept="image/png,image/webp,image/svg+xml,image/jpeg" style="display:none;" onchange="handleIntroTimerLogoFileUpload(this)">
               <div style="display:flex; gap:4px; margin-bottom:4px;">
-                <input type="text" id="introDrawerTimerLogoInput" placeholder="URL логотипа или выберите файл..." style="flex:1; padding:4px 6px; font-size:11px; background:#0f172a; color:#fff; border:1px solid rgba(255,255,255,0.2); border-radius:4px;" oninput="setIntroTimerLogoUrl(this.value)">
+                <input type="text" id="introDrawerTimerLogoInput" placeholder="URL логотипа или выберите файл..." style="flex:1; padding:4px 6px; font-size: 12px; background:#0f172a; color:#fff; border:1px solid rgba(255,255,255,0.2); border-radius:4px;" oninput="setIntroTimerLogoUrl(this.value)">
                 <button type="button" class="btn mini" style="background:#0284c7; color:#fff; font-weight:bold; white-space:nowrap;" onclick="document.getElementById('introDrawerTimerLogoFile').click()" title="Загрузить PNG логотип с компьютера">📁 Файл</button>
                 <button type="button" class="btn mini" style="background:#334155; color:#cbd5e1;" onclick="clearIntroTimerLogo()" title="Очистить логотип">✕</button>
               </div>
               <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
                 <div style="display:flex; align-items:center; gap:6px; flex:1;">
-                  <span style="font-size:10px; color:#94a3b8; white-space:nowrap;">Высота:</span>
+                  <span style="font-size: 12px; color:#94a3b8; white-space:nowrap;">Высота:</span>
                   <input type="range" id="introDrawerTimerLogoHeightInput" min="30" max="150" value="70" style="flex:1; accent-color:#38bdf8;" oninput="setIntroTimerLogoHeight(this.value)">
-                  <span id="introDrawerTimerLogoHeightVal" style="font-size:10px; font-weight:bold; color:#38bdf8; min-width:32px;">70px</span>
+                  <span id="introDrawerTimerLogoHeightVal" style="font-size: 12px; font-weight:bold; color:#38bdf8; min-width:32px;">70px</span>
                 </div>
                 <div id="introDrawerTimerLogoPreview" style="height:32px; min-width:48px; max-width:80px; display:flex; align-items:center; justify-content:center; background:rgba(0,0,0,0.4); border:1px dashed rgba(255,255,255,0.15); border-radius:4px; padding:2px;"></div>
               </div>
@@ -4228,16 +4230,16 @@
 
           <!-- Box 3.5: Featured Matchup (Квалификация & Сетка) -->
           <div style="background:rgba(0,0,0,0.3); border:1px solid rgba(250, 204, 21, 0.35); border-radius:8px; padding:12px; display:flex; flex-direction:column; gap:8px;">
-            <div style="font-size:11px; font-weight:900; color:#facc15; text-transform:uppercase; letter-spacing:0.5px; display:flex; justify-content:space-between; align-items:center;">
+            <div style="font-size: 12px; font-weight:900; color:#facc15; text-transform:uppercase; letter-spacing:0.5px; display:flex; justify-content:space-between; align-items:center;">
               <span style="display:flex; align-items:center; gap:6px;"><span>🏎️</span> 3.5 БЛИЖАЙШИЙ ЗАЕЗД (КВАЛИФИКАЦИЯ / ТОП-32)</span>
-              <label style="display:flex; align-items:center; gap:4px; font-size:11px; color:#cbd5e1; font-weight:normal; cursor:pointer;">
+              <label style="display:flex; align-items:center; gap:4px; font-size: 12px; color:#cbd5e1; font-weight:normal; cursor:pointer;">
                 <input type="checkbox" id="introDrawerCbBattle" checked onchange="toggleIntroModule('showBattle', this.checked)">
                 <span>Вкл</span>
               </label>
             </div>
             <div>
-              <div style="font-size:10px; color:#94a3b8; font-weight:700; margin-bottom:2px;">СТАДИЯ ЗАЕЗДА:</div>
-              <select id="introDrawerFeaturedStageSelect" style="width:100%; padding:5px 8px; font-size:11px; font-weight:bold; background:#0f172a; color:#facc15; border:1px solid rgba(250,204,21,0.4); border-radius:4px;" onchange="setIntroFeaturedStage(this.value, false)">
+              <div style="font-size: 12px; color:#94a3b8; font-weight:700; margin-bottom:2px;">СТАДИЯ ЗАЕЗДА:</div>
+              <select id="introDrawerFeaturedStageSelect" style="width:100%; padding:5px 8px; font-size: 12px; font-weight:bold; background:#0f172a; color:#facc15; border:1px solid rgba(250,204,21,0.4); border-radius:4px;" onchange="setIntroFeaturedStage(this.value, false)">
                 <option value="auto">⚡ Авто: LIVE заезд или первая пара</option>
                 <option value="quali">🏁 Квалификация (Одиночные заезды)</option>
                 <option value="top32">🏆 ТОП-32 (16 пар)</option>
@@ -4249,14 +4251,14 @@
               </select>
             </div>
             <div>
-              <div style="font-size:10px; color:#94a3b8; font-weight:700; margin-bottom:2px;">ВЫБОР ЗАЕЗДА / ПИЛОТА:</div>
-              <select id="introDrawerFeaturedSelect" style="width:100%; padding:5px 8px; font-size:11px; background:#0f172a; color:#fff; border:1px solid rgba(255,255,255,0.2); border-radius:4px;" onchange="setIntroFeaturedItem(this.value, false)">
+              <div style="font-size: 12px; color:#94a3b8; font-weight:700; margin-bottom:2px;">ВЫБОР ЗАЕЗДА / ПИЛОТА:</div>
+              <select id="introDrawerFeaturedSelect" style="width:100%; padding:5px 8px; font-size: 12px; background:#0f172a; color:#fff; border:1px solid rgba(255,255,255,0.2); border-radius:4px;" onchange="setIntroFeaturedItem(this.value, false)">
                 <option value="0">Загрузка заездов...</option>
               </select>
             </div>
             <!-- Quali attempt buttons -->
             <div id="introDrawerFeaturedQualiAttemptWrap" style="display:none; background:rgba(0,240,255,0.06); border:1px dashed rgba(0,240,255,0.3); border-radius:6px; padding:6px 8px;">
-              <div style="font-size:10px; color:#38bdf8; font-weight:800; margin-bottom:4px;">🏁 ПОПЫТКА КВАЛИФИКАЦИИ:</div>
+              <div style="font-size: 12px; color:#38bdf8; font-weight:800; margin-bottom:4px;">🏁 ПОПЫТКА КВАЛИФИКАЦИИ:</div>
               <div style="display:flex; gap:6px;">
                 <button type="button" class="btn mini" id="introDrawerFeatAtt1Btn" style="background:#0284c7; color:#fff; font-weight:bold; flex:1;" onclick="setIntroFeaturedRunAttempt(1)">Попытка #1</button>
                 <button type="button" class="btn mini" id="introDrawerFeatAtt2Btn" style="background:#1e293b; color:#cbd5e1; font-weight:bold; flex:1;" onclick="setIntroFeaturedRunAttempt(2)">Попытка #2</button>
@@ -4264,30 +4266,30 @@
             </div>
             <div style="display:grid; grid-template-columns: 1fr 100px; gap:6px;">
               <div>
-                <div style="font-size:10px; color:#94a3b8; font-weight:700; margin-bottom:2px;">ЗАГОЛОВОК КАРТОЧКИ:</div>
-                <input type="text" id="introDrawerFeaturedTitleInput" placeholder="⚔️ БЛИЖАЙШИЙ ЗАЕЗД • ТОП-32" style="width:100%; padding:4px 6px; font-size:11px; background:#0f172a; color:#fff; border:1px solid rgba(255,255,255,0.2); border-radius:4px;" oninput="setIntroFeaturedTitle(this.value)">
+                <div style="font-size: 12px; color:#94a3b8; font-weight:700; margin-bottom:2px;">ЗАГОЛОВОК КАРТОЧКИ:</div>
+                <input type="text" id="introDrawerFeaturedTitleInput" placeholder="⚔️ БЛИЖАЙШИЙ ЗАЕЗД • ТОП-32" style="width:100%; padding:4px 6px; font-size: 12px; background:#0f172a; color:#fff; border:1px solid rgba(255,255,255,0.2); border-radius:4px;" oninput="setIntroFeaturedTitle(this.value)">
               </div>
               <div>
-                <div style="font-size:10px; color:#94a3b8; font-weight:700; margin-bottom:2px;">БЕЙДЖ:</div>
-                <input type="text" id="introDrawerFeaturedBadgeInput" placeholder="ХИТ #1" style="width:100%; padding:4px 6px; font-size:11px; text-align:center; font-weight:bold; background:#0f172a; color:#38bdf8; border:1px solid rgba(56,189,248,0.4); border-radius:4px;" oninput="setIntroFeaturedBadge(this.value)">
+                <div style="font-size: 12px; color:#94a3b8; font-weight:700; margin-bottom:2px;">БЕЙДЖ:</div>
+                <input type="text" id="introDrawerFeaturedBadgeInput" placeholder="ХИТ #1" style="width:100%; padding:4px 6px; font-size: 12px; text-align:center; font-weight:bold; background:#0f172a; color:#38bdf8; border:1px solid rgba(56,189,248,0.4); border-radius:4px;" oninput="setIntroFeaturedBadge(this.value)">
               </div>
             </div>
             <div style="display:flex; flex-wrap:wrap; gap:3px;">
-              <button type="button" class="btn mini" style="background:#1e293b; color:#cbd5e1; font-size:9px;" onclick="setIntroFeaturedTitlePreset('🏁 БЛИЖАЙШИЙ ЗАЕЗД • КВАЛИФИКАЦИЯ')">🏁 Квала</button>
-              <button type="button" class="btn mini" style="background:#1e293b; color:#cbd5e1; font-size:9px;" onclick="setIntroFeaturedTitlePreset('⚔️ БЛИЖАЙШИЙ ЗАЕЗД • ТОП-32')">⚔️ ТОП-32</button>
-              <button type="button" class="btn mini" style="background:#1e293b; color:#cbd5e1; font-size:9px;" onclick="setIntroFeaturedTitlePreset('⚔️ БЛИЖАЙШИЙ ЗАЕЗД • ТОП-16')">⚔️ ТОП-16</button>
-              <button type="button" class="btn mini" style="background:#1e293b; color:#cbd5e1; font-size:9px;" onclick="setIntroFeaturedTitlePreset('👑 БЛИЖАЙШИЙ ЗАЕЗД • ФИНАЛ')">👑 Финал</button>
+              <button type="button" class="btn mini" style="background:#1e293b; color:#cbd5e1; font-size: 12px;" onclick="setIntroFeaturedTitlePreset('🏁 БЛИЖАЙШИЙ ЗАЕЗД • КВАЛИФИКАЦИЯ')">🏁 Квала</button>
+              <button type="button" class="btn mini" style="background:#1e293b; color:#cbd5e1; font-size: 12px;" onclick="setIntroFeaturedTitlePreset('⚔️ БЛИЖАЙШИЙ ЗАЕЗД • ТОП-32')">⚔️ ТОП-32</button>
+              <button type="button" class="btn mini" style="background:#1e293b; color:#cbd5e1; font-size: 12px;" onclick="setIntroFeaturedTitlePreset('⚔️ БЛИЖАЙШИЙ ЗАЕЗД • ТОП-16')">⚔️ ТОП-16</button>
+              <button type="button" class="btn mini" style="background:#1e293b; color:#cbd5e1; font-size: 12px;" onclick="setIntroFeaturedTitlePreset('👑 БЛИЖАЙШИЙ ЗАЕЗД • ФИНАЛ')">👑 Финал</button>
             </div>
           </div>
 
           <!-- Box 4: Layout Arrangement & Widgets -->
           <div style="background:rgba(0,0,0,0.3); border:1px solid rgba(52, 211, 153, 0.25); border-radius:8px; padding:12px; display:flex; flex-direction:column; gap:8px;">
-            <div style="font-size:11px; font-weight:900; color:#34d399; text-transform:uppercase; letter-spacing:0.5px; display:flex; align-items:center; gap:6px;">
+            <div style="font-size: 12px; font-weight:900; color:#34d399; text-transform:uppercase; letter-spacing:0.5px; display:flex; align-items:center; gap:6px;">
               <span>📐</span> 4. РАСПОЛОЖЕНИЕ ЭЛЕМЕНТОВ И ВИДЖЕТЫ
             </div>
             <div>
-              <div style="font-size:10px; color:#94a3b8; font-weight:700; margin-bottom:3px;">МАКЕТ / РАСПОЛОЖЕНИЕ ЭЛЕМЕНТОВ:</div>
-              <select id="introDrawerLayoutSelect" style="width:100%; padding:5px 8px; font-size:11px; font-weight:800; background:#0f172a; color:#00f0ff; border:1px solid rgba(0,240,255,0.4); border-radius:4px;" onchange="setIntroLayout(this.value)">
+              <div style="font-size: 12px; color:#94a3b8; font-weight:700; margin-bottom:3px;">МАКЕТ / РАСПОЛОЖЕНИЕ ЭЛЕМЕНТОВ:</div>
+              <select id="introDrawerLayoutSelect" style="width:100%; padding:5px 8px; font-size: 12px; font-weight:800; background:#0f172a; color:#00f0ff; border:1px solid rgba(0,240,255,0.4); border-radius:4px;" onchange="setIntroLayout(this.value)">
                 <option value="split-left">⬅️ Классика: Таймер слева, Досье и QR справа</option>
                 <option value="split-right">➡️ Зеркальный: Досье и QR слева, Таймер справа</option>
                 <option value="centered">🎯 По центру: Большой таймер сверху, карточки снизу</option>
@@ -4295,15 +4297,15 @@
               </select>
             </div>
             <div>
-              <div style="font-size:10px; color:#94a3b8; font-weight:700; margin-bottom:3px;">ПОЗИЦИЯ И РАЗМЕР QR-КОДА:</div>
-              <select id="introDrawerQrLayoutSelect" style="width:100%; padding:5px 8px; font-size:11px; font-weight:800; background:#0f172a; color:#34d399; border:1px solid rgba(16,185,129,0.4); border-radius:4px;" onchange="setIntroQrLayout(this.value)">
+              <div style="font-size: 12px; color:#94a3b8; font-weight:700; margin-bottom:3px;">ПОЗИЦИЯ И РАЗМЕР QR-КОДА:</div>
+              <select id="introDrawerQrLayoutSelect" style="width:100%; padding:5px 8px; font-size: 12px; font-weight:800; background:#0f172a; color:#34d399; border:1px solid rgba(16,185,129,0.4); border-radius:4px;" onchange="setIntroQrLayout(this.value)">
                 <option value="default">📐 Стандартная (в сетке)</option>
                 <option value="center">🎯 По центру (под таймером)</option>
                 <option value="mini-side">📌 Минимальная сбоку (правый нижний угол)</option>
               </select>
             </div>
-            <div style="font-size:10px; color:#94a3b8; font-weight:700;">ВИДИМОСТЬ КАРТОЧЕК НА ЭКРАНЕ:</div>
-            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:6px; font-size:11px; color:#cbd5e1;">
+            <div style="font-size: 12px; color:#94a3b8; font-weight:700;">ВИДИМОСТЬ КАРТОЧЕК НА ЭКРАНЕ:</div>
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:6px; font-size: 12px; color:#cbd5e1;">
               <label style="display:flex; align-items:center; gap:6px; cursor:pointer;">
                 <input type="checkbox" id="introDrawerCbTimer" checked onchange="toggleIntroModule('showTimer', this.checked)">
                 <span>⏱️ Плашка таймера</span>
@@ -4322,8 +4324,8 @@
               </label>
             </div>
             <div style="display:flex; align-items:center; justify-content:space-between; padding-top:6px; border-top:1px solid rgba(255,255,255,0.08); margin-top:auto;">
-              <span style="font-size:11px; color:#94a3b8;">Фон экрана:</span>
-              <select id="introDrawerBgSelect" style="padding:3px 8px; font-size:11px; font-weight:700; background:#0f172a; color:#fff; border:1px solid rgba(255,255,255,0.2); border-radius:4px;" onchange="setIntroBackground(this.value === 'transparent')">
+              <span style="font-size: 12px; color:#94a3b8;">Фон экрана:</span>
+              <select id="introDrawerBgSelect" style="padding:3px 8px; font-size: 12px; font-weight:700; background:#0f172a; color:#fff; border:1px solid rgba(255,255,255,0.2); border-radius:4px;" onchange="setIntroBackground(this.value === 'transparent')">
                 <option value="dark">🌑 Тёмный неон (Default)</option>
                 <option value="transparent">🔳 Прозрачный (для видео в OBS)</option>
               </select>
@@ -4332,40 +4334,40 @@
 
           <!-- Box 5: Partners & Sponsors Bar (Отключаемый блок партнеров) -->
           <div style="background:rgba(0,0,0,0.3); border:1px solid rgba(0, 240, 255, 0.35); border-radius:8px; padding:12px; display:flex; flex-direction:column; gap:8px;">
-            <div style="font-size:11px; font-weight:900; color:#00f0ff; text-transform:uppercase; letter-spacing:0.5px; display:flex; justify-content:space-between; align-items:center;">
+            <div style="font-size: 12px; font-weight:900; color:#00f0ff; text-transform:uppercase; letter-spacing:0.5px; display:flex; justify-content:space-between; align-items:center;">
               <span style="display:flex; align-items:center; gap:6px;"><span>🤝</span> 5. БЛОК ПАРТНЕРОВ И СПОНСОРОВ</span>
               <div style="display:flex; align-items:center; gap:8px;">
-                <label style="display:flex; align-items:center; gap:4px; font-size:11px; color:#cbd5e1; font-weight:normal; cursor:pointer;" title="Включить в интро-заставке">
+                <label style="display:flex; align-items:center; gap:4px; font-size: 12px; color:#cbd5e1; font-weight:normal; cursor:pointer;" title="Включить в интро-заставке">
                   <input type="checkbox" id="introDrawerCbPartners" checked onchange="toggleIntroPartners(this.checked)">
                   <span>Интро</span>
                 </label>
-                <label style="display:flex; align-items:center; gap:4px; font-size:11px; color:#cbd5e1; font-weight:normal; cursor:pointer;" title="Отображать спонсоров в зрительском веб-интерфейсе сетки">
+                <label style="display:flex; align-items:center; gap:4px; font-size: 12px; color:#cbd5e1; font-weight:normal; cursor:pointer;" title="Отображать спонсоров в зрительском веб-интерфейсе сетки">
                   <input type="checkbox" id="introDrawerCbSpectatorPartners" checked onchange="toggleSpectatorPartners(this.checked)">
                   <span>В сетке зрителей</span>
                 </label>
               </div>
             </div>
-            <div style="font-size:11px; color:#94a3b8;">
+            <div style="font-size: 12px; color:#94a3b8;">
               Отдельная плашка над бегущей строкой с логотипами и названиями спонсоров турнира.
             </div>
             <div>
-              <div style="font-size:10px; color:#94a3b8; font-weight:700; margin-bottom:2px;">ЗАГОЛОВОК ПЛАШКИ:</div>
-              <input type="text" id="introDrawerPartnersTitleInput" placeholder="ОФИЦИАЛЬНЫЕ ПАРТНЕРЫ ТУРНИРА" style="width:100%; padding:4px 6px; font-size:11px; font-weight:bold; background:#0f172a; color:#00f0ff; border:1px solid rgba(0,240,255,0.4); border-radius:4px;" oninput="setIntroPartnersTitle(this.value)">
+              <div style="font-size: 12px; color:#94a3b8; font-weight:700; margin-bottom:2px;">ЗАГОЛОВОК ПЛАШКИ:</div>
+              <input type="text" id="introDrawerPartnersTitleInput" placeholder="ОФИЦИАЛЬНЫЕ ПАРТНЕРЫ ТУРНИРА" style="width:100%; padding:4px 6px; font-size: 12px; font-weight:bold; background:#0f172a; color:#00f0ff; border:1px solid rgba(0,240,255,0.4); border-radius:4px;" oninput="setIntroPartnersTitle(this.value)">
             </div>
             <div style="background:rgba(15,23,42,0.5); border:1px dashed rgba(255,255,255,0.15); border-radius:6px; padding:8px;">
-              <div style="font-size:10px; color:#94a3b8; font-weight:700; margin-bottom:4px;">ДОБАВИТЬ ПАРТНЕРА:</div>
+              <div style="font-size: 12px; color:#94a3b8; font-weight:700; margin-bottom:4px;">ДОБАВИТЬ ПАРТНЕРА:</div>
               <input type="file" id="introDrawerPartnerFileInput" accept="image/png,image/webp,image/svg+xml,image/jpeg" style="display:none;" onchange="handleIntroPartnerFileUpload(this, 'drawer')">
               <div style="display:grid; grid-template-columns: 1fr 1fr; gap:4px; margin-bottom:4px;">
-                <input type="text" id="introDrawerPartnerNameInput" placeholder="Название (напр. AIMOL)" style="padding:3px 6px; font-size:11px; background:#0f172a; color:#fff; border:1px solid rgba(255,255,255,0.2); border-radius:4px;">
+                <input type="text" id="introDrawerPartnerNameInput" placeholder="Название (напр. AIMOL)" style="padding:3px 6px; font-size: 12px; background:#0f172a; color:#fff; border:1px solid rgba(255,255,255,0.2); border-radius:4px;">
                 <div style="display:flex; gap:3px;">
-                  <input type="text" id="introDrawerPartnerLogoInput" placeholder="URL логотипа..." style="flex:1; padding:3px 6px; font-size:11px; background:#0f172a; color:#fff; border:1px solid rgba(255,255,255,0.2); border-radius:4px;">
+                  <input type="text" id="introDrawerPartnerLogoInput" placeholder="URL логотипа..." style="flex:1; padding:3px 6px; font-size: 12px; background:#0f172a; color:#fff; border:1px solid rgba(255,255,255,0.2); border-radius:4px;">
                   <button type="button" class="btn mini" style="background:#0284c7; color:#fff; padding:2px 6px;" onclick="document.getElementById('introDrawerPartnerFileInput').click()" title="Загрузить логотип">📁</button>
                 </div>
               </div>
               <button type="button" class="btn mini" style="width:100%; background:#10b981; color:#fff; font-weight:bold;" onclick="addIntroPartnerFromInput('drawer')">➕ Добавить в список партнеров</button>
             </div>
             <div>
-              <div style="font-size:10px; color:#94a3b8; font-weight:700; margin-bottom:4px;">СПИСОК АКТИВНЫХ ПАРТНЕРОВ:</div>
+              <div style="font-size: 12px; color:#94a3b8; font-weight:700; margin-bottom:4px;">СПИСОК АКТИВНЫХ ПАРТНЕРОВ:</div>
               <div id="introDrawerPartnersList" style="max-height:160px; overflow-y:auto;"></div>
             </div>
           </div>
@@ -4375,7 +4377,7 @@
 
     <!-- Bottom Save Action Bar for Administrator -->
     <div style="display:flex; justify-content:flex-end; align-items:center; gap:12px; margin-top:14px; padding-top:10px; border-top:1px solid rgba(255,255,255,0.08);">
-      <button class="btn" style="background:linear-gradient(135deg, #10b981 0%, #059669 100%); color:#fff; border:1px solid #34d399; font-weight:900; font-size:13px; padding:10px 24px; box-shadow:0 0 16px rgba(16,185,129,0.45); cursor:pointer;" onclick="saveAllAdminSettings(true)">💾 СОХРАНИТЬ ВСЕ НАСТРОЙКИ (В ЭФИР И OBS)</button>
+      <button class="btn" style=" color:#fff; border:1px solid #34d399; font-weight:900; font-size:13px; padding:10px 24px;  cursor:pointer;" onclick="saveAllAdminSettings(true)">💾 СОХРАНИТЬ ВСЕ НАСТРОЙКИ (В ЭФИР И OBS)</button>
     </div>
   </div>
   </div>
@@ -4451,7 +4453,7 @@
           </button>
 
           <!-- 1b. Force Sync to Judges (Admin Only) -->
-          <button class="btn-pro-gold admin-only" onclick="forceAdminSyncAllJudges()" style="background:linear-gradient(135deg, #f59e0b 0%, #d97706 100%); color:#000; font-weight:900;" title="Отправить текущих пилотов и сетку всем судьям">
+          <button class="btn-pro-gold admin-only" onclick="forceAdminSyncAllJudges()" style=" color:#000; font-weight:900;" title="Отправить текущих пилотов и сетку всем судьям">
             🔄 Синхронизировать судей
           </button>
 
@@ -4614,7 +4616,7 @@
             </div>
           </div>
           <div class="pro-dropdown-item" style="border-top:1px solid rgba(255,255,255,0.08); margin-top:4px; padding-top:8px;" onclick="resetQualiPilotsGroups(); closeQualiGroupSplitDropdown();">
-            <span class="item-icon" style="color:#ef4444;">↺</span>
+            <span class="item-icon" style="color:#dc2626;">↺</span>
             <div class="item-text">
               <strong style="color:#f87171;">Сбросить все группы</strong>
               <small>Вернуть всех пилотов в общий список</small>
@@ -4635,7 +4637,7 @@
             <th>
               <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
                 <span>Автомобиль</span>
-                <select id="qualiBulkCarSelect" class="admin-only" onchange="applyBulkQualiCar(this.value)" title="Установить выбранный автомобиль сразу всем пилотам в квалификации" style="background:rgba(15,23,42,0.92); color:#38bdf8; border:1px solid rgba(56,189,248,0.4); border-radius:6px; padding:3px 8px; font-size:11px; font-weight:800; cursor:pointer; outline:none; text-transform:none;">
+                <select id="qualiBulkCarSelect" class="admin-only" onchange="applyBulkQualiCar(this.value)" title="Установить выбранный автомобиль сразу всем пилотам в квалификации" style="background:rgba(15,23,42,0.92); color:#38bdf8; border:1px solid rgba(56,189,248,0.4); border-radius:6px; padding:3px 8px; font-size: 12px; font-weight:800; cursor:pointer; outline:none; text-transform:none;">
                   <option value="">🚗 Всем авто...</option>
                   <option value="VDC 5.0">VDC 5.0</option>
                   <option value="Vedro">Vedro</option>
@@ -4669,7 +4671,7 @@
         </div>
       </div>
       <div class="presets-header-actions">
-        <button class="btn" style="background:linear-gradient(135deg, #10b981 0%, #059669 100%); color:#fff; border-color:#34d399; font-weight:900; box-shadow:0 0 14px rgba(16,185,129,0.35); padding:8px 16px;" onclick="openSavePresetModal()" title="Сохранить текущее состояние квалификации и турнира как новый шаблон">
+        <button class="btn" style=" color:#fff; border-color:#34d399; font-weight:900;  padding:8px 16px;" onclick="openSavePresetModal()" title="Сохранить текущее состояние квалификации и турнира как новый шаблон">
           💾 СОХРАНИТЬ ТЕКУЩУЮ СЕТКУ
         </button>
         <button class="btn" style="background:#1e293b; color:#cbd5e1; border:1px solid rgba(255,255,255,0.2);" onclick="document.getElementById('presetJsonFileInput').click()" title="Загрузить шаблон из файла .json">

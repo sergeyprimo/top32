@@ -1,0 +1,247 @@
+/* ==========================================================================
+   RACE CREW DRIFT CUP — Judges Panel (Pit Wall Telemetry Override)
+   Depends on: telemetry-tokens.css
+   ========================================================================== */
+
+html,
+body {
+  background: var(--bg-canvas) !important;
+  color: var(--text-primary) !important;
+  font-family: var(--font-sans) !important;
+  font-size: 14px !important;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3,
+.badge,
+.stage-tab,
+.tab-btn,
+.focus-pilot-name,
+.pilot-name,
+.modal-title {
+  font-family: var(--font-display) !important;
+  letter-spacing: 0.03em;
+}
+
+code, pre,
+.seed-badge,
+.score-input,
+#ghRateBadge {
+  font-family: var(--font-mono) !important;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Top Header — Calm, disciplined, zero neon rainbow */
+header {
+  background: var(--bg-surface) !important;
+  border-bottom: 1px solid var(--border-hairline) !important;
+  box-shadow: none !important;
+  padding: 12px 18px !important;
+  gap: 12px !important;
+}
+
+header .badge {
+  background: var(--accent-brand) !important;
+  color: var(--accent-brand-ink) !important;
+  border-radius: var(--radius-sm) !important;
+  padding: 5px 10px !important;
+  font-size: 14px !important;
+  box-shadow: none !important;
+}
+
+#headerMainTitle {
+  color: var(--text-primary) !important;
+  background: none !important;
+  -webkit-text-fill-color: var(--text-primary) !important;
+  font-size: 20px !important;
+  letter-spacing: 0.04em !important;
+}
+
+/* Unified Flat Telemetry Buttons */
+.btn,
+button.btn {
+  border-radius: var(--radius-sm) !important;
+  box-shadow: none !important;
+  font-family: var(--font-sans) !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  transition: background var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out) !important;
+}
+
+/* Primary Save CTA */
+#btnAdminSaveAllHeader,
+#btnJudgeSaveGridsHeader {
+  background: #16a34a !important;
+  border: 1px solid #22c55e !important;
+  color: #ffffff !important;
+}
+
+#btnAdminSaveAllHeader:hover,
+#btnJudgeSaveGridsHeader:hover {
+  background: #15803d !important;
+}
+
+/* Secondary Brand / Sync Actions */
+#btnAdminForceSyncAll,
+#btnAdminQuick {
+  background: var(--accent-brand) !important;
+  border: 1px solid var(--accent-brand) !important;
+  color: var(--accent-brand-ink) !important;
+}
+
+#btnAdminForceSyncAll:hover,
+#btnAdminQuick:hover {
+  background: var(--accent-brand-hover) !important;
+}
+
+/* Calm Neutral Secondary Controls (no rainbow gradients!) */
+#btnArchiveStageHeader,
+#btnUndoLastAction,
+#btnAuditLogHeader,
+#btnJudgeForceRefresh,
+#btnJudgeRefreshFromQualiHeader,
+#btnSponsorsHeader,
+#btnJudgeLinksHeader,
+#btnHeaderMenuToggle,
+header .header-actions > button[onclick*="copyViewerPublicLink"] {
+  background: var(--bg-elevated) !important;
+  border: 1px solid var(--border-strong) !important;
+  color: var(--text-primary) !important;
+}
+
+#btnArchiveStageHeader:hover,
+#btnUndoLastAction:hover:not(:disabled),
+#btnAuditLogHeader:hover,
+#btnJudgeForceRefresh:hover,
+#btnJudgeRefreshFromQualiHeader:hover,
+#btnSponsorsHeader:hover,
+#btnJudgeLinksHeader:hover,
+#btnHeaderMenuToggle:hover,
+header .header-actions > button[onclick*="copyViewerPublicLink"]:hover {
+  background: #202836 !important;
+  border-color: var(--accent-brand-border) !important;
+}
+
+/* Status badges */
+#judgeAuthBadge,
+#ghSyncBadge,
+#ghRateBadge {
+  background: var(--bg-inset) !important;
+  border: 1px solid var(--border-hairline) !important;
+  border-radius: var(--radius-sm) !important;
+  font-size: 12px !important;
+}
+
+/* Navigation Tabs & Cards */
+.stage-tab,
+.tab-btn {
+  background: var(--bg-surface) !important;
+  border: 1px solid var(--border-hairline) !important;
+  border-radius: var(--radius-sm) !important;
+  color: var(--text-secondary) !important;
+  box-shadow: none !important;
+  font-size: 14px !important;
+}
+
+.stage-tab.active,
+.tab-btn.active {
+  background: var(--accent-brand) !important;
+  border-color: var(--accent-brand) !important;
+  color: var(--accent-brand-ink) !important;
+}
+
+/* Panels & Modals */
+.card,
+.panel,
+.battle-card,
+.focus-card,
+.modal-content,
+.header-dropdown-menu {
+  background: var(--bg-surface) !important;
+  border: 1px solid var(--border-hairline) !important;
+  border-radius: var(--radius-md) !important;
+  box-shadow: none !important;
+}
+
+.modal-content,
+.header-dropdown-menu {
+  box-shadow: var(--shadow-modal) !important;
+}
+
+/* Inputs & Selects */
+input[type="text"],
+input[type="number"],
+input[type="password"],
+input[type="url"],
+select,
+textarea {
+  background: var(--bg-inset) !important;
+  border: 1px solid var(--border-hairline) !important;
+  border-radius: var(--radius-sm) !important;
+  color: var(--text-primary) !important;
+  font-size: 13px !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--text-muted) !important;
+  opacity: 1 !important;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--accent-brand) !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* Clean Verdict Buttons (LEAD / OMT / CHASE — zero neon halo) */
+.vote-btn.lead,
+.focus-vote-btn.lead {
+  background: var(--role-lead-soft) !important;
+  border: 1px solid var(--role-lead-border) !important;
+  color: var(--role-lead) !important;
+  box-shadow: none !important;
+}
+
+.vote-btn.lead.active,
+.focus-vote-btn.lead.active,
+.vote-btn.lead:hover,
+.focus-vote-btn.lead:hover {
+  background: var(--role-lead) !important;
+  color: var(--accent-brand-ink) !important;
+}
+
+.vote-btn.chase,
+.focus-vote-btn.chase {
+  background: var(--role-chase-soft) !important;
+  border: 1px solid var(--role-chase-border) !important;
+  color: var(--role-chase) !important;
+  box-shadow: none !important;
+}
+
+.vote-btn.chase.active,
+.focus-vote-btn.chase.active,
+.vote-btn.chase:hover,
+.focus-vote-btn.chase:hover {
+  background: var(--role-chase) !important;
+  color: var(--accent-brand-ink) !important;
+}
+
+.vote-btn.omt,
+.focus-vote-btn.omt {
+  background: var(--status-omt-soft) !important;
+  border: 1px solid var(--status-omt-border) !important;
+  color: var(--status-omt) !important;
+  box-shadow: none !important;
+}
+
+.vote-btn.omt.active,
+.focus-vote-btn.omt.active,
+.vote-btn.omt:hover,
+.focus-vote-btn.omt:hover {
+  background: var(--accent-brand) !important;
+  color: var(--accent-brand-ink) !important;
+}
