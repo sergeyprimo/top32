@@ -2124,7 +2124,110 @@
     }
 
     
-        // Безопасная загрузка настроек турнира
+    function parseCsvKeyValueRows(csvText) {
+      const rows = [];
+      let row = [], cell = '', inQuotes = false;
+      for (let i = 0; i < csvText.length; i++) {
+        const ch = csvText[i], next = csvText[i + 1];
+        if (inQuotes) {
+          if (ch === '"' && next === '"') { cell += '"'; i++; }
+          else if (ch === '"') { inQuotes = false; }
+          else { cell += ch; }
+        } else {
+          if (ch === '"') { inQuotes = true; }
+          else if (ch === ',') { row.push(cell); cell = ''; }
+          else if (ch === '\r' && next === '\n') { row.push(cell); rows.push(row); row = []; cell = ''; i++; }
+          else if (ch === '\n' || ch === '\r') { row.push(cell); rows.push(row); row = []; cell = ''; }
+          else { cell += ch; }
+        }
+      }
+      if (cell.length > 0 || row.length > 0) { row.push(cell); rows.push(row); }
+      return rows;
+    }
+
+    function utf8ToBase64Reg(str) {
+      const bytes = new TextEncoder().encode(str);
+      let bin = '';
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin);
+    }
+
+    async function pushSettingsToGitHub(s) {
+      try {
+        const token = (localStorage.getItem('AC_GITHUB_TOKEN') || '').trim();
+        if (!token) return false;
+        const apiUrl = 'https://api.github.com/repos/sergeyprimo/top32/contents/settings.json';
+        let sha = null;
+        try {
+          const getRes = await fetch(apiUrl + '?_t=' + Date.now(), {
+            cache: 'no-store',
+            headers: { 'Authorization': 'Bearer ' + token, 'Accept': 'application/vnd.github.v3+json' }
+          });
+          if (getRes.ok) {
+            const meta = await getRes.json();
+            if (meta && meta.sha) sha = meta.sha;
+          }
+        } catch (e) {}
+
+        const content = utf8ToBase64Reg(JSON.stringify(s, null, 2));
+        const bodyObj = { message: 'Update registration settings.json', content: content };
+        if (sha) bodyObj.sha = sha;
+
+        let putRes = await fetch(apiUrl, {
+          method: 'PUT',
+          headers: {
+            'Authorization': 'Bearer ' + token,
+            'Content-Type': 'application/json',
+            'Accept': 'application/vnd.github.v3+json'
+          },
+          body: JSON.stringify(bodyObj)
+        });
+        if (putRes.status === 409) {
+          const freshRes = await fetch(apiUrl + '?_t=' + Date.now(), {
+            cache: 'no-store',
+            headers: { 'Authorization': 'Bearer ' + token, 'Accept': 'application/vnd.github.v3+json' }
+          });
+          if (freshRes.ok) {
+            const freshMeta = await freshRes.json();
+            if (freshMeta && freshMeta.sha) {
+              bodyObj.sha = freshMeta.sha;
+              putRes = await fetch(apiUrl, {
+                method: 'PUT',
+                headers: {
+                  'Authorization': 'Bearer ' + token,
+                  'Content-Type': 'application/json',
+                  'Accept': 'application/vnd.github.v3+json'
+                },
+                body: JSON.stringify(bodyObj)
+              });
+            }
+          }
+        }
+        return putRes.ok;
+      } catch (e) {
+        console.warn('GitHub settings.json push warning:', e);
+        return false;
+      }
+    }
+
+    async function pushRegSettingsToCloud(s) {
+      const webhook = s.gsheetWebhook || window.GOOGLE_SHEET_WEBHOOK_URL || localStorage.getItem('AC_REG_GOOGLE_SHEET_URL') || '';
+      const tasks = [];
+      if (webhook && webhook.indexOf('script.google.com') !== -1) {
+        tasks.push(
+          fetch(webhook, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ action: 'save_settings', settings: s })
+          }).catch(err => console.warn('Google Sheet settings push warning:', err))
+        );
+      }
+      tasks.push(pushSettingsToGitHub(s));
+      await Promise.all(tasks);
+    }
+
+        // Безопасная загрузка настроек турнира (с защитой по updatedAt от перезаписи свежих правок)
     async function loadCloudSettings() {
       // Никогда не перезаписываем настройки, если открыта панель главного администратора
       const adminModal = document.getElementById('judgeSettingsModal');
@@ -2132,46 +2235,68 @@
         return;
       }
       const sheetId = '18MzACup3xJOxFxOrceMZekuFm2nAISroVrrO2-UYfCE';
-      const cloudSettings = {};
+      const isGh = (window.location.hostname && window.location.hostname.indexOf('github.io') !== -1);
 
-      // 1. Быстрая загрузка глобальных настроек турнира из settings.json (GitHub Pages / Local)
+      let ghSettings = null;
+      let sheetSettings = null;
+
+      // 1. Быстрая загрузка глобальных настроек турнира из settings.json (raw GitHub / Local)
       try {
-        const sResp = await fetch('settings.json?_t=' + Date.now(), { cache: 'no-store' });
+        const sUrl = isGh
+          ? ('https://raw.githubusercontent.com/sergeyprimo/top32/main/settings.json?_t=' + Date.now())
+          : ('settings.json?_t=' + Date.now());
+        let sResp = await fetch(sUrl, { cache: 'no-store' });
+        if (!sResp.ok && isGh) {
+          sResp = await fetch('settings.json?_t=' + Date.now(), { cache: 'no-store' });
+        }
         if (sResp.ok) {
           const sJson = await sResp.json();
           if (sJson && typeof sJson === 'object') {
-            Object.assign(cloudSettings, sJson);
+            ghSettings = sJson;
           }
         }
       } catch (e) {}
 
-      // 2. Загрузка настроек из Google Таблицы (вкладка "Настройки")
+      // 2. Загрузка настроек из Google Таблицы (вкладка "Настройки") с многострочным CSV-парсером
       const gvizUrl = 'https://docs.google.com/spreadsheets/d/' + sheetId + '/gviz/tq?tqx=out:csv&sheet=' + encodeURIComponent('Настройки') + '&headers=0&_t=' + Date.now();
       try {
         const resp = await fetch(gvizUrl, { cache: 'no-store' });
         if (resp.ok) {
           const csvText = await resp.text();
-          const lines = csvText.split(/\r?\n/);
-          for (let i = 0; i < lines.length; i++) {
-            const line = lines[i].trim();
-            if (!line) continue;
-            const match = line.match(/^"([^"]*)","(.*)"$/);
-            if (match) {
-              const key = match[1].trim();
-              let val = match[2].trim().replace(/""/g, '"');
-              if (!key || key === 'Параметр') continue;
-              if (val === 'TRUE' || val === 'true') val = true;
-              else if (val === 'FALSE' || val === 'false') val = false;
-              else if (key === 'baseFee' || key === 'liveryFee') {
-                const num = parseInt(val, 10);
-                if (!isNaN(num)) val = num;
-              }
-              cloudSettings[key] = val;
+          const parsedRows = parseCsvKeyValueRows(csvText);
+          const obj = {};
+          for (let i = 0; i < parsedRows.length; i++) {
+            const cols = parsedRows[i];
+            if (!cols || cols.length < 2) continue;
+            const key = String(cols[0] || '').trim();
+            let val = String(cols[1] || '').trim();
+            if (!key || key === 'Параметр') continue;
+            if (val === 'TRUE' || val === 'true') val = true;
+            else if (val === 'FALSE' || val === 'false') val = false;
+            else if (key === 'baseFee' || key === 'liveryFee' || key === 'updatedAt') {
+              const num = parseInt(val, 10);
+              if (!isNaN(num)) val = num;
             }
+            obj[key] = val;
           }
+          if (Object.keys(obj).length > 0) sheetSettings = obj;
         }
       } catch (err) {
         console.warn('loadCloudSettings fetch failed:', err);
+      }
+
+      // Выбираем самый свежий облачный источник по updatedAt
+      const ghTs = (ghSettings && Number(ghSettings.updatedAt)) || 0;
+      const shTs = (sheetSettings && Number(sheetSettings.updatedAt)) || 0;
+      let cloudSettings = {};
+      if (ghSettings && sheetSettings) {
+        cloudSettings = (ghTs >= shTs)
+          ? Object.assign({}, sheetSettings, ghSettings)
+          : Object.assign({}, ghSettings, sheetSettings);
+      } else if (ghSettings) {
+        cloudSettings = Object.assign({}, ghSettings);
+      } else if (sheetSettings) {
+        cloudSettings = Object.assign({}, sheetSettings);
       }
 
       if (Object.keys(cloudSettings).length > 0) {
@@ -2181,15 +2306,21 @@
             cloudSettings.boostyUrl = 'https://boosty.to/driftbandaseries/donate';
           }
         }
-        // Если в облачных настройках нет явного registrationClosed, берем значение по умолчанию
-        if (typeof cloudSettings.registrationClosed === 'undefined') {
-          cloudSettings.registrationClosed = DEFAULT_ADMIN_SETTINGS.registrationClosed;
-        }
         const current = getAdminSettings();
-        const merged = Object.assign({}, DEFAULT_ADMIN_SETTINGS, current, cloudSettings);
-        if (currentUserRole !== 'admin') {
-          merged.registrationClosed = cloudSettings.registrationClosed;
+        const localTs = Number(current.updatedAt) || 0;
+        const cloudTs = Math.max(ghTs, shTs);
+
+        // ЗАЩИТА: если локальные настройки админа новее облака, НЕ перезатираем их старым облаком!
+        if (localTs > 0 && localTs > cloudTs) {
+          applyAdminSettingsToInterface();
+          return;
         }
+
+        if (typeof cloudSettings.registrationClosed === 'undefined') {
+          cloudSettings.registrationClosed = (typeof current.registrationClosed !== 'undefined') ? current.registrationClosed : DEFAULT_ADMIN_SETTINGS.registrationClosed;
+        }
+        const merged = Object.assign({}, DEFAULT_ADMIN_SETTINGS, current, cloudSettings);
+        if (cloudTs > 0) merged.updatedAt = cloudTs;
         localStorage.setItem('AC_REG_SETTINGS', JSON.stringify(merged));
         applyAdminSettingsToInterface();
       }
@@ -2206,6 +2337,7 @@
 
       const webhook = getVal('adminGsheetWebhook') || window.GOOGLE_SHEET_WEBHOOK_URL || 'https://script.google.com/macros/s/AKfycbw59buttRaWAbh6Vr86ecP0rse3Eg3UVA2WbzxwjFeDgS7Q7SGp6raSYWPVKIUkLI1V/exec';
       const s = {
+        updatedAt: Date.now(),
         tournamentTitle: getVal('adminTournamentTitle', 'DRIFT BANDA'),
         stageBadge: getVal('adminStageBadge', 'ЭТАП 2'),
         telegramChannelUrl: getVal('adminTelegramChannelUrl', 'https://t.me/driftbandakdf'),
@@ -2244,7 +2376,7 @@
         regulationsText: document.getElementById('adminRegulationsText')?.value || DEFAULT_ADMIN_SETTINGS.regulationsText
       };
 
-      // 1. Сохраняем в локальное хранилище браузера администратора
+      // 1. Сохраняем в локальное хранилище браузера администратора (с меткой updatedAt)
       localStorage.setItem('AC_REG_SETTINGS', JSON.stringify(s));
       if (webhook) {
         localStorage.setItem('AC_REG_GOOGLE_SHEET_URL', webhook);
@@ -2264,22 +2396,15 @@
       }
       if (notif) {
         notif.className = 'text-xs text-amber-300 font-bold flex items-center gap-1.5 bg-amber-950/80 border border-amber-500/40 px-3 py-1.5 rounded-lg shadow-sm';
-        notif.innerHTML = '<span>⏳</span> <span>Отправка в Google Таблицу...</span>';
+        notif.innerHTML = '<span>⏳</span> <span>Сохраняем в облако (Google Таблица + GitHub)...</span>';
         notif.classList.remove('hidden');
       }
 
       try {
-        if (webhook && webhook.indexOf('script.google.com') !== -1) {
-          await fetch(webhook, {
-            method: 'POST',
-            mode: 'no-cors',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify({ action: 'save_settings', settings: s })
-          });
-        }
+        await pushRegSettingsToCloud(s);
         if (notif) {
           notif.className = 'text-xs text-emerald-400 font-bold flex items-center gap-1.5 bg-emerald-950/80 border border-emerald-500/40 px-3 py-1.5 rounded-lg shadow-sm';
-          notif.innerHTML = '<span>✅</span> <span>Настройки успешно сохранены и отправлены в облако!</span>';
+          notif.innerHTML = '<span>✅</span> <span>Настройки надёжно сохранены (не слетят после F5)!</span>';
         }
       } catch (cloudErr) {
         console.warn('Cloud settings save warning:', cloudErr);
@@ -2569,6 +2694,7 @@
 
       // Меняем ТОЛЬКО статус регистрации — все остальные параметры остаются нетронутыми!
       s.registrationClosed = willClose;
+      s.updatedAt = Date.now();
       localStorage.setItem('AC_REG_SETTINGS', JSON.stringify(s));
 
       applyAdminSettingsToInterface();
@@ -2576,6 +2702,9 @@
 
       // Обновляем DEFAULT_ADMIN_SETTINGS на лету для текущей сессии
       DEFAULT_ADMIN_SETTINGS.registrationClosed = willClose;
+
+      // Сразу сохраняем статус регистрации в облако (Google Таблица + GitHub settings.json)
+      pushRegSettingsToCloud(s);
     }
 
     function saveAdminNewPin() {
