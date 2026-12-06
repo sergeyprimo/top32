@@ -474,7 +474,7 @@
                 <span>👉</span> <span>ВЫБЕРИТЕ УДОБНЫЙ ВАРИАНТ ОПЛАТЫ:</span>
               </div>
 
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div id="step3PaymentCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <!-- Method 1: SBP / T-Bank -->
                 <div class="p-5 rounded-2xl bg-[#0c1222] border border-amber-500/30 hover:border-amber-500/60 transition flex flex-col justify-between space-y-4 shadow-md">
                   <div>
@@ -527,6 +527,32 @@
                     class="w-full bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-400 hover:to-amber-400 text-slate-950 font-black text-xs py-3 px-4 rounded-xl uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg shadow-orange-500/20 transition cursor-pointer"
                   >
                     <span>🧡</span> <span>ОПЛАТИТЬ ЧЕРЕЗ BOOSTY</span> <span>↗</span>
+                  </button>
+                </div>
+
+                <!-- Method 3: DonationAlerts -->
+                <div id="step3DonationAlertsCard" class="p-5 rounded-2xl bg-[#0c1222] border border-yellow-500/35 hover:border-yellow-400/70 transition flex flex-col justify-between space-y-4 shadow-md" style="display:none;">
+                  <div>
+                    <div class="flex items-center justify-between gap-2">
+                      <div class="flex items-center gap-2">
+                        <span class="text-xl">🔔</span>
+                        <h4 class="text-sm font-black uppercase text-yellow-400 tracking-wide">DonationAlerts</h4>
+                      </div>
+                      <span class="text-[10px] font-mono font-bold bg-yellow-950/80 text-yellow-300 border border-yellow-500/40 px-2 py-0.5 rounded">
+                        РФ / СНГ / Мир
+                      </span>
+                    </div>
+                    <p class="text-xs text-slate-300 mt-2.5 leading-relaxed">
+                      Быстрая оплата стартового взноса через DonationAlerts банковской картой, СБП или электронным кошельком.
+                    </p>
+                  </div>
+
+                  <button 
+                    type="button" 
+                    onclick="openPaymentModal('donationalerts')" 
+                    class="w-full bg-gradient-to-r from-yellow-400 to-orange-500 hover:from-yellow-300 hover:to-orange-400 text-slate-950 font-black text-xs py-3 px-4 rounded-xl uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg shadow-yellow-500/20 transition cursor-pointer"
+                  >
+                    <span>🔔</span> <span>ОПЛАТИТЬ ЧЕРЕЗ DONATIONALERTS</span> <span>↗</span>
                   </button>
                 </div>
               </div>
@@ -668,22 +694,31 @@
       </div>
 
       <!-- Payment Method Selector Tabs -->
-      <div class="grid grid-cols-2 gap-2 p-1.5 bg-[#0a0f1d] border border-[#1f2c4a] rounded-xl">
+      <div id="payMethodTabsBar" class="flex flex-wrap gap-1.5 p-1.5 bg-[#0a0f1d] border border-[#1f2c4a] rounded-xl">
         <button 
           type="button" 
           id="payTabBtn_sbp"
           onclick="switchPaymentMethod('sbp')"
-          class="py-2.5 px-3 rounded-lg text-xs font-black flex items-center justify-center gap-2 transition bg-amber-500 text-slate-950 shadow cursor-pointer"
+          class="flex-1 min-w-[130px] py-2.5 px-3 rounded-lg text-xs font-black flex items-center justify-center gap-2 transition bg-amber-500 text-slate-950 shadow cursor-pointer"
         >
-          <span>💳</span> <span>Т-Банк / СБП (РФ)</span>
+          <span>💳</span> <span>Т-Банк / СБП</span>
         </button>
         <button 
           type="button" 
           id="payTabBtn_boosty"
           onclick="switchPaymentMethod('boosty')"
-          class="py-2.5 px-3 rounded-lg text-xs font-black flex items-center justify-center gap-2 transition bg-transparent text-slate-400 hover:text-white cursor-pointer"
+          class="flex-1 min-w-[130px] py-2.5 px-3 rounded-lg text-xs font-black flex items-center justify-center gap-2 transition bg-transparent text-slate-400 hover:text-white cursor-pointer"
         >
-          <span>🧡</span> <span>Boosty (Зарубеж / РФ)</span>
+          <span>🧡</span> <span>Boosty</span>
+        </button>
+        <button 
+          type="button" 
+          id="payTabBtn_donationalerts"
+          onclick="switchPaymentMethod('donationalerts')"
+          style="display:none;"
+          class="flex-1 min-w-[150px] py-2.5 px-3 rounded-lg text-xs font-black flex items-center justify-center gap-2 transition bg-transparent text-slate-400 hover:text-white cursor-pointer"
+        >
+          <span>🔔</span> <span>DonationAlerts</span>
         </button>
       </div>
 
@@ -790,6 +825,61 @@
           <div class="text-[11px] text-slate-300 bg-black/40 border border-orange-500/20 p-2.5 rounded-lg leading-relaxed space-y-1">
             <p>💡 <b>Инструкция:</b> Перейдите по ссылке на Boosty, отправьте донат на сумму взноса (<b><span id="displayModalBoostyFee">200 ₽</span></b>).</p>
             <p>💬 В сообщении к платежу обязательно укажите ваше <b>ФИО или ник в игре</b>.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- METHOD 3: DONATIONALERTS -->
+      <div id="payMethod_donationalerts" class="space-y-4 hidden">
+        <div class="p-4 bg-gradient-to-br from-yellow-950/40 via-[#181a2e] to-[#0d1222] border border-yellow-500/40 rounded-xl space-y-3.5">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-yellow-500 to-orange-500 flex items-center justify-center text-xl shadow-lg shadow-yellow-500/30 font-black text-slate-950 shrink-0">
+                🔔
+              </div>
+              <div>
+                <h4 class="text-xs font-black uppercase text-yellow-400 tracking-wide">Оплата через DonationAlerts</h4>
+                <p class="text-[11px] text-slate-300">Банковские карты РФ/СНГ/Мир, СБП, кошельки</p>
+              </div>
+            </div>
+            <span class="text-[10px] bg-yellow-950/90 text-yellow-300 border border-yellow-500/40 px-2 py-0.5 rounded font-mono font-bold">
+              DonationAlerts
+            </span>
+          </div>
+
+          <a 
+            id="modalDaLinkBtn" 
+            href="#" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            class="w-full bg-gradient-to-r from-yellow-400 via-amber-400 to-orange-500 hover:from-yellow-300 hover:to-orange-400 text-slate-950 font-black text-xs py-3 rounded-xl uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg shadow-yellow-500/25 transition cursor-pointer"
+          >
+            <span>🔔</span> <span>ПЕРЕЙТИ К ОПЛАТЕ НА DONATIONALERTS</span> <span>↗</span>
+          </a>
+
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-400 mb-1">Прямая ссылка на страницу DonationAlerts:</label>
+            <div class="flex items-center gap-2">
+              <input 
+                type="text" 
+                readonly 
+                id="modalDaLinkInput" 
+                value=""
+                class="flex-1 bg-[#090d19] border border-[#232f50] rounded-lg px-3 py-2 text-xs text-yellow-300 font-mono"
+              >
+              <button 
+                type="button" 
+                onclick="copyLink('modalDaLinkInput')"
+                class="bg-yellow-400 hover:bg-yellow-300 text-slate-950 font-bold text-xs px-3 py-2 rounded-lg transition shrink-0 cursor-pointer"
+              >
+                Скопировать
+              </button>
+            </div>
+          </div>
+
+          <div class="text-[11px] text-slate-300 bg-black/40 border border-yellow-500/20 p-2.5 rounded-lg leading-relaxed space-y-1">
+            <p>💡 <b>Инструкция:</b> Перейдите по ссылке на DonationAlerts и отправьте донат на сумму взноса (<b><span id="displayModalDaFee">200 ₽</span></b>).</p>
+            <p>💬 В поле «Ваше имя» или сообщении обязательно укажите ваше <b>ФИО или ник в игре</b>, и сохраните скриншот подтверждения оплаты.</p>
           </div>
         </div>
       </div>
@@ -1390,6 +1480,36 @@
                 </p>
               </div>
             </div>
+
+            <!-- DonationAlerts Payment Settings -->
+            <div class="pt-3 border-t border-[#1e2a47] space-y-4">
+              <div class="flex items-center justify-between">
+                <h4 class="text-xs font-black uppercase text-yellow-400 tracking-wider flex items-center gap-2">
+                  <span>🔔</span> Настройки оплаты через DonationAlerts
+                </h4>
+                <label class="flex items-center gap-2 cursor-pointer">
+                  <span class="text-xs font-bold text-slate-300">Включить DonationAlerts</span>
+                  <input type="checkbox" id="adminOptAllowDonationAlerts" class="w-4 h-4 text-yellow-400 rounded accent-yellow-400 cursor-pointer">
+                </label>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-300 uppercase mb-1.5 flex items-center justify-between">
+                  <span>Ссылка на страницу DonationAlerts:</span>
+                  <span class="text-[10px] text-slate-400 font-normal">например: https://www.donationalerts.com/r/ваш_ник</span>
+                </label>
+                <input 
+                  type="url" 
+                  id="adminDonationAlertsUrl" 
+                  value=""
+                  placeholder="https://www.donationalerts.com/r/..."
+                  class="w-full bg-[#080d19] border border-[#212f4d] focus:border-yellow-400 rounded-xl px-4 py-3 text-xs text-yellow-300 outline-none font-mono"
+                >
+                <p class="text-[10px] text-slate-400 mt-1">
+                  При включении на шаге оплаты появится отдельная карточка и вкладка <b>DonationAlerts</b> с прямой ссылкой и суммой взноса.
+                </p>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -1673,6 +1793,8 @@
       qrImageUrl: "",
       boostyUrl: "https://boosty.to/driftbandaseries/donate",
       allowBoosty: true,
+      donationAlertsUrl: "",
+      allowDonationAlerts: false,
       requireConsent: true,
       gsheetWebhook: "https://script.google.com/macros/s/AKfycbw59buttRaWAbh6Vr86ecP0rse3Eg3UVA2WbzxwjFeDgS7Q7SGp6raSYWPVKIUkLI1V/exec",
       gsheetViewUrl: "https://docs.google.com/spreadsheets/d/18MzACup3xJOxFxOrceMZekuFm2nAISroVrrO2-UYfCE/edit?usp=sharing",
@@ -1808,7 +1930,7 @@
       const formFields = [
         'adminTournamentTitle', 'adminStageBadge', 'adminTelegramChannelUrl', 'adminTelegramChannelText', 'adminGsheetWebhook', 'adminGsheetViewUrl', 'adminOptAllowCarNumber', 'adminOptAllowVdc', 'adminOptAllowCustom',
         'adminOptAllowLivery', 'adminOptAllowTeam', 'adminOptRequireReceipt', 'adminFeeBase',
-        'adminFeeLivery', 'adminRecipientName', 'adminPaymentUrl', 'adminQrImageUrl', 'adminBoostyUrl', 'adminOptAllowBoosty',
+        'adminFeeLivery', 'adminRecipientName', 'adminPaymentUrl', 'adminQrImageUrl', 'adminBoostyUrl', 'adminOptAllowBoosty', 'adminDonationAlertsUrl', 'adminOptAllowDonationAlerts',
         'adminOptRequireConsent', 'adminRegulationsText', 'adminNewPinInput', 'adminJudgePinInput'
       ];
       formFields.forEach(id => {
@@ -1899,6 +2021,8 @@
       setVal('adminQrImageUrl', s.qrImageUrl || '');
       setVal('adminBoostyUrl', s.boostyUrl || 'https://boosty.to/driftbandaseries/donate');
       setChk('adminOptAllowBoosty', s.allowBoosty !== false);
+      setVal('adminDonationAlertsUrl', s.donationAlertsUrl || '');
+      setChk('adminOptAllowDonationAlerts', s.allowDonationAlerts === true);
       setChk('adminOptRequireConsent', s.requireConsent !== false);
       let curReg = s.regulationsText || DEFAULT_ADMIN_SETTINGS.regulationsText;
       if (curReg && curReg.includes('1.1. Турнир по виртуальному дрифту')) {
@@ -2018,6 +2142,8 @@
           return b;
         })(),
         allowBoosty: getChk('adminOptAllowBoosty'),
+        donationAlertsUrl: getVal('adminDonationAlertsUrl', ''),
+        allowDonationAlerts: getChk('adminOptAllowDonationAlerts'),
         requireConsent: getChk('adminOptRequireConsent'),
         registrationClosed: (function() {
           const cur = getAdminSettings();
@@ -2051,11 +2177,21 @@
         notif.classList.remove('hidden');
       }
 
-      if (notif) {
-        notif.className = 'text-xs text-emerald-400 font-bold flex items-center gap-1.5 bg-emerald-950/80 border border-emerald-500/40 px-3 py-1.5 rounded-lg shadow-sm';
-        notif.innerHTML = '<span>✅</span> <span>Настройки успешно применены!</span>';
-      }
       try {
+        if (webhook && webhook.indexOf('script.google.com') !== -1) {
+          await fetch(webhook, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ action: 'save_settings', settings: s })
+          });
+        }
+        if (notif) {
+          notif.className = 'text-xs text-emerald-400 font-bold flex items-center gap-1.5 bg-emerald-950/80 border border-emerald-500/40 px-3 py-1.5 rounded-lg shadow-sm';
+          notif.innerHTML = '<span>✅</span> <span>Настройки успешно сохранены и отправлены в облако!</span>';
+        }
+      } catch (cloudErr) {
+        console.warn('Cloud settings save warning:', cloudErr);
       } finally {
         if (btn) {
           btn.disabled = false;
@@ -2186,6 +2322,33 @@
 
       const boostyFee = document.getElementById('displayModalBoostyFee');
       if (boostyFee) boostyFee.textContent = (s.baseFee || 150) + ' ₽';
+
+      // DonationAlerts settings
+      const daUrl = (s.donationAlertsUrl || '').trim();
+      const allowDa = s.allowDonationAlerts === true && !!daUrl;
+
+      const step3DaCard = document.getElementById('step3DonationAlertsCard');
+      if (step3DaCard) step3DaCard.style.display = allowDa ? '' : 'none';
+
+      const payTabDa = document.getElementById('payTabBtn_donationalerts');
+      if (payTabDa) payTabDa.style.display = allowDa ? '' : 'none';
+
+      const daBtn = document.getElementById('modalDaLinkBtn');
+      if (daBtn) daBtn.href = daUrl || '#';
+
+      const daInput = document.getElementById('modalDaLinkInput');
+      if (daInput) daInput.value = daUrl;
+
+      const daFee = document.getElementById('displayModalDaFee');
+      if (daFee) daFee.textContent = (s.baseFee || 150) + ' ₽';
+
+      // Adjust Step 3 grid columns dynamically (2 vs 3 cards)
+      const step3Grid = document.getElementById('step3PaymentCardsGrid');
+      if (step3Grid) {
+        const visibleMethodsCount = 1 + (allowBoosty ? 1 : 0) + (allowDa ? 1 : 0);
+        step3Grid.classList.remove('sm:grid-cols-2', 'lg:grid-cols-3');
+        step3Grid.classList.add(visibleMethodsCount >= 3 ? 'lg:grid-cols-3' : 'sm:grid-cols-2');
+      }
 
       const qrImg = document.getElementById('modalQrImg');
       if (qrImg) {
@@ -3045,6 +3208,9 @@
       const modalBoostyFee = document.getElementById('displayModalBoostyFee');
       if (modalBoostyFee) modalBoostyFee.textContent = total + ' ₽';
 
+      const modalDaFee = document.getElementById('displayModalDaFee');
+      if (modalDaFee) modalDaFee.textContent = total + ' ₽';
+
       const modalRec = document.getElementById('displayModalRecipient');
       if (modalRec) modalRec.textContent = s.recipientName || 'Слизов Тимофей Олегович';
     }
@@ -3110,30 +3276,42 @@
     }
 
     function switchPaymentMethod(method) {
-      const isSbp = method !== 'boosty';
+      const active = (method === 'boosty' || method === 'donationalerts') ? method : 'sbp';
       const sbpBlock = document.getElementById('payMethod_sbp');
       const boostyBlock = document.getElementById('payMethod_boosty');
-      if (sbpBlock) sbpBlock.classList.toggle('hidden', !isSbp);
-      if (boostyBlock) boostyBlock.classList.toggle('hidden', isSbp);
+      const daBlock = document.getElementById('payMethod_donationalerts');
+      if (sbpBlock) sbpBlock.classList.toggle('hidden', active !== 'sbp');
+      if (boostyBlock) boostyBlock.classList.toggle('hidden', active !== 'boosty');
+      if (daBlock) daBlock.classList.toggle('hidden', active !== 'donationalerts');
 
       const btnSbp = document.getElementById('payTabBtn_sbp');
       const btnBoosty = document.getElementById('payTabBtn_boosty');
+      const btnDa = document.getElementById('payTabBtn_donationalerts');
 
+      const idleCls = 'flex-1 min-w-[130px] py-2.5 px-3 rounded-lg text-xs font-black flex items-center justify-center gap-2 transition bg-transparent text-slate-400 hover:text-white cursor-pointer';
       if (btnSbp) {
-        btnSbp.className = isSbp 
-          ? 'py-2.5 px-3 rounded-lg text-xs font-black flex items-center justify-center gap-2 transition bg-amber-500 text-slate-950 shadow cursor-pointer'
-          : 'py-2.5 px-3 rounded-lg text-xs font-black flex items-center justify-center gap-2 transition bg-transparent text-slate-400 hover:text-white cursor-pointer';
+        btnSbp.className = active === 'sbp'
+          ? 'flex-1 min-w-[130px] py-2.5 px-3 rounded-lg text-xs font-black flex items-center justify-center gap-2 transition bg-amber-500 text-slate-950 shadow cursor-pointer'
+          : idleCls;
       }
       if (btnBoosty) {
-        btnBoosty.className = !isSbp
-          ? 'py-2.5 px-3 rounded-lg text-xs font-black flex items-center justify-center gap-2 transition bg-gradient-to-r from-orange-500 to-amber-500 text-slate-950 shadow cursor-pointer'
-          : 'py-2.5 px-3 rounded-lg text-xs font-black flex items-center justify-center gap-2 transition bg-transparent text-slate-400 hover:text-white cursor-pointer';
+        btnBoosty.className = active === 'boosty'
+          ? 'flex-1 min-w-[130px] py-2.5 px-3 rounded-lg text-xs font-black flex items-center justify-center gap-2 transition bg-gradient-to-r from-orange-500 to-amber-500 text-slate-950 shadow cursor-pointer'
+          : idleCls;
+      }
+      if (btnDa) {
+        btnDa.className = active === 'donationalerts'
+          ? 'flex-1 min-w-[150px] py-2.5 px-3 rounded-lg text-xs font-black flex items-center justify-center gap-2 transition bg-gradient-to-r from-yellow-400 to-orange-500 text-slate-950 shadow cursor-pointer'
+          : 'flex-1 min-w-[150px] py-2.5 px-3 rounded-lg text-xs font-black flex items-center justify-center gap-2 transition bg-transparent text-slate-400 hover:text-white cursor-pointer';
       }
     }
 
     function openPaymentModal(method = 'sbp') {
       const s = getAdminSettings();
-      if (s.allowBoosty === false) method = 'sbp';
+      const daUrl = (s.donationAlertsUrl || '').trim();
+      const allowDa = s.allowDonationAlerts === true && !!daUrl;
+      if (method === 'boosty' && s.allowBoosty === false) method = 'sbp';
+      if (method === 'donationalerts' && !allowDa) method = 'sbp';
 
       // Гарантированно обновляем ссылки и реквизиты в модальном окне перед показом
       let boostyUrl = (s.boostyUrl || 'https://boosty.to/driftbandaseries/donate').trim();
@@ -3144,6 +3322,11 @@
       if (boostyBtn) boostyBtn.href = boostyUrl;
       const boostyInput = document.getElementById('modalBoostyLinkInput');
       if (boostyInput) boostyInput.value = boostyUrl;
+
+      const daBtn = document.getElementById('modalDaLinkBtn');
+      if (daBtn) daBtn.href = daUrl || '#';
+      const daInput = document.getElementById('modalDaLinkInput');
+      if (daInput) daInput.value = daUrl;
 
       const paymentUrl = s.paymentUrl || 'https://www.tbank.ru/cf/8PJrKHvdUcq';
       const payBtn = document.getElementById('modalPaymentLinkBtn');
