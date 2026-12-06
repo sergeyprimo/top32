@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796576761927,
+  "updatedAt": 1796577149739,
   "tournamentTitle": "GazDerzhim Drift Series",
   "stageBadge": "ЭТАП 1",
   "telegramChannelUrl": "https://t.me/sergey_primo",
@@ -17,6 +17,7 @@
   "baseFee": 300,
   "liveryFee": 100,
   "recipientName": "Слизов Тимофей Олегович",
+  "allowSbp": false,
   "paymentUrl": "https://www.tbank.ru/cf/8PJrKHvdUcq",
   "qrImageUrl": "",
   "boostyUrl": "https://boosty.to/driftbandaseries/donate",
