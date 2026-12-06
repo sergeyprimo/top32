@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796574957916,
+  "updatedAt": 1796575622580,
   "tournamentTitle": "GazDerzhim Drift Series",
   "stageBadge": "ЭТАП 1",
   "telegramChannelUrl": "https://t.me/sergey_primo",
@@ -7,8 +7,8 @@
   "gsheetWebhook": "https://script.google.com/macros/s/AKfycbw59buttRaWAbh6Vr86ecP0rse3Eg3UVA2WbzxwjFeDgS7Q7SGp6raSYWPVKIUkLI1V/exec",
   "gsheetViewUrl": "https://docs.google.com/spreadsheets/d/18MzACup3xJOxFxOrceMZekuFm2nAISroVrrO2-UYfCE/edit?usp=sharing",
   "allowCarNumber": false,
-  "allowVdc": true,
-  "allowFd": false,
+  "allowVdc": false,
+  "allowFd": true,
   "fdCarsList": "",
   "allowCustomCar": true,
   "allowLivery": false,
