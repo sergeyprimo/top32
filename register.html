@@ -504,7 +504,7 @@
           <div class="space-y-4">
 
             <!-- 1. Calculation & Fee Summary Banner -->
-            <div class="p-5 rounded-2xl border border-amber-500/40 bg-gradient-to-r from-amber-950/40 via-[#182035] to-[#121829] shadow-xl">
+            <div id="step3FeeSummaryBanner" class="p-5 rounded-2xl border border-amber-500/40 bg-gradient-to-r from-amber-950/40 via-[#182035] to-[#121829] shadow-xl">
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div class="flex items-center gap-3.5">
                   <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-500 to-yellow-600 flex items-center justify-center text-2xl shadow-lg shadow-amber-500/25 shrink-0 text-slate-950 font-black">
@@ -750,7 +750,7 @@
       <div class="bg-gradient-to-r from-amber-950/40 via-[#18223c] to-[#12192c] border border-amber-500/40 rounded-xl p-4 text-center">
         <div class="text-xs text-amber-300 font-semibold uppercase">Сумма взноса:</div>
         <div id="displayModalFee" class="text-2xl font-black text-amber-400 font-mono mt-0.5">200 ₽</div>
-        <div class="text-xs text-slate-300 mt-1">Получатель: <span id="displayModalRecipient" class="font-bold text-white">Слизов Тимофей Олегович</span></div>
+        <div id="modalRecipientRow" class="text-xs text-slate-300 mt-1">Получатель: <span id="displayModalRecipient" class="font-bold text-white">Слизов Тимофей Олегович</span></div>
       </div>
 
       <!-- Payment Method Selector Tabs -->
@@ -2597,6 +2597,10 @@
       updateFeeDisplay();
 
       const allowSbp = s.allowSbp !== false;
+      const step3FeeSummaryBanner = document.getElementById('step3FeeSummaryBanner');
+      if (step3FeeSummaryBanner) step3FeeSummaryBanner.style.display = allowSbp ? '' : 'none';
+      const modalRecipientRow = document.getElementById('modalRecipientRow');
+      if (modalRecipientRow) modalRecipientRow.style.display = allowSbp ? '' : 'none';
       const step3SbpCard = document.getElementById('step3SbpCard');
       if (step3SbpCard) step3SbpCard.style.display = allowSbp ? '' : 'none';
       const payTabSbp = document.getElementById('payTabBtn_sbp');
