@@ -249,7 +249,7 @@
               Выберите вариант автомобиля для заездов:
             </label>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div id="carSourceCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               <!-- Option 1: VDC -->
               <div 
                 id="carChoiceCardVdc" 
@@ -267,7 +267,25 @@
                 </div>
               </div>
 
-              <!-- Option 2: Custom -->
+              <!-- Option 2: Formula Drift -->
+              <div 
+                id="carChoiceCardFd" 
+                onclick="selectCarSource('fd')"
+                style="display:none;"
+                class="cursor-pointer p-4 rounded-xl border border-[#233152] bg-[#121829] transition duration-200 flex items-start gap-3.5 select-none"
+              >
+                <input type="radio" name="carSourceType" id="radioCarFd" value="fd" class="mt-1 w-4 h-4 text-rose-500 cursor-pointer">
+                <div>
+                  <div class="font-extrabold text-xs text-white uppercase flex items-center gap-1.5">
+                    <span>🏁</span> <span>Машина из пака Formula Drift</span>
+                  </div>
+                  <p class="text-[11px] text-slate-300 mt-1 leading-relaxed">
+                    Выбор автомобиля из списка пака Formula Drift, заданного организатором.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Option 3: Custom -->
               <div 
                 id="carChoiceCardCustom" 
                 onclick="selectCarSource('custom')"
@@ -341,6 +359,25 @@
                 <option value="VDC Toyota Supra A70 Public 5.0">VDC Toyota Supra A70 Public 5.0</option>
                 <option value="VDC Toyota Supra A80 Public 5.0">VDC Toyota Supra A80 Public 5.0</option>
               </optgroup>
+            </select>
+          </div>
+
+          <!-- Formula Drift Selector -->
+          <div id="sectionFdSelection" class="space-y-3 p-4 rounded-xl border border-rose-500/35 bg-[#1a1221] hidden">
+            <div class="flex items-center justify-between">
+              <label class="block text-xs font-bold uppercase text-rose-300">
+                Выберите модель из пака Formula Drift <span class="text-rose-400">*</span>
+              </label>
+              <span id="fdCarsCountBadge" class="text-[10px] bg-rose-950/70 text-rose-300 border border-rose-500/40 px-2 py-0.5 rounded font-mono font-bold">
+                0 автомобилей
+              </span>
+            </div>
+
+            <select 
+              id="regFdCarSelect" 
+              class="w-full bg-[#161e34] border border-rose-500/35 focus:border-rose-400 rounded-lg px-3.5 py-3 text-xs text-white outline-none transition cursor-pointer"
+            >
+              <option value="">-- Выберите автомобиль из пака Formula Drift --</option>
             </select>
           </div>
 
@@ -1340,6 +1377,53 @@
               <input type="checkbox" id="adminOptAllowVdc" checked class="w-5 h-5 text-cyan-500 rounded accent-cyan-500 cursor-pointer">
             </label>
 
+            <label class="flex items-center justify-between p-4 bg-[#0c1222] border border-rose-500/35 rounded-2xl cursor-pointer hover:border-rose-400/60 transition">
+              <div>
+                <div class="text-xs font-black text-rose-300 uppercase flex items-center gap-2">
+                  <span>🏁</span> <span>Пак Formula Drift</span>
+                </div>
+                <div class="text-[11px] text-slate-400 mt-1">Свой редактируемый список авто для участников</div>
+              </div>
+              <input type="checkbox" id="adminOptAllowFd" class="w-5 h-5 text-rose-500 rounded accent-rose-500 cursor-pointer">
+            </label>
+
+            <!-- Formula Drift Cars List Editor -->
+            <div class="p-4 bg-[#0c1222] border border-rose-500/30 rounded-2xl space-y-3 md:col-span-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <div class="text-xs font-black text-rose-300 uppercase flex items-center gap-2">
+                    <span>🏁</span> <span>Список моделей пака Formula Drift</span>
+                    <span id="adminFdCarsCount" class="text-[10px] font-mono bg-rose-950/80 text-rose-300 border border-rose-500/40 px-2 py-0.5 rounded">0 авто</span>
+                  </div>
+                  <div class="text-[11px] text-slate-400 mt-0.5">Добавляйте модели по одной или вставьте список (каждая машина с новой строки). После редактирования нажмите «Сохранить».</div>
+                </div>
+                <button type="button" onclick="resetFdCarsToDefault()" class="text-[11px] font-bold px-3 py-1.5 rounded-lg bg-[#161e34] hover:bg-[#1f2b4a] text-slate-300 border border-[#2b3d66] transition cursor-pointer">
+                  ↺ Базовый список FD
+                </button>
+              </div>
+
+              <div class="flex gap-2">
+                <input
+                  type="text"
+                  id="adminFdQuickAddInput"
+                  placeholder="Например: FD Nissan Silvia S15 James Deane"
+                  onkeydown="if(event.key==='Enter'){event.preventDefault();addFdCarFromInput();}"
+                  class="flex-1 bg-[#080d19] border border-[#212f4d] focus:border-rose-400 rounded-xl px-3.5 py-2.5 text-xs text-white outline-none"
+                >
+                <button type="button" onclick="addFdCarFromInput()" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-black text-xs uppercase tracking-wide transition cursor-pointer shrink-0">
+                  + Добавить
+                </button>
+              </div>
+
+              <textarea
+                id="adminFdCarsTextarea"
+                rows="6"
+                oninput="updateAdminFdCarsCount()"
+                placeholder="Каждая модель автомобиля с новой строки..."
+                class="w-full bg-[#080d19] border border-[#212f4d] focus:border-rose-400 rounded-xl px-3.5 py-3 text-xs text-slate-200 font-mono outline-none leading-relaxed"
+              ></textarea>
+            </div>
+
             <label class="flex items-center justify-between p-4 bg-[#0c1222] border border-[#1b2640] rounded-2xl cursor-pointer hover:border-[#2b3d66] transition">
               <div>
                 <div class="text-xs font-black text-white uppercase flex items-center gap-2">
@@ -1783,6 +1867,8 @@
       allowCarNumber: false,
       allowVdc: true,
       allowCustomCar: true,
+      allowFd: false,
+      fdCarsList: "FD Ford Mustang RTR || FD Toyota GR Supra A90 || FD Nissan Silvia S15 || FD Nissan Z || FD Toyota GR86 || FD BMW E46 || FD BMW E92 M3 || FD Chevrolet Corvette C6 || FD Dodge Viper || FD Mazda RX-7 FD3S",
       allowLivery: false,
       allowTeam: false,
       requireReceipt: true,
@@ -1928,7 +2014,7 @@
 
     function enableSettingsInputs(enable) {
       const formFields = [
-        'adminTournamentTitle', 'adminStageBadge', 'adminTelegramChannelUrl', 'adminTelegramChannelText', 'adminGsheetWebhook', 'adminGsheetViewUrl', 'adminOptAllowCarNumber', 'adminOptAllowVdc', 'adminOptAllowCustom',
+        'adminTournamentTitle', 'adminStageBadge', 'adminTelegramChannelUrl', 'adminTelegramChannelText', 'adminGsheetWebhook', 'adminGsheetViewUrl', 'adminOptAllowCarNumber', 'adminOptAllowVdc', 'adminOptAllowFd', 'adminFdQuickAddInput', 'adminFdCarsTextarea', 'adminOptAllowCustom',
         'adminOptAllowLivery', 'adminOptAllowTeam', 'adminOptRequireReceipt', 'adminFeeBase',
         'adminFeeLivery', 'adminRecipientName', 'adminPaymentUrl', 'adminQrImageUrl', 'adminBoostyUrl', 'adminOptAllowBoosty', 'adminDonationAlertsUrl', 'adminOptAllowDonationAlerts',
         'adminOptRequireConsent', 'adminRegulationsText', 'adminNewPinInput', 'adminJudgePinInput'
@@ -2010,6 +2096,9 @@
       setVal('adminGsheetViewUrl', s.gsheetViewUrl || '');
       setChk('adminOptAllowCarNumber', s.allowCarNumber !== false);
       setChk('adminOptAllowVdc', s.allowVdc !== false);
+      setChk('adminOptAllowFd', s.allowFd === true);
+      setVal('adminFdCarsTextarea', parseFdCarsArray(s.fdCarsList).join('\n'));
+      updateAdminFdCarsCount();
       setChk('adminOptAllowCustom', s.allowCustomCar !== false);
       setChk('adminOptAllowLivery', s.allowLivery !== false);
       setChk('adminOptAllowTeam', s.allowTeam !== false);
@@ -2125,6 +2214,8 @@
         gsheetViewUrl: getVal('adminGsheetViewUrl'),
         allowCarNumber: getChk('adminOptAllowCarNumber'),
         allowVdc: getChk('adminOptAllowVdc'),
+        allowFd: getChk('adminOptAllowFd'),
+        fdCarsList: serializeFdCarsTextarea(),
         allowCustomCar: getChk('adminOptAllowCustom'),
         allowLivery: getChk('adminOptAllowLivery'),
         allowTeam: getChk('adminOptAllowTeam'),
@@ -2278,12 +2369,33 @@
       }
 
       const vdcCard = document.getElementById('carChoiceCardVdc');
+      const fdCard = document.getElementById('carChoiceCardFd');
       const customCard = document.getElementById('carChoiceCardCustom');
-      if (vdcCard) vdcCard.style.display = s.allowVdc ? '' : 'none';
-      if (customCard) customCard.style.display = s.allowCustomCar ? '' : 'none';
+      const fdCarsArr = parseFdCarsArray(s.fdCarsList);
+      renderFdCarsDropdown(fdCarsArr);
 
-      if (!s.allowVdc && s.allowCustomCar) selectCarSource('custom');
-      if (!s.allowCustomCar && s.allowVdc) selectCarSource('vdc');
+      const allowVdc = s.allowVdc !== false;
+      const allowFd = s.allowFd === true;
+      const allowCustom = s.allowCustomCar !== false;
+
+      if (vdcCard) vdcCard.style.display = allowVdc ? '' : 'none';
+      if (fdCard) fdCard.style.display = allowFd ? '' : 'none';
+      if (customCard) customCard.style.display = allowCustom ? '' : 'none';
+
+      const carGrid = document.getElementById('carSourceCardsGrid');
+      if (carGrid) {
+        const cnt = (allowVdc ? 1 : 0) + (allowFd ? 1 : 0) + (allowCustom ? 1 : 0);
+        carGrid.classList.remove('sm:grid-cols-2', 'lg:grid-cols-3');
+        carGrid.classList.add(cnt >= 3 ? 'lg:grid-cols-3' : 'sm:grid-cols-2');
+      }
+
+      const currentChecked = document.querySelector('input[name="carSourceType"]:checked')?.value || 'vdc';
+      const isCurValid = (currentChecked === 'vdc' && allowVdc) || (currentChecked === 'fd' && allowFd) || (currentChecked === 'custom' && allowCustom);
+      if (!isCurValid) {
+        if (allowVdc) selectCarSource('vdc');
+        else if (allowFd) selectCarSource('fd');
+        else if (allowCustom) selectCarSource('custom');
+      }
 
       const star = document.getElementById('receiptRequiredStar');
       const receiptInput = document.getElementById('regPaymentProof');
@@ -3130,6 +3242,69 @@
       return true;
     }
 
+    function parseFdCarsArray(raw) {
+      if (Array.isArray(raw)) {
+        return raw.map(x => String(x || '').trim()).filter(Boolean);
+      }
+      const str = String(raw !== undefined && raw !== null ? raw : DEFAULT_ADMIN_SETTINGS.fdCarsList || '').trim();
+      if (!str) return [];
+      const parts = str.includes('||') ? str.split('||') : str.split(/\r?\n/);
+      return parts.map(x => x.trim()).filter(Boolean);
+    }
+
+    function serializeFdCarsTextarea() {
+      const ta = document.getElementById('adminFdCarsTextarea');
+      if (!ta) return DEFAULT_ADMIN_SETTINGS.fdCarsList || '';
+      const arr = ta.value.split(/\r?\n/).map(x => x.trim()).filter(Boolean);
+      return arr.join(' || ');
+    }
+
+    function updateAdminFdCarsCount() {
+      const ta = document.getElementById('adminFdCarsTextarea');
+      const badge = document.getElementById('adminFdCarsCount');
+      if (!ta || !badge) return;
+      const cnt = ta.value.split(/\r?\n/).map(x => x.trim()).filter(Boolean).length;
+      badge.textContent = cnt + ' авто';
+    }
+
+    function addFdCarFromInput() {
+      const inp = document.getElementById('adminFdQuickAddInput');
+      const ta = document.getElementById('adminFdCarsTextarea');
+      if (!inp || !ta) return;
+      const name = inp.value.trim();
+      if (!name) return;
+      const cur = ta.value.split(/\r?\n/).map(x => x.trim()).filter(Boolean);
+      if (!cur.includes(name)) cur.push(name);
+      ta.value = cur.join('\n');
+      inp.value = '';
+      updateAdminFdCarsCount();
+      inp.focus();
+    }
+
+    function resetFdCarsToDefault() {
+      const ta = document.getElementById('adminFdCarsTextarea');
+      if (!ta) return;
+      ta.value = parseFdCarsArray(DEFAULT_ADMIN_SETTINGS.fdCarsList).join('\n');
+      updateAdminFdCarsCount();
+    }
+
+    function renderFdCarsDropdown(carsArr) {
+      const sel = document.getElementById('regFdCarSelect');
+      const badge = document.getElementById('fdCarsCountBadge');
+      const list = Array.isArray(carsArr) ? carsArr : parseFdCarsArray();
+      if (badge) badge.textContent = list.length + ' авто';
+      if (!sel) return;
+      const prev = sel.value;
+      sel.innerHTML = '<option value="">-- Выберите автомобиль из пака Formula Drift --</option>';
+      list.forEach(carName => {
+        const opt = document.createElement('option');
+        opt.value = carName;
+        opt.textContent = carName;
+        sel.appendChild(opt);
+      });
+      if (prev && list.includes(prev)) sel.value = prev;
+    }
+
     function validateStep2() {
       const carSource = document.querySelector('input[name="carSourceType"]:checked')?.value || 'vdc';
       if (carSource === 'vdc') {
@@ -3138,6 +3313,14 @@
           alert('Выберите автомобиль из пака VDC Public 5.0!');
           document.getElementById('regCarSelect')?.focus();
           highlightError(document.getElementById('regCarSelect'));
+          return false;
+        }
+      } else if (carSource === 'fd') {
+        const val = document.getElementById('regFdCarSelect')?.value;
+        if (!val) {
+          alert('Выберите автомобиль из пака Formula Drift!');
+          document.getElementById('regFdCarSelect')?.focus();
+          highlightError(document.getElementById('regFdCarSelect'));
           return false;
         }
       } else {
@@ -3251,26 +3434,29 @@
 
     function selectCarSource(type) {
       const radioVdc = document.getElementById('radioCarVdc');
+      const radioFd = document.getElementById('radioCarFd');
       const radioCustom = document.getElementById('radioCarCustom');
       const cardVdc = document.getElementById('carChoiceCardVdc');
+      const cardFd = document.getElementById('carChoiceCardFd');
       const cardCustom = document.getElementById('carChoiceCardCustom');
       const vdcSection = document.getElementById('sectionVdcSelection');
+      const fdSection = document.getElementById('sectionFdSelection');
       const customSection = document.getElementById('sectionCustomCarSelection');
 
-      if (type === 'vdc') {
-        if (radioVdc) radioVdc.checked = true;
-        if (radioCustom) radioCustom.checked = false;
-        if (cardVdc) cardVdc.className = "cursor-pointer p-4 rounded-xl border-2 border-cyan-400 bg-[#16213b] transition duration-200 flex items-start gap-3.5 select-none";
-        if (cardCustom) cardCustom.className = "cursor-pointer p-4 rounded-xl border border-[#233152] bg-[#121829] transition duration-200 flex items-start gap-3.5 select-none";
-        if (vdcSection) vdcSection.classList.remove('hidden');
-        if (customSection) customSection.classList.add('hidden');
-      } else {
-        if (radioVdc) radioVdc.checked = false;
-        if (radioCustom) radioCustom.checked = true;
-        if (cardVdc) cardVdc.className = "cursor-pointer p-4 rounded-xl border border-[#233152] bg-[#121829] transition duration-200 flex items-start gap-3.5 select-none";
-        if (cardCustom) cardCustom.className = "cursor-pointer p-4 rounded-xl border-2 border-amber-400 bg-[#1e1913] transition duration-200 flex items-start gap-3.5 select-none";
-        if (vdcSection) vdcSection.classList.add('hidden');
-        if (customSection) customSection.classList.remove('hidden');
+      const idleCard = "cursor-pointer p-4 rounded-xl border border-[#233152] bg-[#121829] transition duration-200 flex items-start gap-3.5 select-none";
+      if (radioVdc) radioVdc.checked = (type === 'vdc');
+      if (radioFd) radioFd.checked = (type === 'fd');
+      if (radioCustom) radioCustom.checked = (type === 'custom');
+
+      if (cardVdc) cardVdc.className = (type === 'vdc') ? "cursor-pointer p-4 rounded-xl border-2 border-cyan-400 bg-[#16213b] transition duration-200 flex items-start gap-3.5 select-none" : idleCard;
+      if (cardFd) cardFd.className = (type === 'fd') ? "cursor-pointer p-4 rounded-xl border-2 border-rose-400 bg-[#231428] transition duration-200 flex items-start gap-3.5 select-none" : idleCard;
+      if (cardCustom) cardCustom.className = (type === 'custom') ? "cursor-pointer p-4 rounded-xl border-2 border-amber-400 bg-[#1e1913] transition duration-200 flex items-start gap-3.5 select-none" : idleCard;
+
+      if (vdcSection) vdcSection.classList.toggle('hidden', type !== 'vdc');
+      if (fdSection) fdSection.classList.toggle('hidden', type !== 'fd');
+      if (customSection) customSection.classList.toggle('hidden', type !== 'custom');
+
+      if (type === 'custom') {
         document.getElementById('regCarLink')?.focus();
       }
     }
@@ -3426,6 +3612,8 @@
 
       if (carSource === 'vdc') {
         carModel = document.getElementById('regCarSelect')?.value.trim() || 'VDC Public 5.0';
+      } else if (carSource === 'fd') {
+        carModel = document.getElementById('regFdCarSelect')?.value.trim() || 'Formula Drift';
       } else {
         carLink = document.getElementById('regCarLink')?.value.trim();
         carModel = document.getElementById('regCustomCarName')?.value.trim() || 'Личная машина (по ссылке)';
