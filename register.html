@@ -375,10 +375,14 @@
 
             <select 
               id="regFdCarSelect" 
+              onchange="onFdCarSelectChange(this.value)"
               class="w-full bg-[#161e34] border border-rose-500/35 focus:border-rose-400 rounded-lg px-3.5 py-3 text-xs text-white outline-none transition cursor-pointer"
             >
               <option value="">-- Выберите автомобиль из пака Formula Drift --</option>
             </select>
+
+            <!-- Visual Gallery of Formula Drift Cars -->
+            <div id="fdCarsVisualGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 max-h-[340px] overflow-y-auto pr-1"></div>
           </div>
 
           <!-- Custom Car Link -->
@@ -1392,36 +1396,54 @@
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <div class="text-xs font-black text-rose-300 uppercase flex items-center gap-2">
-                    <span>🏁</span> <span>Список моделей пака Formula Drift</span>
+                    <span>🏁</span> <span>Список моделей пака Formula Drift (с фото)</span>
                     <span id="adminFdCarsCount" class="text-[10px] font-mono bg-rose-950/80 text-rose-300 border border-rose-500/40 px-2 py-0.5 rounded">0 авто</span>
                   </div>
-                  <div class="text-[11px] text-slate-400 mt-0.5">Добавляйте модели по одной или вставьте список (каждая машина с новой строки). После редактирования нажмите «Сохранить».</div>
+                  <div class="text-[11px] text-slate-400 mt-0.5">Укажите название модели и картинку (по ссылке или загрузите файл с ПК). После правок нажмите «Сохранить».</div>
                 </div>
                 <button type="button" onclick="resetFdCarsToDefault()" class="text-[11px] font-bold px-3 py-1.5 rounded-lg bg-[#161e34] hover:bg-[#1f2b4a] text-slate-300 border border-[#2b3d66] transition cursor-pointer">
                   ↺ Базовый список FD
                 </button>
               </div>
 
-              <div class="flex gap-2">
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
                 <input
                   type="text"
                   id="adminFdQuickAddInput"
-                  placeholder="Например: FD Nissan Silvia S15 James Deane"
+                  placeholder="Название: FD Nissan Silvia S15 James Deane"
                   onkeydown="if(event.key==='Enter'){event.preventDefault();addFdCarFromInput();}"
-                  class="flex-1 bg-[#080d19] border border-[#212f4d] focus:border-rose-400 rounded-xl px-3.5 py-2.5 text-xs text-white outline-none"
+                  class="sm:col-span-5 bg-[#080d19] border border-[#212f4d] focus:border-rose-400 rounded-xl px-3.5 py-2.5 text-xs text-white outline-none"
                 >
-                <button type="button" onclick="addFdCarFromInput()" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-black text-xs uppercase tracking-wide transition cursor-pointer shrink-0">
+                <input
+                  type="text"
+                  id="adminFdQuickImgInput"
+                  placeholder="URL картинки (необязательно) или 📷 с ПК"
+                  onkeydown="if(event.key==='Enter'){event.preventDefault();addFdCarFromInput();}"
+                  class="sm:col-span-4 bg-[#080d19] border border-[#212f4d] focus:border-rose-400 rounded-xl px-3.5 py-2.5 text-xs text-slate-200 font-mono outline-none"
+                >
+                <input type="file" id="adminFdQuickFileInput" accept="image/*" class="hidden" onchange="handleFdQuickFileUpload(this)">
+                <input type="file" id="adminFdRowFileInput" accept="image/*" class="hidden" onchange="handleFdRowFileUpload(this)">
+                <button type="button" onclick="document.getElementById('adminFdQuickFileInput').click()" title="Выбрать картинку машины с компьютера" class="sm:col-span-1 px-2.5 py-2.5 rounded-xl bg-[#161e34] hover:bg-[#1f2b4a] text-cyan-300 border border-[#2b3d66] font-bold text-xs transition cursor-pointer flex items-center justify-center">
+                  📷
+                </button>
+                <button type="button" onclick="addFdCarFromInput()" class="sm:col-span-2 px-3 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-black text-xs uppercase tracking-wide transition cursor-pointer">
                   + Добавить
                 </button>
               </div>
 
-              <textarea
-                id="adminFdCarsTextarea"
-                rows="6"
-                oninput="updateAdminFdCarsCount()"
-                placeholder="Каждая модель автомобиля с новой строки..."
-                class="w-full bg-[#080d19] border border-[#212f4d] focus:border-rose-400 rounded-xl px-3.5 py-3 text-xs text-slate-200 font-mono outline-none leading-relaxed"
-              ></textarea>
+              <!-- Visual list of FD cars with thumbnails -->
+              <div id="adminFdCarsVisualList" class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-[260px] overflow-y-auto pr-1"></div>
+
+              <details class="text-xs">
+                <summary class="cursor-pointer text-[11px] font-bold text-slate-400 hover:text-slate-200 select-none">📝 Массовое редактирование текстом (формат: Название | URL картинки)</summary>
+                <textarea
+                  id="adminFdCarsTextarea"
+                  rows="5"
+                  oninput="updateAdminFdCarsCount()"
+                  placeholder="FD Nissan Silvia S15 | https://example.com/s15.jpg"
+                  class="mt-2 w-full bg-[#080d19] border border-[#212f4d] focus:border-rose-400 rounded-xl px-3.5 py-3 text-xs text-slate-200 font-mono outline-none leading-relaxed"
+                ></textarea>
+              </details>
             </div>
 
             <label class="flex items-center justify-between p-4 bg-[#0c1222] border border-[#1b2640] rounded-2xl cursor-pointer hover:border-[#2b3d66] transition">
@@ -2014,7 +2036,7 @@
 
     function enableSettingsInputs(enable) {
       const formFields = [
-        'adminTournamentTitle', 'adminStageBadge', 'adminTelegramChannelUrl', 'adminTelegramChannelText', 'adminGsheetWebhook', 'adminGsheetViewUrl', 'adminOptAllowCarNumber', 'adminOptAllowVdc', 'adminOptAllowFd', 'adminFdQuickAddInput', 'adminFdCarsTextarea', 'adminOptAllowCustom',
+        'adminTournamentTitle', 'adminStageBadge', 'adminTelegramChannelUrl', 'adminTelegramChannelText', 'adminGsheetWebhook', 'adminGsheetViewUrl', 'adminOptAllowCarNumber', 'adminOptAllowVdc', 'adminOptAllowFd', 'adminFdQuickAddInput', 'adminFdQuickImgInput', 'adminFdCarsTextarea', 'adminOptAllowCustom',
         'adminOptAllowLivery', 'adminOptAllowTeam', 'adminOptRequireReceipt', 'adminFeeBase',
         'adminFeeLivery', 'adminRecipientName', 'adminPaymentUrl', 'adminQrImageUrl', 'adminBoostyUrl', 'adminOptAllowBoosty', 'adminDonationAlertsUrl', 'adminOptAllowDonationAlerts',
         'adminOptRequireConsent', 'adminRegulationsText', 'adminNewPinInput', 'adminJudgePinInput'
@@ -3371,14 +3393,38 @@
       return true;
     }
 
+    let _fdRowUploadTargetIndex = -1;
+
+    function parseFdCarEntry(line) {
+      const s = String(line || '').trim();
+      if (!s) return null;
+      const pipeIdx = s.indexOf('|');
+      if (pipeIdx === -1) return { name: s, img: '' };
+      return {
+        name: s.slice(0, pipeIdx).trim(),
+        img: s.slice(pipeIdx + 1).trim()
+      };
+    }
+
+    function formatFdCarEntry(entry) {
+      if (!entry || !entry.name) return '';
+      return entry.img ? (entry.name + ' | ' + entry.img) : entry.name;
+    }
+
     function parseFdCarsArray(raw) {
+      let rawLines = [];
       if (Array.isArray(raw)) {
-        return raw.map(x => String(x || '').trim()).filter(Boolean);
+        rawLines = raw.map(x => (typeof x === 'object' && x !== null) ? formatFdCarEntry(x) : String(x || '').trim()).filter(Boolean);
+      } else {
+        const str = String(raw !== undefined && raw !== null ? raw : DEFAULT_ADMIN_SETTINGS.fdCarsList || '').trim();
+        if (!str) return [];
+        rawLines = (str.includes('||') ? str.split('||') : str.split(/\r?\n/)).map(x => x.trim()).filter(Boolean);
       }
-      const str = String(raw !== undefined && raw !== null ? raw : DEFAULT_ADMIN_SETTINGS.fdCarsList || '').trim();
-      if (!str) return [];
-      const parts = str.includes('||') ? str.split('||') : str.split(/\r?\n/);
-      return parts.map(x => x.trim()).filter(Boolean);
+      return rawLines;
+    }
+
+    function parseFdCarsObjects(raw) {
+      return parseFdCarsArray(raw).map(parseFdCarEntry).filter(x => x && x.name);
     }
 
     function serializeFdCarsTextarea() {
@@ -3388,24 +3434,141 @@
       return arr.join(' || ');
     }
 
+    function compressCarImageFile(file, cb) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        const img = new Image();
+        img.onload = function() {
+          const maxW = 360, maxH = 210;
+          let w = img.width, h = img.height;
+          const ratio = Math.min(maxW / w, maxH / h, 1);
+          w = Math.round(w * ratio);
+          h = Math.round(h * ratio);
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          cb(canvas.toDataURL('image/jpeg', 0.78));
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleFdQuickFileUpload(input) {
+      const file = input && input.files && input.files[0];
+      if (!file) return;
+      compressCarImageFile(file, function(dataUrl) {
+        const imgInp = document.getElementById('adminFdQuickImgInput');
+        if (imgInp) imgInp.value = dataUrl;
+        input.value = '';
+      });
+    }
+
+    function triggerFdRowImageUpload(idx) {
+      _fdRowUploadTargetIndex = idx;
+      const f = document.getElementById('adminFdRowFileInput');
+      if (f) f.click();
+    }
+
+    function handleFdRowFileUpload(input) {
+      const file = input && input.files && input.files[0];
+      if (!file || _fdRowUploadTargetIndex < 0) return;
+      const targetIdx = _fdRowUploadTargetIndex;
+      compressCarImageFile(file, function(dataUrl) {
+        const ta = document.getElementById('adminFdCarsTextarea');
+        if (!ta) return;
+        const objs = ta.value.split(/\r?\n/).map(parseFdCarEntry).filter(x => x && x.name);
+        if (objs[targetIdx]) {
+          objs[targetIdx].img = dataUrl;
+          ta.value = objs.map(formatFdCarEntry).join('\n');
+          updateAdminFdCarsCount();
+        }
+        input.value = '';
+      });
+    }
+
+    function editFdCarImageUrl(idx) {
+      const ta = document.getElementById('adminFdCarsTextarea');
+      if (!ta) return;
+      const objs = ta.value.split(/\r?\n/).map(parseFdCarEntry).filter(x => x && x.name);
+      if (!objs[idx]) return;
+      const nextUrl = prompt('Вставьте ссылку (URL) на картинку для:\n' + objs[idx].name + '\n\n(оставьте пустым, чтобы убрать картинку)', objs[idx].img || '');
+      if (nextUrl === null) return;
+      objs[idx].img = nextUrl.trim();
+      ta.value = objs.map(formatFdCarEntry).join('\n');
+      updateAdminFdCarsCount();
+    }
+
+    function removeFdCarAtIndex(idx) {
+      const ta = document.getElementById('adminFdCarsTextarea');
+      if (!ta) return;
+      const objs = ta.value.split(/\r?\n/).map(parseFdCarEntry).filter(x => x && x.name);
+      objs.splice(idx, 1);
+      ta.value = objs.map(formatFdCarEntry).join('\n');
+      updateAdminFdCarsCount();
+    }
+
+    function renderAdminFdVisualList() {
+      const ta = document.getElementById('adminFdCarsTextarea');
+      const box = document.getElementById('adminFdCarsVisualList');
+      if (!ta || !box) return;
+      const objs = ta.value.split(/\r?\n/).map(parseFdCarEntry).filter(x => x && x.name);
+      if (objs.length === 0) {
+        box.innerHTML = '<div class="sm:col-span-2 text-center text-[11px] text-slate-500 py-3 border border-dashed border-[#212f4d] rounded-xl">Список машин пуст — добавьте модель выше</div>';
+        return;
+      }
+      box.innerHTML = objs.map((c, idx) => {
+        const safeName = c.name.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+        const thumb = c.img
+          ? `<img src="${c.img.replace(/"/g,'&quot;')}" alt="" class="w-16 h-10 object-cover rounded-lg border border-rose-500/35 shrink-0 bg-slate-900">`
+          : `<div class="w-16 h-10 rounded-lg border border-[#212f4d] bg-[#080d19] flex items-center justify-center text-base shrink-0">🏎️</div>`;
+        return `<div class="flex items-center justify-between gap-2 p-2 rounded-xl bg-[#080d19] border border-[#1e2a47]">
+          <div class="flex items-center gap-2.5 min-w-0">
+            ${thumb}
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-white truncate" title="${safeName}">${safeName}</div>
+              <div class="text-[10px] ${c.img ? 'text-emerald-400' : 'text-slate-500'}">${c.img ? '✓ Фото прикреплено' : 'Без фото'}</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-1 shrink-0">
+            <button type="button" onclick="triggerFdRowImageUpload(${idx})" title="Загрузить фото с ПК" class="px-2 py-1 rounded-lg bg-[#161e34] hover:bg-[#1f2b4a] text-cyan-300 border border-[#2b3d66] text-[10px] font-bold cursor-pointer">📷</button>
+            <button type="button" onclick="editFdCarImageUrl(${idx})" title="Указать ссылку URL на фото" class="px-2 py-1 rounded-lg bg-[#161e34] hover:bg-[#1f2b4a] text-amber-300 border border-[#2b3d66] text-[10px] font-bold cursor-pointer">🔗</button>
+            <button type="button" onclick="removeFdCarAtIndex(${idx})" title="Удалить модель" class="px-2 py-1 rounded-lg bg-rose-950/70 hover:bg-rose-600 text-rose-300 hover:text-white border border-rose-500/35 text-[10px] font-bold cursor-pointer">✕</button>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
     function updateAdminFdCarsCount() {
       const ta = document.getElementById('adminFdCarsTextarea');
       const badge = document.getElementById('adminFdCarsCount');
       if (!ta || !badge) return;
-      const cnt = ta.value.split(/\r?\n/).map(x => x.trim()).filter(Boolean).length;
+      const cnt = ta.value.split(/\r?\n/).map(parseFdCarEntry).filter(x => x && x.name).length;
       badge.textContent = cnt + ' авто';
+      renderAdminFdVisualList();
     }
 
     function addFdCarFromInput() {
       const inp = document.getElementById('adminFdQuickAddInput');
+      const imgInp = document.getElementById('adminFdQuickImgInput');
       const ta = document.getElementById('adminFdCarsTextarea');
       if (!inp || !ta) return;
       const name = inp.value.trim();
+      const img = imgInp ? imgInp.value.trim() : '';
       if (!name) return;
-      const cur = ta.value.split(/\r?\n/).map(x => x.trim()).filter(Boolean);
-      if (!cur.includes(name)) cur.push(name);
-      ta.value = cur.join('\n');
+      const objs = ta.value.split(/\r?\n/).map(parseFdCarEntry).filter(x => x && x.name);
+      const existing = objs.find(x => x.name.toLowerCase() === name.toLowerCase());
+      if (existing) {
+        if (img) existing.img = img;
+      } else {
+        objs.push({ name: name, img: img });
+      }
+      ta.value = objs.map(formatFdCarEntry).join('\n');
       inp.value = '';
+      if (imgInp) imgInp.value = '';
       updateAdminFdCarsCount();
       inp.focus();
     }
@@ -3417,21 +3580,62 @@
       updateAdminFdCarsCount();
     }
 
-    function renderFdCarsDropdown(carsArr) {
+    function onFdCarSelectChange(selectedName) {
+      const grid = document.getElementById('fdCarsVisualGrid');
+      if (!grid) return;
+      const cards = grid.querySelectorAll('[data-fd-car]');
+      cards.forEach(card => {
+        const isSel = card.getAttribute('data-fd-car') === selectedName;
+        card.className = isSel
+          ? 'cursor-pointer rounded-xl overflow-hidden border-2 border-rose-400 bg-[#2a152e] ring-2 ring-rose-500/35 transition flex flex-col text-left shadow-lg'
+          : 'cursor-pointer rounded-xl overflow-hidden border border-[#263252] hover:border-rose-400/60 bg-[#0f1629] transition flex flex-col text-left';
+      });
+    }
+
+    function selectFdVisualCar(carName) {
+      const sel = document.getElementById('regFdCarSelect');
+      if (sel) sel.value = carName;
+      onFdCarSelectChange(carName);
+    }
+
+    function renderFdCarsDropdown(carsRaw) {
       const sel = document.getElementById('regFdCarSelect');
       const badge = document.getElementById('fdCarsCountBadge');
-      const list = Array.isArray(carsArr) ? carsArr : parseFdCarsArray();
-      if (badge) badge.textContent = list.length + ' авто';
-      if (!sel) return;
-      const prev = sel.value;
-      sel.innerHTML = '<option value="">-- Выберите автомобиль из пака Formula Drift --</option>';
-      list.forEach(carName => {
-        const opt = document.createElement('option');
-        opt.value = carName;
-        opt.textContent = carName;
-        sel.appendChild(opt);
-      });
-      if (prev && list.includes(prev)) sel.value = prev;
+      const grid = document.getElementById('fdCarsVisualGrid');
+      const objs = parseFdCarsObjects(carsRaw);
+      if (badge) badge.textContent = objs.length + ' авто';
+      const prev = sel ? sel.value : '';
+      if (sel) {
+        sel.innerHTML = '<option value="">-- Выберите автомобиль из пака Formula Drift --</option>';
+        objs.forEach(c => {
+          const opt = document.createElement('option');
+          opt.value = c.name;
+          opt.textContent = c.name;
+          sel.appendChild(opt);
+        });
+        if (prev && objs.some(c => c.name === prev)) sel.value = prev;
+      }
+      if (grid) {
+        const hasAnyImg = objs.some(c => !!c.img);
+        if (objs.length === 0) {
+          grid.innerHTML = '';
+        } else {
+          grid.innerHTML = objs.map(c => {
+            const escName = c.name.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+            const isSel = (sel && sel.value === c.name);
+            const cls = isSel
+              ? 'cursor-pointer rounded-xl overflow-hidden border-2 border-rose-400 bg-[#2a152e] ring-2 ring-rose-500/35 transition flex flex-col text-left shadow-lg'
+              : 'cursor-pointer rounded-xl overflow-hidden border border-[#263252] hover:border-rose-400/60 bg-[#0f1629] transition flex flex-col text-left';
+            const imgBlock = c.img
+              ? `<div class="w-full h-24 bg-[#080d19] overflow-hidden"><img src="${c.img.replace(/"/g,'&quot;')}" alt="${escName}" class="w-full h-full object-cover"></div>`
+              : (hasAnyImg ? `<div class="w-full h-24 bg-[#080d19] flex items-center justify-center text-2xl text-slate-600">🏎️</div>` : '');
+            return `<button type="button" data-fd-car="${escName}" onclick="selectFdVisualCar(this.getAttribute('data-fd-car'))" class="${cls}">
+              ${imgBlock}
+              <div class="p-2.5 text-[11px] font-extrabold text-white leading-snug line-clamp-2">${escName}</div>
+            </button>`;
+          }).join('');
+        }
+      }
     }
 
     function validateStep2() {
