@@ -1,0 +1,271 @@
+/* ==========================================================================
+   RACE CREW DRIFT CUP — OBS Intro Broadcast Plates (Pit Wall Telemetry)
+   Depends on: telemetry-tokens.css
+   Designed for maximum legibility over bright/dark live Assetto Corsa video.
+   ========================================================================== */
+
+html,
+body {
+  font-family: var(--font-sans) !important;
+  color: var(--text-primary) !important;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Disable distracting ambient neon glow layer behind OBS video */
+.bg-glow-layer {
+  display: none !important;
+}
+
+/* ==========================================================================
+   TOP BROADCAST HEADER BAR (Solid matte plate, high contrast over sky)
+   ========================================================================== */
+.intro-header {
+  background: rgba(10, 12, 16, 0.94) !important;
+  border: 1px solid var(--border-hairline) !important;
+  border-radius: var(--radius-md) !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.brand-logo-badge {
+  background: var(--accent-brand) !important;
+  color: var(--accent-brand-ink) !important;
+  border: none !important;
+  border-radius: var(--radius-sm) !important;
+  font-family: var(--font-display) !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.04em !important;
+  box-shadow: none !important;
+}
+
+.brand-titles h1,
+#headerTournamentTitle {
+  font-family: var(--font-display) !important;
+  color: var(--text-primary) !important;
+  background: none !important;
+  -webkit-text-fill-color: var(--text-primary) !important;
+  text-shadow: none !important;
+  letter-spacing: 0.04em !important;
+}
+
+.brand-sub {
+  color: var(--text-secondary) !important;
+  font-family: var(--font-mono) !important;
+  font-size: 12px !important;
+  letter-spacing: 0.06em !important;
+}
+
+.header-center-status {
+  background: rgba(220, 38, 38, 0.16) !important;
+  border: 1px solid var(--status-live-border) !important;
+  border-radius: var(--radius-sm) !important;
+  box-shadow: none !important;
+}
+
+.header-center-status .live-dot {
+  background: var(--status-live-bg) !important;
+  box-shadow: none !important;
+  animation: none !important;
+}
+
+.header-center-status .status-text {
+  color: #fecaca !important;
+  font-family: var(--font-display) !important;
+  font-size: 14px !important;
+  letter-spacing: 0.05em !important;
+}
+
+.meta-pill {
+  background: var(--bg-surface) !important;
+  border: 1px solid var(--border-hairline) !important;
+  border-radius: var(--radius-sm) !important;
+  font-size: 12px !important;
+  color: var(--text-secondary) !important;
+  box-shadow: none !important;
+}
+
+.meta-pill b {
+  color: var(--text-primary) !important;
+  font-family: var(--font-mono) !important;
+  font-variant-numeric: tabular-nums !important;
+}
+
+/* ==========================================================================
+   SOLID BROADCAST PLATES (Zero washed-out glassmorphism over gravel/gantries)
+   ========================================================================== */
+.glass-card {
+  background: rgba(10, 12, 16, 0.94) !important;
+  border: 1px solid var(--border-strong) !important;
+  border-radius: var(--radius-md) !important;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Center Countdown Timer Card */
+.hero-timer-card {
+  border-top: 3px solid var(--accent-brand) !important;
+}
+
+.timer-label {
+  font-family: var(--font-display) !important;
+  color: var(--accent-brand) !important;
+  font-size: 16px !important;
+  letter-spacing: 0.08em !important;
+  text-shadow: none !important;
+}
+
+.timer-display {
+  font-family: var(--font-mono) !important;
+  font-variant-numeric: tabular-nums !important;
+  color: #ffffff !important;
+  background: none !important;
+  -webkit-text-fill-color: #ffffff !important;
+  text-shadow: none !important;
+  letter-spacing: 0.02em !important;
+}
+
+.timer-subdesc {
+  color: var(--text-secondary) !important;
+  font-size: 14px !important;
+}
+
+.timer-progress-wrap {
+  background: var(--bg-elevated) !important;
+  border-radius: 2px !important;
+}
+
+.timer-progress-fill {
+  background: var(--accent-brand) !important;
+  box-shadow: none !important;
+}
+
+/* QR Code Card (100% crisp over bright gravel/asphalt) */
+.qr-card {
+  border-top: 2px solid var(--accent-brand) !important;
+}
+
+.qr-visual-box {
+  background: #ffffff !important;
+  padding: 8px !important;
+  border-radius: var(--radius-sm) !important;
+  box-shadow: none !important;
+}
+
+.qr-info h3 {
+  font-family: var(--font-display) !important;
+  color: var(--text-primary) !important;
+  font-size: 18px !important;
+  letter-spacing: 0.04em !important;
+}
+
+.qr-info p {
+  color: #cbd5e1 !important;
+  font-size: 13px !important;
+  line-height: 1.45 !important;
+}
+
+.qr-link-badge {
+  background: var(--accent-brand-soft) !important;
+  border: 1px solid var(--accent-brand-border) !important;
+  color: var(--accent-brand) !important;
+  font-family: var(--font-mono) !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  border-radius: var(--radius-sm) !important;
+  box-shadow: none !important;
+}
+
+/* Featured Battle & Pilot Spotlight Cards */
+.card-title {
+  font-family: var(--font-display) !important;
+  color: var(--accent-brand) !important;
+  letter-spacing: 0.05em !important;
+}
+
+.duel-pilot.lead-side {
+  background: var(--bg-surface) !important;
+  border: 1px solid var(--role-lead-border) !important;
+  border-radius: var(--radius-sm) !important;
+  box-shadow: none !important;
+}
+
+.duel-pilot.chase-side {
+  background: var(--bg-surface) !important;
+  border: 1px solid var(--role-chase-border) !important;
+  border-radius: var(--radius-sm) !important;
+  box-shadow: none !important;
+}
+
+.duel-role.lead-side { color: var(--role-lead) !important; }
+.duel-role.chase-side { color: var(--role-chase) !important; }
+.duel-name { font-family: var(--font-display) !important; color: var(--text-primary) !important; }
+.duel-car { color: var(--text-secondary) !important; font-size: 12px !important; }
+
+.duel-vs-badge {
+  background: var(--accent-brand) !important;
+  color: var(--accent-brand-ink) !important;
+  border: none !important;
+  border-radius: var(--radius-sm) !important;
+  box-shadow: none !important;
+}
+
+.p-stat-item {
+  background: var(--bg-surface) !important;
+  border: 1px solid var(--border-hairline) !important;
+  border-radius: var(--radius-sm) !important;
+}
+
+.pilot-tag {
+  background: var(--bg-surface) !important;
+  border: 1px solid var(--border-hairline) !important;
+  color: var(--text-secondary) !important;
+  border-radius: var(--radius-sm) !important;
+  font-size: 12px !important;
+}
+
+/* Partners Bar */
+.intro-partners-bar {
+  background: rgba(10, 12, 16, 0.94) !important;
+  border: 1px solid var(--border-hairline) !important;
+  border-radius: var(--radius-md) !important;
+  box-shadow: none !important;
+}
+
+.partners-beacon-dot {
+  display: none !important;
+}
+
+/* ==========================================================================
+   FOOTER BROADCAST TICKER (Solid matte bar, amber brand lead — no hot pink!)
+   ========================================================================== */
+.intro-footer {
+  background: rgba(10, 12, 16, 0.96) !important;
+  border: 1px solid var(--border-hairline) !important;
+  border-radius: var(--radius-md) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.ticker-lead {
+  background: var(--accent-brand) !important;
+  color: var(--accent-brand-ink) !important;
+  font-family: var(--font-display) !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.06em !important;
+  text-transform: uppercase !important;
+  box-shadow: none !important;
+}
+
+.ticker-content {
+  color: var(--text-primary) !important;
+  font-size: 14px !important;
+}
+
+.ticker-content b {
+  color: var(--accent-brand) !important;
+  font-weight: 700 !important;
+}

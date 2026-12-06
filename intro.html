@@ -10,7 +10,8 @@
   <title>Gazderzhim Drift Cup — OBS Starting Screen / Заставка</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,600;0,700;0,800;0,900;1,700;1,900&family=Teko:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="telemetry-tokens.css">
   <style>
     :root {
       --bg-dark: #060913;
@@ -39,7 +40,7 @@
       overflow: hidden;
       background-color: var(--bg-dark);
       color: var(--text);
-      font-family: 'Montserrat', sans-serif;
+      font-family: 'IBM Plex Sans', sans-serif;
       position: relative;
     }
 
@@ -122,7 +123,7 @@
       padding: 3px 12px 1px 12px;
       border-radius: 6px;
       letter-spacing: 2px;
-      box-shadow: 0 0 18px rgba(0, 240, 255, 0.4);
+      box-shadow: none;
     }
 
     .brand-titles h1 {
@@ -137,7 +138,7 @@
     }
 
     .brand-titles .brand-sub {
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 700;
       letter-spacing: 2.5px;
       color: var(--cyan);
@@ -153,7 +154,7 @@
       border: 1px solid rgba(255, 0, 85, 0.35);
       padding: 6px 18px;
       border-radius: 30px;
-      box-shadow: 0 0 15px rgba(255, 0, 85, 0.2);
+      box-shadow: none;
     }
 
     .live-dot {
@@ -161,7 +162,7 @@
       height: 10px;
       border-radius: 50%;
       background: var(--pink);
-      box-shadow: 0 0 12px var(--pink);
+      box-shadow: none;
       animation: pulseDot 1.4s infinite ease-in-out;
     }
 
@@ -188,7 +189,7 @@
       display: flex;
       align-items: center;
       gap: 6px;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 700;
       color: var(--text-dim);
       background: rgba(255, 255, 255, 0.05);
@@ -336,7 +337,7 @@
 
     #cardQrCode.qr-pos-mini-side .qr-url-badge,
     #cardQrCode.qr-pos-mini-side .qr-link-pill {
-      font-size: 11px;
+      font-size: 12px;
       padding: 3px 8px;
     }
 
@@ -435,7 +436,7 @@
       justify-content: center;
       background: radial-gradient(circle at 50% 40%, rgba(0, 240, 255, 0.08) 0%, rgba(11, 18, 33, 0.88) 75%);
       border: 2px solid rgba(0, 240, 255, 0.35);
-      box-shadow: 0 0 35px rgba(0, 240, 255, 0.12), inset 0 0 30px rgba(0, 240, 255, 0.04);
+      box-shadow: none;
     }
 
     /* TIMER LOGO (PNG В БЛОКЕ ОТСЧЕТА ВРЕМЕНИ) */
@@ -473,7 +474,7 @@
       font-weight: 700;
       letter-spacing: 6px;
       color: #ffffff;
-      text-shadow: 0 0 25px rgba(0, 240, 255, 0.5), 0 0 60px rgba(0, 240, 255, 0.25);
+      text-shadow: none;
       margin: 6px 0;
       display: flex;
       align-items: center;
@@ -503,7 +504,7 @@
       width: 100%;
       background: linear-gradient(90deg, var(--cyan) 0%, var(--pink) 100%);
       transition: width 1s linear;
-      box-shadow: 0 0 10px var(--cyan);
+      box-shadow: none;
     }
 
     .streamer-keys-hint {
@@ -550,7 +551,7 @@
     }
 
     .duel-role {
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 900;
       letter-spacing: 1px;
       text-transform: uppercase;
@@ -586,7 +587,7 @@
       border: 1px solid rgba(250, 204, 21, 0.4);
       padding: 6px 14px;
       border-radius: 8px;
-      box-shadow: 0 0 15px rgba(250, 204, 21, 0.25);
+      box-shadow: none;
       flex-shrink: 0;
     }
 
@@ -617,7 +618,7 @@
       background: linear-gradient(135deg, #ff0055 0%, #a80038 100%);
       padding: 8px 16px;
       border-radius: 10px;
-      box-shadow: 0 0 20px rgba(255, 0, 85, 0.4);
+      box-shadow: none;
       min-width: 80px;
       text-align: center;
     }
@@ -653,7 +654,7 @@
     }
 
     .p-stat-lbl {
-      font-size: 9px;
+      font-size: 12px;
       font-weight: 700;
       color: var(--text-dim);
       text-transform: uppercase;
@@ -678,7 +679,7 @@
     }
 
     .pilot-tag {
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 800;
       background: rgba(0, 240, 255, 0.12);
       border: 1px solid rgba(0, 240, 255, 0.3);
@@ -707,7 +708,7 @@
       background: #ffffff;
       padding: 8px;
       border-radius: 10px;
-      box-shadow: 0 0 20px rgba(16, 185, 129, 0.3);
+      box-shadow: none;
       flex-shrink: 0;
       display: flex;
       align-items: center;
@@ -734,7 +735,7 @@
     }
 
     .qr-info p {
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 500;
       line-height: 1.4;
       color: #94a3b8;
@@ -743,7 +744,7 @@
 
     .qr-link-badge {
       display: inline-block;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 800;
       color: #34d399;
       background: rgba(16, 185, 129, 0.15);
@@ -770,7 +771,7 @@
     .ticker-lead {
       background: linear-gradient(90deg, #ff0055 0%, #d9044b 100%);
       color: #ffffff;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 900;
       letter-spacing: 1.5px;
       padding: 0 16px;
@@ -849,7 +850,7 @@
       background: rgba(168, 85, 247, 0.18);
       border: 1px solid rgba(168, 85, 247, 0.5);
       border-radius: 6px;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 900;
       color: #e9d5ff;
       letter-spacing: 1px;
@@ -863,7 +864,7 @@
       height: 7px;
       background: #c084fc;
       border-radius: 50%;
-      box-shadow: 0 0 8px #c084fc;
+      box-shadow: none;
       animation: partnerDotPulse 1.5s infinite alternate;
     }
 
@@ -915,7 +916,7 @@
     }
 
     .partner-name-text {
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 800;
       color: #f1f5f9;
       letter-spacing: 0.8px;
@@ -928,6 +929,7 @@
       color: #fbbf24;
     }
   </style>
+  <link rel="stylesheet" href="intro-telemetry.css">
   <script src="qrcode.min.js"></script>
   <script>
     // Inline fallback if qrcode.min.js is not loaded
