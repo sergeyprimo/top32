@@ -2824,6 +2824,10 @@
       {
         "name": "ГАЗДЕРЖИМ.РФ",
         "logo": ""
+      },
+      {
+        "name": "Oofkos.ru",
+        "logo": ""
       }
     ],
     "featuredStage": "quali",
@@ -2845,7 +2849,7 @@
     "showPilot": false,
     "showQr": true,
     "showTicker": false,
-    "lastUpdated": 1796685681848,
+    "lastUpdated": 1796685696524,
     "timerTargetTimestamp": 1796608372007,
     "timerRemainingOnPause": 600,
     "qrLayout": "mini-side"
