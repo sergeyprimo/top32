@@ -2832,6 +2832,10 @@
       {
         "name": "Ваш Юрист",
         "logo": ""
+      },
+      {
+        "name": "UDS Drift School",
+        "logo": ""
       }
     ],
     "featuredStage": "quali",
@@ -2853,7 +2857,7 @@
     "showPilot": false,
     "showQr": true,
     "showTicker": false,
-    "lastUpdated": 1796685704734,
+    "lastUpdated": 1796685726981,
     "timerTargetTimestamp": 1796608372007,
     "timerRemainingOnPause": 600,
     "qrLayout": "mini-side"
