@@ -9,7 +9,7 @@
   "stage": "top32",
   "active_battle_id": 1,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1hb7HCRr4IHFVkWJQx5Ud_v9-am2d7UwDyb_bImFKiCQ/export?format=csv",
-  "last_updated": 1796684207534,
+  "last_updated": 1796684218528,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -2868,7 +2868,7 @@
   "custom_stage_title": "СЕТКА ТОП-32",
   "quali_capacity": 100,
   "obs_director": {
-    "mode": "quali",
+    "mode": "tree",
     "stage": "quali",
     "activeBattleIndex": 0,
     "cleanBorder": true,
@@ -2892,7 +2892,7 @@
     "showTicker": true,
     "headerMode": "battle",
     "forcedRun": "auto",
-    "lastUpdated": 1796684207533
+    "lastUpdated": 1796684218528
   },
   "qualification_cleared": false,
   "battles_top24": [
