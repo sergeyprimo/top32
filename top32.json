@@ -2844,6 +2844,10 @@
       {
         "name": "DxnKor",
         "logo": ""
+      },
+      {
+        "name": "Yoklmn",
+        "logo": ""
       }
     ],
     "featuredStage": "quali",
@@ -2865,7 +2869,7 @@
     "showPilot": false,
     "showQr": true,
     "showTicker": false,
-    "lastUpdated": 1796685741822,
+    "lastUpdated": 1796685751953,
     "timerTargetTimestamp": 1796608372007,
     "timerRemainingOnPause": 600,
     "qrLayout": "mini-side"
