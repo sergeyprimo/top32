@@ -2836,6 +2836,10 @@
       {
         "name": "UDS Drift School",
         "logo": ""
+      },
+      {
+        "name": "Dehuze",
+        "logo": ""
       }
     ],
     "featuredStage": "quali",
@@ -2857,7 +2861,7 @@
     "showPilot": false,
     "showQr": true,
     "showTicker": false,
-    "lastUpdated": 1796685726981,
+    "lastUpdated": 1796685733985,
     "timerTargetTimestamp": 1796608372007,
     "timerRemainingOnPause": 600,
     "qrLayout": "mini-side"
