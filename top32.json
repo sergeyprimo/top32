@@ -1,5 +1,5 @@
 {
-  "tournament_name": "Race Crew Drift Cup",
+  "tournament_name": "V",
   "badge_text": "ГАЗДЕРЖИМ.РФ",
   "badge_brand": "ГАЗДЕРЖИМ",
   "badge_domain": "РФ",
@@ -2790,10 +2790,10 @@
     }
   ],
   "quali_calc_mode": "best",
-  "tournament_title": "Race Crew Drift Cup",
+  "tournament_title": "V",
   "intro_settings": {
-    "headerLogo": "V",
-    "tournamentTitle": "Race Crew Drift Cup",
+    "headerLogo": "VD",
+    "tournamentTitle": "V",
     "tournamentSub": "ГАЗДЕРЖИМ",
     "statusText": "Скоро квалификация",
     "metaServer": "Vedro Drift Cup",
@@ -2869,7 +2869,7 @@
     "showPilot": false,
     "showQr": true,
     "showTicker": false,
-    "lastUpdated": 1796685908092,
+    "lastUpdated": 1796685916597,
     "timerTargetTimestamp": 1796608372007,
     "timerRemainingOnPause": 600,
     "qrLayout": "mini-side"
