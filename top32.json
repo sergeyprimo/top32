@@ -2796,7 +2796,7 @@
     "tournamentTitle": "Race Crew Drift Cup",
     "tournamentSub": "ГАЗДЕРЖИМ",
     "statusText": "Скоро квалификация",
-    "metaServer": "RACE CREW",
+    "metaServer": "V",
     "metaTrack": "Moscow Race Way Reverse",
     "headerFontSize": 24,
     "tickerLead": "📢 ИНФОРМАЦИЯ",
@@ -2824,10 +2824,6 @@
       {
         "name": "ГАЗДЕРЖИМ.РФ",
         "logo": ""
-      },
-      {
-        "name": "RACE CREW",
-        "logo": ""
       }
     ],
     "featuredStage": "quali",
@@ -2849,7 +2845,7 @@
     "showPilot": false,
     "showQr": true,
     "showTicker": false,
-    "lastUpdated": 1796685657410,
+    "lastUpdated": 1796685663571,
     "timerTargetTimestamp": 1796608372007,
     "timerRemainingOnPause": 600,
     "qrLayout": "mini-side"
