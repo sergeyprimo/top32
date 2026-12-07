@@ -1,0 +1,124 @@
+/* ==========================================================================
+   RACE CREW DRIFT CUP — Modular OBS Plates (TOP-32 & Qualification)
+   Pit Wall Telemetry Broadcast Theme — depends on telemetry-tokens.css
+   ========================================================================== */
+
+html,
+body {
+  font-family: var(--font-sans) !important;
+  color: var(--text-primary) !important;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Typography unification across all OBS broadcast plates */
+h1, h2, h3,
+.header-title,
+.plate-title,
+.pilot-name,
+.lead-name,
+.chase-name,
+.tower-title,
+.decision-title,
+.next-title,
+.stage-badge,
+.quali-title {
+  font-family: var(--font-display) !important;
+  letter-spacing: 0.04em !important;
+  background: none !important;
+  -webkit-text-fill-color: currentColor !important;
+  text-shadow: none !important;
+}
+
+.score,
+.score-val,
+.best-score,
+.seed,
+.seed-badge,
+.rank-badge,
+.pilot-num,
+.judge-badge,
+.judge-chip,
+.run-score {
+  font-family: var(--font-mono) !important;
+  font-variant-numeric: tabular-nums !important;
+}
+
+/* Solid matte broadcast surfaces — razor-legible over bright/dark AC video */
+.plate,
+.plate-card,
+.plate-container,
+.hud-container,
+.quali-board,
+.quali-header,
+.quali-grid,
+.battle-bar,
+.battle-hud,
+.tower-card,
+.tower-container,
+.next-card,
+.decision-card {
+  background: rgba(10, 12, 16, 0.94) !important;
+  border-color: var(--border-strong) !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.58) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  transform: none !important;
+}
+
+/* Kill inner counter-skews if parent skew was flattened */
+.plate-inner,
+.hud-inner,
+.battle-bar-inner,
+.card-inner {
+  transform: none !important;
+}
+
+/* Crisp flat role markers (LEAD / CHASE / WINNER / OMT) — zero neon halo */
+.lead,
+.lead-side,
+.role-lead {
+  --accent: var(--role-lead);
+  border-color: var(--role-lead-border) !important;
+  box-shadow: none !important;
+}
+
+.chase,
+.chase-side,
+.role-chase {
+  --accent: var(--role-chase);
+  border-color: var(--role-chase-border) !important;
+  box-shadow: none !important;
+}
+
+.winner,
+.is-winner {
+  border-color: var(--status-win-border) !important;
+  box-shadow: none !important;
+}
+
+.omt,
+.is-omt {
+  border-color: var(--accent-brand-border) !important;
+  box-shadow: none !important;
+}
+
+/* Crisp Qualification OBS rows */
+.quali-row,
+.pilot-row,
+.tower-row {
+  background: var(--bg-surface) !important;
+  border-color: var(--border-hairline) !important;
+  box-shadow: none !important;
+}
+
+.quali-row.top-cut,
+.quali-row.rank-1 {
+  border-color: var(--accent-brand-border) !important;
+}
+
+/* Remove pulsing dot animations */
+.live-dot,
+.pulse-dot {
+  animation: none !important;
+  box-shadow: none !important;
+}

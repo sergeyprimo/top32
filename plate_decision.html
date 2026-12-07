@@ -84,7 +84,7 @@
       letter-spacing: 1px;
       color: #fff;
       text-transform: uppercase;
-      text-shadow: 0 0 25px rgba(255, 255, 255, 0.5);
+      text-shadow: none;
       line-height: 1.1;
     }
     .decision-sub {
@@ -105,13 +105,18 @@
       font-weight: 800;
     }
   </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="telemetry-tokens.css">
+  <link rel="stylesheet" href="obs-plates-telemetry.css">
 </head>
 <body>
 
   <div class="decision-wrapper" id="decisionBox" style="display:none;">
     <div class="decision-card" id="decisionCard">
       <div class="decision-inner">
-        <span class="badge-top" id="badgeTop">⚡ ВЕРДИКТ СУДЕЙСТВА ⚡</span>
+        <span class="badge-top" id="badgeTop">ВЕРДИКТ СУДЕЙСТВА ⚡</span>
         <div class="decision-title" id="decisionTitle">ONE MORE TIME (OMT)</div>
         <div class="decision-sub" id="decisionSub">
           <span class="vote-item" id="vote1">С1: OMT</span>

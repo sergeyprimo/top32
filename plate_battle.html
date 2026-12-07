@@ -105,7 +105,7 @@
     .live-badge {
       background: #ef4444;
       color: #fff;
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 900;
       padding: 3px 8px;
       border-radius: 4px;
@@ -113,12 +113,12 @@
       align-items: center;
       gap: 5px;
       letter-spacing: 0.8px;
-      box-shadow: 0 0 12px rgba(239, 68, 68, 0.6);
+      box-shadow: none;
       width: fit-content;
     }
     .live-badge.omt {
       background: #f59e0b;
-      box-shadow: 0 0 12px rgba(245, 158, 11, 0.8);
+      box-shadow: none;
       color: #000;
     }
     .hit-title-text {
@@ -153,7 +153,7 @@
       color: #fff;
     }
     .pilot-car {
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 700;
       color: #94a3b8;
       font-family: monospace;
@@ -176,15 +176,15 @@
       background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
       color: #fff;
       border: 1px solid #38bdf8;
-      box-shadow: 0 0 12px rgba(56, 189, 248, 0.4);
+      box-shadow: none;
     }
     .seed-badge.chase {
       background: linear-gradient(135deg, #be123c 0%, #9f1239 100%);
       color: #fff;
       border: 1px solid #fb7185;
-      box-shadow: 0 0 12px rgba(251, 113, 133, 0.4);
+      box-shadow: none;
     }
-    .seed-score-sub { font-size: 9px; opacity: 0.85; }
+    .seed-score-sub { font-size: 12px; opacity: 0.85; }
 
     /* VS Emblem */
     .vs-box {
@@ -196,7 +196,7 @@
       padding: 6px 14px;
       border-radius: 6px;
       letter-spacing: 1.5px;
-      box-shadow: 0 0 16px rgba(245, 158, 11, 0.4);
+      box-shadow: none;
       flex-shrink: 0;
     }
 
@@ -212,7 +212,7 @@
       border: 1px solid rgba(255, 255, 255, 0.08);
     }
     .j-chip {
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 800;
       padding: 3px 7px;
       border-radius: 4px;
@@ -224,13 +224,18 @@
     .verdict-chip {
       background: #10b981;
       color: #000;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 900;
       padding: 3px 8px;
       border-radius: 4px;
       letter-spacing: 0.5px;
     }
   </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="telemetry-tokens.css">
+  <link rel="stylesheet" href="obs-plates-telemetry.css">
 </head>
 <body class="theme-carbon">
 
@@ -239,7 +244,7 @@
       <div class="battle-bar-inner">
         <!-- Stage / Status -->
         <div class="stage-tag-box">
-          <span class="live-badge" id="liveBadge">🔴 В ЗАЕЗДЕ</span>
+          <span class="live-badge" id="liveBadge">В ЗАЕЗДЕ</span>
           <span class="hit-title-text" id="hitTitle">ХИТ #1 • ТОП-32</span>
         </div>
 
@@ -256,7 +261,7 @@
         </div>
 
         <!-- VS Divider -->
-        <div class="vs-box" id="vsBadge">⚡ VS ⚡</div>
+        <div class="vs-box" id="vsBadge">VS ⚡</div>
 
         <!-- Chase Pilot -->
         <div class="pilot-half chase">

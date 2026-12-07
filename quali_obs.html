@@ -59,7 +59,7 @@
       letter-spacing: 0.6px;
     }
     .hdr-title { font-size: 20px; font-weight: 900; letter-spacing: 0.6px; text-transform: uppercase; }
-    .hdr-sub { font-size: 11px; color: #94a3b8; font-weight: 700; letter-spacing: 0.8px; }
+    .hdr-sub { font-size: 12px; color: #94a3b8; font-weight: 700; letter-spacing: 0.8px; }
     .hdr-right { display: flex; align-items: center; gap: 10px; }
     .live-pill {
       display: inline-flex;
@@ -76,7 +76,7 @@
     .live-dot {
       width: 8px; height: 8px; border-radius: 50%;
       background: #10b981;
-      box-shadow: 0 0 10px #10b981;
+      box-shadow: none;
       animation: pulse 1.4s infinite;
     }
     @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.35} }
@@ -87,7 +87,7 @@
       flex-wrap: wrap;
     }
     .g-chip {
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 900;
       padding: 4px 10px;
       border-radius: 6px;
@@ -100,7 +100,7 @@
       background: linear-gradient(135deg, #0284c7, #0ea5e9);
       border-color: #38bdf8;
       color: #fff;
-      box-shadow: 0 0 12px rgba(56, 189, 248, 0.45);
+      box-shadow: none;
     }
 
     /* Groups Grid Container */
@@ -144,7 +144,7 @@
       gap: 8px;
     }
     .group-count {
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 800;
       color: #94a3b8;
     }
@@ -155,7 +155,7 @@
       table-layout: fixed;
     }
     .q-table th {
-      font-size: 9px;
+      font-size: 12px;
       font-weight: 800;
       color: #64748b;
       text-transform: uppercase;
@@ -183,7 +183,7 @@
       display: inline-block;
       min-width: 26px;
       text-align: center;
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 900;
       padding: 2px 5px;
       border-radius: 5px;
@@ -204,7 +204,7 @@
       text-overflow: ellipsis;
     }
     .p-car {
-      font-size: 10px;
+      font-size: 12px;
       line-height: 1.15;
       color: #94a3b8;
       font-weight: 600;
@@ -220,7 +220,7 @@
       font-variant-numeric: tabular-nums;
     }
     .grp-badge {
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 900;
       padding: 2px 6px;
       border-radius: 4px;
@@ -230,6 +230,11 @@
     }
     .grp-badge.health { background: rgba(244, 63, 94, 0.18); color: #fb7185; border-color: rgba(244, 63, 94, 0.4); }
   </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="telemetry-tokens.css">
+  <link rel="stylesheet" href="obs-plates-telemetry.css">
 </head>
 <body>
   <div class="obs-shell">

@@ -213,12 +213,7 @@ body.is-obs .spectator-partners-bar {
 }
 
 .twitch-stream-btn {
-  border-color: var(--twitch-border);
-}
-
-.twitch-stream-btn:hover {
-  background: var(--twitch-soft);
-  border-color: var(--twitch-brand);
+  display: none !important;
 }
 
 .twitch-stream-inner {
@@ -2362,7 +2357,7 @@ body.clean-style {
 
   .top32-meta-block {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr;
     gap: 6px;
     width: 100%;
   }

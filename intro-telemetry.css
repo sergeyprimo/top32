@@ -143,7 +143,7 @@ body {
 
 /* QR Code Card (100% crisp over bright gravel/asphalt) */
 .qr-card {
-  border-top: 2px solid var(--accent-brand) !important;
+  align-items: center !important;
 }
 
 .qr-visual-box {
@@ -164,17 +164,11 @@ body {
   color: #cbd5e1 !important;
   font-size: 13px !important;
   line-height: 1.45 !important;
+  margin-bottom: 0 !important;
 }
 
 .qr-link-badge {
-  background: var(--accent-brand-soft) !important;
-  border: 1px solid var(--accent-brand-border) !important;
-  color: var(--accent-brand) !important;
-  font-family: var(--font-mono) !important;
-  font-size: 13px !important;
-  font-weight: 700 !important;
-  border-radius: var(--radius-sm) !important;
-  box-shadow: none !important;
+  display: none !important;
 }
 
 /* Featured Battle & Pilot Spotlight Cards */

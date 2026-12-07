@@ -61,7 +61,7 @@
       align-items: center;
     }
     .tower-title {
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 900;
       color: #38bdf8;
       letter-spacing: 0.8px;
@@ -71,7 +71,7 @@
     body.theme-neon .tower-title { color: #00f0ff; }
 
     .tower-sub {
-      font-size: 10px;
+      font-size: 12px;
       color: #94a3b8;
       font-family: monospace;
     }
@@ -85,7 +85,7 @@
       align-items: center;
       padding: 8px 12px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-      font-size: 11px;
+      font-size: 12px;
       gap: 8px;
       transition: background 0.2s;
     }
@@ -111,7 +111,7 @@
     }
     .t-status {
       font-weight: 900;
-      font-size: 10px;
+      font-size: 12px;
       font-family: monospace;
     }
     .t-status.done { color: #10b981; }
@@ -126,13 +126,18 @@
       100% { opacity: 1; }
     }
   </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="telemetry-tokens.css">
+  <link rel="stylesheet" href="obs-plates-telemetry.css">
 </head>
 <body class="theme-carbon">
 
   <div class="tower-container">
     <div class="tower-card">
       <div class="tower-header">
-        <span class="tower-title" id="towerStageTitle">🏆 ТОП-16 • СЕТКА ХИТОВ</span>
+        <span class="tower-title" id="towerStageTitle">ТОП-16 • СЕТКА ХИТОВ</span>
         <span class="tower-sub" id="towerCountSub">4/8 ПАР</span>
       </div>
       <div class="tower-list" id="towerList">
