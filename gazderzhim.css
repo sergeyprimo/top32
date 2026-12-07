@@ -1,26 +1,35 @@
-* {
+/* ==========================================================================
+   ГАЗДЕРЖИМ.РФ — Vertical OBS Broadcast Banner (Pit Wall Telemetry)
+   Zero neon cyan glow, zero washed-out glassmorphism
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
 :root {
-  --accent: #00f0ff;
-  --accent-rgb: 0, 240, 255;
-  --magenta: #ff0055;
-  --amber: #f59e0b;
+  --accent: #f59e0b;
+  --bg-plate: rgba(10, 12, 16, 0.95);
+  --border-plate: #343f52;
+  --text-primary: #f3f6fa;
+  --text-secondary: #a6b1c2;
 }
 
 body {
-  font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   background-color: transparent;
-  color: #fff;
+  color: var(--text-primary);
   overflow: hidden;
   user-select: none;
   min-height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
+  -webkit-font-smoothing: antialiased;
 }
 
 /* Stage / Alignment */
@@ -42,78 +51,35 @@ body.pos-bottom-right .gz-stage { justify-content: flex-end; align-items: flex-e
 body.pos-top-center .gz-stage { justify-content: center; align-items: flex-start; }
 body.pos-bottom-center .gz-stage { justify-content: center; align-items: flex-end; }
 
-/* ============================================================
-   CYBER CYAN GLASS VERTICAL BANNER (Вариант 2C)
-   ============================================================ */
+/* Solid Matte Telemetry Vertical Plate */
 .gz-plate {
   position: relative;
-  width: 204px;
-  background: rgba(9, 14, 26, 0.82);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(var(--accent-rgb), 0.5);
-  border-radius: 16px;
-  padding: 22px 16px 20px 16px;
+  width: 212px;
+  background: var(--bg-plate);
+  border: 1px solid var(--border-plate);
+  border-radius: 6px;
+  padding: 20px 16px 18px;
   text-align: center;
-  box-shadow:
-    0 14px 36px rgba(0, 0, 0, 0.55),
-    0 0 26px rgba(var(--accent-rgb), 0.2);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.62);
   overflow: hidden;
   cursor: pointer;
-  transition: border-color 0.25s ease, box-shadow 0.25s ease;
-  animation:
-    plateEntrance 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards,
-    gzAuraPulse 3.5s infinite ease-in-out 0.6s;
+  animation: plateEntrance 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 @keyframes plateEntrance {
   0% {
     opacity: 0;
-    transform: translateY(16px) scale(0.96);
+    transform: translateY(10px);
   }
   100% {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translateY(0);
   }
 }
 
-@keyframes gzAuraPulse {
-  0%, 100% {
-    box-shadow:
-      0 14px 36px rgba(0, 0, 0, 0.55),
-      0 0 22px rgba(var(--accent-rgb), 0.18);
-  }
-  50% {
-    box-shadow:
-      0 16px 40px rgba(0, 0, 0, 0.65),
-      0 0 32px rgba(var(--accent-rgb), 0.34);
-  }
-}
-
-/* Soft Light Sweep */
+/* Disable gimmicky shine sweep */
 .gz-shine {
-  position: absolute;
-  top: -60%;
-  left: -100%;
-  width: 45%;
-  height: 220%;
-  background: linear-gradient(
-    90deg,
-    rgba(255, 255, 255, 0) 0%,
-    rgba(255, 255, 255, 0.06) 35%,
-    rgba(255, 255, 255, 0.3) 50%,
-    rgba(255, 255, 255, 0.06) 65%,
-    rgba(255, 255, 255, 0) 100%
-  );
-  transform: rotate(25deg);
-  pointer-events: none;
-  animation: gzLightSweep 5s infinite ease-in-out;
-}
-
-@keyframes gzLightSweep {
-  0% { left: -100%; }
-  22% { left: 220%; }
-  100% { left: 220%; }
+  display: none;
 }
 
 .gz-inner {
@@ -122,26 +88,25 @@ body.pos-bottom-center .gz-stage { justify-content: center; align-items: flex-en
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
 }
 
-/* Tilted Transparent Handbrake Silhouette */
+/* Crisp Handbrake Silhouette (no neon drop-shadow) */
 .gz-handbrake {
-  height: 136px;
+  height: 132px;
   width: auto;
   display: block;
-  transform: rotate(-10deg);
-  filter: drop-shadow(0 0 12px rgba(var(--accent-rgb), 0.6));
-  transition: filter 0.25s ease;
+  transform: rotate(-8deg);
+  filter: none;
 }
 
-/* Neon Divider */
+/* Solid Amber Accent Rule */
 .gz-divider {
-  width: 56px;
+  width: 48px;
   height: 2px;
-  background: linear-gradient(90deg, transparent, var(--accent), transparent);
-  border-radius: 2px;
-  margin: -2px 0;
+  background: var(--accent);
+  border-radius: 1px;
+  margin: 0;
 }
 
 /* Brand & Subtitle */
@@ -149,14 +114,15 @@ body.pos-bottom-center .gz-stage { justify-content: center; align-items: flex-en
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
 }
 
 .gz-title {
-  font-size: 18.5px;
-  font-weight: 900;
-  color: #ffffff;
-  letter-spacing: 0.4px;
+  font-family: 'Oswald', 'IBM Plex Sans', sans-serif;
+  font-size: 21px;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: 0.04em;
   line-height: 1.1;
   text-transform: uppercase;
   white-space: nowrap;
@@ -164,46 +130,31 @@ body.pos-bottom-center .gz-stage { justify-content: center; align-items: flex-en
 
 .gz-domain {
   color: var(--accent);
-  text-shadow: 0 0 12px rgba(var(--accent-rgb), 0.65);
+  text-shadow: none;
 }
 
 .gz-subtitle {
-  font-size: 10.5px;
-  font-weight: 700;
-  color: #bae6fd;
-  line-height: 1.45;
-  letter-spacing: 0.8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  line-height: 1.35;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
 }
 
-/* ============================================================
-   COLOR THEMES (?theme=cyan | dual | fire | magenta)
-   ============================================================ */
-body.theme-dual {
-  --accent: #ff0055;
-  --accent-rgb: 255, 0, 85;
-}
-body.theme-dual .gz-plate {
-  border-color: rgba(0, 240, 255, 0.5);
-}
-body.theme-dual .gz-subtitle {
-  color: #fda4af;
+/* Optional Theme Overrides */
+body.theme-dual,
+body.theme-magenta {
+  --accent: #fb7185;
 }
 
 body.theme-fire,
 body.theme-gold {
   --accent: #f59e0b;
-  --accent-rgb: 245, 158, 11;
-}
-body.theme-fire .gz-subtitle,
-body.theme-gold .gz-subtitle {
-  color: #fde68a;
 }
 
-body.theme-magenta {
-  --accent: #ff0055;
-  --accent-rgb: 255, 0, 85;
-}
-body.theme-magenta .gz-subtitle {
-  color: #fda4af;
+@media (prefers-reduced-motion: reduce) {
+  .gz-plate {
+    animation: none;
+  }
 }

@@ -34,7 +34,7 @@
         </div>
         <button type="button" class="share-btn" id="btnShare" onclick="openShareModal()" title="Ссылка для пилотов и зрителей">
           <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-          <span>Ссылка пилотам</span>
+          <span>Поделиться</span>
         </button>
         <a class="twitch-stream-btn" id="btnTwitchStream" href="https://twitch.tv/sergeyprimo" target="_blank" rel="noopener noreferrer" title="Официальная трансляция турнира на Twitch">
           <span class="twitch-stream-inner">
@@ -65,7 +65,7 @@
         <button type="button" class="nav-tab" id="tab_top4" onclick="setStage('top4')"><span>ТОП-4 / Финал</span></button>
         <button type="button" class="nav-tab tree-tab" id="tab_tree" onclick="toggleTreeView()">
           <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h6v12H3"/><path d="M9 12h6"/><path d="M15 6h6"/><path d="M15 18h6"/><path d="M15 6v12"/></svg>
-          <span>Турнирное древо</span>
+          <span>Древо</span>
         </button>
       </nav>
       <div class="stage-nav-controls">
@@ -84,7 +84,7 @@
     <div class="spectator-partners-bar" id="spectatorPartnersBar" style="display:none;">
       <div class="spectator-partners-inner">
         <div class="spectator-partners-badge">
-          <span class="spectator-partners-title" id="spectatorPartnersTitle">ОФИЦИАЛЬНЫЕ ПАРТНЕРЫ ТУРНИРА</span>
+          <span class="spectator-partners-title" id="spectatorPartnersTitle">ПАРТНЁРЫ</span>
         </div>
         <div class="spectator-partners-track" id="spectatorPartnersTrack"></div>
       </div>
@@ -95,8 +95,8 @@
       <div class="stream-banner-content">
         <span class="stream-banner-badge">ЭФИР</span>
         <div class="stream-banner-info">
-          <div class="stream-banner-title">Официальная трансляция соревнований</div>
-          <div class="stream-banner-sub">Заезды, судейские оценки и повторы: <a href="https://twitch.tv/sergeyprimo" target="_blank" rel="noopener noreferrer" class="stream-channel-link" id="streamChannelLink">twitch.tv/sergeyprimo</a></div>
+          <div class="stream-banner-title">Стрим на Twitch</div>
+          <div class="stream-banner-sub"><a href="https://twitch.tv/sergeyprimo" target="_blank" rel="noopener noreferrer" class="stream-channel-link" id="streamChannelLink">twitch.tv/sergeyprimo</a></div>
         </div>
       </div>
       <div class="stream-banner-actions">
@@ -104,7 +104,7 @@
           <svg class="twitch-svg-icon ui-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z"/>
           </svg>
-          <span>Смотреть эфир</span>
+          <span>Открыть Twitch</span>
           <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
         </a>
         <button type="button" class="stream-banner-close" onclick="dismissStreamBanner()" aria-label="Скрыть баннер трансляции" title="Скрыть баннер">
@@ -185,23 +185,23 @@
     <!-- Footer -->
     <footer class="top32-footer">
       <div class="footer-left">
-        <span id="syncStatus">Синхронизация: top32.json</span>
+        <span id="syncStatus">Онлайн</span>
         <span aria-hidden="true">•</span>
-        <span id="judgesNames">Судейская бригада: Траектория / Угол / Стиль</span>
+        <span id="judgesNames">Судьи: Траектория / Угол / Стиль</span>
       </div>
 
       <div class="footer-legend">
         <div class="legend-item">
           <div class="legend-color lead"></div>
-          <span>LEAD (Лидер)</span>
+          <span>LEAD</span>
         </div>
         <div class="legend-item">
           <div class="legend-color chase"></div>
-          <span>CHASE (Преследователь)</span>
+          <span>CHASE</span>
         </div>
         <div class="legend-item">
           <div class="legend-color winner"></div>
-          <span>WINNER (Победитель)</span>
+          <span>Победа</span>
         </div>
       </div>
     </footer>
@@ -489,7 +489,7 @@ if (!window.AC_TOP32_DATA) {
 
       var titleEl = document.getElementById('spectatorPartnersTitle');
       if (titleEl) {
-        titleEl.textContent = (introSettings.partnersTitle || 'ОФИЦИАЛЬНЫЕ ПАРТНЕРЫ ТУРНИРА').toUpperCase();
+        titleEl.textContent = (introSettings.partnersTitle || 'ПАРТНЁРЫ').toUpperCase();
       }
 
       var track = document.getElementById('spectatorPartnersTrack');
@@ -990,20 +990,20 @@ if (!window.AC_TOP32_DATA) {
     function orderDriftPair(pilotA, pilotB, defaultFromA, defaultFromB) {
       if (!pilotA && !pilotB) {
         return {
-          lead: { seed: '—', name: defaultFromA, car: 'Ожидание заезда', is_placeholder: true },
-          chase: { seed: '—', name: defaultFromB, car: 'Ожидание заезда', is_placeholder: true }
+          lead: { seed: '—', name: defaultFromA, car: 'После заезда', is_placeholder: true },
+          chase: { seed: '—', name: defaultFromB, car: 'После заезда', is_placeholder: true }
         };
       }
       if (pilotA && !pilotB) {
         return {
           lead: Object.assign({}, pilotA, { is_placeholder: false }),
-          chase: { seed: '—', name: defaultFromB, car: 'Ожидание заезда', is_placeholder: true }
+          chase: { seed: '—', name: defaultFromB, car: 'После заезда', is_placeholder: true }
         };
       }
       if (!pilotA && pilotB) {
         return {
           lead: Object.assign({}, pilotB, { is_placeholder: false }),
-          chase: { seed: '—', name: defaultFromA, car: 'Ожидание заезда', is_placeholder: true }
+          chase: { seed: '—', name: defaultFromA, car: 'После заезда', is_placeholder: true }
         };
       }
 
@@ -1121,7 +1121,7 @@ if (!window.AC_TOP32_DATA) {
             leadPilot = { seed: top8SeedNum, name: 'Квалификация #' + top8SeedNum, car: 'Автопроход ТОП-16', number: String(top8SeedNum), is_placeholder: false };
           }
 
-          var chasePilot = win24 ? Object.assign({}, win24, { is_placeholder: false }) : { seed: '—', name: 'Победитель ТОП-24 #' + (i + 1), car: 'Ожидание заезда', is_placeholder: true };
+          var chasePilot = win24 ? Object.assign({}, win24, { is_placeholder: false }) : { seed: '—', name: 'Победитель ТОП-24 #' + (i + 1), car: 'После заезда', is_placeholder: true };
 
           if (!existing16) {
             d.battles_top16[i] = {
@@ -1440,8 +1440,8 @@ if (!window.AC_TOP32_DATA) {
           retTop8.push({
             id: 201 + f8, pair_num: f8 + 1, stage: 'top8', bracket: f8 < 2 ? 'left' : 'right',
             pair_title: 'ТОП-8 • ХИТ #' + (f8 + 1),
-            lead: { seed: '—', name: 'Победитель ' + srcPfx8 + ' #' + (f8 * 2 + 1), car: 'Ожидание заезда', is_placeholder: true },
-            chase: { seed: '—', name: 'Победитель ' + srcPfx8 + ' #' + (f8 * 2 + 2), car: 'Ожидание заезда', is_placeholder: true },
+            lead: { seed: '—', name: 'Победитель ' + srcPfx8 + ' #' + (f8 * 2 + 1), car: 'После заезда', is_placeholder: true },
+            chase: { seed: '—', name: 'Победитель ' + srcPfx8 + ' #' + (f8 * 2 + 2), car: 'После заезда', is_placeholder: true },
             winner: null, status: 'waiting', judges: [ {name:'С1', vote:null}, {name:'С2', vote:null}, {name:'С3', vote:null} ]
           });
         }
@@ -1452,26 +1452,26 @@ if (!window.AC_TOP32_DATA) {
         retTop4 = [
           {
             id: 301, pair_num: 1, bracket: 'left', stage: 'semifinal', pair_title: 'ПОЛУФИНАЛ 1',
-            lead: { seed: '—', name: 'Победитель ТОП-8 #1', car: 'Ожидание заезда', is_placeholder: true },
-            chase: { seed: '—', name: 'Победитель ТОП-8 #2', car: 'Ожидание заезда', is_placeholder: true },
+            lead: { seed: '—', name: 'Победитель ТОП-8 #1', car: 'После заезда', is_placeholder: true },
+            chase: { seed: '—', name: 'Победитель ТОП-8 #2', car: 'После заезда', is_placeholder: true },
             winner: null, status: 'waiting', judges: [ {name:'С1', vote:null}, {name:'С2', vote:null}, {name:'С3', vote:null} ]
           },
           {
             id: 302, pair_num: 2, bracket: 'right', stage: 'semifinal', pair_title: 'ПОЛУФИНАЛ 2',
-            lead: { seed: '—', name: 'Победитель ТОП-8 #3', car: 'Ожидание заезда', is_placeholder: true },
-            chase: { seed: '—', name: 'Победитель ТОП-8 #4', car: 'Ожидание заезда', is_placeholder: true },
+            lead: { seed: '—', name: 'Победитель ТОП-8 #3', car: 'После заезда', is_placeholder: true },
+            chase: { seed: '—', name: 'Победитель ТОП-8 #4', car: 'После заезда', is_placeholder: true },
             winner: null, status: 'waiting', judges: [ {name:'С1', vote:null}, {name:'С2', vote:null}, {name:'С3', vote:null} ]
           },
           {
             id: 303, pair_num: 3, bracket: 'left', stage: 'bronze', pair_title: '🥉 ЗАЕЗД ЗА 3-Е МЕСТО (БРОНЗА)',
-            lead: { seed: '—', name: 'Проигравший ПФ 1', car: 'Ожидание заезда', is_placeholder: true },
-            chase: { seed: '—', name: 'Проигравший ПФ 2', car: 'Ожидание заезда', is_placeholder: true },
+            lead: { seed: '—', name: 'Проигравший ПФ 1', car: 'После заезда', is_placeholder: true },
+            chase: { seed: '—', name: 'Проигравший ПФ 2', car: 'После заезда', is_placeholder: true },
             winner: null, status: 'waiting', judges: [ {name:'С1', vote:null}, {name:'С2', vote:null}, {name:'С3', vote:null} ]
           },
           {
             id: 304, pair_num: 4, bracket: 'right', stage: 'final', pair_title: '🥇 ГЛАВНЫЙ ФИНАЛ (1-Е И 2-Е МЕСТО) 🏆',
-            lead: { seed: '—', name: 'Победитель ПФ 1', car: 'Ожидание заезда', is_placeholder: true },
-            chase: { seed: '—', name: 'Победитель ПФ 2', car: 'Ожидание заезда', is_placeholder: true },
+            lead: { seed: '—', name: 'Победитель ПФ 1', car: 'После заезда', is_placeholder: true },
+            chase: { seed: '—', name: 'Победитель ПФ 2', car: 'После заезда', is_placeholder: true },
             winner: null, status: 'waiting', judges: [ {name:'С1', vote:null}, {name:'С2', vote:null}, {name:'С3', vote:null} ]
           }
         ];
@@ -1726,16 +1726,16 @@ if (!window.AC_TOP32_DATA) {
       var statusTag = document.createElement('span');
       if (isLive) {
         statusTag.className = 'card-status-pill live';
-        statusTag.textContent = 'НА ТРАССЕ';
+        statusTag.textContent = 'На трассе';
       } else if (isOmt) {
         statusTag.className = 'card-status-pill omt';
         statusTag.textContent = 'OMT';
       } else if (isFinished) {
         statusTag.className = 'card-status-pill finished';
-        statusTag.textContent = 'ЗАВЕРШЕН';
+        statusTag.textContent = 'Завершён';
       } else {
         statusTag.className = 'card-status-pill upcoming';
-        statusTag.textContent = 'ОЖИДАНИЕ';
+        statusTag.textContent = 'Ожидает';
       }
       metaLeft.appendChild(statusTag);
 
@@ -1807,7 +1807,7 @@ if (!window.AC_TOP32_DATA) {
       leadNames.className = 'pilot-names';
       var leadName = document.createElement('span');
       leadName.className = 'pilot-name' + (isLeadEmpty ? ' empty-name' : '');
-      leadName.textContent = (battle.lead && battle.lead.name) ? battle.lead.name : 'ОЖИДАНИЕ ПИЛОТА';
+      leadName.textContent = isLeadEmpty ? 'Ожидается' : battle.lead.name;
       leadNames.appendChild(leadName);
 
       var leadCar = document.createElement('span');
@@ -1846,12 +1846,12 @@ if (!window.AC_TOP32_DATA) {
         wTag.className = 'winner-tag';
         if (isFinalStage) {
           wTag.className += ' place-gold';
-          wTag.textContent = '1 МЕСТО • ЧЕМПИОН';
+          wTag.textContent = '1 место';
         } else if (isBronzeStage) {
           wTag.className += ' place-bronze';
-          wTag.textContent = '3 МЕСТО • БРОНЗА';
+          wTag.textContent = '3 место';
         } else {
-          wTag.textContent = 'ПОБЕДИТЕЛЬ';
+          wTag.textContent = 'Победа';
         }
         leadMeta.appendChild(wTag);
       } else if (isLeadLoser) {
@@ -1905,7 +1905,7 @@ if (!window.AC_TOP32_DATA) {
       chaseNames.className = 'pilot-names';
       var chaseName = document.createElement('span');
       chaseName.className = 'pilot-name' + (isChaseEmpty ? ' empty-name' : '');
-      chaseName.textContent = (battle.chase && battle.chase.name) ? battle.chase.name : 'ОЖИДАНИЕ ПИЛОТА';
+      chaseName.textContent = isChaseEmpty ? 'Ожидается' : battle.chase.name;
       chaseNames.appendChild(chaseName);
 
       var chaseCar = document.createElement('span');
@@ -1944,12 +1944,12 @@ if (!window.AC_TOP32_DATA) {
         wTag2.className = 'winner-tag';
         if (isFinalStage) {
           wTag2.className += ' place-gold';
-          wTag2.textContent = '1 МЕСТО • ЧЕМПИОН';
+          wTag2.textContent = '1 место';
         } else if (isBronzeStage) {
           wTag2.className += ' place-bronze';
-          wTag2.textContent = '3 МЕСТО • БРОНЗА';
+          wTag2.textContent = '3 место';
         } else {
-          wTag2.textContent = 'ПОБЕДИТЕЛЬ';
+          wTag2.textContent = 'Победа';
         }
         chaseMeta.appendChild(wTag2);
       } else if (isChaseLoser) {
@@ -2131,19 +2131,19 @@ if (!window.AC_TOP32_DATA) {
           var podiumCard = document.createElement('div');
           podiumCard.className = 'tree-podium-card';
           podiumCard.innerHTML =
-            '<div class="tree-podium-header">ПОДИУМ ЧЕМПИОНАТА</div>' +
+            '<div class="tree-podium-header">Подиум</div>' +
             '<div class="tree-podium-grid">' +
               '<div class="tree-podium-item place-gold' + (p1Name ? ' has-winner' : '') + '">' +
                 '<div class="tree-podium-rank"><span class="podium-badge gold">1 МЕСТО</span></div>' +
-                '<div class="tree-podium-name" title="' + (p1Name || 'Ожидание финала') + '">' + (p1Name || '<span class="podium-pending">Ожидание финала</span>') + '</div>' +
+                '<div class="tree-podium-name" title="' + (p1Name || 'После финала') + '">' + (p1Name || '<span class="podium-pending">Ожидание финала</span>') + '</div>' +
               '</div>' +
               '<div class="tree-podium-item place-silver' + (p2Name ? ' has-winner' : '') + '">' +
                 '<div class="tree-podium-rank"><span class="podium-badge silver">2 МЕСТО</span></div>' +
-                '<div class="tree-podium-name" title="' + (p2Name || 'Ожидание финала') + '">' + (p2Name || '<span class="podium-pending">Ожидание финала</span>') + '</div>' +
+                '<div class="tree-podium-name" title="' + (p2Name || 'После финала') + '">' + (p2Name || '<span class="podium-pending">Ожидание финала</span>') + '</div>' +
               '</div>' +
               '<div class="tree-podium-item place-bronze' + (p3Name ? ' has-winner' : '') + '">' +
                 '<div class="tree-podium-rank"><span class="podium-badge bronze">3 МЕСТО</span></div>' +
-                '<div class="tree-podium-name" title="' + (p3Name || 'Ожидание заезда') + '">' + (p3Name || '<span class="podium-pending">Ожидание заезда</span>') + '</div>' +
+                '<div class="tree-podium-name" title="' + (p3Name || 'После заезда') + '">' + (p3Name || '<span class="podium-pending">Ожидание заезда</span>') + '</div>' +
               '</div>' +
             '</div>';
           col.appendChild(podiumCard);
@@ -2511,20 +2511,20 @@ if (!window.AC_TOP32_DATA) {
       var topScore = pilots[0] ? (mode === 'sum' ? Math.round(((parseFloat(pilots[0].run1) || 0) + (parseFloat(pilots[0].run2) || 0)) * 10) / 10 : Math.max(parseFloat(pilots[0].run1) || 0, parseFloat(pilots[0].run2) || 0)) : 0;
       var leaderName = pilots[0] ? pilots[0].name : '---';
       var leaderDisplay = (topScore > 0 && leaderName !== '---') ? (leaderName + ' (' + topScore + ' б.)') : '—';
-      var modeLabel = (mode === 'sum') ? 'Сумма 2 попыток' : 'Лучшая из 2 попыток';
+      var modeLabel = (mode === 'sum') ? 'сумма 2' : 'лучшая из 2';
       summaryBar.innerHTML =
-        '<div class="quali-stat-chip">Всего пилотов: <span>' + pilots.length + '</span></div>' +
+        '<div class="quali-stat-chip">Пилотов: <span>' + pilots.length + '</span></div>' +
         '<div class="quali-stat-chip">Лидер: <span>' + leaderDisplay + '</span></div>' +
-        '<div class="quali-stat-chip">Подсчёт: <span>' + modeLabel + '</span></div>' +
-        '<div class="quali-stat-chip">Проходная сетка: <span>ТОП-32</span></div>';
+        '<div class="quali-stat-chip">Зачёт: <span>' + modeLabel + '</span></div>' +
+        '<div class="quali-stat-chip">Проход: <span>ТОП-32</span></div>';
       frag.appendChild(summaryBar);
 
       if (pilots.length === 0) {
         var emptyNotice = document.createElement('div');
         emptyNotice.className = 'quali-empty-state';
         emptyNotice.innerHTML =
-          '<div class="quali-empty-title">Ожидание заездов квалификации</div>' +
-          '<div class="quali-empty-desc">Пилоты и результаты попыток появятся здесь сразу после старта квалификации на трассе.</div>';
+          '<div class="quali-empty-title">Квалификация ещё не началась</div>' +
+          '<div class="quali-empty-desc">Результаты появятся с первым заездом.</div>';
         frag.appendChild(emptyNotice);
         safeReplaceChildren(qualiEl, frag);
         return;
@@ -3016,13 +3016,13 @@ if (!window.AC_TOP32_DATA) {
         if (leftTitle) leftTitle.textContent = 'ТОП-8 • ЛЕВАЯ ВЕТКА (ХИТЫ 1 — 2)';
         if (rightTitle) rightTitle.textContent = 'ТОП-8 • ПРАВАЯ ВЕТКА (ХИТЫ 3 — 4)';
       } else {
-        if (leftTitle) leftTitle.textContent = 'ПОЛУФИНАЛ #1 • ЗАЕЗД ЗА 3-Е МЕСТО';
-        if (rightTitle) rightTitle.textContent = 'ПОЛУФИНАЛ #2 • ГЛАВНЫЙ ФИНАЛ (1–2 МЕСТО)';
+        if (leftTitle) leftTitle.textContent = 'Полуфинал 1 и за 3-е место';
+        if (rightTitle) rightTitle.textContent = 'Полуфинал 2 и финал';
       }
 
       var judgesEl = document.getElementById('judgesNames');
       if (judgesEl && data.judges_names && data.judges_names.length) {
-        judgesEl.textContent = 'Судейская бригада: ' + data.judges_names.join(' / ');
+        judgesEl.textContent = 'Судьи: ' + data.judges_names.join(' / ');
       }
     }
 
@@ -3829,7 +3829,7 @@ if (!window.AC_TOP32_DATA) {
       <div class="top32-modal-header">
         <div style="display:flex; align-items:center; gap:8px;">
           <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-          <span class="modal-title" id="shareModalTitle">Публичная ссылка для пилотов</span>
+          <span class="modal-title" id="shareModalTitle">Ссылка на сетку</span>
         </div>
         <button type="button" class="modal-close-btn" onclick="closeShareModal()" aria-label="Закрыть">
           <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
@@ -3839,11 +3839,11 @@ if (!window.AC_TOP32_DATA) {
       <div class="top32-modal-body">
         <div id="shareModalActive" style="display:none;">
           <div class="modal-status-badge active">
-            <span>ОНЛАЙН-ССЫЛКА АКТИВНА ДЛЯ ВСЕХ ПИЛОТОВ</span>
+            <span>Онлайн</span>
           </div>
 
           <p style="font-size:14px; color:var(--text-secondary); line-height:1.5; margin:10px 0 12px;">
-            Скопируйте ссылку и отправьте в <b>Discord</b>, <b>Telegram</b> или чат сервера Assetto Corsa. Пилоты смогут открывать сетку с любого устройства в реальном времени:
+            Отправьте пилотам или зрителям — откроется на телефоне и ПК:
           </p>
 
           <div class="modal-input-group">
@@ -3858,7 +3858,7 @@ if (!window.AC_TOP32_DATA) {
           </div>
 
           <div class="modal-hint" style="margin-top:12px;">
-            Сетка автоматически синхронизируется при обновлении судейских решений.
+            Обновляется само, перезагружать страницу не нужно.
           </div>
         </div>
 
@@ -3948,9 +3948,9 @@ if (!window.AC_TOP32_DATA) {
   <div id="top32OmtOverlay" class="top32-omt-overlay" style="display:none;" onclick="this.style.display='none'">
     <div class="omt-director-card">
       <div class="omt-director-card-inner">
-        <div class="omt-director-sub">РЕШЕНИЕ СУДЕЙСКОЙ КОЛЛЕГИИ</div>
+        <div class="omt-director-sub">Решение судей</div>
         <div class="omt-director-title">ONE MORE TIME</div>
-        <div class="omt-director-desc">ПЕРЕЗАЕЗД ПАРНОГО ЗАЕЗДА</div>
+        <div class="omt-director-desc">Перезаезд</div>
       </div>
     </div>
   </div>
