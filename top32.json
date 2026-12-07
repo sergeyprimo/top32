@@ -1,5 +1,5 @@
 {
-  "tournament_name": "VEDRO DRIFT CUP",
+  "tournament_name": "Race Crew Drift Cup",
   "badge_text": "ГАЗДЕРЖИМ.РФ",
   "badge_brand": "ГАЗДЕРЖИМ",
   "badge_domain": "РФ",
@@ -9,7 +9,7 @@
   "stage": "top32",
   "active_battle_id": 1,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1hb7HCRr4IHFVkWJQx5Ud_v9-am2d7UwDyb_bImFKiCQ/export?format=csv",
-  "last_updated": 1796685499813,
+  "last_updated": 1796687755007,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -2790,10 +2790,10 @@
     }
   ],
   "quali_calc_mode": "best",
-  "tournament_title": "VEDRO DRIFT CUP",
+  "tournament_title": "Race Crew Drift Cup",
   "intro_settings": {
     "headerLogo": "VD",
-    "tournamentTitle": "VEDRO DRIFT CUP",
+    "tournamentTitle": "Race Crew Drift Cup",
     "tournamentSub": "ГАЗДЕРЖИМ",
     "statusText": "Скоро квалификация",
     "metaServer": "Vedro Drift Cup",
@@ -2869,8 +2869,8 @@
     "showPilot": false,
     "showQr": true,
     "showTicker": false,
-    "lastUpdated": 1796687496802,
-    "timerTargetTimestamp": 1796688396802,
+    "lastUpdated": 1796687497378,
+    "timerTargetTimestamp": 1796688397378,
     "timerRemainingOnPause": 900,
     "qrLayout": "mini-side"
   },
@@ -2897,7 +2897,7 @@
     "omtTimestamp": 1795474444519,
     "overlayTitle": "ИНФОРМАЦИЯ",
     "overlaySubtitle": "",
-    "overlayTicker": "НАШИ ПАРТНЕРЫ: Oofkos.ru Сцепление и Подвеска | Ваш Юрист Юридическая Компания | Ultimate Drift School школа дрифта | Dehuze | DxnKor | Yoklmn  • ОНЛАЙН СЕТКА: ПИШИ В ЧАТ !top32",
+    "overlayTicker": "ТРАССА: РУССКИЕ ГОРКИ • МАШИНЫ: VERDO DRIFT CUP • ГЛАВНЫЙ ПАРТНЕР: ГАЗДЕРЖИМ.РФ • ТГ КАНАЛ: Virtual_Drift_Challenge • ОНЛАЙН СЕТКА: ПИШИ В ЧАТ !top32",
     "nextBattleCustomText": "",
     "showBattleBar": true,
     "showTelemetry": false,
