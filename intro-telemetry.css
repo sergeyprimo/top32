@@ -57,10 +57,7 @@ body {
 }
 
 .header-center-status {
-  background: rgba(220, 38, 38, 0.16) !important;
-  border: 1px solid var(--status-live-border) !important;
-  border-radius: var(--radius-sm) !important;
-  box-shadow: none !important;
+  display: none !important;
 }
 
 .header-center-status .live-dot {
