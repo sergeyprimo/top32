@@ -2852,8 +2852,8 @@
     "showBattle": false,
     "showPilot": false,
     "showQr": true,
-    "showTicker": true,
-    "lastUpdated": 1796685624736,
+    "showTicker": false,
+    "lastUpdated": 1796685641818,
     "timerTargetTimestamp": 1796608372007,
     "timerRemainingOnPause": 600,
     "qrLayout": "mini-side"
