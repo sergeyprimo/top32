@@ -2840,6 +2840,10 @@
       {
         "name": "Dehuze",
         "logo": ""
+      },
+      {
+        "name": "DxnKor",
+        "logo": ""
       }
     ],
     "featuredStage": "quali",
@@ -2861,7 +2865,7 @@
     "showPilot": false,
     "showQr": true,
     "showTicker": false,
-    "lastUpdated": 1796685733985,
+    "lastUpdated": 1796685741822,
     "timerTargetTimestamp": 1796608372007,
     "timerRemainingOnPause": 600,
     "qrLayout": "mini-side"
