@@ -2792,7 +2792,7 @@
   "quali_calc_mode": "best",
   "tournament_title": "Race Crew Drift Cup",
   "intro_settings": {
-    "headerLogo": "RC",
+    "headerLogo": "V",
     "tournamentTitle": "Race Crew Drift Cup",
     "tournamentSub": "ГАЗДЕРЖИМ",
     "statusText": "Скоро квалификация",
@@ -2869,7 +2869,7 @@
     "showPilot": false,
     "showQr": true,
     "showTicker": false,
-    "lastUpdated": 1796685751953,
+    "lastUpdated": 1796685908092,
     "timerTargetTimestamp": 1796608372007,
     "timerRemainingOnPause": 600,
     "qrLayout": "mini-side"
