@@ -1,5 +1,5 @@
 {
-  "tournament_name": "VED",
+  "tournament_name": "VEDRO DR",
   "badge_text": "ГАЗДЕРЖИМ.РФ",
   "badge_brand": "ГАЗДЕРЖИМ",
   "badge_domain": "РФ",
@@ -2790,10 +2790,10 @@
     }
   ],
   "quali_calc_mode": "best",
-  "tournament_title": "VED",
+  "tournament_title": "VEDRO DR",
   "intro_settings": {
     "headerLogo": "VD",
-    "tournamentTitle": "VED",
+    "tournamentTitle": "VEDRO DR",
     "tournamentSub": "ГАЗДЕРЖИМ",
     "statusText": "Скоро квалификация",
     "metaServer": "Vedro Drift Cup",
@@ -2869,7 +2869,7 @@
     "showPilot": false,
     "showQr": true,
     "showTicker": false,
-    "lastUpdated": 1796685918337,
+    "lastUpdated": 1796685920047,
     "timerTargetTimestamp": 1796608372007,
     "timerRemainingOnPause": 600,
     "qrLayout": "mini-side"
