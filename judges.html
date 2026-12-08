@@ -18947,6 +18947,95 @@ async function saveData() {
             </div>
           </div>
 
+          <!-- SECTION 1B: CORE ACTIVE OBS BROADCAST PLATES -->
+          <div style="font-size:12px; font-weight:900; color:#f59e0b; text-transform:uppercase; margin-bottom:8px; display:flex; align-items:center; gap:6px;">
+            <span>📺</span> Основные плашки эфира (готовые ссылки и размеры для OBS):
+          </div>
+
+          <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap:10px; margin-bottom:16px;">
+
+            <!-- Core 1: Intro -->
+            <div class="access-link-card">
+              <div class="access-link-info">
+                <div class="access-link-title">1. Заставка / Интро (Intro Screen)</div>
+                <div class="access-link-url" id="obsCoreIntro">https://sergeyprimo.github.io/top32/intro.html</div>
+                <div style="font-size:12px; color:#94a3b8;">Размер: <b>1920x1080</b>. Таймер, QR-код, партнёры и бегущая строка.</div>
+              </div>
+              <button type="button" class="btn primary small" onclick="copyObsSourceUrl('obsCoreIntro', 'Заставка Intro')">Копировать</button>
+            </div>
+
+            <!-- Core 2: Olympic Tree Live -->
+            <div class="access-link-card">
+              <div class="access-link-info">
+                <div class="access-link-title">2. Турнирное древо ТОП-32 (Live)</div>
+                <div class="access-link-url" id="obsCoreTree">https://sergeyprimo.github.io/top32/?view=tree&amp;obs=1</div>
+                <div style="font-size:12px; color:#94a3b8;">Размер: <b>1920x1080</b>. Полное древо в реальном времени без лишних кнопок.</div>
+              </div>
+              <button type="button" class="btn primary small" onclick="copyObsSourceUrl('obsCoreTree', 'Турнирное древо')">Копировать</button>
+            </div>
+
+            <!-- Core 3: Qualification Table with Groups -->
+            <div class="access-link-card">
+              <div class="access-link-info">
+                <div class="access-link-title">3. Таблица квалификации по группам</div>
+                <div class="access-link-url" id="obsCoreQualiTable">https://sergeyprimo.github.io/top32/quali_obs.html</div>
+                <div style="font-size:12px; color:#94a3b8;">Размер: <b>1920x1080</b>. На весь экран с автоподгонкой (для 1 группы добавьте <code>?group=A</code>).</div>
+              </div>
+              <button type="button" class="btn primary small" onclick="copyObsSourceUrl('obsCoreQualiTable', 'Таблица квалификации')">Копировать</button>
+            </div>
+
+            <!-- Core 4: Paired Battle HUD -->
+            <div class="access-link-card">
+              <div class="access-link-info">
+                <div class="access-link-title">4. Парный заезд HUD (LEAD vs CHASE)</div>
+                <div class="access-link-url" id="obsCoreBattleHud">https://sergeyprimo.github.io/top32/drift_battle.html</div>
+                <div style="font-size:12px; color:#94a3b8;">Размер: <b>1320x110</b>. Плашка парного заезда со скоростью и статусом.</div>
+              </div>
+              <button type="button" class="btn primary small" onclick="copyObsSourceUrl('obsCoreBattleHud', 'Парный заезд HUD')">Копировать</button>
+            </div>
+
+            <!-- Core 5: Qualification HUD -->
+            <div class="access-link-card">
+              <div class="access-link-info">
+                <div class="access-link-title">5. Квалификация HUD (одиночный заезд)</div>
+                <div class="access-link-url" id="obsCoreQualiHud">https://sergeyprimo.github.io/top32/drift_quali.html</div>
+                <div style="font-size:12px; color:#94a3b8;">Размер: <b>1920x1080</b>. Телеметрия и баллы одиночного заезда квалификации.</div>
+              </div>
+              <button type="button" class="btn primary small" onclick="copyObsSourceUrl('obsCoreQualiHud', 'Квалификация HUD')">Копировать</button>
+            </div>
+
+            <!-- Core 6: Stream Start / Pause Count-Up Timer -->
+            <div class="access-link-card">
+              <div class="access-link-info">
+                <div class="access-link-title">6. Таймер начала стрима / паузы (от 00:00)</div>
+                <div class="access-link-url" id="obsCorePauseTimer">https://sergeyprimo.github.io/top32/obs_plates/18_pause_timer.html</div>
+                <div style="font-size:12px; color:#94a3b8;">Размер: <b>480x180</b>. Считает от 00:00 вверх («Стрим скоро начнётся»).</div>
+              </div>
+              <button type="button" class="btn primary small" onclick="copyObsSourceUrl('obsCorePauseTimer', 'Таймер паузы')">Копировать</button>
+            </div>
+
+            <!-- Core 7: Gazderzhim Vertical Banner -->
+            <div class="access-link-card">
+              <div class="access-link-info">
+                <div class="access-link-title">7. Баннер ГАЗДЕРЖИМ.РФ (вертикальный)</div>
+                <div class="access-link-url" id="obsCoreGazVert">https://sergeyprimo.github.io/top32/gazderzhim.html</div>
+                <div style="font-size:12px; color:#94a3b8;">Размер: <b>260x360</b>. Вертикальная плашка с ручником в стиле телеметрии.</div>
+              </div>
+              <button type="button" class="btn primary small" onclick="copyObsSourceUrl('obsCoreGazVert', 'Баннер ГАЗДЕРЖИМ (верт.)')">Копировать</button>
+            </div>
+
+            <!-- Core 8: Gazderzhim Horizontal Banner -->
+            <div class="access-link-card">
+              <div class="access-link-info">
+                <div class="access-link-title">8. Баннер ГАЗДЕРЖИМ.РФ (горизонтальный)</div>
+                <div class="access-link-url" id="obsCoreGazHoriz">https://sergeyprimo.github.io/top32/gazderzhim_horizontal.html</div>
+                <div style="font-size:12px; color:#94a3b8;">Размер: <b>800x160</b>. Горизонтальный промо-баннер для нижней или верхней зоны.</div>
+              </div>
+              <button type="button" class="btn primary small" onclick="copyObsSourceUrl('obsCoreGazHoriz', 'Баннер ГАЗДЕРЖИМ (гориз.)')">Копировать</button>
+            </div>
+
+          </div>
+
           <!-- SECTION 2: 8 MODULAR INDEPENDENT PLATES -->
           <div style="font-size:12px; font-weight:900; color:#f59e0b; text-transform:uppercase; margin-bottom:8px; display:flex; align-items:center; gap:6px;">
             <span>🧩</span> 2. Модульные плашки (настройка и позиционирование каждой по отдельности):
