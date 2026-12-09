@@ -9,7 +9,7 @@
   "stage": "top32",
   "active_battle_id": 6,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1hb7HCRr4IHFVkWJQx5Ud_v9-am2d7UwDyb_bImFKiCQ/export?format=csv",
-  "last_updated": 1796845470909,
+  "last_updated": 1796845472077,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -1813,8 +1813,8 @@
         "is_placeholder": false,
         "best": 72
       },
-      "winner": null,
-      "status": "live",
+      "winner": "chase",
+      "status": "finished",
       "is_direct_quali": true,
       "judges": [
         {
@@ -2373,13 +2373,13 @@
       "bracket": "left",
       "pair_title": "ТОП-16 • ХИТ #3",
       "lead": {
-        "seed": 4,
-        "name": "Соболев Павед",
-        "car": "db_toyota_supra_mk4_a80_pavel_sobolev",
-        "number": "4",
-        "quali_score": 96,
+        "seed": 29,
+        "name": "Илья Гештарев",
+        "car": "db_bmw_e92_ilja_gestarevs",
+        "number": "29",
+        "quali_score": 72,
         "is_placeholder": false,
-        "best": 96
+        "best": 72
       },
       "chase": {
         "seed": "—",
