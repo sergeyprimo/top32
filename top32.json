@@ -9,7 +9,7 @@
   "stage": "quali",
   "active_battle_id": 15,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1hb7HCRr4IHFVkWJQx5Ud_v9-am2d7UwDyb_bImFKiCQ/export?format=csv",
-  "last_updated": 1796850358989,
+  "last_updated": 1796850366201,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -23,14 +23,21 @@
       "group": "",
       "car": "db_ft_ford_mustang_rtr_samarin",
       "number": "—",
-      "run1": 0,
+      "run1": 26,
       "run2": 0,
-      "best": 0,
+      "best": 26,
       "status": "qualified",
       "is_placeholder": false,
-      "total": 0,
-      "single_best": 0,
-      "worse": 0
+      "total": 26,
+      "single_best": 26,
+      "worse": 0,
+      "r1_cats": {
+        "line": 26,
+        "angle": 0,
+        "style": 0
+      },
+      "r1_manual": false,
+      "_local_edit_time": 1796850366199
     },
     {
       "rank": 2,
@@ -3391,10 +3398,18 @@
     "seed": 1,
     "group": "",
     "runAttempt": 1,
-    "run1": 0,
+    "run1": 26,
     "run2": 0,
-    "best": 0,
-    "timestamp": 1796334023813
+    "best": 26,
+    "timestamp": 1796850366201,
+    "r1_cats": {
+      "line": 26,
+      "angle": 0,
+      "style": 0
+    },
+    "r2_cats": null,
+    "r1_manual": false,
+    "r2_manual": false
   },
   "telemetry_url": "https://d8542fc4c59ae8.app.lhr.life"
 }
