@@ -9,7 +9,7 @@
   "stage": "top32",
   "active_battle_id": 6,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1hb7HCRr4IHFVkWJQx5Ud_v9-am2d7UwDyb_bImFKiCQ/export?format=csv",
-  "last_updated": 1796845463880,
+  "last_updated": 1796845470909,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -1813,8 +1813,8 @@
         "is_placeholder": false,
         "best": 72
       },
-      "winner": "lead",
-      "status": "finished",
+      "winner": null,
+      "status": "live",
       "is_direct_quali": true,
       "judges": [
         {
