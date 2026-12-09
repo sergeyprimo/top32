@@ -9,7 +9,7 @@
   "stage": "top32",
   "active_battle_id": 6,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1hb7HCRr4IHFVkWJQx5Ud_v9-am2d7UwDyb_bImFKiCQ/export?format=csv",
-  "last_updated": 1796845455457,
+  "last_updated": 1796845462699,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -2264,21 +2264,21 @@
         "is_placeholder": false,
         "best": 79
       },
-      "winner": null,
-      "status": "upcoming",
+      "winner": "lead",
+      "status": "finished",
       "is_direct_quali": true,
       "judges": [
         {
           "name": "С1",
-          "vote": null
+          "vote": "lead"
         },
         {
           "name": "С2",
-          "vote": null
+          "vote": "lead"
         },
         {
           "name": "С3",
-          "vote": null
+          "vote": "lead"
         }
       ]
     }
@@ -2551,14 +2551,17 @@
       "bracket": "right",
       "pair_title": "ТОП-16 • ХИТ #8",
       "lead": {
-        "seed": "—",
-        "name": "Победитель Хита #15",
-        "car": "Ожидание заезда",
-        "is_placeholder": true
+        "seed": 11,
+        "name": "Дмитрий Анохин",
+        "car": "VDC BMW E92 M3 Public 5.0",
+        "number": "11",
+        "quali_score": 90,
+        "is_placeholder": false,
+        "best": 90
       },
       "chase": {
         "seed": "—",
-        "name": "Победитель Хита #16",
+        "name": "Победитель Хита #15",
         "car": "Ожидание заезда",
         "is_placeholder": true
       },
