@@ -9,7 +9,7 @@
   "stage": "quali",
   "active_battle_id": 1,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1hb7HCRr4IHFVkWJQx5Ud_v9-am2d7UwDyb_bImFKiCQ/export?format=csv",
-  "last_updated": 1796845098708,
+  "last_updated": 1796845107781,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -18,22 +18,6 @@
   "qualification": [
     {
       "rank": 1,
-      "seed": 1,
-      "name": "Иван Самарин",
-      "group": "A",
-      "car": "db_ft_ford_mustang_rtr_samarin",
-      "number": "—",
-      "run1": 0,
-      "run2": 0,
-      "best": 0,
-      "status": "qualified",
-      "is_placeholder": false,
-      "total": 0,
-      "single_best": 0,
-      "worse": 0
-    },
-    {
-      "rank": 2,
       "seed": 2,
       "name": "Леонтьев Вячеслав",
       "group": "A",
@@ -49,7 +33,7 @@
       "worse": 0
     },
     {
-      "rank": 3,
+      "rank": 2,
       "seed": 3,
       "name": "Даниил Грошевой",
       "group": "A",
@@ -65,7 +49,7 @@
       "worse": 0
     },
     {
-      "rank": 4,
+      "rank": 3,
       "seed": 4,
       "name": "ДЕНИС ИСТРАТИЙ",
       "group": "A",
@@ -81,7 +65,7 @@
       "worse": 0
     },
     {
-      "rank": 5,
+      "rank": 4,
       "seed": 5,
       "name": "Соболев Павед",
       "group": "A",
@@ -97,7 +81,7 @@
       "worse": 0
     },
     {
-      "rank": 6,
+      "rank": 5,
       "seed": 6,
       "name": "Николай Краевский",
       "group": "A",
@@ -113,7 +97,7 @@
       "worse": 0
     },
     {
-      "rank": 7,
+      "rank": 6,
       "seed": 7,
       "name": "Алмаз Муртазин",
       "group": "A",
@@ -129,7 +113,7 @@
       "worse": 0
     },
     {
-      "rank": 8,
+      "rank": 7,
       "seed": 8,
       "name": "Тимофей Никитин",
       "group": "B",
@@ -145,7 +129,7 @@
       "worse": 0
     },
     {
-      "rank": 9,
+      "rank": 8,
       "seed": 9,
       "name": "Марк Хороший",
       "group": "B",
@@ -161,7 +145,7 @@
       "worse": 0
     },
     {
-      "rank": 10,
+      "rank": 9,
       "seed": 10,
       "name": "Данила Арефьев",
       "group": "B",
@@ -177,7 +161,7 @@
       "worse": 0
     },
     {
-      "rank": 11,
+      "rank": 10,
       "seed": 11,
       "name": "Даниил Кузнецов",
       "group": "B",
@@ -193,7 +177,7 @@
       "worse": 0
     },
     {
-      "rank": 12,
+      "rank": 11,
       "seed": 12,
       "name": "Дмитрий Анохин",
       "group": "B",
@@ -209,7 +193,7 @@
       "worse": 0
     },
     {
-      "rank": 13,
+      "rank": 12,
       "seed": 13,
       "name": "Роман Контиевский",
       "group": "B",
@@ -225,7 +209,7 @@
       "worse": 0
     },
     {
-      "rank": 14,
+      "rank": 13,
       "seed": 14,
       "name": "Артем Евдокимов",
       "group": "B",
@@ -241,7 +225,7 @@
       "worse": 0
     },
     {
-      "rank": 15,
+      "rank": 14,
       "seed": 15,
       "name": "Владимир Шапошников",
       "group": "C",
@@ -257,7 +241,7 @@
       "worse": 0
     },
     {
-      "rank": 16,
+      "rank": 15,
       "seed": 16,
       "name": "Данила Козлов",
       "group": "C",
@@ -273,7 +257,7 @@
       "worse": 0
     },
     {
-      "rank": 17,
+      "rank": 16,
       "seed": 17,
       "name": "Степан Безуглов",
       "group": "C",
@@ -289,7 +273,7 @@
       "worse": 0
     },
     {
-      "rank": 18,
+      "rank": 17,
       "seed": 18,
       "name": "Вадим Киселев",
       "group": "C",
@@ -305,7 +289,7 @@
       "worse": 0
     },
     {
-      "rank": 19,
+      "rank": 18,
       "seed": 19,
       "name": "Мокрицкий Владислав",
       "group": "C",
@@ -321,7 +305,7 @@
       "worse": 0
     },
     {
-      "rank": 20,
+      "rank": 19,
       "seed": 20,
       "name": "Никита Бушев",
       "group": "C",
@@ -337,7 +321,7 @@
       "worse": 0
     },
     {
-      "rank": 21,
+      "rank": 20,
       "seed": 21,
       "name": "Майгарин Азамат",
       "group": "C",
@@ -353,7 +337,7 @@
       "worse": 0
     },
     {
-      "rank": 22,
+      "rank": 21,
       "seed": 22,
       "name": "Владимир Мский",
       "group": "D",
@@ -369,7 +353,7 @@
       "worse": 0
     },
     {
-      "rank": 23,
+      "rank": 22,
       "seed": 23,
       "name": "Виктор Бондаренко",
       "group": "D",
@@ -385,7 +369,7 @@
       "worse": 0
     },
     {
-      "rank": 24,
+      "rank": 23,
       "seed": 24,
       "name": "Влад Трофимов",
       "group": "D",
@@ -401,7 +385,7 @@
       "worse": 0
     },
     {
-      "rank": 25,
+      "rank": 24,
       "seed": 25,
       "name": "Нешадим Алексей",
       "group": "D",
@@ -417,7 +401,7 @@
       "worse": 0
     },
     {
-      "rank": 26,
+      "rank": 25,
       "seed": 26,
       "name": "Николай Леднев",
       "group": "D",
@@ -433,7 +417,7 @@
       "worse": 0
     },
     {
-      "rank": 27,
+      "rank": 26,
       "seed": 27,
       "name": "Илья Лопатин",
       "group": "D",
@@ -449,7 +433,7 @@
       "worse": 0
     },
     {
-      "rank": 28,
+      "rank": 27,
       "seed": 28,
       "name": "Истратий Дмитрий",
       "group": "D",
@@ -465,7 +449,7 @@
       "worse": 0
     },
     {
-      "rank": 29,
+      "rank": 28,
       "seed": 29,
       "name": "Александр Адамович",
       "group": "E",
@@ -481,7 +465,7 @@
       "worse": 0
     },
     {
-      "rank": 30,
+      "rank": 29,
       "seed": 30,
       "name": "Илья Гештарев",
       "group": "E",
@@ -497,7 +481,7 @@
       "worse": 0
     },
     {
-      "rank": 31,
+      "rank": 30,
       "seed": 31,
       "name": "Савельев Алексей",
       "group": "E",
@@ -513,7 +497,7 @@
       "worse": 0
     },
     {
-      "rank": 32,
+      "rank": 31,
       "seed": 32,
       "name": "Георги Неделчев",
       "group": "E",
@@ -529,7 +513,7 @@
       "worse": 0
     },
     {
-      "rank": 33,
+      "rank": 32,
       "seed": 33,
       "name": "Павел Хазанов",
       "group": "E",
@@ -545,7 +529,7 @@
       "worse": 0
     },
     {
-      "rank": 34,
+      "rank": 33,
       "seed": 34,
       "name": "Алекс Шелко",
       "group": "E",
@@ -561,7 +545,7 @@
       "worse": 0
     },
     {
-      "rank": 35,
+      "rank": 34,
       "seed": 35,
       "name": "Максим Шевченко",
       "group": "E",
@@ -577,7 +561,7 @@
       "worse": 0
     },
     {
-      "rank": 36,
+      "rank": 35,
       "seed": 36,
       "name": "Дмитрий Родин",
       "group": "F",
@@ -593,7 +577,7 @@
       "worse": 0
     },
     {
-      "rank": 37,
+      "rank": 36,
       "seed": 37,
       "name": "Геворк Арутюнян",
       "group": "F",
@@ -609,7 +593,7 @@
       "worse": 0
     },
     {
-      "rank": 38,
+      "rank": 37,
       "seed": 38,
       "name": "Владимир Кротов",
       "group": "F",
@@ -625,7 +609,7 @@
       "worse": 0
     },
     {
-      "rank": 39,
+      "rank": 38,
       "seed": 39,
       "name": "Роман Михайлов",
       "group": "F",
@@ -641,7 +625,7 @@
       "worse": 0
     },
     {
-      "rank": 40,
+      "rank": 39,
       "seed": 40,
       "name": "Руслан Невский",
       "group": "F",
@@ -657,7 +641,7 @@
       "worse": 0
     },
     {
-      "rank": 41,
+      "rank": 40,
       "seed": 41,
       "name": "Савелий Мардас",
       "group": "F",
@@ -673,7 +657,7 @@
       "worse": 0
     },
     {
-      "rank": 42,
+      "rank": 41,
       "seed": 42,
       "name": "Роман Фридман",
       "group": "F",
@@ -689,7 +673,7 @@
       "worse": 0
     },
     {
-      "rank": 43,
+      "rank": 42,
       "seed": 43,
       "name": "Даниил Королёв",
       "group": "G",
@@ -705,7 +689,7 @@
       "worse": 0
     },
     {
-      "rank": 44,
+      "rank": 43,
       "seed": 44,
       "name": "Никита Демидов",
       "group": "G",
@@ -721,7 +705,7 @@
       "worse": 0
     },
     {
-      "rank": 45,
+      "rank": 44,
       "seed": 45,
       "name": "Антропов Артём",
       "group": "G",
@@ -737,7 +721,7 @@
       "worse": 0
     },
     {
-      "rank": 46,
+      "rank": 45,
       "seed": 46,
       "name": "Ильнур Сембаев",
       "group": "G",
@@ -753,7 +737,7 @@
       "worse": 0
     },
     {
-      "rank": 47,
+      "rank": 46,
       "seed": 47,
       "name": "Макс Козстапенн",
       "group": "G",
@@ -769,7 +753,7 @@
       "worse": 0
     },
     {
-      "rank": 48,
+      "rank": 47,
       "seed": 48,
       "name": "Игорь Рыжий",
       "group": "G",
@@ -785,7 +769,7 @@
       "worse": 0
     },
     {
-      "rank": 49,
+      "rank": 48,
       "seed": 49,
       "name": "Данил Мигунов",
       "group": "G",
@@ -801,7 +785,7 @@
       "worse": 0
     },
     {
-      "rank": 50,
+      "rank": 49,
       "seed": 50,
       "name": "Антон Козлов",
       "group": "H",
@@ -817,7 +801,7 @@
       "worse": 0
     },
     {
-      "rank": 51,
+      "rank": 50,
       "seed": 51,
       "name": "Михаил Литвинюк",
       "group": "H",
@@ -833,7 +817,7 @@
       "worse": 0
     },
     {
-      "rank": 52,
+      "rank": 51,
       "seed": 52,
       "name": "Олег Шпинер",
       "group": "H",
@@ -849,7 +833,7 @@
       "worse": 0
     },
     {
-      "rank": 53,
+      "rank": 52,
       "seed": 53,
       "name": "Роман Ловкис",
       "group": "H",
@@ -865,12 +849,28 @@
       "worse": 0
     },
     {
-      "rank": 54,
+      "rank": 53,
       "seed": 54,
       "name": "Максим Двоеглазов",
       "group": "H",
       "car": "db_toyota_chaser_dvoeglazov",
       "number": "54",
+      "run1": 0,
+      "run2": 0,
+      "best": 0,
+      "status": "qualified",
+      "is_placeholder": false,
+      "total": 0,
+      "single_best": 0,
+      "worse": 0
+    },
+    {
+      "rank": 54,
+      "seed": 1,
+      "name": "Иван Самарин",
+      "group": "HEALTH",
+      "car": "db_ft_ford_mustang_rtr_samarin",
+      "number": "—",
       "run1": 0,
       "run2": 0,
       "best": 0,
