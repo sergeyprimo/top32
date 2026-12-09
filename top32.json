@@ -9,7 +9,7 @@
   "stage": "quali",
   "active_battle_id": 1,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1hb7HCRr4IHFVkWJQx5Ud_v9-am2d7UwDyb_bImFKiCQ/export?format=csv",
-  "last_updated": 1796783256156,
+  "last_updated": 1796783256487,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -2878,7 +2878,7 @@
   "custom_stage_titles": {
     "top32": "СЕТКА ТОП-32",
     "top16": "СЕТКА ТОП-16",
-    "top8": "СЕТКА ТОП-8 (G",
+    "top8": "СЕТКА ТОП-8 ",
     "top4": "ТОП-4 И ФИНАЛ"
   },
   "custom_stage_title": "СЕТКА ТОП-32",
