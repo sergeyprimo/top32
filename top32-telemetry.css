@@ -2487,3 +2487,102 @@ body.clean-style {
     border-top: 1px solid var(--border-subtle);
   }
 }
+
+/* ==========================================================================
+   QUALIFICATION CATEGORY BREAKDOWN (ТРАЕКТОРИЯ / УГОЛ / СТИЛЬ)
+   ========================================================================== */
+.quali-card.has-cats {
+  cursor: pointer;
+}
+
+.quali-cat-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: var(--bg-canvas, #0A0C10);
+  border: 1px solid var(--border-subtle, #232A36);
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.quali-cat-inline .qci-l { color: #38BDF8; }
+.quali-cat-inline .qci-a { color: #F59E0B; }
+.quali-cat-inline .qci-s { color: #A78BFA; }
+.quali-cat-inline .qci-m { color: var(--text-muted, #64748B); font-weight: 600; }
+
+.quali-cat-drawer {
+  display: none;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-subtle, #232A36);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.quali-card.cats-open .quali-cat-drawer {
+  display: grid;
+}
+
+@media (max-width: 640px) {
+  .quali-cat-drawer {
+    grid-template-columns: 1fr;
+  }
+}
+
+.quali-cat-run-box {
+  background: var(--bg-canvas, #0A0C10);
+  border: 1px solid var(--border-subtle, #232A36);
+  border-radius: 4px;
+  padding: 8px 10px;
+}
+
+.quali-cat-run-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-secondary, #94A3B8);
+}
+
+.quali-cat-run-total {
+  color: var(--text-primary, #F3F5F8);
+}
+
+.quali-cat-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.quali-cat-bar-row {
+  display: grid;
+  grid-template-columns: 82px 1fr 48px;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-variant-numeric: tabular-nums;
+}
+
+.quali-cat-bar-track {
+  height: 6px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.quali-cat-bar-fill {
+  height: 100%;
+  border-radius: 3px;
+}
+
+.quali-cat-bar-fill.fill-line { background: #38BDF8; }
+.quali-cat-bar-fill.fill-angle { background: #F59E0B; }
+.quali-cat-bar-fill.fill-style { background: #A78BFA; }

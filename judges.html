@@ -4626,6 +4626,94 @@
       </div>
     </div>
 
+    <!-- Судейский пульт квалификации по категориям (Траектория / Угол / Стиль + ручной итог) -->
+    <div class="qsd-panel" id="qualiScoringDesk">
+      <div class="qsd-top-bar">
+        <div class="qsd-pilot-meta">
+          <span class="qsd-eyebrow" id="qsdRoleLabel">СУДЕЙСКИЙ ПУЛЬТ</span>
+          <select id="qsdPilotSelect" class="qsd-pilot-select" onchange="qsdSelectPilot(parseInt(this.value, 10))">
+            <option value="-1">Выберите пилота...</option>
+          </select>
+          <div class="qsd-attempt-tabs">
+            <button type="button" class="qsd-attempt-btn active" id="qsdAttemptBtn1" onclick="qsdSetAttempt(1)">Попытка 1</button>
+            <button type="button" class="qsd-attempt-btn" id="qsdAttemptBtn2" onclick="qsdSetAttempt(2)">Попытка 2</button>
+          </div>
+        </div>
+        <div class="qsd-limits-bar" id="qsdLimitsBar">
+          <span>Лимиты:</span>
+          <button type="button" class="qsd-limit-preset" data-preset="40,30,30" onclick="qsdApplyLimitPreset(40,30,30)">40/30/30</button>
+          <button type="button" class="qsd-limit-preset" data-preset="30,30,40" onclick="qsdApplyLimitPreset(30,30,40)">30/30/40</button>
+          <button type="button" class="qsd-limit-preset" data-preset="35,35,30" onclick="qsdApplyLimitPreset(35,35,30)">35/35/30</button>
+          <label title="Макс. Траектория">Т:<input type="number" id="qsdMaxLine" class="qsd-limit-input" min="5" max="100" step="1" value="40" onchange="qsdUpdateLimits()"></label>
+          <label title="Макс. Угол">У:<input type="number" id="qsdMaxAngle" class="qsd-limit-input" min="5" max="100" step="1" value="30" onchange="qsdUpdateLimits()"></label>
+          <label title="Макс. Стиль">С:<input type="number" id="qsdMaxStyle" class="qsd-limit-input" min="5" max="100" step="1" value="30" onchange="qsdUpdateLimits()"></label>
+        </div>
+      </div>
+
+      <div class="qsd-grid">
+        <!-- Траектория -->
+        <div class="qsd-cat-card" id="qsdCardLine">
+          <div class="qsd-cat-head">
+            <span class="qsd-cat-title cat-line">Траектория</span>
+            <span class="qsd-cat-max" id="qsdMaxLineLabel">макс. 40</span>
+          </div>
+          <div class="qsd-cat-input-row">
+            <button type="button" class="qsd-step-btn" onclick="qsdStepCat('line', -1)">-1</button>
+            <button type="button" class="qsd-step-btn" onclick="qsdStepCat('line', -0.5)">-0.5</button>
+            <input type="number" id="qsdInputLine" class="qsd-cat-num" min="0" max="40" step="0.5" placeholder="0" onchange="qsdSetCat('line', this.value)" onwheel="this.blur()">
+            <button type="button" class="qsd-step-btn" onclick="qsdStepCat('line', 0.5)">+0.5</button>
+            <button type="button" class="qsd-step-btn" onclick="qsdStepCat('line', 1)">+1</button>
+          </div>
+          <div class="qsd-presets-row" id="qsdPresetsLine"></div>
+        </div>
+
+        <!-- Угол -->
+        <div class="qsd-cat-card" id="qsdCardAngle">
+          <div class="qsd-cat-head">
+            <span class="qsd-cat-title cat-angle">Угол</span>
+            <span class="qsd-cat-max" id="qsdMaxAngleLabel">макс. 30</span>
+          </div>
+          <div class="qsd-cat-input-row">
+            <button type="button" class="qsd-step-btn" onclick="qsdStepCat('angle', -1)">-1</button>
+            <button type="button" class="qsd-step-btn" onclick="qsdStepCat('angle', -0.5)">-0.5</button>
+            <input type="number" id="qsdInputAngle" class="qsd-cat-num" min="0" max="30" step="0.5" placeholder="0" onchange="qsdSetCat('angle', this.value)" onwheel="this.blur()">
+            <button type="button" class="qsd-step-btn" onclick="qsdStepCat('angle', 0.5)">+0.5</button>
+            <button type="button" class="qsd-step-btn" onclick="qsdStepCat('angle', 1)">+1</button>
+          </div>
+          <div class="qsd-presets-row" id="qsdPresetsAngle"></div>
+        </div>
+
+        <!-- Стиль -->
+        <div class="qsd-cat-card" id="qsdCardStyle">
+          <div class="qsd-cat-head">
+            <span class="qsd-cat-title cat-style">Стиль</span>
+            <span class="qsd-cat-max" id="qsdMaxStyleLabel">макс. 30</span>
+          </div>
+          <div class="qsd-cat-input-row">
+            <button type="button" class="qsd-step-btn" onclick="qsdStepCat('style', -1)">-1</button>
+            <button type="button" class="qsd-step-btn" onclick="qsdStepCat('style', -0.5)">-0.5</button>
+            <input type="number" id="qsdInputStyle" class="qsd-cat-num" min="0" max="30" step="0.5" placeholder="0" onchange="qsdSetCat('style', this.value)" onwheel="this.blur()">
+            <button type="button" class="qsd-step-btn" onclick="qsdStepCat('style', 0.5)">+0.5</button>
+            <button type="button" class="qsd-step-btn" onclick="qsdStepCat('style', 1)">+1</button>
+          </div>
+          <div class="qsd-presets-row" id="qsdPresetsStyle"></div>
+        </div>
+
+        <!-- Итого за попытку (автосумма или ручной ввод) -->
+        <div class="qsd-total-card">
+          <div class="qsd-total-label">
+            <span id="qsdTotalHeading">ИТОГ ПОПЫТКИ 1</span>
+            <span class="qsd-manual-badge" id="qsdManualBadge" style="display:none;">РУЧНОЙ</span>
+          </div>
+          <input type="number" id="qsdTotalInput" class="qsd-total-input" min="0" max="100" step="0.5" placeholder="0" onchange="qsdSetManualTotal(this.value)" onwheel="this.blur()">
+          <div class="qsd-total-actions">
+            <button type="button" class="qsd-action-btn" id="qsdResetAutoBtn" onclick="qsdResetToAutoSum()" style="display:none;">Автосумма</button>
+            <button type="button" class="qsd-action-btn danger" onclick="qsdSetZeroRun()">0 (вылет)</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <div class="quali-table-wrap">
       <table class="quali-table" id="qualiTable">
         <thead>
@@ -10125,14 +10213,276 @@ function applyQualiPreset(type) {
         runAttempt: attempt,
         run1: r1,
         run2: r2,
+        r1_cats: p.r1_cats || null,
+        r2_cats: p.r2_cats || null,
+        r1_manual: !!p.r1_manual,
+        r2_manual: !!p.r2_manual,
         best: p.best || Math.max(r1, r2),
         timestamp: Date.now()
       };
+      qsdActiveIdx = idx;
+      qsdActiveAttempt = attempt;
       renderQualiTable();
       autoSave(true);
       if (typeof saveJudgeTourneyAndQuali === 'function') saveJudgeTourneyAndQuali(true);
       if (typeof syncToGitHub === 'function') syncToGitHub(true);
       showSyncToast('🏎️ ' + (p.name || 'Пилот') + ' отправлен на трассу (Попытка #' + attempt + ')!');
+    }
+
+    /* ================================================================
+       QUALIFICATION CATEGORY SCORING DESK (ТРАЕКТОРИЯ / УГОЛ / СТИЛЬ)
+       ================================================================ */
+    var qsdActiveIdx = 0;
+    var qsdActiveAttempt = 1;
+
+    function getQualiLimits() {
+      var lim = (tourneyData && tourneyData.quali_limits) || {};
+      var l = parseFloat(lim.line);
+      var a = parseFloat(lim.angle);
+      var s = parseFloat(lim.style);
+      return {
+        line: (!isNaN(l) && l > 0) ? l : 40,
+        angle: (!isNaN(a) && a > 0) ? a : 30,
+        style: (!isNaN(s) && s > 0) ? s : 30
+      };
+    }
+
+    function formatQualiCatMini(cats, isManual) {
+      if (isManual && !cats) {
+        return '<span class="c-m">ручной</span>';
+      }
+      if (!cats) return '';
+      var hasAny = (cats.line !== null && cats.line !== undefined) ||
+                   (cats.angle !== null && cats.angle !== undefined) ||
+                   (cats.style !== null && cats.style !== undefined);
+      if (!hasAny) return isManual ? '<span class="c-m">ручной</span>' : '';
+      var l = (cats.line !== null && cats.line !== undefined) ? cats.line : '—';
+      var a = (cats.angle !== null && cats.angle !== undefined) ? cats.angle : '—';
+      var s = (cats.style !== null && cats.style !== undefined) ? cats.style : '—';
+      return '<span class="c-l">Т:' + l + '</span>' +
+             '<span class="c-a">У:' + a + '</span>' +
+             '<span class="c-s">С:' + s + '</span>' +
+             (isManual ? '<span class="c-m">(ручн)</span>' : '');
+    }
+
+    function qsdSelectPilot(idx, scrollToDesk) {
+      if (!tourneyData || !tourneyData.qualification) return;
+      if (isNaN(idx) || idx < 0 || idx >= tourneyData.qualification.length) return;
+      qsdActiveIdx = idx;
+      renderQualiScoringDesk();
+      if (scrollToDesk) {
+        var desk = document.getElementById('qualiScoringDesk');
+        if (desk && desk.scrollIntoView) desk.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
+
+    function qsdSetAttempt(attemptNum) {
+      qsdActiveAttempt = (attemptNum === 2) ? 2 : 1;
+      renderQualiScoringDesk();
+    }
+
+    function qsdApplyLimitPreset(l, a, s) {
+      if (!requireJudgeAuth()) return;
+      if (!tourneyData) return;
+      tourneyData.quali_limits = { line: l, angle: a, style: s };
+      renderQualiScoringDesk();
+      autoSave(true);
+    }
+
+    function qsdUpdateLimits() {
+      if (!requireJudgeAuth()) return;
+      if (!tourneyData) return;
+      var l = Math.max(5, Math.min(100, parseFloat(document.getElementById('qsdMaxLine').value) || 40));
+      var a = Math.max(5, Math.min(100, parseFloat(document.getElementById('qsdMaxAngle').value) || 30));
+      var s = Math.max(5, Math.min(100, parseFloat(document.getElementById('qsdMaxStyle').value) || 30));
+      tourneyData.quali_limits = { line: l, angle: a, style: s };
+      renderQualiScoringDesk();
+      autoSave(true);
+    }
+
+    function qsdApplyPilotScoreFromDesk(p, idx, runNum, newVal) {
+      window._qsdInternalUpdate = true;
+      try {
+        var tblInp = document.querySelector('input.score-input[data-idx="' + idx + '"][data-run="' + runNum + '"]');
+        if (tblInp) tblInp.value = (newVal === 0 ? '' : newVal);
+        updateQualiScore(idx, runNum, newVal, true);
+        var catsKey = (runNum === 1) ? 'r1_cats' : 'r2_cats';
+        var manKey = (runNum === 1) ? 'r1_manual' : 'r2_manual';
+        var miniEl = document.getElementById('qualiCatMini_' + idx + '_' + runNum);
+        if (miniEl) miniEl.innerHTML = formatQualiCatMini(p[catsKey], p[manKey]);
+        if (tourneyData.active_quali_pilot && tourneyData.active_quali_pilot.name === p.name) {
+          tourneyData.active_quali_pilot.run1 = parseFloat(p.run1) || 0;
+          tourneyData.active_quali_pilot.run2 = parseFloat(p.run2) || 0;
+          tourneyData.active_quali_pilot.r1_cats = p.r1_cats || null;
+          tourneyData.active_quali_pilot.r2_cats = p.r2_cats || null;
+          tourneyData.active_quali_pilot.r1_manual = !!p.r1_manual;
+          tourneyData.active_quali_pilot.r2_manual = !!p.r2_manual;
+          tourneyData.active_quali_pilot.best = p.best || 0;
+          tourneyData.active_quali_pilot.timestamp = Date.now();
+        }
+      } finally {
+        window._qsdInternalUpdate = false;
+      }
+      renderQualiScoringDesk();
+    }
+
+    function qsdSetCat(catKey, rawVal) {
+      if (!requireJudgeAuth()) return;
+      if (!tourneyData || !tourneyData.qualification || !tourneyData.qualification[qsdActiveIdx]) return;
+      var p = tourneyData.qualification[qsdActiveIdx];
+      var lim = getQualiLimits();
+      var maxV = lim[catKey] || 40;
+      var val = parseFloat(rawVal);
+      if (isNaN(val) || val < 0) val = 0;
+      if (val > maxV) val = maxV;
+      val = Math.round(val * 2) / 2;
+
+      var catsKey = (qsdActiveAttempt === 1) ? 'r1_cats' : 'r2_cats';
+      var manKey = (qsdActiveAttempt === 1) ? 'r1_manual' : 'r2_manual';
+      if (!p[catsKey]) p[catsKey] = { line: 0, angle: 0, style: 0 };
+      p[catsKey][catKey] = val;
+      p[manKey] = false;
+
+      var sum = Math.round(((parseFloat(p[catsKey].line) || 0) + (parseFloat(p[catsKey].angle) || 0) + (parseFloat(p[catsKey].style) || 0)) * 10) / 10;
+      qsdApplyPilotScoreFromDesk(p, qsdActiveIdx, qsdActiveAttempt, Math.min(100, sum));
+    }
+
+    function qsdStepCat(catKey, delta) {
+      if (!tourneyData || !tourneyData.qualification || !tourneyData.qualification[qsdActiveIdx]) return;
+      var p = tourneyData.qualification[qsdActiveIdx];
+      var catsKey = (qsdActiveAttempt === 1) ? 'r1_cats' : 'r2_cats';
+      var cur = (p[catsKey] && p[catsKey][catKey] !== undefined && p[catsKey][catKey] !== null) ? parseFloat(p[catsKey][catKey]) : 0;
+      qsdSetCat(catKey, cur + delta);
+    }
+
+    function qsdSetManualTotal(rawVal) {
+      if (!requireJudgeAuth()) return;
+      if (!tourneyData || !tourneyData.qualification || !tourneyData.qualification[qsdActiveIdx]) return;
+      var p = tourneyData.qualification[qsdActiveIdx];
+      var val = parseFloat(rawVal);
+      if (isNaN(val) || val < 0) val = 0;
+      if (val > 100) val = 100;
+      val = Math.round(val * 2) / 2;
+      var manKey = (qsdActiveAttempt === 1) ? 'r1_manual' : 'r2_manual';
+      p[manKey] = true;
+      qsdApplyPilotScoreFromDesk(p, qsdActiveIdx, qsdActiveAttempt, val);
+    }
+
+    function qsdResetToAutoSum() {
+      if (!requireJudgeAuth()) return;
+      if (!tourneyData || !tourneyData.qualification || !tourneyData.qualification[qsdActiveIdx]) return;
+      var p = tourneyData.qualification[qsdActiveIdx];
+      var catsKey = (qsdActiveAttempt === 1) ? 'r1_cats' : 'r2_cats';
+      var manKey = (qsdActiveAttempt === 1) ? 'r1_manual' : 'r2_manual';
+      p[manKey] = false;
+      var cats = p[catsKey] || { line: 0, angle: 0, style: 0 };
+      var sum = Math.round(((parseFloat(cats.line) || 0) + (parseFloat(cats.angle) || 0) + (parseFloat(cats.style) || 0)) * 10) / 10;
+      qsdApplyPilotScoreFromDesk(p, qsdActiveIdx, qsdActiveAttempt, Math.min(100, sum));
+    }
+
+    function qsdSetZeroRun() {
+      if (!requireJudgeAuth()) return;
+      if (!tourneyData || !tourneyData.qualification || !tourneyData.qualification[qsdActiveIdx]) return;
+      var p = tourneyData.qualification[qsdActiveIdx];
+      var catsKey = (qsdActiveAttempt === 1) ? 'r1_cats' : 'r2_cats';
+      var manKey = (qsdActiveAttempt === 1) ? 'r1_manual' : 'r2_manual';
+      p[catsKey] = { line: 0, angle: 0, style: 0 };
+      p[manKey] = false;
+      qsdApplyPilotScoreFromDesk(p, qsdActiveIdx, qsdActiveAttempt, 0);
+    }
+
+    function renderQualiScoringDesk() {
+      var desk = document.getElementById('qualiScoringDesk');
+      if (!desk || !tourneyData || !tourneyData.qualification) return;
+
+      var sel = document.getElementById('qsdPilotSelect');
+      var list = tourneyData.qualification;
+      if (qsdActiveIdx < 0 || qsdActiveIdx >= list.length) qsdActiveIdx = 0;
+
+      if (sel) {
+        var optsHtml = '';
+        list.forEach(function(pl, i) {
+          var label = '#' + (i + 1) + ' ' + (pl.name || 'Пилот #' + (i + 1)) + (pl.car ? (' — ' + pl.car) : '');
+          optsHtml += '<option value="' + i + '"' + (i === qsdActiveIdx ? ' selected' : '') + '>' + label.replace(/</g, '&lt;') + '</option>';
+        });
+        sel.innerHTML = optsHtml || '<option value="-1">Нет пилотов</option>';
+      }
+
+      var b1 = document.getElementById('qsdAttemptBtn1');
+      var b2 = document.getElementById('qsdAttemptBtn2');
+      if (b1) b1.classList.toggle('active', qsdActiveAttempt === 1);
+      if (b2) b2.classList.toggle('active', qsdActiveAttempt === 2);
+
+      var lim = getQualiLimits();
+      var elML = document.getElementById('qsdMaxLine');
+      var elMA = document.getElementById('qsdMaxAngle');
+      var elMS = document.getElementById('qsdMaxStyle');
+      if (elML) elML.value = lim.line;
+      if (elMA) elMA.value = lim.angle;
+      if (elMS) elMS.value = lim.style;
+
+      var lblML = document.getElementById('qsdMaxLineLabel');
+      var lblMA = document.getElementById('qsdMaxAngleLabel');
+      var lblMS = document.getElementById('qsdMaxStyleLabel');
+      if (lblML) lblML.textContent = 'макс. ' + lim.line;
+      if (lblMA) lblMA.textContent = 'макс. ' + lim.angle;
+      if (lblMS) lblMS.textContent = 'макс. ' + lim.style;
+
+      var presetKey = lim.line + ',' + lim.angle + ',' + lim.style;
+      document.querySelectorAll('.qsd-limit-preset').forEach(function(btn) {
+        btn.classList.toggle('active', btn.getAttribute('data-preset') === presetKey);
+      });
+
+      // Role-based locking
+      var role = (typeof currentJudgeRole !== 'undefined') ? currentJudgeRole : 'admin';
+      var isAdminRole = (role === 'admin' || !role);
+      var roleLbl = document.getElementById('qsdRoleLabel');
+      if (roleLbl) {
+        roleLbl.textContent = isAdminRole ? 'АДМИН / ВСЕ КАТЕГОРИИ' : (role === 'j1' ? 'СУДЬЯ 1 · ТРАЕКТОРИЯ' : (role === 'j2' ? 'СУДЬЯ 2 · УГОЛ' : 'СУДЬЯ 3 · СТИЛЬ'));
+      }
+      var cardL = document.getElementById('qsdCardLine');
+      var cardA = document.getElementById('qsdCardAngle');
+      var cardS = document.getElementById('qsdCardStyle');
+      if (cardL) cardL.classList.toggle('locked', !isAdminRole && role !== 'j1');
+      if (cardA) cardA.classList.toggle('locked', !isAdminRole && role !== 'j2');
+      if (cardS) cardS.classList.toggle('locked', !isAdminRole && role !== 'j3');
+
+      // Render quick presets scaled to each category max
+      var catsMeta = [
+        { key: 'line', max: lim.line, elId: 'qsdPresetsLine', inpId: 'qsdInputLine' },
+        { key: 'angle', max: lim.angle, elId: 'qsdPresetsAngle', inpId: 'qsdInputAngle' },
+        { key: 'style', max: lim.style, elId: 'qsdPresetsStyle', inpId: 'qsdInputStyle' }
+      ];
+      var p = list[qsdActiveIdx] || {};
+      var catsKey = (qsdActiveAttempt === 1) ? 'r1_cats' : 'r2_cats';
+      var manKey = (qsdActiveAttempt === 1) ? 'r1_manual' : 'r2_manual';
+      var runKey = (qsdActiveAttempt === 1) ? 'run1' : 'run2';
+      var cats = p[catsKey] || {};
+      var isManual = !!p[manKey];
+
+      catsMeta.forEach(function(cm) {
+        var inp = document.getElementById(cm.inpId);
+        if (inp) {
+          inp.max = cm.max;
+          inp.value = (cats[cm.key] !== undefined && cats[cm.key] !== null) ? cats[cm.key] : '';
+        }
+        var box = document.getElementById(cm.elId);
+        if (box) {
+          var steps = [1, 0.9, 0.8, 0.65, 0].map(function(r) { return Math.round(cm.max * r * 2) / 2; });
+          box.innerHTML = steps.map(function(v) {
+            return '<button type="button" class="qsd-preset-btn" onclick="qsdSetCat(\'' + cm.key + '\',' + v + ')">' + v + '</button>';
+          }).join('');
+        }
+      });
+
+      var headEl = document.getElementById('qsdTotalHeading');
+      if (headEl) headEl.textContent = 'ИТОГ ПОПЫТКИ ' + qsdActiveAttempt;
+      var totInp = document.getElementById('qsdTotalInput');
+      if (totInp) totInp.value = (p[runKey] !== undefined && p[runKey] !== null && parseFloat(p[runKey]) !== 0) ? p[runKey] : '';
+      var manBadge = document.getElementById('qsdManualBadge');
+      if (manBadge) manBadge.style.display = isManual ? 'inline-block' : 'none';
+      var resetBtn = document.getElementById('qsdResetAutoBtn');
+      if (resetBtn) resetBtn.style.display = isManual ? 'inline-block' : 'none';
     }
 
     function renderQualiTable() {
@@ -10252,20 +10602,25 @@ function applyQualiPreset(type) {
           ? '<button type="button" class="btn small" style="background:#10b981; color:#0f172a; font-weight:900; padding:2px 6px; font-size:10px; border-radius:4px; box-shadow:0 0 8px rgba(16,185,129,0.5);" onclick="setQualiPilotOnTrack(' + idx + ')">● В ЭФИРЕ</button>'
           : '<button type="button" class="btn small" style="background:rgba(255,255,255,0.06); color:#94a3b8; font-weight:800; padding:2px 6px; font-size:10px; border-radius:4px; border:1px solid rgba(255,255,255,0.12);" onclick="setQualiPilotOnTrack(' + idx + ')" title="Отправить пилота на трассу (в эфир зрителям)">🏎️ В эфир</button>';
 
+        var r1MiniHtml = formatQualiCatMini(pilot.r1_cats, pilot.r1_manual);
+        var r2MiniHtml = formatQualiCatMini(pilot.r2_cats, pilot.r2_manual);
+        var scoreBtnHtml = '<button type="button" class="btn small" style="background:rgba(245,158,11,0.12); color:#f59e0b; font-weight:800; padding:2px 6px; font-size:11px; border-radius:4px; border:1px solid rgba(245,158,11,0.35);" onclick="qsdSelectPilot(' + idx + ', true)" title="Выставить баллы по категориям (Траектория / Угол / Стиль)">Оценить</button>';
+
         tr.innerHTML = 
           '<td><span class="quali-rank-pill' + rankClass + '">' + rankText + '</span></td>' +
           '<td><input type="text" class="seed-input" value="' + (pilot.seed || rankNum) + '" onchange="updateQualiPilot(' + idx + ', \'seed\', this.value)"></td>' +
           '<td style="text-align:center;">' + groupSelectHtml + '</td>' +
           '<td><input type="text" class="name-input" value="' + (pilot.name || '') + '" onchange="updateQualiPilot(' + idx + ', \'name\', this.value)" placeholder="Имя пилота"></td>' +
           '<td><input type="text" class="car-input" value="' + (pilot.car || '') + '" onchange="updateQualiPilot(' + idx + ', \'car\', this.value)" placeholder="Автомобиль"></td>' +
-          '<td><input type="number" step="0.5" min="0" max="100" class="score-input" placeholder="0" data-idx="' + idx + '" data-pilot-name="' + encodeURIComponent(pilot.name || '') + '" data-run="1" value="' + r1Display + '" onfocus="handleScoreFocus(this)" onclick="handleScoreClick(this)" onblur="handleScoreBlur(this, ' + idx + ', 1)" oninput="handleScoreInput(this, ' + idx + ', 1)" onchange="updateQualiScore(' + idx + ', 1, this.value, true)" onkeydown="handleQualiScoreKey(event, ' + idx + ', 1)" onwheel="this.blur()"></td>' +
-          '<td><input type="number" step="0.5" min="0" max="100" class="score-input" placeholder="0" data-idx="' + idx + '" data-pilot-name="' + encodeURIComponent(pilot.name || '') + '" data-run="2" value="' + r2Display + '" onfocus="handleScoreFocus(this)" onclick="handleScoreClick(this)" onblur="handleScoreBlur(this, ' + idx + ', 2)" oninput="handleScoreInput(this, ' + idx + ', 2)" onchange="updateQualiScore(' + idx + ', 2, this.value, true)" onkeydown="handleQualiScoreKey(event, ' + idx + ', 2)" onwheel="this.blur()"></td>' +
+          '<td><input type="number" step="0.5" min="0" max="100" class="score-input" placeholder="0" data-idx="' + idx + '" data-pilot-name="' + encodeURIComponent(pilot.name || '') + '" data-run="1" value="' + r1Display + '" onfocus="handleScoreFocus(this)" onclick="handleScoreClick(this)" onblur="handleScoreBlur(this, ' + idx + ', 1)" oninput="handleScoreInput(this, ' + idx + ', 1)" onchange="updateQualiScore(' + idx + ', 1, this.value, true)" onkeydown="handleQualiScoreKey(event, ' + idx + ', 1)" onwheel="this.blur()"><div class="quali-cat-mini" id="qualiCatMini_' + idx + '_1">' + r1MiniHtml + '</div></td>' +
+          '<td><input type="number" step="0.5" min="0" max="100" class="score-input" placeholder="0" data-idx="' + idx + '" data-pilot-name="' + encodeURIComponent(pilot.name || '') + '" data-run="2" value="' + r2Display + '" onfocus="handleScoreFocus(this)" onclick="handleScoreClick(this)" onblur="handleScoreBlur(this, ' + idx + ', 2)" oninput="handleScoreInput(this, ' + idx + ', 2)" onchange="updateQualiScore(' + idx + ', 2, this.value, true)" onkeydown="handleQualiScoreKey(event, ' + idx + ', 2)" onwheel="this.blur()"><div class="quali-cat-mini" id="qualiCatMini_' + idx + '_2">' + r2MiniHtml + '</div></td>' +
           '<td><span class="best-badge' + (rankNum === 1 ? ' gold' : '') + '" id="qualiBestBadge_' + idx + '" title="' + badgeTooltip + '">' + best + '</span></td>' +
           '<td><span class="pass-pill" style="color:' + passColor + '; background:rgba(255,255,255,0.06); border:1px solid ' + passColor + '; padding:3px 8px; border-radius:4px; font-weight:800; font-size:11px;">' + passText + '</span></td>' +
-          '<td style="white-space:nowrap; text-align:center;">' + trackBtnHtml + ' <button class="btn small danger" style="padding:2px 6px; font-size:11px;" onclick="clearQualiRow(' + idx + ')" title="Очистить строку">✕</button></td>';
+          '<td style="white-space:nowrap; text-align:center;">' + scoreBtnHtml + ' ' + trackBtnHtml + ' <button class="btn small danger" style="padding:2px 6px; font-size:11px;" onclick="clearQualiRow(' + idx + ')" title="Очистить строку">✕</button></td>';
 
         tbody.appendChild(tr);
       });
+      if (typeof renderQualiScoringDesk === 'function') renderQualiScoringDesk();
       if (typeof updateQualiGroupChipCounts === 'function') updateQualiGroupChipCounts();
       if (typeof applyQualiTableVisibility === 'function') applyQualiTableVisibility();
       if (typeof activePilotSearchQuery !== 'undefined' && activePilotSearchQuery && typeof onJudgePilotSearch === 'function') {
@@ -10419,6 +10774,20 @@ function applyQualiPreset(type) {
       else if (runNum === 2) p.run2 = numVal;
       p._local_edit_time = Date.now();
 
+      if (!window._qsdInternalUpdate) {
+        var catsKey = (runNum === 1) ? 'r1_cats' : 'r2_cats';
+        var manKey = (runNum === 1) ? 'r1_manual' : 'r2_manual';
+        if (p[catsKey]) {
+          var cSum = Math.round(((parseFloat(p[catsKey].line) || 0) + (parseFloat(p[catsKey].angle) || 0) + (parseFloat(p[catsKey].style) || 0)) * 10) / 10;
+          p[manKey] = (Math.abs(cSum - numVal) > 0.01);
+        }
+        var miniEl = document.getElementById('qualiCatMini_' + idx + '_' + runNum);
+        if (miniEl) miniEl.innerHTML = formatQualiCatMini(p[catsKey], p[manKey]);
+        if (idx === qsdActiveIdx && runNum === qsdActiveAttempt && typeof renderQualiScoringDesk === 'function') {
+          renderQualiScoringDesk();
+        }
+      }
+
       var r1 = parseFloat(p.run1) || 0;
       var r2 = parseFloat(p.run2) || 0;
       p.total = Math.round((r1 + r2) * 10) / 10;
@@ -10482,6 +10851,10 @@ function applyQualiPreset(type) {
       p.car = '';
       p.run1 = 0;
       p.run2 = 0;
+      p.r1_cats = null;
+      p.r2_cats = null;
+      p.r1_manual = false;
+      p.r2_manual = false;
       p.total = 0;
       p.single_best = 0;
       p.worse = 0;

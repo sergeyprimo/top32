@@ -344,7 +344,7 @@ if (!window.AC_TOP32_DATA) {
         for (var q = 0; q < data.qualification.length; q++) {
           var qp = data.qualification[q];
           if (!qp) continue;
-          s += '|q:' + (qp.name || '') + ':' + (qp.run1 || '') + ':' + (qp.run2 || '') + ':' + (qp.best || '') + ':' + (qp.rank || '') + ':' + (qp.seed || '') + ':' + (qp.group || '');
+          s += '|q:' + (qp.name || '') + ':' + (qp.run1 || '') + ':' + (qp.run2 || '') + ':' + (qp.best || '') + ':' + (qp.rank || '') + ':' + (qp.seed || '') + ':' + (qp.group || '') + ':' + (qp.r1_cats ? (qp.r1_cats.line + ',' + qp.r1_cats.angle + ',' + qp.r1_cats.style) : '') + ':' + (qp.r2_cats ? (qp.r2_cats.line + ',' + qp.r2_cats.angle + ',' + qp.r2_cats.style) : '') + ':' + (qp.r1_manual ? 1 : 0) + ':' + (qp.r2_manual ? 1 : 0);
         }
       }
       var checkLists = [data.battles, data.battles_top24, data.battles_top16, data.battles_top8, data.battles_top4];
@@ -2694,6 +2694,27 @@ if (!window.AC_TOP32_DATA) {
             : ('Лучшая: ' + maxVal + ' | Худшая (тай-брейк): ' + minVal + ' | Сумма: ' + sumVal);
           scoresDiv.appendChild(bestChip);
 
+          var qLim = (data && data.quali_limits) || { line: 40, angle: 30, style: 30 };
+          var limL = parseFloat(qLim.line) || 40;
+          var limA = parseFloat(qLim.angle) || 30;
+          var limS = parseFloat(qLim.style) || 30;
+          var hasR1Cats = !!(p.r1_cats && (p.r1_cats.line != null || p.r1_cats.angle != null || p.r1_cats.style != null));
+          var hasR2Cats = !!(p.r2_cats && (p.r2_cats.line != null || p.r2_cats.angle != null || p.r2_cats.style != null));
+
+          if (hasR1Cats || hasR2Cats) {
+            var bestCats = (numR2 > numR1 && hasR2Cats) ? p.r2_cats : (hasR1Cats ? p.r1_cats : p.r2_cats);
+            var bestMan = (numR2 > numR1 && hasR2Cats) ? !!p.r2_manual : !!p.r1_manual;
+            var inlineCats = document.createElement('span');
+            inlineCats.className = 'quali-cat-inline';
+            inlineCats.title = 'Нажмите на карточку, чтобы раскрыть детализацию по попыткам';
+            inlineCats.innerHTML =
+              '<span class="qci-l">Т:' + (bestCats.line != null ? bestCats.line : '—') + '</span>' +
+              '<span class="qci-a">У:' + (bestCats.angle != null ? bestCats.angle : '—') + '</span>' +
+              '<span class="qci-s">С:' + (bestCats.style != null ? bestCats.style : '—') + '</span>' +
+              (bestMan ? '<span class="qci-m">ручн</span>' : '');
+            scoresDiv.appendChild(inlineCats);
+          }
+
           var passPill = document.createElement('span');
           passPill.className = 'pass-pill';
           if (r <= 4) {
@@ -2717,6 +2738,33 @@ if (!window.AC_TOP32_DATA) {
 
           inner.appendChild(scoresDiv);
           card.appendChild(inner);
+
+          if (hasR1Cats || hasR2Cats) {
+            card.classList.add('has-cats');
+            var buildRunBox = function(label, runScore, cats, isMan) {
+              var lVal = (cats && cats.line != null) ? parseFloat(cats.line) : 0;
+              var aVal = (cats && cats.angle != null) ? parseFloat(cats.angle) : 0;
+              var sVal = (cats && cats.style != null) ? parseFloat(cats.style) : 0;
+              var lPct = Math.min(100, Math.round((lVal / limL) * 100));
+              var aPct = Math.min(100, Math.round((aVal / limA) * 100));
+              var sPct = Math.min(100, Math.round((sVal / limS) * 100));
+              return '<div class="quali-cat-run-box">' +
+                '<div class="quali-cat-run-head"><span>' + label + (isMan ? ' · ручной' : '') + '</span><span class="quali-cat-run-total">' + runScore + ' Б</span></div>' +
+                '<div class="quali-cat-bars">' +
+                  '<div class="quali-cat-bar-row"><span>Траектория</span><div class="quali-cat-bar-track"><div class="quali-cat-bar-fill fill-line" style="width:' + lPct + '%"></div></div><span>' + (cats && cats.line != null ? cats.line : '—') + '/' + limL + '</span></div>' +
+                  '<div class="quali-cat-bar-row"><span>Угол</span><div class="quali-cat-bar-track"><div class="quali-cat-bar-fill fill-angle" style="width:' + aPct + '%"></div></div><span>' + (cats && cats.angle != null ? cats.angle : '—') + '/' + limA + '</span></div>' +
+                  '<div class="quali-cat-bar-row"><span>Стиль</span><div class="quali-cat-bar-track"><div class="quali-cat-bar-fill fill-style" style="width:' + sPct + '%"></div></div><span>' + (cats && cats.style != null ? cats.style : '—') + '/' + limS + '</span></div>' +
+                '</div></div>';
+            };
+            var drawer = document.createElement('div');
+            drawer.className = 'quali-cat-drawer';
+            drawer.innerHTML = buildRunBox('ПОПЫТКА 1', r1Val, p.r1_cats, !!p.r1_manual) + buildRunBox('ПОПЫТКА 2', r2Val, p.r2_cats, !!p.r2_manual);
+            card.appendChild(drawer);
+            card.addEventListener('click', function() {
+              this.classList.toggle('cats-open');
+            });
+          }
+
           col.appendChild(card);
 
           // Concept 3: Qualifying cutoff banner
