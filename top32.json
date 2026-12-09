@@ -1,5 +1,5 @@
 {
-  "tournament_name": "VEDRO D",
+  "tournament_name": "VEDRO DRIFT CUP",
   "badge_text": "ГАЗДЕРЖИМ.РФ",
   "badge_brand": "ГАЗДЕРЖИМ",
   "badge_domain": "РФ",
@@ -9,7 +9,7 @@
   "stage": "quali",
   "active_battle_id": 1,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1hb7HCRr4IHFVkWJQx5Ud_v9-am2d7UwDyb_bImFKiCQ/export?format=csv",
-  "last_updated": 1796783248912,
+  "last_updated": 1796783250636,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -2790,10 +2790,10 @@
     }
   ],
   "quali_calc_mode": "best",
-  "tournament_title": "VEDRO D",
+  "tournament_title": "VEDRO DRIFT CUP",
   "intro_settings": {
     "headerLogo": "VD",
-    "tournamentTitle": "VEDRO D",
+    "tournamentTitle": "VEDRO DRIFT CUP",
     "tournamentSub": "ГАЗДЕРЖИМ",
     "statusText": "Скоро квалификация",
     "metaServer": "Vedro Drift Cup",
