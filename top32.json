@@ -7,9 +7,9 @@
   "public_url": "https://sergeyprimo.github.io/top32/",
   "backup_sheet_webhook": "https://script.google.com/macros/s/AKfycbwiJ6dGQyGtrHhoi5Ri1OOJD5RuPbkQAF8JfgAGZ3RiObIXpbBywmFEJmyGVjpJ6G_6uQ/exec",
   "stage": "top32",
-  "active_battle_id": 14,
+  "active_battle_id": 15,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1hb7HCRr4IHFVkWJQx5Ud_v9-am2d7UwDyb_bImFKiCQ/export?format=csv",
-  "last_updated": 1796845480595,
+  "last_updated": 1796845482872,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -2182,21 +2182,21 @@
         "is_placeholder": false,
         "best": 82.5
       },
-      "winner": null,
-      "status": "live",
+      "winner": "lead",
+      "status": "finished",
       "is_direct_quali": true,
       "judges": [
         {
           "name": "С1",
-          "vote": null
+          "vote": "lead"
         },
         {
           "name": "С2",
-          "vote": null
+          "vote": "lead"
         },
         {
           "name": "С3",
-          "vote": null
+          "vote": "lead"
         }
       ]
     },
@@ -2223,21 +2223,21 @@
         "is_placeholder": false,
         "best": 74
       },
-      "winner": null,
-      "status": "upcoming",
+      "winner": "lead",
+      "status": "finished",
       "is_direct_quali": true,
       "judges": [
         {
           "name": "С1",
-          "vote": null
+          "vote": "lead"
         },
         {
           "name": "С2",
-          "vote": null
+          "vote": "lead"
         },
         {
           "name": "С3",
-          "vote": null
+          "vote": "lead"
         }
       ]
     },
@@ -2546,13 +2546,16 @@
         "best": 97.5
       },
       "chase": {
-        "seed": "—",
-        "name": "Победитель Хита #14",
-        "car": "Ожидание заезда",
-        "is_placeholder": true
+        "seed": 14,
+        "name": "Владимир Шапошников",
+        "car": "db_toyota_supra_a80_vladimir_shaposhnikov",
+        "number": "14",
+        "quali_score": 87.5,
+        "is_placeholder": false,
+        "best": 87.5
       },
       "winner": null,
-      "status": "waiting",
+      "status": "upcoming",
       "judges": [
         {
           "name": "С1",
@@ -2575,6 +2578,15 @@
       "bracket": "right",
       "pair_title": "ТОП-16 • ХИТ #8",
       "lead": {
+        "seed": 6,
+        "name": "Алмаз Муртазин",
+        "car": "db_bmw_m2_g87_almaz_murtazin",
+        "number": "6",
+        "quali_score": 94,
+        "is_placeholder": false,
+        "best": 94
+      },
+      "chase": {
         "seed": 11,
         "name": "Дмитрий Анохин",
         "car": "VDC BMW E92 M3 Public 5.0",
@@ -2583,14 +2595,8 @@
         "is_placeholder": false,
         "best": 90
       },
-      "chase": {
-        "seed": "—",
-        "name": "Победитель Хита #15",
-        "car": "Ожидание заезда",
-        "is_placeholder": true
-      },
       "winner": null,
-      "status": "waiting",
+      "status": "upcoming",
       "judges": [
         {
           "name": "С1",
