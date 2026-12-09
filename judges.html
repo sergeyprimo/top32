@@ -4528,8 +4528,8 @@
     </div>
 
     <!-- Hidden file inputs -->
-    <input type="file" id="qualiDriversFileInput" accept=".json,.js,.txt" style="display:none" onchange="handleQualiDriversFile(event)">
-    <input type="file" id="localDriversFileInput" accept=".json,.js,.txt" style="display:none" onchange="handleLocalDriversFile(event)">
+    <input type="file" id="qualiDriversFileInput" accept=".json,.js,.txt,.ini,.csv" style="display:none" onchange="handleQualiDriversFile(event)">
+    <input type="file" id="localDriversFileInput" accept=".json,.js,.txt,.ini,.csv" style="display:none" onchange="handleLocalDriversFile(event)">
 
     <!-- Qualification Groups Toolbar -->
     <div class="quali-groups-bar" id="qualiGroupsBar">
@@ -15039,6 +15039,54 @@ async function saveData() {
       return drivers;
     }
 
+    function parseDriversFromIni(content) {
+      if (!content || content.indexOf('[') === -1 || content.indexOf('=') === -1) return [];
+      var lines = content.split(/\r?\n/);
+      var sections = [];
+      var current = null;
+
+      for (var i = 0; i < lines.length; i++) {
+        var raw = lines[i].trim();
+        if (!raw || raw.charAt(0) === ';' || raw.charAt(0) === '#') continue;
+        var secMatch = raw.match(/^\[([^\]]+)\]$/);
+        if (secMatch) {
+          if (current) sections.push(current);
+          current = { _section: secMatch[1].trim() };
+          continue;
+        }
+        if (current) {
+          var eqIdx = raw.indexOf('=');
+          if (eqIdx > 0) {
+            var k = raw.slice(0, eqIdx).trim().toUpperCase();
+            var v = raw.slice(eqIdx + 1).trim();
+            current[k] = v;
+          }
+        }
+      }
+      if (current) sections.push(current);
+
+      var seen = {};
+      var result = [];
+      for (var j = 0; j < sections.length; j++) {
+        var s = sections[j];
+        if (s.SPECTATOR_MODE === '1' || String(s.SPECTATOR_MODE || '').toLowerCase() === 'true') continue;
+        var name = (s.DRIVERNAME || s.DRIVER_NAME || s.NAME || s.PILOT || '').trim();
+        if (!name || name === '---') continue;
+        var key = name.toLowerCase();
+        if (seen[key]) continue;
+        seen[key] = true;
+        result.push({
+          name: name,
+          car: (s.MODEL || s.CAR || s.VEHICLE || 'DRIFT CAR').trim(),
+          number: (s.NUMBER || s.CAR_NUMBER || String(result.length + 1)).trim(),
+          group: (s.GROUP || s.TEAM || '').trim(),
+          run1: 0,
+          run2: 0
+        });
+      }
+      return result;
+    }
+
     function parseUniversalDrivers(content) {
       if (!content) return [];
       content = content.replace(/^\uFEFF/, '').trim();
@@ -15048,6 +15096,11 @@ async function saveData() {
         data = JSON.parse(content);
         var res = parseServerDrivers(data);
         if (res && res.length > 0) return res;
+      } catch(e) {}
+
+      try {
+        var iniRes = parseDriversFromIni(content);
+        if (iniRes && iniRes.length > 0) return iniRes;
       } catch(e) {}
 
       if (content.indexOf('=') !== -1) {
@@ -19777,7 +19830,7 @@ async function saveData() {
   </div>
 
   <datalist id="pilotsDatalist"></datalist>
-  <input type="file" id="localDriversFileInput" accept=".json,.js,.txt" style="display:none" onchange="handleLocalDriversFile(event)">
+  <input type="file" id="localDriversFileInput" accept=".json,.js,.txt,.ini,.csv" style="display:none" onchange="handleLocalDriversFile(event)">
   <!-- Theme & Colors Modal -->
   <div class="share-modal-overlay" id="themeModal" style="display:none;" onclick="if(event.target===this)closeThemeModal()">
     <div class="share-modal-card" style="max-width:760px; width:95%; max-height:92vh; overflow-y:auto; border:1px solid rgba(56,189,248,0.3);">
@@ -19957,7 +20010,7 @@ async function saveData() {
           <div style="font-size:12px; font-weight:800; color:#34d399; margin-bottom:8px;">🎮 ИМПОРТ ПИЛОТОВ</div>
           <div style="display:flex; gap:10px; flex-wrap:wrap;">
             <button class="btn" style="background:#0284c7; color:#fff; border:1px solid #38bdf8; font-weight:800; flex:1; min-width:180px; padding:9px 14px; border-radius:8px;" onclick="loadQualiFromDrivers(); closeQualiProSettingsModal();" title="Загрузить подключенных пилотов из игры Assetto Corsa">🎮 Из игры (AC)</button>
-            <button class="btn" style="background:#1e293b; color:#38bdf8; border:1px solid rgba(56,189,248,0.35); font-weight:800; flex:1; min-width:180px; padding:9px 14px; border-radius:8px;" onclick="document.getElementById('qualiDriversFileInput').click(); closeQualiProSettingsModal();" title="Выбрать файл drivers.json с диска ПК">📂 Выбрать drivers.json</button>
+            <button class="btn" style="background:#1e293b; color:#38bdf8; border:1px solid rgba(56,189,248,0.35); font-weight:800; flex:1; min-width:180px; padding:9px 14px; border-radius:8px;" onclick="document.getElementById('qualiDriversFileInput').click(); closeQualiProSettingsModal();" title="Выбрать файл drivers.json или entry_list.ini с диска ПК">📂 Файл (.json / .ini)</button>
             <button class="btn" style="background:linear-gradient(135deg, #0284c7 0%, #0369a1 100%); color:#fff; border:1px solid #38bdf8; font-weight:800; flex:1; min-width:180px; padding:9px 14px; border-radius:8px;" onclick="closeQualiProSettingsModal(); openQualiGoogleSheetModal();" title="Импорт участников из Google Таблицы">📊 Из Google Таблицы</button>
           </div>
         </div>
