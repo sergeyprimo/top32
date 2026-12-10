@@ -9,7 +9,7 @@
   "stage": "quali",
   "active_battle_id": 1,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1hb7HCRr4IHFVkWJQx5Ud_v9-am2d7UwDyb_bImFKiCQ/export?format=csv",
-  "last_updated": 1796938000628,
+  "last_updated": 1796938002723,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -435,7 +435,7 @@
     {
       "rank": 27,
       "seed": 27,
-      "name": "Aleksandr Lazorenko",
+      "name": "Aleksandr Lazorenko (СОРОКОПУДИКИ)",
       "car": "BMW E30 B58B30",
       "number": "27",
       "group": "SOROKOPUDIKI",
