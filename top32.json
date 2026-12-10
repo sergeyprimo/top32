@@ -9,7 +9,7 @@
   "stage": "quali",
   "active_battle_id": 1,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1hb7HCRr4IHFVkWJQx5Ud_v9-am2d7UwDyb_bImFKiCQ/export?format=csv",
-  "last_updated": 1796937980933,
+  "last_updated": 1796937983864,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -179,7 +179,7 @@
     {
       "rank": 11,
       "seed": 11,
-      "name": "Artem Drozdov",
+      "name": "Artem Drozdov (ЮК \"ВАШ ЮРИСТ\")",
       "car": "Nissan Silvia S15 SR20-DET",
       "number": "11",
       "group": "IURIDICHESKAIA KOMPANIIA \"VASH IURIST\"",
