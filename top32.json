@@ -9,7 +9,7 @@
   "stage": "quali",
   "active_battle_id": 1,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1hb7HCRr4IHFVkWJQx5Ud_v9-am2d7UwDyb_bImFKiCQ/export?format=csv",
-  "last_updated": 1796938045537,
+  "last_updated": 1796938056018,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -675,7 +675,7 @@
     {
       "rank": 42,
       "seed": 42,
-      "name": "Ruslan Rzhevskii",
+      "name": "Ruslan Rzhevskii (ТУРБОДЕТКИ)",
       "car": "BMW F20 2JZ-GTE",
       "number": "42",
       "group": "TURBODETKI",
