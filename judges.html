@@ -5959,6 +5959,7 @@ function updateAuthUI() {
       badge.title = 'Режим просмотра. Нажмите, чтобы войти как Администратор';
     }
   }
+  if (typeof renderQualiScoringDesk === 'function') renderQualiScoringDesk();
 
   if (btnAdmin) {
     if (isJudgeAuthorized && currentJudgeRole === 'admin') {
@@ -10434,18 +10435,25 @@ function applyQualiPreset(type) {
       });
 
       // Role-based locking
-      var role = (typeof currentJudgeRole !== 'undefined') ? currentJudgeRole : 'admin';
-      var isAdminRole = (role === 'admin' || !role);
+      var role = (typeof currentJudgeRole !== 'undefined') ? currentJudgeRole : 'viewer';
+      var isAdminRole = (role === 'admin');
+      var isJ1 = (role === 'judge1' || role === 'j1');
+      var isJ2 = (role === 'judge2' || role === 'j2');
+      var isJ3 = (role === 'judge3' || role === 'j3');
       var roleLbl = document.getElementById('qsdRoleLabel');
       if (roleLbl) {
-        roleLbl.textContent = isAdminRole ? 'АДМИН / ВСЕ КАТЕГОРИИ' : (role === 'j1' ? 'СУДЬЯ 1 · ТРАЕКТОРИЯ' : (role === 'j2' ? 'СУДЬЯ 2 · УГОЛ' : 'СУДЬЯ 3 · СТИЛЬ'));
+        if (isAdminRole) roleLbl.textContent = 'АДМИН · ВСЕ КАТЕГОРИИ';
+        else if (isJ1) roleLbl.textContent = 'СУДЬЯ #1 · ТРАЕКТОРИЯ';
+        else if (isJ2) roleLbl.textContent = 'СУДЬЯ #2 · УГОЛ';
+        else if (isJ3) roleLbl.textContent = 'СУДЬЯ #3 · СТИЛЬ';
+        else roleLbl.textContent = 'ТОЛЬКО ПРОСМОТР';
       }
       var cardL = document.getElementById('qsdCardLine');
       var cardA = document.getElementById('qsdCardAngle');
       var cardS = document.getElementById('qsdCardStyle');
-      if (cardL) cardL.classList.toggle('locked', !isAdminRole && role !== 'j1');
-      if (cardA) cardA.classList.toggle('locked', !isAdminRole && role !== 'j2');
-      if (cardS) cardS.classList.toggle('locked', !isAdminRole && role !== 'j3');
+      if (cardL) cardL.classList.toggle('locked', !isAdminRole && !isJ1);
+      if (cardA) cardA.classList.toggle('locked', !isAdminRole && !isJ2);
+      if (cardS) cardS.classList.toggle('locked', !isAdminRole && !isJ3);
 
       // Render quick presets scaled to each category max
       var catsMeta = [
