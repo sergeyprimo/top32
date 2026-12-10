@@ -9,7 +9,7 @@
   "stage": "quali",
   "active_battle_id": 1,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1hb7HCRr4IHFVkWJQx5Ud_v9-am2d7UwDyb_bImFKiCQ/export?format=csv",
-  "last_updated": 1796937412651,
+  "last_updated": 1796937415886,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -148,7 +148,7 @@
       "rank": 9,
       "seed": 9,
       "name": "Igor Dawidow",
-      "car": "DRIFT CAR",
+      "car": "Nissan Skyline R32 1.5JZ-GTE",
       "number": "9",
       "group": "",
       "run1": 0,
