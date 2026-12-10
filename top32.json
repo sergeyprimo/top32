@@ -9,7 +9,7 @@
   "stage": "quali",
   "active_battle_id": 1,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1hb7HCRr4IHFVkWJQx5Ud_v9-am2d7UwDyb_bImFKiCQ/export?format=csv",
-  "last_updated": 1796937455123,
+  "last_updated": 1796937464848,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -244,7 +244,7 @@
       "rank": 15,
       "seed": 15,
       "name": "Mihail Erofeev",
-      "car": "DRIFT CAR",
+      "car": "Flanker F VR38-DET",
       "number": "15",
       "group": "",
       "run1": 0,
