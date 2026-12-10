@@ -9,7 +9,7 @@
   "stage": "quali",
   "active_battle_id": 1,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1hb7HCRr4IHFVkWJQx5Ud_v9-am2d7UwDyb_bImFKiCQ/export?format=csv",
-  "last_updated": 1796937485371,
+  "last_updated": 1796937490607,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -356,7 +356,7 @@
       "rank": 22,
       "seed": 22,
       "name": "Roman Kontievskii",
-      "car": "DRIFT CAR",
+      "car": "BMW E36 M60B40 T",
       "number": "22",
       "group": "",
       "run1": 0,
