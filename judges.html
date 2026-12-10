@@ -10448,12 +10448,13 @@ function applyQualiPreset(type) {
         else if (isJ3) roleLbl.textContent = 'СУДЬЯ #3 · СТИЛЬ';
         else roleLbl.textContent = 'ТОЛЬКО ПРОСМОТР';
       }
+      var canScoreCats = (isAdminRole || isJ1 || isJ2 || isJ3);
       var cardL = document.getElementById('qsdCardLine');
       var cardA = document.getElementById('qsdCardAngle');
       var cardS = document.getElementById('qsdCardStyle');
-      if (cardL) cardL.classList.toggle('locked', !isAdminRole && !isJ1);
-      if (cardA) cardA.classList.toggle('locked', !isAdminRole && !isJ2);
-      if (cardS) cardS.classList.toggle('locked', !isAdminRole && !isJ3);
+      if (cardL) cardL.classList.toggle('locked', !canScoreCats);
+      if (cardA) cardA.classList.toggle('locked', !canScoreCats);
+      if (cardS) cardS.classList.toggle('locked', !canScoreCats);
 
       // Render quick presets scaled to each category max
       var catsMeta = [
