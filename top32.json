@@ -9,7 +9,7 @@
   "stage": "quali",
   "active_battle_id": 1,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1hb7HCRr4IHFVkWJQx5Ud_v9-am2d7UwDyb_bImFKiCQ/export?format=csv",
-  "last_updated": 1796937931383,
+  "last_updated": 1796937957944,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -883,7 +883,7 @@
     {
       "rank": 55,
       "seed": 55,
-      "name": "Aleksandr Tsepelev",
+      "name": "Aleksandr Tsepelev (ЮК \"ВАШ ЮРИСТ\")",
       "car": "BMW E46 LS2",
       "number": "55",
       "group": "IURIDICHESKAIA KOMPANIIA \"VASH IURIST\"",
