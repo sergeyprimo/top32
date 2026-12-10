@@ -9,7 +9,7 @@
   "stage": "quali",
   "active_battle_id": 1,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1hb7HCRr4IHFVkWJQx5Ud_v9-am2d7UwDyb_bImFKiCQ/export?format=csv",
-  "last_updated": 1796937839377,
+  "last_updated": 1796937853444,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -467,7 +467,7 @@
     {
       "rank": 29,
       "seed": 29,
-      "name": "Kira Levchenko",
+      "name": "Kira Levchenko (XyYaris Team)",
       "car": "Toyota Yaris GR 13B-REV",
       "number": "29",
       "group": "XYYARIS TEAM",
