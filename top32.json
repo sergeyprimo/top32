@@ -9,7 +9,7 @@
   "stage": "quali",
   "active_battle_id": 1,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1hb7HCRr4IHFVkWJQx5Ud_v9-am2d7UwDyb_bImFKiCQ/export?format=csv",
-  "last_updated": 1796938029115,
+  "last_updated": 1796938038069,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -531,7 +531,7 @@
     {
       "rank": 33,
       "seed": 33,
-      "name": "Nikita Melnikov",
+      "name": "Nikita Melnikov (LSE Drift Team)",
       "car": "Toyota Supra A80 2JZ-GTE",
       "number": "33",
       "group": "LSE DRIFT TEAM",
