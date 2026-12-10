@@ -9,7 +9,7 @@
   "stage": "quali",
   "active_battle_id": 1,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1hb7HCRr4IHFVkWJQx5Ud_v9-am2d7UwDyb_bImFKiCQ/export?format=csv",
-  "last_updated": 1796938771240,
+  "last_updated": 1796938818653,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -964,7 +964,7 @@
     },
     {
       "rank": 60,
-      "seed": 60,
+      "seed": "19",
       "name": "Nikita Volskiy",
       "car": "Toyota Supra A80 2JZ-GTE",
       "number": "—",
