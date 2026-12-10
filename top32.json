@@ -9,7 +9,7 @@
   "stage": "quali",
   "active_battle_id": 1,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1hb7HCRr4IHFVkWJQx5Ud_v9-am2d7UwDyb_bImFKiCQ/export?format=csv",
-  "last_updated": 1796937566725,
+  "last_updated": 1796937572588,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -516,7 +516,7 @@
       "rank": 32,
       "seed": 32,
       "name": "Azamat Maigarin",
-      "car": "DRIFT CAR",
+      "car": "Nissan Skyline R32 1.5JZ-GTE",
       "number": "32",
       "group": "",
       "run1": 0,
