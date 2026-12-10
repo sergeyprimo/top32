@@ -9,7 +9,7 @@
   "stage": "quali",
   "active_battle_id": 1,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1hb7HCRr4IHFVkWJQx5Ud_v9-am2d7UwDyb_bImFKiCQ/export?format=csv",
-  "last_updated": 1796937639672,
+  "last_updated": 1796937645356,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -756,7 +756,7 @@
       "rank": 47,
       "seed": 47,
       "name": "Grisha Shvedov",
-      "car": "DRIFT CAR",
+      "car": "Toyota Supra A80 2JZ-GTE",
       "number": "47",
       "group": "TURBODETKI",
       "run1": 0,
