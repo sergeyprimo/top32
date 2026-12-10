@@ -9,7 +9,7 @@
   "stage": "quali",
   "active_battle_id": 1,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1hb7HCRr4IHFVkWJQx5Ud_v9-am2d7UwDyb_bImFKiCQ/export?format=csv",
-  "last_updated": 1796937967152,
+  "last_updated": 1796937980933,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -707,7 +707,7 @@
     {
       "rank": 44,
       "seed": 44,
-      "name": "Vladimir Shishkin",
+      "name": "Vladimir Shishkin (ЮК \"ВАШ ЮРИСТ\")",
       "car": "Flanker F VR38-DET",
       "number": "44",
       "group": "IURIDICHESKAIA KOMPANIIA \"VASH IURIST\"",
