@@ -9,7 +9,7 @@
   "stage": "quali",
   "active_battle_id": 1,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1hb7HCRr4IHFVkWJQx5Ud_v9-am2d7UwDyb_bImFKiCQ/export?format=csv",
-  "last_updated": 1796937415886,
+  "last_updated": 1796937419920,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -132,7 +132,7 @@
       "rank": 8,
       "seed": 8,
       "name": "Artem Chemodanov",
-      "car": "\tBMW E30 B58B30",
+      "car": "BMW E30 B58B30",
       "number": "8",
       "group": "XYYARIS TEAM",
       "run1": 0,
