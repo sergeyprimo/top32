@@ -9,7 +9,7 @@
   "stage": "quali",
   "active_battle_id": 1,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1hb7HCRr4IHFVkWJQx5Ud_v9-am2d7UwDyb_bImFKiCQ/export?format=csv",
-  "last_updated": 1796937645356,
+  "last_updated": 1796937650771,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -772,7 +772,7 @@
       "rank": 48,
       "seed": 48,
       "name": "Nikita Sidorin",
-      "car": "DRIFT CAR",
+      "car": "BMW E30 B58B30",
       "number": "48",
       "group": "",
       "run1": 0,
