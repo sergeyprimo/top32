@@ -9,7 +9,7 @@
   "stage": "quali",
   "active_battle_id": 1,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1hb7HCRr4IHFVkWJQx5Ud_v9-am2d7UwDyb_bImFKiCQ/export?format=csv",
-  "last_updated": 1797013619428,
+  "last_updated": 1797013621879,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -1560,21 +1560,21 @@
       "car": "BMW M4 G82 S55B30",
       "number": "56",
       "group": "G",
-      "run1": 32,
+      "run1": 74,
       "run2": 0,
-      "best": 32,
+      "best": 74,
       "status": "registered",
       "is_placeholder": false,
-      "total": 32,
-      "single_best": 32,
+      "total": 74,
+      "single_best": 74,
       "worse": 0,
       "r1_cats": {
-        "line": 0,
+        "line": 42,
         "angle": 16,
         "style": 16
       },
       "r1_manual": false,
-      "_local_edit_time": 1797013619426
+      "_local_edit_time": 1797013621877
     },
     {
       "rank": 55,
@@ -4119,18 +4119,18 @@
     "seed": 56,
     "group": "G",
     "runAttempt": 1,
-    "run1": 32,
+    "run1": 74,
     "run2": 0,
     "r1_cats": {
-      "line": 0,
+      "line": 42,
       "angle": 16,
       "style": 16
     },
     "r2_cats": null,
     "r1_manual": false,
     "r2_manual": false,
-    "best": 32,
-    "timestamp": 1797013619429
+    "best": 74,
+    "timestamp": 1797013621880
   },
   "telemetry_url": "https://d8542fc4c59ae8.app.lhr.life",
   "quali_limits": {
