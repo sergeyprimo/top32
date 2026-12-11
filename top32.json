@@ -9,7 +9,7 @@
   "stage": "quali",
   "active_battle_id": 1,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1hb7HCRr4IHFVkWJQx5Ud_v9-am2d7UwDyb_bImFKiCQ/export?format=csv",
-  "last_updated": 1797008838628,
+  "last_updated": 1797008917421,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -913,13 +913,20 @@
       "number": "35",
       "group": "D",
       "run1": 0,
-      "run2": 0,
-      "best": 0,
+      "run2": 10,
+      "best": 10,
       "status": "registered",
       "is_placeholder": false,
-      "total": 0,
-      "single_best": 0,
-      "worse": 0
+      "total": 10,
+      "single_best": 10,
+      "worse": 0,
+      "r2_cats": {
+        "line": 0,
+        "angle": 10,
+        "style": 0
+      },
+      "r2_manual": false,
+      "_local_edit_time": 1797008917419
     },
     {
       "rank": 34,
@@ -3794,28 +3801,24 @@
   "auth_revoked_at": 1796782338642,
   "quali_scores_reset_at": 1795906339109,
   "active_quali_pilot": {
-    "name": "Dmitry Mitin (Assetto Drift School)",
+    "name": "Vladislav Mokritskiy",
     "car": "Toyota Supra A80 2JZ-GTE",
-    "number": "34",
-    "seed": 34,
+    "number": "35",
+    "seed": 35,
     "group": "D",
     "runAttempt": 2,
-    "run1": 95,
-    "run2": 92.5,
-    "r1_cats": {
-      "line": 60,
-      "angle": 19,
-      "style": 16
-    },
+    "run1": 0,
+    "run2": 10,
+    "r1_cats": null,
     "r2_cats": {
-      "line": 60,
-      "angle": 18.5,
-      "style": 14
+      "line": 0,
+      "angle": 10,
+      "style": 0
     },
     "r1_manual": false,
     "r2_manual": false,
-    "best": 95,
-    "timestamp": 1797008838629
+    "best": 10,
+    "timestamp": 1797008917421
   },
   "telemetry_url": "https://d8542fc4c59ae8.app.lhr.life",
   "quali_limits": {
