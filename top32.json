@@ -9,7 +9,7 @@
   "stage": "quali",
   "active_battle_id": 1,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1hb7HCRr4IHFVkWJQx5Ud_v9-am2d7UwDyb_bImFKiCQ/export?format=csv",
-  "last_updated": 1796994014502,
+  "last_updated": 1796996326121,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -23,15 +23,21 @@
       "car": "BMW E46 LS2",
       "number": "1",
       "group": "A",
-      "run1": 0,
+      "run1": 13,
       "run2": 0,
-      "best": 0,
+      "best": 13,
       "status": "registered",
       "is_placeholder": false,
-      "total": 0,
-      "single_best": 0,
+      "total": 13,
+      "single_best": 13,
       "worse": 0,
-      "_local_edit_time": 1796938131335
+      "_local_edit_time": 1796996326118,
+      "r1_cats": {
+        "line": 0,
+        "angle": 13,
+        "style": 0
+      },
+      "r1_manual": false
     },
     {
       "rank": 2,
@@ -3393,28 +3399,24 @@
   "auth_revoked_at": 1796782338642,
   "quali_scores_reset_at": 1795906339109,
   "active_quali_pilot": {
-    "name": "Иван Самарин",
-    "car": "db_ft_ford_mustang_rtr_samarin",
-    "number": "—",
+    "name": "Vadim Abramov (Assetto Drift School)",
+    "car": "BMW E46 LS2",
+    "number": "1",
     "seed": 1,
-    "group": "",
+    "group": "A",
     "runAttempt": 1,
-    "run1": 72.5,
-    "run2": 50,
-    "best": 72.5,
-    "timestamp": 1796850388514,
+    "run1": 13,
+    "run2": 0,
     "r1_cats": {
-      "line": 26,
-      "angle": 27,
-      "style": 19.5
+      "line": 0,
+      "angle": 13,
+      "style": 0
     },
-    "r2_cats": {
-      "line": 20,
-      "angle": 10,
-      "style": 20
-    },
+    "r2_cats": null,
     "r1_manual": false,
-    "r2_manual": false
+    "r2_manual": false,
+    "best": 13,
+    "timestamp": 1796996326121
   },
   "telemetry_url": "https://d8542fc4c59ae8.app.lhr.life",
   "quali_limits": {
