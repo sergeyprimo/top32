@@ -9,7 +9,7 @@
   "stage": "quali",
   "active_battle_id": 1,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1hb7HCRr4IHFVkWJQx5Ud_v9-am2d7UwDyb_bImFKiCQ/export?format=csv",
-  "last_updated": 1797009669283,
+  "last_updated": 1797009744155,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -1028,14 +1028,21 @@
       "car": "BMW F20 2JZ-GTE",
       "number": "39",
       "group": "E",
-      "run1": 0,
+      "run1": 8,
       "run2": 0,
-      "best": 0,
+      "best": 8,
       "status": "registered",
       "is_placeholder": false,
-      "total": 0,
-      "single_best": 0,
-      "worse": 0
+      "total": 8,
+      "single_best": 8,
+      "worse": 0,
+      "r1_cats": {
+        "line": 0,
+        "angle": 8,
+        "style": 0
+      },
+      "r1_manual": false,
+      "_local_edit_time": 1797009744153
     },
     {
       "rank": 38,
@@ -3846,28 +3853,24 @@
   "auth_revoked_at": 1796782338642,
   "quali_scores_reset_at": 1795906339109,
   "active_quali_pilot": {
-    "name": "Aleksey Neshadim",
+    "name": "Dima Ovcharov",
     "car": "BMW F20 2JZ-GTE",
-    "number": "37",
-    "seed": 37,
+    "number": "39",
+    "seed": 39,
     "group": "E",
-    "runAttempt": 2,
-    "run1": 83,
-    "run2": 87,
+    "runAttempt": 1,
+    "run1": 8,
+    "run2": 0,
     "r1_cats": {
-      "line": 56,
-      "angle": 15,
-      "style": 12
+      "line": 0,
+      "angle": 8,
+      "style": 0
     },
-    "r2_cats": {
-      "line": 55,
-      "angle": 17,
-      "style": 15
-    },
+    "r2_cats": null,
     "r1_manual": false,
     "r2_manual": false,
-    "best": 87,
-    "timestamp": 1797009669284
+    "best": 8,
+    "timestamp": 1797009744155
   },
   "telemetry_url": "https://d8542fc4c59ae8.app.lhr.life",
   "quali_limits": {
