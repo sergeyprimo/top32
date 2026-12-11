@@ -9,7 +9,7 @@
   "stage": "quali",
   "active_battle_id": 1,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1hb7HCRr4IHFVkWJQx5Ud_v9-am2d7UwDyb_bImFKiCQ/export?format=csv",
-  "last_updated": 1797004671095,
+  "last_updated": 1797004945520,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -285,13 +285,20 @@
       "number": "10",
       "group": "B",
       "run1": 0,
-      "run2": 0,
-      "best": 0,
+      "run2": 11,
+      "best": 11,
       "status": "registered",
       "is_placeholder": false,
-      "total": 0,
-      "single_best": 0,
-      "worse": 0
+      "total": 11,
+      "single_best": 11,
+      "worse": 0,
+      "r2_cats": {
+        "line": 0,
+        "angle": 11,
+        "style": 0
+      },
+      "r2_manual": false,
+      "_local_edit_time": 1797004945518
     },
     {
       "rank": 11,
@@ -3508,28 +3515,24 @@
   "auth_revoked_at": 1796782338642,
   "quali_scores_reset_at": 1795906339109,
   "active_quali_pilot": {
-    "name": "Igor Dawidow",
-    "car": "Nissan Skyline R32 1.5JZ-GTE",
-    "number": "9",
-    "seed": 9,
-    "group": "A",
+    "name": "Denis Denisov",
+    "car": "Toyota Supra A80 2JZ-GTE",
+    "number": "10",
+    "seed": 10,
+    "group": "B",
     "runAttempt": 2,
-    "run1": 75,
-    "run2": 78,
-    "r1_cats": {
-      "line": 51,
-      "angle": 16,
-      "style": 8
-    },
+    "run1": 0,
+    "run2": 11,
+    "r1_cats": null,
     "r2_cats": {
-      "line": 56,
-      "angle": 12,
-      "style": 10
+      "line": 0,
+      "angle": 11,
+      "style": 0
     },
     "r1_manual": false,
     "r2_manual": false,
-    "best": 78,
-    "timestamp": 1797004671095
+    "best": 11,
+    "timestamp": 1797004945521
   },
   "telemetry_url": "https://d8542fc4c59ae8.app.lhr.life",
   "quali_limits": {
