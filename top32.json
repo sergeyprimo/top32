@@ -9,7 +9,7 @@
   "stage": "quali",
   "active_battle_id": 304,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1hb7HCRr4IHFVkWJQx5Ud_v9-am2d7UwDyb_bImFKiCQ/export?format=csv",
-  "last_updated": 1797028008362,
+  "last_updated": 1797028038183,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -37,7 +37,7 @@
         "style": 19.5
       },
       "r2_manual": false,
-      "_local_edit_time": 1797014852388,
+      "_local_edit_time": 1797028038169,
       "r1_cats": {
         "line": 55,
         "angle": 18.5,
@@ -66,7 +66,7 @@
         "style": 18
       },
       "r1_manual": false,
-      "_local_edit_time": 1797014852388,
+      "_local_edit_time": 1797028038169,
       "r2_cats": {
         "line": 60,
         "angle": 19.5,
@@ -95,7 +95,7 @@
         "style": 17
       },
       "r2_manual": false,
-      "_local_edit_time": 1797014852388,
+      "_local_edit_time": 1797028038169,
       "r1_cats": {
         "line": 60,
         "angle": 19,
@@ -124,7 +124,7 @@
         "style": 17
       },
       "r2_manual": false,
-      "_local_edit_time": 1797014852388,
+      "_local_edit_time": 1797028038169,
       "r1_cats": {
         "line": 60,
         "angle": 19,
@@ -153,7 +153,7 @@
         "style": 17
       },
       "r2_manual": false,
-      "_local_edit_time": 1797014852388,
+      "_local_edit_time": 1797028038169,
       "r1_cats": {
         "line": 60,
         "angle": 18.5,
@@ -182,7 +182,7 @@
         "style": 16
       },
       "r1_manual": false,
-      "_local_edit_time": 1797014852388,
+      "_local_edit_time": 1797028038169,
       "r2_cats": {
         "line": 60,
         "angle": 18.5,
@@ -211,7 +211,7 @@
         "style": 17
       },
       "r1_manual": false,
-      "_local_edit_time": 1797014852388,
+      "_local_edit_time": 1797028038169,
       "r2_cats": {
         "line": 56,
         "angle": 17,
@@ -240,7 +240,7 @@
         "style": 17
       },
       "r1_manual": false,
-      "_local_edit_time": 1797014852388,
+      "_local_edit_time": 1797028038169,
       "r2_cats": {
         "line": 60,
         "angle": 17,
@@ -263,7 +263,7 @@
       "total": 186.5,
       "single_best": 93.5,
       "worse": 93,
-      "_local_edit_time": 1797014852388,
+      "_local_edit_time": 1797028038169,
       "r1_cats": {
         "line": 56,
         "angle": 19.5,
@@ -298,7 +298,7 @@
         "style": 16
       },
       "r1_manual": false,
-      "_local_edit_time": 1797014852388,
+      "_local_edit_time": 1797028038169,
       "r2_cats": {
         "line": 56,
         "angle": 20,
@@ -327,7 +327,7 @@
         "style": 17
       },
       "r1_manual": false,
-      "_local_edit_time": 1797014852388,
+      "_local_edit_time": 1797028038169,
       "r2_cats": {
         "line": 52,
         "angle": 16,
@@ -356,7 +356,7 @@
         "style": 15
       },
       "r1_manual": false,
-      "_local_edit_time": 1797014852388,
+      "_local_edit_time": 1797028038169,
       "r2_cats": {
         "line": 55,
         "angle": 16,
@@ -385,7 +385,7 @@
         "style": 16
       },
       "r1_manual": false,
-      "_local_edit_time": 1797014852388,
+      "_local_edit_time": 1797028038169,
       "r2_cats": {
         "line": 56,
         "angle": 14,
@@ -414,7 +414,7 @@
         "style": 10
       },
       "r1_manual": false,
-      "_local_edit_time": 1797014852388,
+      "_local_edit_time": 1797028038169,
       "r2_cats": {
         "line": 60,
         "angle": 18,
@@ -443,7 +443,7 @@
         "style": 12
       },
       "r2_manual": false,
-      "_local_edit_time": 1797014852388,
+      "_local_edit_time": 1797028038169,
       "r1_cats": {
         "line": 56,
         "angle": 18.5,
@@ -472,7 +472,7 @@
         "style": 15
       },
       "r1_manual": false,
-      "_local_edit_time": 1797014852388,
+      "_local_edit_time": 1797028038169,
       "r2_cats": {
         "line": 56,
         "angle": 18,
@@ -501,7 +501,7 @@
         "style": 15
       },
       "r1_manual": false,
-      "_local_edit_time": 1797014852388,
+      "_local_edit_time": 1797028038169,
       "r2_cats": {
         "line": 55,
         "angle": 18,
@@ -530,7 +530,7 @@
         "style": 16
       },
       "r1_manual": false,
-      "_local_edit_time": 1797014852388,
+      "_local_edit_time": 1797028038169,
       "r2_cats": {
         "line": 56,
         "angle": 16.5,
@@ -559,7 +559,7 @@
         "style": 15
       },
       "r1_manual": false,
-      "_local_edit_time": 1797014852388,
+      "_local_edit_time": 1797028038169,
       "r2_cats": {
         "line": 56,
         "angle": 16,
@@ -588,7 +588,7 @@
         "style": 12
       },
       "r1_manual": false,
-      "_local_edit_time": 1797014852388,
+      "_local_edit_time": 1797028038169,
       "r2_cats": {
         "line": 55,
         "angle": 17,
@@ -617,7 +617,7 @@
         "style": 12
       },
       "r2_manual": false,
-      "_local_edit_time": 1797014852388,
+      "_local_edit_time": 1797028038169,
       "r1_cats": {
         "line": 47,
         "angle": 17,
@@ -646,7 +646,7 @@
         "style": 13
       },
       "r2_manual": false,
-      "_local_edit_time": 1797014852388,
+      "_local_edit_time": 1797028038169,
       "r1_cats": {
         "line": 56,
         "angle": 17,
@@ -675,7 +675,7 @@
         "style": 7
       },
       "r1_manual": false,
-      "_local_edit_time": 1797014852388,
+      "_local_edit_time": 1797028038169,
       "r2_cats": {
         "line": 56,
         "angle": 17,
@@ -704,7 +704,7 @@
         "style": 15
       },
       "r1_manual": false,
-      "_local_edit_time": 1797014852388,
+      "_local_edit_time": 1797028038169,
       "r2_cats": {
         "line": 47,
         "angle": 19,
@@ -733,7 +733,7 @@
         "style": 16
       },
       "r1_manual": false,
-      "_local_edit_time": 1797014852388,
+      "_local_edit_time": 1797028038169,
       "r2_cats": {
         "line": 37,
         "angle": 16,
@@ -762,7 +762,7 @@
         "style": 15
       },
       "r2_manual": false,
-      "_local_edit_time": 1797014852388,
+      "_local_edit_time": 1797028038169,
       "r1_cats": {
         "line": 39,
         "angle": 14,
@@ -791,7 +791,7 @@
         "style": 13
       },
       "r1_manual": false,
-      "_local_edit_time": 1797014852388,
+      "_local_edit_time": 1797028038169,
       "r2_cats": {
         "line": 52,
         "angle": 15,
@@ -814,7 +814,7 @@
       "total": 154,
       "single_best": 81,
       "worse": 73,
-      "_local_edit_time": 1797014852388,
+      "_local_edit_time": 1797028038169,
       "r1_cats": {
         "line": 43,
         "angle": 16,
@@ -849,7 +849,7 @@
         "style": 13
       },
       "r1_manual": false,
-      "_local_edit_time": 1797014852388,
+      "_local_edit_time": 1797028038169,
       "r2_cats": {
         "line": 42,
         "angle": 16,
@@ -878,7 +878,7 @@
         "style": 17
       },
       "r2_manual": false,
-      "_local_edit_time": 1797014852388,
+      "_local_edit_time": 1797028038169,
       "r1_cats": {
         "line": 55,
         "angle": 15,
@@ -907,7 +907,7 @@
         "style": 11
       },
       "r1_manual": false,
-      "_local_edit_time": 1797014852388,
+      "_local_edit_time": 1797028038169,
       "r2_cats": {
         "line": 56,
         "angle": 13,
@@ -936,7 +936,7 @@
         "style": 16
       },
       "r2_manual": false,
-      "_local_edit_time": 1797014852388,
+      "_local_edit_time": 1797028038169,
       "r1_cats": {
         "line": 42,
         "angle": 17,
@@ -965,7 +965,7 @@
         "style": 14
       },
       "r1_manual": false,
-      "_local_edit_time": 1797014852388,
+      "_local_edit_time": 1797028038169,
       "r2_cats": {
         "line": 46,
         "angle": 14,
@@ -994,7 +994,7 @@
         "style": 15
       },
       "r2_manual": false,
-      "_local_edit_time": 1797014852388,
+      "_local_edit_time": 1797028038169,
       "r1_cats": {
         "line": 45,
         "angle": 10,
@@ -1023,7 +1023,7 @@
         "style": 15
       },
       "r1_manual": false,
-      "_local_edit_time": 1797014852388,
+      "_local_edit_time": 1797028038169,
       "r2_cats": {
         "line": 48,
         "angle": 17,
@@ -1052,7 +1052,7 @@
         "style": 10
       },
       "r2_manual": false,
-      "_local_edit_time": 1797014852388,
+      "_local_edit_time": 1797028038169,
       "r1_cats": {
         "line": 51,
         "angle": 16,
@@ -1081,7 +1081,7 @@
         "style": 15
       },
       "r1_manual": false,
-      "_local_edit_time": 1797014852388,
+      "_local_edit_time": 1797028038169,
       "r2_cats": {
         "line": 46,
         "angle": 13,
@@ -1110,7 +1110,7 @@
         "style": 14
       },
       "r1_manual": false,
-      "_local_edit_time": 1797014852388,
+      "_local_edit_time": 1797028038169,
       "r2_cats": {
         "line": 47,
         "angle": 16,
@@ -1139,7 +1139,7 @@
         "style": 14
       },
       "r1_manual": false,
-      "_local_edit_time": 1797014852388,
+      "_local_edit_time": 1797028038169,
       "r2_cats": {
         "line": 47,
         "angle": 15,
@@ -1168,7 +1168,7 @@
         "style": 14
       },
       "r1_manual": false,
-      "_local_edit_time": 1797014852388,
+      "_local_edit_time": 1797028038169,
       "r2_cats": {
         "line": 55,
         "angle": 11,
@@ -1197,7 +1197,7 @@
         "style": 6
       },
       "r2_manual": false,
-      "_local_edit_time": 1797014852388,
+      "_local_edit_time": 1797028038169,
       "r1_cats": {
         "line": 48,
         "angle": 12,
@@ -1226,7 +1226,7 @@
         "style": 12
       },
       "r2_manual": false,
-      "_local_edit_time": 1797014852388,
+      "_local_edit_time": 1797028038169,
       "r1_cats": {
         "line": 48,
         "angle": 11,
@@ -1255,7 +1255,7 @@
         "style": 12
       },
       "r1_manual": false,
-      "_local_edit_time": 1797014852388,
+      "_local_edit_time": 1797028038169,
       "r2_cats": {
         "line": 42,
         "angle": 12,
@@ -1284,7 +1284,7 @@
         "style": 15
       },
       "r1_manual": false,
-      "_local_edit_time": 1797014852388,
+      "_local_edit_time": 1797028038169,
       "r2_cats": {
         "line": 35,
         "angle": 14,
@@ -1313,7 +1313,7 @@
         "style": 13
       },
       "r2_manual": false,
-      "_local_edit_time": 1797014852388,
+      "_local_edit_time": 1797028038169,
       "r1_cats": {
         "line": 0,
         "angle": 0,
@@ -1342,7 +1342,7 @@
         "style": 14
       },
       "r2_manual": false,
-      "_local_edit_time": 1797014852388,
+      "_local_edit_time": 1797028038169,
       "r1_cats": {
         "line": 0,
         "angle": 0,
@@ -1371,7 +1371,7 @@
         "style": 14
       },
       "r1_manual": false,
-      "_local_edit_time": 1797014852388,
+      "_local_edit_time": 1797028038169,
       "r2_cats": {
         "line": 36,
         "angle": 15,
@@ -1400,7 +1400,7 @@
         "style": 6
       },
       "r1_manual": false,
-      "_local_edit_time": 1797014852388,
+      "_local_edit_time": 1797028038169,
       "r2_cats": {
         "line": 41,
         "angle": 10,
@@ -1429,7 +1429,7 @@
         "style": 9
       },
       "r2_manual": false,
-      "_local_edit_time": 1797014852388,
+      "_local_edit_time": 1797028038169,
       "r1_cats": {
         "line": 30,
         "angle": 5,
@@ -1458,7 +1458,7 @@
         "style": 12
       },
       "r1_manual": false,
-      "_local_edit_time": 1797014852388,
+      "_local_edit_time": 1797028038169,
       "r2_cats": {
         "line": 32,
         "angle": 17,
@@ -1487,7 +1487,7 @@
         "style": 10
       },
       "r1_manual": false,
-      "_local_edit_time": 1797014852388,
+      "_local_edit_time": 1797028038169,
       "r2_cats": {
         "line": 36,
         "angle": 13,
@@ -1516,7 +1516,7 @@
         "style": 7
       },
       "r2_manual": false,
-      "_local_edit_time": 1797014852388,
+      "_local_edit_time": 1797028038169,
       "r1_cats": {
         "line": 24,
         "angle": 11,
@@ -1545,7 +1545,7 @@
         "style": 7
       },
       "r1_manual": false,
-      "_local_edit_time": 1797014852388,
+      "_local_edit_time": 1797028038169,
       "r2_cats": {
         "line": 34,
         "angle": 11,
@@ -1574,7 +1574,7 @@
         "style": 8
       },
       "r2_manual": false,
-      "_local_edit_time": 1797014852388,
+      "_local_edit_time": 1797028038169,
       "r1_cats": {
         "line": 35,
         "angle": 1,
@@ -1603,7 +1603,7 @@
         "style": 14
       },
       "r1_manual": false,
-      "_local_edit_time": 1797014852388,
+      "_local_edit_time": 1797028038169,
       "r2_cats": {
         "line": 24,
         "angle": 10,
@@ -1632,7 +1632,7 @@
         "style": 5
       },
       "r1_manual": false,
-      "_local_edit_time": 1797014852388,
+      "_local_edit_time": 1797028038169,
       "r2_cats": {
         "line": 0,
         "angle": 0,
@@ -1661,7 +1661,7 @@
         "style": 0
       },
       "r2_manual": false,
-      "_local_edit_time": 1797014852388,
+      "_local_edit_time": 1797028038169,
       "r1_cats": {
         "line": 36,
         "angle": 1,
@@ -1690,7 +1690,7 @@
         "style": 1
       },
       "r2_manual": false,
-      "_local_edit_time": 1797014852388,
+      "_local_edit_time": 1797028038169,
       "r1_cats": {
         "line": 0,
         "angle": 0,
@@ -1719,7 +1719,7 @@
         "style": 1
       },
       "r2_manual": false,
-      "_local_edit_time": 1797014852388,
+      "_local_edit_time": 1797028038169,
       "r1_cats": {
         "line": 0,
         "angle": 0,
