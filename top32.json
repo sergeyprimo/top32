@@ -9,7 +9,7 @@
   "stage": "quali",
   "active_battle_id": 1,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1hb7HCRr4IHFVkWJQx5Ud_v9-am2d7UwDyb_bImFKiCQ/export?format=csv",
-  "last_updated": 1797005983454,
+  "last_updated": 1797005991221,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -474,21 +474,27 @@
       "car": "Nissan 400z VR38-DET",
       "number": "17",
       "group": "B",
-      "run1": 0,
+      "run1": 47,
       "run2": 74,
       "best": 74,
       "status": "registered",
       "is_placeholder": false,
-      "total": 74,
+      "total": 121,
       "single_best": 74,
-      "worse": 0,
+      "worse": 47,
       "r2_cats": {
         "line": 47,
         "angle": 17,
         "style": 10
       },
       "r2_manual": false,
-      "_local_edit_time": 1797005983453
+      "_local_edit_time": 1797005991219,
+      "r1_cats": {
+        "line": 47,
+        "angle": 0,
+        "style": 0
+      },
+      "r1_manual": false
     },
     {
       "rank": 18,
@@ -3598,10 +3604,14 @@
     "number": "17",
     "seed": 17,
     "group": "B",
-    "runAttempt": 2,
-    "run1": 0,
+    "runAttempt": 1,
+    "run1": 47,
     "run2": 74,
-    "r1_cats": null,
+    "r1_cats": {
+      "line": 47,
+      "angle": 0,
+      "style": 0
+    },
     "r2_cats": {
       "line": 47,
       "angle": 17,
@@ -3610,7 +3620,7 @@
     "r1_manual": false,
     "r2_manual": false,
     "best": 74,
-    "timestamp": 1797005983455
+    "timestamp": 1797005991222
   },
   "telemetry_url": "https://d8542fc4c59ae8.app.lhr.life",
   "quali_limits": {
