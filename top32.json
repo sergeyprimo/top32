@@ -9,7 +9,7 @@
   "stage": "quali",
   "active_battle_id": 1,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1hb7HCRr4IHFVkWJQx5Ud_v9-am2d7UwDyb_bImFKiCQ/export?format=csv",
-  "last_updated": 1797012832385,
+  "last_updated": 1797012834716,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -371,21 +371,21 @@
       "car": "Toyota Chaser JZX100 1.5JZ-GTE",
       "number": "13",
       "group": "G",
-      "run1": 18,
+      "run1": 35,
       "run2": 0,
-      "best": 18,
+      "best": 35,
       "status": "registered",
       "is_placeholder": false,
-      "total": 18,
-      "single_best": 18,
+      "total": 35,
+      "single_best": 35,
       "worse": 0,
       "r1_cats": {
         "line": 0,
         "angle": 18,
-        "style": 0
+        "style": 17
       },
       "r1_manual": false,
-      "_local_edit_time": 1797012832383
+      "_local_edit_time": 1797012834714
     },
     {
       "rank": 14,
@@ -4067,18 +4067,18 @@
     "seed": "60",
     "group": "G",
     "runAttempt": 1,
-    "run1": 18,
+    "run1": 35,
     "run2": 0,
     "r1_cats": {
       "line": 0,
       "angle": 18,
-      "style": 0
+      "style": 17
     },
     "r2_cats": null,
     "r1_manual": false,
     "r2_manual": false,
-    "best": 18,
-    "timestamp": 1797012832386
+    "best": 35,
+    "timestamp": 1797012834717
   },
   "telemetry_url": "https://d8542fc4c59ae8.app.lhr.life",
   "quali_limits": {
