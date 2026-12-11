@@ -9,7 +9,7 @@
   "stage": "quali",
   "active_battle_id": 1,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1hb7HCRr4IHFVkWJQx5Ud_v9-am2d7UwDyb_bImFKiCQ/export?format=csv",
-  "last_updated": 1797005234745,
+  "last_updated": 1797005322185,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -338,7 +338,7 @@
     {
       "rank": 12,
       "seed": 12,
-      "name": "Artem Duntsov (XyYaris Team)",
+      "name": "Artem Duntsov",
       "car": "Toyota Supra A80 2JZ-GTE",
       "number": "12",
       "group": "B",
