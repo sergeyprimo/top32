@@ -9,7 +9,7 @@
   "stage": "quali",
   "active_battle_id": 1,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1hb7HCRr4IHFVkWJQx5Ud_v9-am2d7UwDyb_bImFKiCQ/export?format=csv",
-  "last_updated": 1797004329587,
+  "last_updated": 1797004435102,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -227,13 +227,20 @@
       "number": "8",
       "group": "A",
       "run1": 0,
-      "run2": 0,
-      "best": 0,
+      "run2": 17,
+      "best": 17,
       "status": "registered",
       "is_placeholder": false,
-      "total": 0,
-      "single_best": 0,
-      "worse": 0
+      "total": 17,
+      "single_best": 17,
+      "worse": 0,
+      "r2_cats": {
+        "line": 0,
+        "angle": 17,
+        "style": 0
+      },
+      "r2_manual": false,
+      "_local_edit_time": 1797004435101
     },
     {
       "rank": 9,
@@ -3482,28 +3489,24 @@
   "auth_revoked_at": 1796782338642,
   "quali_scores_reset_at": 1795906339109,
   "active_quali_pilot": {
-    "name": "Stepan Bezuglov (СОРОКОПУДИКИ)",
-    "car": "Toyota Supra A80 2JZ-GTE",
-    "number": "7",
-    "seed": 7,
+    "name": "Artem Chemodanov (XyYaris Team)",
+    "car": "BMW E30 B58B30",
+    "number": "8",
+    "seed": 8,
     "group": "A",
     "runAttempt": 2,
-    "run1": 79,
-    "run2": 91,
-    "r1_cats": {
-      "line": 52,
-      "angle": 17,
-      "style": 10
-    },
+    "run1": 0,
+    "run2": 17,
+    "r1_cats": null,
     "r2_cats": {
-      "line": 60,
-      "angle": 18,
-      "style": 13
+      "line": 0,
+      "angle": 17,
+      "style": 0
     },
     "r1_manual": false,
     "r2_manual": false,
-    "best": 91,
-    "timestamp": 1797004329588
+    "best": 17,
+    "timestamp": 1797004435103
   },
   "telemetry_url": "https://d8542fc4c59ae8.app.lhr.life",
   "quali_limits": {
