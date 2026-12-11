@@ -3714,6 +3714,7 @@
       <!-- Undo & Audit Log Buttons -->
       <button class="btn" id="btnUndoLastAction" onclick="undoLastJudgeAction()" disabled style="background:#1e293b; color:#cbd5e1; border:1px solid rgba(255,255,255,0.2); font-weight:800; font-size:12px; padding:7px 12px; opacity:0.5;" title="Отменить последнее изменение в сетке или квалификации">↩️ Отменить</button>
       <button class="btn admin-only" id="btnAuditLogHeader" onclick="openAuditLogModal()" style="background:#1e293b; color:#38bdf8; border:1px solid rgba(56,189,248,0.35); font-weight:800; font-size:12px; padding:7px 12px;" title="Открыть журнал действий судей и администратора">📜 Журнал</button>
+      <button class="btn admin-only" id="btnRestoreHistoryHeader" onclick="openRestoreHistoryModal()" style="background:#1e293b; color:#f59e0b; border:1px solid rgba(245,158,11,0.45); font-weight:800; font-size:12px; padding:7px 12px;" title="Восстановить баллы квалификации или пилотов из истории сохранений GitHub">Восстановить</button>
 
       <!-- Force Pull From Admin Server (Judges Only) -->
       <button class="btn judge-only" id="btnJudgeForceRefresh" style="background:#1e293b; color:#38bdf8; border:1px solid #38bdf8; font-weight:800; font-size:12px; padding:7px 14px;" onclick="forceJudgePullFromServer()" title="Загрузить актуальную сетку и квалификацию от Администратора">🔄 Обновить сетку</button>
@@ -20433,6 +20434,210 @@ async function saveData() {
       </div>
     </div>
   </div>
+
+  <!-- Restore From GitHub History Modal (Admin Only) -->
+  <div id="restoreHistoryModal" style="display:none; position:fixed; inset:0; background:rgba(5,7,11,0.82); z-index:99999; align-items:center; justify-content:center; padding:16px;">
+    <div style="background:#12161E; border:1px solid #232A36; border-radius:8px; width:100%; max-width:760px; max-height:86vh; display:flex; flex-direction:column; overflow:hidden; color:#F3F5F8;">
+      <div style="display:flex; align-items:center; justify-content:space-between; padding:14px 18px; border-bottom:1px solid #232A36; background:#0A0C10;">
+        <div>
+          <div style="font-size:15px; font-weight:900; letter-spacing:0.04em; text-transform:uppercase; color:#F59E0B;">Восстановление из истории GitHub</div>
+          <div style="font-size:12px; color:#94A3B8; margin-top:2px;">Последние 30 сохранений top32.json • Восстановление с обновлением метки времени</div>
+        </div>
+        <button type="button" onclick="closeRestoreHistoryModal()" style="background:#1E2430; color:#CBD5E1; border:1px solid #333D4E; border-radius:4px; padding:6px 12px; font-weight:800; cursor:pointer;">✕</button>
+      </div>
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; padding:12px 18px; border-bottom:1px solid #232A36; background:#0E1219;">
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" id="btnFindLatestScored" onclick="findLatestScoredCommit()" style="background:#F59E0B; color:#0A0C10; border:none; border-radius:4px; padding:7px 14px; font-size:12px; font-weight:800; cursor:pointer;">Найти последний снимок с баллами</button>
+          <button type="button" onclick="loadRestoreHistoryCommits()" style="background:#1E2430; color:#F3F5F8; border:1px solid #333D4E; border-radius:4px; padding:7px 12px; font-size:12px; font-weight:700; cursor:pointer;">Обновить список</button>
+        </div>
+        <span id="restoreHistoryStatus" style="font-size:12px; color:#94A3B8; font-family:'JetBrains Mono',monospace;">Готово</span>
+      </div>
+      <div id="restoreHistoryList" style="padding:12px 18px; overflow-y:auto; display:flex; flex-direction:column; gap:8px; flex:1;"></div>
+    </div>
+  </div>
+
+  <script>
+    var _restoreCommitsCache = [];
+    var _restoreRepoOwner = 'sergeyprimo';
+    var _restoreRepoName = 'top32';
+
+    function openRestoreHistoryModal() {
+      if (typeof requireJudgeAuth === 'function' && !requireJudgeAuth()) return;
+      var modal = document.getElementById('restoreHistoryModal');
+      if (!modal) return;
+      modal.style.display = 'flex';
+      loadRestoreHistoryCommits();
+    }
+
+    function closeRestoreHistoryModal() {
+      var modal = document.getElementById('restoreHistoryModal');
+      if (modal) modal.style.display = 'none';
+    }
+
+    function _getRestoreHeaders() {
+      var h = { 'Accept': 'application/vnd.github.v3+json' };
+      var tok = '';
+      try { tok = localStorage.getItem('AC_GITHUB_TOKEN') || ''; } catch(e) {}
+      if (!tok && typeof GITHUB_API_TOKEN !== 'undefined' && GITHUB_API_TOKEN) tok = GITHUB_API_TOKEN;
+      if (tok) h['Authorization'] = 'Bearer ' + tok;
+      return h;
+    }
+
+    async function loadRestoreHistoryCommits() {
+      var listEl = document.getElementById('restoreHistoryList');
+      var statusEl = document.getElementById('restoreHistoryStatus');
+      if (!listEl) return;
+      if (statusEl) statusEl.textContent = 'Загрузка истории...';
+      listEl.innerHTML = '<div style="padding:20px; text-align:center; color:#94A3B8; font-size:13px;">Загружаем последние коммиты top32.json...</div>';
+      try {
+        var url = 'https://api.github.com/repos/' + _restoreRepoOwner + '/' + _restoreRepoName + '/commits?path=top32.json&per_page=30&_t=' + Date.now();
+        var res = await fetch(url, { headers: _getRestoreHeaders(), cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        var commits = await res.json();
+        _restoreCommitsCache = Array.isArray(commits) ? commits : [];
+        if (statusEl) statusEl.textContent = 'Найдено снимков: ' + _restoreCommitsCache.length;
+        renderRestoreHistoryList();
+      } catch (err) {
+        if (statusEl) statusEl.textContent = 'Ошибка загрузки';
+        listEl.innerHTML = '<div style="padding:16px; color:#F87171; font-size:13px;">Не удалось загрузить историю GitHub: ' + (err.message || err) + '</div>';
+      }
+    }
+
+    function renderRestoreHistoryList() {
+      var listEl = document.getElementById('restoreHistoryList');
+      if (!listEl) return;
+      if (!_restoreCommitsCache.length) {
+        listEl.innerHTML = '<div style="padding:16px; color:#94A3B8;">История пуста.</div>';
+        return;
+      }
+      listEl.innerHTML = _restoreCommitsCache.map(function(c, i) {
+        var sha = c.sha || '';
+        var shortSha = sha.slice(0, 7);
+        var dt = c.commit && c.commit.committer && c.commit.committer.date ? new Date(c.commit.committer.date) : null;
+        var dtStr = dt ? dt.toLocaleString('ru-RU', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' }) : '—';
+        var msg = (c.commit && c.commit.message ? c.commit.message.split('\n')[0] : 'Сохранение').replace(/</g, '&lt;');
+        return '<div id="rhRow_' + shortSha + '" style="display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 12px; background:#0A0C10; border:1px solid #232A36; border-radius:6px; flex-wrap:wrap;">' +
+          '<div style="min-width:220px; flex:1;">' +
+            '<div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">' +
+              '<span style="font-family:\'JetBrains Mono\',monospace; font-size:11px; color:#F59E0B; font-weight:700;">' + shortSha + '</span>' +
+              '<span style="font-family:\'JetBrains Mono\',monospace; font-size:11px; color:#94A3B8;">' + dtStr + '</span>' +
+              '<span id="rhMeta_' + shortSha + '" style="font-family:\'JetBrains Mono\',monospace; font-size:11px; color:#38BDF8;"></span>' +
+            '</div>' +
+            '<div style="font-size:13px; color:#F3F5F8; margin-top:3px;">' + msg + '</div>' +
+          '</div>' +
+          '<div style="display:flex; gap:6px; flex-shrink:0;">' +
+            '<button type="button" onclick="inspectRestoreCommit(\'' + sha + '\')" style="background:#1E2430; color:#CBD5E1; border:1px solid #333D4E; border-radius:4px; padding:6px 10px; font-size:11px; font-weight:700; cursor:pointer;">Проверить</button>' +
+            '<button type="button" onclick="applyRestoreCommit(\'' + sha + '\', \'' + dtStr + '\')" style="background:rgba(16,185,129,0.16); color:#34D399; border:1px solid rgba(16,185,129,0.45); border-radius:4px; padding:6px 10px; font-size:11px; font-weight:800; cursor:pointer;">Восстановить</button>' +
+          '</div>' +
+        '</div>';
+      }).join('');
+    }
+
+    async function _fetchCommitTop32(sha) {
+      var rawUrl = 'https://raw.githubusercontent.com/' + _restoreRepoOwner + '/' + _restoreRepoName + '/' + sha + '/top32.json';
+      var res = await fetch(rawUrl, { cache: 'no-store' });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return await res.json();
+    }
+
+    function _countCommitStats(data) {
+      var q = (data && Array.isArray(data.qualification)) ? data.qualification : [];
+      var real = 0, scored = 0;
+      q.forEach(function(p) {
+        if (p && p.name && p.name.trim() && p.name !== 'ОЖИДАНИЕ ПИЛОТА') real++;
+        if (p && ((parseFloat(p.run1) || 0) > 0 || (parseFloat(p.run2) || 0) > 0)) scored++;
+      });
+      return { real: real, scored: scored, total: q.length };
+    }
+
+    async function inspectRestoreCommit(sha) {
+      var shortSha = sha.slice(0, 7);
+      var metaEl = document.getElementById('rhMeta_' + shortSha);
+      if (metaEl) metaEl.textContent = 'проверка...';
+      try {
+        var d = await _fetchCommitTop32(sha);
+        var st = _countCommitStats(d);
+        if (metaEl) {
+          metaEl.style.color = st.scored > 0 ? '#34D399' : '#94A3B8';
+          metaEl.textContent = 'Пилотов: ' + st.real + ' • С баллами: ' + st.scored;
+        }
+        return { data: d, stats: st };
+      } catch (err) {
+        if (metaEl) { metaEl.style.color = '#F87171'; metaEl.textContent = 'ошибка'; }
+        return null;
+      }
+    }
+
+    async function findLatestScoredCommit() {
+      var statusEl = document.getElementById('restoreHistoryStatus');
+      var btn = document.getElementById('btnFindLatestScored');
+      if (!_restoreCommitsCache.length) return;
+      if (btn) btn.disabled = true;
+      try {
+        for (var i = 0; i < _restoreCommitsCache.length; i++) {
+          var sha = _restoreCommitsCache[i].sha;
+          if (statusEl) statusEl.textContent = 'Проверка ' + (i + 1) + '/' + _restoreCommitsCache.length + '...';
+          var res = await inspectRestoreCommit(sha);
+          if (res && res.stats.scored > 0) {
+            var row = document.getElementById('rhRow_' + sha.slice(0, 7));
+            if (row) {
+              row.style.borderColor = '#34D399';
+              row.style.background = 'rgba(16,185,129,0.08)';
+              row.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+            if (statusEl) statusEl.textContent = 'Найден снимок ' + sha.slice(0, 7) + ' (' + res.stats.scored + ' с баллами)';
+            return;
+          }
+        }
+        if (statusEl) statusEl.textContent = 'Снимки с баллами не найдены в последних 30 коммитах';
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    }
+
+    async function applyRestoreCommit(sha, dtStr) {
+      var statusEl = document.getElementById('restoreHistoryStatus');
+      if (statusEl) statusEl.textContent = 'Загрузка снимка ' + sha.slice(0, 7) + '...';
+      var res = await inspectRestoreCommit(sha);
+      if (!res || !res.data) {
+        alert('Не удалось загрузить снимок ' + sha.slice(0, 7));
+        return;
+      }
+      var st = res.stats;
+      var ok = confirm(
+        'Восстановить снимок ' + sha.slice(0, 7) + ' (' + dtStr + ')?\n\n' +
+        'Пилотов: ' + st.real + '\n' +
+        'Пилотов с баллами: ' + st.scored + '\n\n' +
+        'Данные будут немедленно сохранены в GitHub с обновлённой меткой времени.'
+      );
+      if (!ok) return;
+
+      var nowMs = Date.now();
+      res.data.last_updated = nowMs;
+      if (Array.isArray(res.data.qualification)) {
+        res.data.qualification.forEach(function(p) {
+          if (p && ((parseFloat(p.run1) || 0) > 0 || (parseFloat(p.run2) || 0) > 0)) {
+            p._local_edit_time = nowMs;
+          }
+        });
+      }
+
+      tourneyData = res.data;
+      try { localStorage.setItem('AC_TOP32_DATA', JSON.stringify(tourneyData)); } catch(e) {}
+      if (typeof top32Bus !== 'undefined' && top32Bus) {
+        try { top32Bus.postMessage(tourneyData); } catch(e) {}
+      }
+      if (typeof renderQualiTable === 'function') renderQualiTable();
+      if (typeof renderBattles === 'function') renderBattles();
+      if (typeof saveData === 'function') saveData();
+      else if (typeof autoSave === 'function') autoSave(true);
+
+      if (typeof showSyncToast === 'function') {
+        showSyncToast('Восстановлено из ' + sha.slice(0, 7) + ': ' + st.real + ' пилотов (' + st.scored + ' с баллами)');
+      }
+      closeRestoreHistoryModal();
+    }
+  </script>
 
 </body>
 </html>
