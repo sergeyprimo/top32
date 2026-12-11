@@ -7,9 +7,9 @@
   "public_url": "https://sergeyprimo.github.io/top32/",
   "backup_sheet_webhook": "https://script.google.com/macros/s/AKfycbwiJ6dGQyGtrHhoi5Ri1OOJD5RuPbkQAF8JfgAGZ3RiObIXpbBywmFEJmyGVjpJ6G_6uQ/exec",
   "stage": "top8",
-  "active_battle_id": 108,
+  "active_battle_id": 202,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1hb7HCRr4IHFVkWJQx5Ud_v9-am2d7UwDyb_bImFKiCQ/export?format=csv",
-  "last_updated": 1797022996101,
+  "last_updated": 1797023240069,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -3357,20 +3357,20 @@
         "is_placeholder": false,
         "best": 93.5
       },
-      "winner": null,
-      "status": "upcoming",
+      "winner": "chase",
+      "status": "finished",
       "judges": [
         {
           "name": "С1",
-          "vote": null
+          "vote": "chase"
         },
         {
           "name": "С2",
-          "vote": null
+          "vote": "chase"
         },
         {
           "name": "С3",
-          "vote": null
+          "vote": "chase"
         }
       ]
     },
@@ -3399,7 +3399,7 @@
         "best": 91
       },
       "winner": null,
-      "status": "upcoming",
+      "status": "live",
       "judges": [
         {
           "name": "С1",
@@ -3506,10 +3506,13 @@
       "stage": "semifinal",
       "pair_title": "ПОЛУФИНАЛ 1",
       "lead": {
-        "seed": "—",
-        "name": "Победитель ТОП-8 #1",
-        "car": "Ожидание заезда",
-        "is_placeholder": true
+        "seed": 9,
+        "name": "Vadim Abramov (Assetto Drift School)",
+        "car": "BMW E46 LS2",
+        "number": "9",
+        "quali_score": 93.5,
+        "is_placeholder": false,
+        "best": 93.5
       },
       "chase": {
         "seed": "—",
