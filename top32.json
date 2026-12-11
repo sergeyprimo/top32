@@ -9,7 +9,7 @@
   "stage": "quali",
   "active_battle_id": 1,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1hb7HCRr4IHFVkWJQx5Ud_v9-am2d7UwDyb_bImFKiCQ/export?format=csv",
-  "last_updated": 1797011849097,
+  "last_updated": 1797011859202,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -1376,21 +1376,27 @@
       "car": "BMW E46 LS2",
       "number": "51",
       "group": "F",
-      "run1": 0,
+      "run1": 18.5,
       "run2": 90.5,
       "best": 90.5,
       "status": "registered",
       "is_placeholder": false,
-      "total": 90.5,
+      "total": 109,
       "single_best": 90.5,
-      "worse": 0,
+      "worse": 18.5,
       "r2_cats": {
         "line": 56,
         "angle": 18.5,
         "style": 16
       },
       "r2_manual": false,
-      "_local_edit_time": 1797011849095
+      "_local_edit_time": 1797011859200,
+      "r1_cats": {
+        "line": 0,
+        "angle": 18.5,
+        "style": 0
+      },
+      "r1_manual": false
     },
     {
       "rank": 50,
@@ -4014,10 +4020,14 @@
     "number": "51",
     "seed": 51,
     "group": "F",
-    "runAttempt": 2,
-    "run1": 0,
+    "runAttempt": 1,
+    "run1": 18.5,
     "run2": 90.5,
-    "r1_cats": null,
+    "r1_cats": {
+      "line": 0,
+      "angle": 18.5,
+      "style": 0
+    },
     "r2_cats": {
       "line": 56,
       "angle": 18.5,
@@ -4026,7 +4036,7 @@
     "r1_manual": false,
     "r2_manual": false,
     "best": 90.5,
-    "timestamp": 1797011849097
+    "timestamp": 1797011859203
   },
   "telemetry_url": "https://d8542fc4c59ae8.app.lhr.life",
   "quali_limits": {
