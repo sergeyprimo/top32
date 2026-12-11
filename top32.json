@@ -9,7 +9,7 @@
   "stage": "quali",
   "active_battle_id": 1,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1hb7HCRr4IHFVkWJQx5Ud_v9-am2d7UwDyb_bImFKiCQ/export?format=csv",
-  "last_updated": 1797014521112,
+  "last_updated": 1797014254826,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -23,21 +23,27 @@
       "car": "BMW E46 LS2",
       "number": "1",
       "group": "A",
-      "run1": 0,
-      "run2": 0,
-      "best": 0,
+      "run1": 93.5,
+      "run2": 93,
+      "best": 93.5,
       "status": "registered",
       "is_placeholder": false,
-      "total": 0,
-      "single_best": 0,
-      "worse": 0,
-      "_local_edit_time": 1796999159924,
+      "total": 186.5,
+      "single_best": 93.5,
+      "worse": 93,
+      "_local_edit_time": 1797003116861,
       "r1_cats": {
-        "line": 0,
-        "angle": 0,
-        "style": 0
+        "line": 56,
+        "angle": 19.5,
+        "style": 18
       },
-      "r1_manual": false
+      "r1_manual": false,
+      "r2_cats": {
+        "line": 60,
+        "angle": 16,
+        "style": 17
+      },
+      "r2_manual": false
     },
     {
       "rank": 2,
@@ -46,14 +52,27 @@
       "car": "BMW F20 2JZ-GTE",
       "number": "2",
       "group": "A",
-      "run1": 0,
-      "run2": 0,
-      "best": 0,
+      "run1": 49,
+      "run2": 47,
+      "best": 49,
       "status": "registered",
       "is_placeholder": false,
-      "total": 0,
-      "single_best": 0,
-      "worse": 0
+      "total": 96,
+      "single_best": 49,
+      "worse": 47,
+      "r1_cats": {
+        "line": 23,
+        "angle": 12,
+        "style": 14
+      },
+      "r1_manual": false,
+      "_local_edit_time": 1797003483582,
+      "r2_cats": {
+        "line": 24,
+        "angle": 10,
+        "style": 13
+      },
+      "r2_manual": false
     },
     {
       "rank": 3,
@@ -62,14 +81,27 @@
       "car": "BMW F20 2JZ-GTE",
       "number": "3",
       "group": "A",
-      "run1": 0,
-      "run2": 0,
-      "best": 0,
+      "run1": 43,
+      "run2": 61,
+      "best": 61,
       "status": "registered",
       "is_placeholder": false,
-      "total": 0,
-      "single_best": 0,
-      "worse": 0
+      "total": 104,
+      "single_best": 61,
+      "worse": 43,
+      "r2_cats": {
+        "line": 36,
+        "angle": 16,
+        "style": 9
+      },
+      "r2_manual": false,
+      "_local_edit_time": 1797003627487,
+      "r1_cats": {
+        "line": 30,
+        "angle": 5,
+        "style": 8
+      },
+      "r1_manual": false
     },
     {
       "rank": 4,
@@ -78,14 +110,27 @@
       "car": "Toyota Supra A80 2JZ-GTE",
       "number": "4",
       "group": "A",
-      "run1": 0,
-      "run2": 0,
-      "best": 0,
+      "run1": 91,
+      "run2": 84,
+      "best": 91,
       "status": "registered",
       "is_placeholder": false,
-      "total": 0,
-      "single_best": 0,
-      "worse": 0
+      "total": 175,
+      "single_best": 91,
+      "worse": 84,
+      "r1_cats": {
+        "line": 60,
+        "angle": 15,
+        "style": 16
+      },
+      "r1_manual": false,
+      "_local_edit_time": 1797003811493,
+      "r2_cats": {
+        "line": 56,
+        "angle": 14,
+        "style": 14
+      },
+      "r2_manual": false
     },
     {
       "rank": 5,
@@ -94,14 +139,27 @@
       "car": "Toyota Supra A80 2JZ-GTE",
       "number": "5",
       "group": "A",
-      "run1": 0,
-      "run2": 0,
-      "best": 0,
+      "run1": 89,
+      "run2": 89,
+      "best": 89,
       "status": "registered",
       "is_placeholder": false,
-      "total": 0,
-      "single_best": 0,
-      "worse": 0
+      "total": 178,
+      "single_best": 89,
+      "worse": 89,
+      "r1_cats": {
+        "line": 56,
+        "angle": 18,
+        "style": 15
+      },
+      "r1_manual": false,
+      "_local_edit_time": 1797004046777,
+      "r2_cats": {
+        "line": 56,
+        "angle": 18,
+        "style": 15
+      },
+      "r2_manual": false
     },
     {
       "rank": 6,
@@ -110,15 +168,27 @@
       "car": "BMW E46 LS2",
       "number": "6",
       "group": "A",
-      "run1": 0,
-      "run2": 0,
-      "best": 0,
+      "run1": 73,
+      "run2": 81,
+      "best": 81,
       "status": "qualified",
       "is_placeholder": false,
-      "total": 0,
-      "single_best": 0,
-      "worse": 0,
-      "_local_edit_time": 1796938197412
+      "total": 154,
+      "single_best": 81,
+      "worse": 73,
+      "_local_edit_time": 1797004177164,
+      "r1_cats": {
+        "line": 43,
+        "angle": 16,
+        "style": 14
+      },
+      "r1_manual": false,
+      "r2_cats": {
+        "line": 51,
+        "angle": 16,
+        "style": 14
+      },
+      "r2_manual": false
     },
     {
       "rank": 7,
@@ -127,30 +197,56 @@
       "car": "Toyota Supra A80 2JZ-GTE",
       "number": "7",
       "group": "A",
-      "run1": 0,
-      "run2": 0,
-      "best": 0,
+      "run1": 79,
+      "run2": 91,
+      "best": 91,
       "status": "registered",
       "is_placeholder": false,
-      "total": 0,
-      "single_best": 0,
-      "worse": 0
+      "total": 170,
+      "single_best": 91,
+      "worse": 79,
+      "r1_cats": {
+        "line": 52,
+        "angle": 17,
+        "style": 10
+      },
+      "r1_manual": false,
+      "_local_edit_time": 1797004329586,
+      "r2_cats": {
+        "line": 60,
+        "angle": 18,
+        "style": 13
+      },
+      "r2_manual": false
     },
     {
       "rank": 8,
       "seed": 8,
-      "name": "Artem Chemodanov (XyYaris Team)",
+      "name": "Artem Chemodanov",
       "car": "BMW E30 B58B30",
       "number": "8",
       "group": "A",
-      "run1": 0,
-      "run2": 0,
-      "best": 0,
+      "run1": 73,
+      "run2": 87,
+      "best": 87,
       "status": "registered",
       "is_placeholder": false,
-      "total": 0,
-      "single_best": 0,
-      "worse": 0
+      "total": 160,
+      "single_best": 87,
+      "worse": 73,
+      "r2_cats": {
+        "line": 56,
+        "angle": 18,
+        "style": 13
+      },
+      "r2_manual": false,
+      "_local_edit_time": 1797004528172,
+      "r1_cats": {
+        "line": 56,
+        "angle": 17,
+        "style": 0
+      },
+      "r1_manual": false
     },
     {
       "rank": 9,
@@ -159,14 +255,27 @@
       "car": "Nissan Skyline R32 1.5JZ-GTE",
       "number": "9",
       "group": "A",
-      "run1": 0,
-      "run2": 0,
-      "best": 0,
+      "run1": 75,
+      "run2": 78,
+      "best": 78,
       "status": "registered",
       "is_placeholder": false,
-      "total": 0,
-      "single_best": 0,
-      "worse": 0
+      "total": 153,
+      "single_best": 78,
+      "worse": 75,
+      "r2_cats": {
+        "line": 56,
+        "angle": 12,
+        "style": 10
+      },
+      "r2_manual": false,
+      "_local_edit_time": 1797004671093,
+      "r1_cats": {
+        "line": 51,
+        "angle": 16,
+        "style": 8
+      },
+      "r1_manual": false
     },
     {
       "rank": 10,
@@ -175,14 +284,27 @@
       "car": "Toyota Supra A80 2JZ-GTE",
       "number": "10",
       "group": "B",
-      "run1": 0,
-      "run2": 0,
-      "best": 0,
+      "run1": 40,
+      "run2": 56,
+      "best": 56,
       "status": "registered",
       "is_placeholder": false,
-      "total": 0,
-      "single_best": 0,
-      "worse": 0
+      "total": 96,
+      "single_best": 56,
+      "worse": 40,
+      "r2_cats": {
+        "line": 37,
+        "angle": 12,
+        "style": 7
+      },
+      "r2_manual": false,
+      "_local_edit_time": 1797005024230,
+      "r1_cats": {
+        "line": 24,
+        "angle": 11,
+        "style": 5
+      },
+      "r1_manual": false
     },
     {
       "rank": 11,
@@ -192,29 +314,55 @@
       "number": "11",
       "group": "B",
       "run1": 0,
-      "run2": 0,
-      "best": 0,
+      "run2": 34,
+      "best": 34,
       "status": "registered",
       "is_placeholder": false,
-      "total": 0,
-      "single_best": 0,
-      "worse": 0
+      "total": 34,
+      "single_best": 34,
+      "worse": 0,
+      "r2_cats": {
+        "line": 32,
+        "angle": 1,
+        "style": 1
+      },
+      "r2_manual": false,
+      "_local_edit_time": 1797005234743,
+      "r1_cats": {
+        "line": 0,
+        "angle": 0,
+        "style": 0
+      },
+      "r1_manual": false
     },
     {
       "rank": 12,
       "seed": 12,
-      "name": "Artem Duntsov (XyYaris Team)",
+      "name": "Artem Duntsov",
       "car": "Toyota Supra A80 2JZ-GTE",
       "number": "12",
       "group": "B",
-      "run1": 0,
-      "run2": 0,
-      "best": 0,
+      "run1": 78,
+      "run2": 80,
+      "best": 80,
       "status": "registered",
       "is_placeholder": false,
-      "total": 0,
-      "single_best": 0,
-      "worse": 0
+      "total": 158,
+      "single_best": 80,
+      "worse": 78,
+      "r1_cats": {
+        "line": 51,
+        "angle": 16,
+        "style": 11
+      },
+      "r1_manual": false,
+      "_local_edit_time": 1797005402486,
+      "r2_cats": {
+        "line": 56,
+        "angle": 13,
+        "style": 11
+      },
+      "r2_manual": false
     },
     {
       "rank": 13,
@@ -223,14 +371,27 @@
       "car": "Toyota Chaser JZX100 1.5JZ-GTE",
       "number": "13",
       "group": "G",
-      "run1": 0,
-      "run2": 0,
-      "best": 0,
+      "run1": 95,
+      "run2": 89,
+      "best": 95,
       "status": "registered",
       "is_placeholder": false,
-      "total": 0,
-      "single_best": 0,
-      "worse": 0
+      "total": 184,
+      "single_best": 95,
+      "worse": 89,
+      "r1_cats": {
+        "line": 60,
+        "angle": 18,
+        "style": 17
+      },
+      "r1_manual": false,
+      "_local_edit_time": 1797012882623,
+      "r2_cats": {
+        "line": 56,
+        "angle": 17,
+        "style": 16
+      },
+      "r2_manual": false
     },
     {
       "rank": 14,
@@ -239,14 +400,27 @@
       "car": "BMW M2 G87 S58B30",
       "number": "14",
       "group": "B",
-      "run1": 0,
-      "run2": 0,
-      "best": 0,
+      "run1": 50,
+      "run2": 63,
+      "best": 63,
       "status": "registered",
       "is_placeholder": false,
-      "total": 0,
-      "single_best": 0,
-      "worse": 0
+      "total": 113,
+      "single_best": 63,
+      "worse": 50,
+      "r1_cats": {
+        "line": 39,
+        "angle": 5,
+        "style": 6
+      },
+      "r1_manual": false,
+      "_local_edit_time": 1797005564438,
+      "r2_cats": {
+        "line": 41,
+        "angle": 10,
+        "style": 12
+      },
+      "r2_manual": false
     },
     {
       "rank": 15,
@@ -255,14 +429,27 @@
       "car": "Flanker F VR38-DET",
       "number": "15",
       "group": "B",
-      "run1": 0,
-      "run2": 0,
-      "best": 0,
+      "run1": 55,
+      "run2": 55,
+      "best": 55,
       "status": "registered",
       "is_placeholder": false,
-      "total": 0,
-      "single_best": 0,
-      "worse": 0
+      "total": 110,
+      "single_best": 55,
+      "worse": 55,
+      "r1_cats": {
+        "line": 39,
+        "angle": 9,
+        "style": 7
+      },
+      "r1_manual": false,
+      "_local_edit_time": 1797005701830,
+      "r2_cats": {
+        "line": 34,
+        "angle": 11,
+        "style": 10
+      },
+      "r2_manual": false
     },
     {
       "rank": 16,
@@ -271,14 +458,27 @@
       "car": "BMW F20 2JZ-GTE",
       "number": "16",
       "group": "B",
-      "run1": 0,
-      "run2": 0,
-      "best": 0,
+      "run1": 54,
+      "run2": 87,
+      "best": 87,
       "status": "registered",
       "is_placeholder": false,
-      "total": 0,
-      "single_best": 0,
-      "worse": 0
+      "total": 141,
+      "single_best": 87,
+      "worse": 54,
+      "r1_cats": {
+        "line": 35,
+        "angle": 12,
+        "style": 7
+      },
+      "r1_manual": false,
+      "_local_edit_time": 1797005858699,
+      "r2_cats": {
+        "line": 56,
+        "angle": 17,
+        "style": 14
+      },
+      "r2_manual": false
     },
     {
       "rank": 17,
@@ -287,14 +487,27 @@
       "car": "Nissan 400z VR38-DET",
       "number": "17",
       "group": "B",
-      "run1": 0,
-      "run2": 0,
-      "best": 0,
+      "run1": 74,
+      "run2": 87,
+      "best": 87,
       "status": "registered",
       "is_placeholder": false,
-      "total": 0,
-      "single_best": 0,
-      "worse": 0
+      "total": 161,
+      "single_best": 87,
+      "worse": 74,
+      "r2_cats": {
+        "line": 56,
+        "angle": 19,
+        "style": 12
+      },
+      "r2_manual": false,
+      "_local_edit_time": 1797006045160,
+      "r1_cats": {
+        "line": 47,
+        "angle": 17,
+        "style": 10
+      },
+      "r1_manual": false
     },
     {
       "rank": 18,
@@ -302,674 +515,1162 @@
       "name": "Rostik Islamov",
       "car": "Toyota Chaser JZX100 1.5JZ-GTE",
       "number": "18",
-      "group": "B",
-      "run1": 0,
-      "run2": 0,
-      "best": 0,
+      "group": "G",
+      "run1": 65,
+      "run2": 68,
+      "best": 68,
       "status": "registered",
       "is_placeholder": false,
-      "total": 0,
-      "single_best": 0,
-      "worse": 0
+      "total": 133,
+      "single_best": 68,
+      "worse": 65,
+      "r1_cats": {
+        "line": 39,
+        "angle": 14,
+        "style": 12
+      },
+      "r1_manual": false,
+      "_local_edit_time": 1797013039316,
+      "r2_cats": {
+        "line": 42,
+        "angle": 12,
+        "style": 14
+      },
+      "r2_manual": false
     },
     {
       "rank": 19,
-      "seed": 19,
-      "name": "Pavel Khazanov",
-      "car": "Toyota Supra A80 2JZ-GTE",
-      "number": "19",
-      "group": "C",
-      "run1": 0,
-      "run2": 0,
-      "best": 0,
-      "status": "registered",
-      "is_placeholder": false,
-      "total": 0,
-      "single_best": 0,
-      "worse": 0
-    },
-    {
-      "rank": 20,
       "seed": 20,
       "name": "Vadim Kiselev",
       "car": "Toyota Supra A80 2JZ-GTE",
       "number": "20",
       "group": "C",
-      "run1": 0,
-      "run2": 0,
-      "best": 0,
+      "run1": 74,
+      "run2": 76,
+      "best": 76,
       "status": "registered",
       "is_placeholder": false,
-      "total": 0,
-      "single_best": 0,
-      "worse": 0
+      "total": 150,
+      "single_best": 76,
+      "worse": 74,
+      "r1_cats": {
+        "line": 46,
+        "angle": 14,
+        "style": 14
+      },
+      "r1_manual": false,
+      "_local_edit_time": 1797006537721,
+      "r2_cats": {
+        "line": 55,
+        "angle": 11,
+        "style": 10
+      },
+      "r2_manual": false
     },
     {
-      "rank": 21,
-      "seed": 21,
-      "name": "Daniil Kondratenko",
-      "car": "BMW E46 LS2",
-      "number": "21",
-      "group": "C",
-      "run1": 0,
-      "run2": 0,
-      "best": 0,
-      "status": "registered",
-      "is_placeholder": false,
-      "total": 0,
-      "single_best": 0,
-      "worse": 0
-    },
-    {
-      "rank": 22,
+      "rank": 20,
       "seed": 22,
       "name": "Roman Kontievskii",
       "car": "BMW E36 M60B40 T",
       "number": "22",
       "group": "C",
-      "run1": 0,
-      "run2": 0,
-      "best": 0,
+      "run1": 84,
+      "run2": 68,
+      "best": 84,
       "status": "registered",
       "is_placeholder": false,
-      "total": 0,
-      "single_best": 0,
-      "worse": 0
+      "total": 152,
+      "single_best": 84,
+      "worse": 68,
+      "r1_cats": {
+        "line": 52,
+        "angle": 16,
+        "style": 16
+      },
+      "r1_manual": false,
+      "_local_edit_time": 1797007127941,
+      "r2_cats": {
+        "line": 37,
+        "angle": 16,
+        "style": 15
+      },
+      "r2_manual": false
     },
     {
-      "rank": 23,
+      "rank": 21,
       "seed": 23,
       "name": "Artem Koryakov",
       "car": "Toyota Chaser JZX100 1.5JZ-GTE",
       "number": "23",
       "group": "C",
-      "run1": 0,
+      "run1": 38,
       "run2": 0,
-      "best": 0,
+      "best": 38,
       "status": "registered",
       "is_placeholder": false,
-      "total": 0,
-      "single_best": 0,
-      "worse": 0
+      "total": 38,
+      "single_best": 38,
+      "worse": 0,
+      "r2_cats": {
+        "line": 0,
+        "angle": 0,
+        "style": 0
+      },
+      "r2_manual": false,
+      "_local_edit_time": 1797006957795,
+      "r1_cats": {
+        "line": 36,
+        "angle": 1,
+        "style": 1
+      },
+      "r1_manual": false
     },
     {
-      "rank": 24,
+      "rank": 22,
       "seed": 24,
       "name": "Nikolay Kraevskiy",
       "car": "Flanker F VR38-DET",
       "number": "24",
       "group": "C",
-      "run1": 0,
-      "run2": 0,
-      "best": 0,
+      "run1": 92,
+      "run2": 84,
+      "best": 92,
       "status": "registered",
       "is_placeholder": false,
-      "total": 0,
-      "single_best": 0,
-      "worse": 0
+      "total": 176,
+      "single_best": 92,
+      "worse": 84,
+      "r1_cats": {
+        "line": 60,
+        "angle": 15,
+        "style": 17
+      },
+      "r1_manual": false,
+      "_local_edit_time": 1797007274637,
+      "r2_cats": {
+        "line": 52,
+        "angle": 16,
+        "style": 16
+      },
+      "r2_manual": false
     },
     {
-      "rank": 25,
+      "rank": 23,
       "seed": 25,
       "name": "Vladimir Krotov (Assetto Drift School)",
       "car": "Toyota Supra A80 2JZ-GTE",
       "number": "25",
       "group": "C",
-      "run1": 0,
-      "run2": 0,
-      "best": 0,
+      "run1": 91,
+      "run2": 93,
+      "best": 93,
       "status": "registered",
       "is_placeholder": false,
-      "total": 0,
-      "single_best": 0,
-      "worse": 0
+      "total": 184,
+      "single_best": 93,
+      "worse": 91,
+      "r1_cats": {
+        "line": 56,
+        "angle": 19,
+        "style": 16
+      },
+      "r1_manual": false,
+      "_local_edit_time": 1797007429099,
+      "r2_cats": {
+        "line": 56,
+        "angle": 20,
+        "style": 17
+      },
+      "r2_manual": false
     },
     {
-      "rank": 26,
+      "rank": 24,
       "seed": 26,
       "name": "Aleksandr Kulikov",
       "car": "Toyota Supra A80 2JZ-GTE",
       "number": "26",
       "group": "C",
-      "run1": 0,
-      "run2": 0,
-      "best": 0,
+      "run1": 67,
+      "run2": 83,
+      "best": 83,
       "status": "registered",
       "is_placeholder": false,
-      "total": 0,
-      "single_best": 0,
-      "worse": 0
+      "total": 150,
+      "single_best": 83,
+      "worse": 67,
+      "r2_cats": {
+        "line": 52,
+        "angle": 16,
+        "style": 15
+      },
+      "r2_manual": false,
+      "_local_edit_time": 1797007585594,
+      "r1_cats": {
+        "line": 39,
+        "angle": 14,
+        "style": 14
+      },
+      "r1_manual": false
     },
     {
-      "rank": 27,
+      "rank": 25,
       "seed": 27,
       "name": "Aleksandr Lazorenko (СОРОКОПУДИКИ)",
       "car": "BMW E30 B58B30",
       "number": "27",
       "group": "C",
-      "run1": 0,
-      "run2": 0,
-      "best": 0,
+      "run1": 86.5,
+      "run2": 94,
+      "best": 94,
       "status": "registered",
       "is_placeholder": false,
-      "total": 0,
-      "single_best": 0,
-      "worse": 0
+      "total": 180.5,
+      "single_best": 94,
+      "worse": 86.5,
+      "r1_cats": {
+        "line": 51,
+        "angle": 18.5,
+        "style": 17
+      },
+      "r1_manual": false,
+      "_local_edit_time": 1797007769317,
+      "r2_cats": {
+        "line": 60,
+        "angle": 17,
+        "style": 17
+      },
+      "r2_manual": false
     },
     {
-      "rank": 28,
+      "rank": 26,
       "seed": 28,
       "name": "Vyacheslav Leontev (СОРОКОПУДИКИ)",
       "car": "Toyota Supra A80 2JZ-GTE",
       "number": "28",
       "group": "D",
-      "run1": 0,
-      "run2": 0,
-      "best": 0,
+      "run1": 85.5,
+      "run2": 81,
+      "best": 85.5,
       "status": "registered",
       "is_placeholder": false,
-      "total": 0,
-      "single_best": 0,
-      "worse": 0
+      "total": 166.5,
+      "single_best": 85.5,
+      "worse": 81,
+      "r1_cats": {
+        "line": 52,
+        "angle": 18.5,
+        "style": 15
+      },
+      "r1_manual": false,
+      "_local_edit_time": 1797008080389,
+      "r2_cats": {
+        "line": 47,
+        "angle": 19,
+        "style": 15
+      },
+      "r2_manual": false
     },
     {
-      "rank": 29,
+      "rank": 27,
       "seed": 29,
       "name": "Kira Levchenko (XyYaris Team)",
       "car": "Toyota Yaris GR 13B-REV",
       "number": "29",
       "group": "D",
       "run1": 0,
-      "run2": 0,
-      "best": 0,
+      "run2": 3,
+      "best": 3,
       "status": "registered",
       "is_placeholder": false,
-      "total": 0,
-      "single_best": 0,
-      "worse": 0
+      "total": 3,
+      "single_best": 3,
+      "worse": 0,
+      "r2_cats": {
+        "line": 1,
+        "angle": 1,
+        "style": 1
+      },
+      "r2_manual": false,
+      "_local_edit_time": 1797008277064,
+      "r1_cats": {
+        "line": 0,
+        "angle": 0,
+        "style": 0
+      },
+      "r1_manual": false
     },
     {
-      "rank": 30,
+      "rank": 28,
       "seed": 30,
       "name": "Kai Lishevskiy",
       "car": "BMW F20 2JZ-GTE",
       "number": "30",
       "group": "D",
-      "run1": 0,
-      "run2": 0,
-      "best": 0,
+      "run1": 80,
+      "run2": 80.5,
+      "best": 80.5,
       "status": "registered",
       "is_placeholder": false,
-      "total": 0,
-      "single_best": 0,
-      "worse": 0
+      "total": 160.5,
+      "single_best": 80.5,
+      "worse": 80,
+      "r2_cats": {
+        "line": 46,
+        "angle": 17.5,
+        "style": 17
+      },
+      "r2_manual": false,
+      "_local_edit_time": 1797008426635,
+      "r1_cats": {
+        "line": 55,
+        "angle": 15,
+        "style": 10
+      },
+      "r1_manual": false
     },
     {
-      "rank": 31,
+      "rank": 29,
       "seed": 31,
       "name": "Vladimir Loginov",
       "car": "Toyota Supra A80 2JZ-GTE",
       "number": "31",
       "group": "D",
       "run1": 0,
-      "run2": 0,
-      "best": 0,
+      "run2": 68,
+      "best": 68,
       "status": "registered",
       "is_placeholder": false,
-      "total": 0,
-      "single_best": 0,
-      "worse": 0
+      "total": 68,
+      "single_best": 68,
+      "worse": 0,
+      "r2_cats": {
+        "line": 42,
+        "angle": 13,
+        "style": 13
+      },
+      "r2_manual": false,
+      "_local_edit_time": 1797008585756,
+      "r1_cats": {
+        "line": 0,
+        "angle": 0,
+        "style": 0
+      },
+      "r1_manual": false
     },
     {
-      "rank": 32,
+      "rank": 30,
       "seed": 32,
       "name": "Azamat Maigarin",
       "car": "Nissan Skyline R32 1.5JZ-GTE",
       "number": "32",
       "group": "D",
-      "run1": 0,
-      "run2": 0,
-      "best": 0,
+      "run1": 68,
+      "run2": 63,
+      "best": 68,
       "status": "registered",
       "is_placeholder": false,
-      "total": 0,
-      "single_best": 0,
-      "worse": 0
+      "total": 131,
+      "single_best": 68,
+      "worse": 63,
+      "r1_cats": {
+        "line": 38,
+        "angle": 15,
+        "style": 15
+      },
+      "r1_manual": false,
+      "_local_edit_time": 1797008705073,
+      "r2_cats": {
+        "line": 35,
+        "angle": 14,
+        "style": 14
+      },
+      "r2_manual": false
     },
     {
-      "rank": 33,
+      "rank": 31,
       "seed": 33,
       "name": "Nikita Melnikov (LSE Drift Team)",
       "car": "Toyota Supra A80 2JZ-GTE",
       "number": "33",
       "group": "G",
-      "run1": 0,
-      "run2": 0,
-      "best": 0,
+      "run1": 97,
+      "run2": 80,
+      "best": 97,
       "status": "registered",
       "is_placeholder": false,
-      "total": 0,
-      "single_best": 0,
-      "worse": 0
+      "total": 177,
+      "single_best": 97,
+      "worse": 80,
+      "r2_cats": {
+        "line": 46,
+        "angle": 17,
+        "style": 17
+      },
+      "r2_manual": false,
+      "_local_edit_time": 1797013192665,
+      "r1_cats": {
+        "line": 60,
+        "angle": 19,
+        "style": 18
+      },
+      "r1_manual": false
     },
     {
-      "rank": 34,
+      "rank": 32,
       "seed": 34,
       "name": "Dmitry Mitin (Assetto Drift School)",
       "car": "Toyota Supra A80 2JZ-GTE",
       "number": "34",
       "group": "D",
-      "run1": 0,
-      "run2": 0,
-      "best": 0,
+      "run1": 95,
+      "run2": 92.5,
+      "best": 95,
       "status": "registered",
       "is_placeholder": false,
-      "total": 0,
-      "single_best": 0,
-      "worse": 0
+      "total": 187.5,
+      "single_best": 95,
+      "worse": 92.5,
+      "r1_cats": {
+        "line": 60,
+        "angle": 19,
+        "style": 16
+      },
+      "r1_manual": false,
+      "_local_edit_time": 1797008838626,
+      "r2_cats": {
+        "line": 60,
+        "angle": 18.5,
+        "style": 14
+      },
+      "r2_manual": false
     },
     {
-      "rank": 35,
+      "rank": 33,
       "seed": 35,
       "name": "Vladislav Mokritskiy",
       "car": "Toyota Supra A80 2JZ-GTE",
       "number": "35",
       "group": "D",
-      "run1": 0,
-      "run2": 0,
-      "best": 0,
+      "run1": 63,
+      "run2": 80,
+      "best": 80,
       "status": "registered",
       "is_placeholder": false,
-      "total": 0,
-      "single_best": 0,
-      "worse": 0
+      "total": 143,
+      "single_best": 80,
+      "worse": 63,
+      "r2_cats": {
+        "line": 52,
+        "angle": 13,
+        "style": 15
+      },
+      "r2_manual": false,
+      "_local_edit_time": 1797008974928,
+      "r1_cats": {
+        "line": 45,
+        "angle": 10,
+        "style": 8
+      },
+      "r1_manual": false
     },
     {
-      "rank": 36,
+      "rank": 34,
       "seed": 36,
       "name": "Volodymyr Mskyi",
       "car": "Mercedes W140 V12",
       "number": "36",
       "group": "D",
-      "run1": 0,
-      "run2": 0,
-      "best": 0,
+      "run1": 92,
+      "run2": 81,
+      "best": 92,
       "status": "registered",
       "is_placeholder": false,
-      "total": 0,
-      "single_best": 0,
-      "worse": 0
+      "total": 173,
+      "single_best": 92,
+      "worse": 81,
+      "r1_cats": {
+        "line": 60,
+        "angle": 17,
+        "style": 15
+      },
+      "r1_manual": false,
+      "_local_edit_time": 1797009095784,
+      "r2_cats": {
+        "line": 55,
+        "angle": 16,
+        "style": 10
+      },
+      "r2_manual": false
     },
     {
-      "rank": 37,
+      "rank": 35,
       "seed": 37,
       "name": "Aleksey Neshadim",
       "car": "BMW F20 2JZ-GTE",
       "number": "37",
       "group": "E",
-      "run1": 0,
-      "run2": 0,
-      "best": 0,
+      "run1": 83,
+      "run2": 87,
+      "best": 87,
       "status": "registered",
       "is_placeholder": false,
-      "total": 0,
-      "single_best": 0,
-      "worse": 0
+      "total": 170,
+      "single_best": 87,
+      "worse": 83,
+      "r1_cats": {
+        "line": 56,
+        "angle": 15,
+        "style": 12
+      },
+      "r1_manual": false,
+      "_local_edit_time": 1797009669282,
+      "r2_cats": {
+        "line": 55,
+        "angle": 17,
+        "style": 15
+      },
+      "r2_manual": false
     },
     {
-      "rank": 38,
+      "rank": 36,
       "seed": 38,
       "name": "Ruslan Nevskii",
       "car": "Toyota Chaser JZX90 2JZ-GTE",
       "number": "38",
       "group": "E",
-      "run1": 0,
-      "run2": 0,
-      "best": 0,
+      "run1": 38,
+      "run2": 53,
+      "best": 53,
       "status": "registered",
       "is_placeholder": false,
-      "total": 0,
-      "single_best": 0,
-      "worse": 0
+      "total": 91,
+      "single_best": 53,
+      "worse": 38,
+      "r2_cats": {
+        "line": 32,
+        "angle": 13,
+        "style": 8
+      },
+      "r2_manual": false,
+      "_local_edit_time": 1797009545871,
+      "r1_cats": {
+        "line": 35,
+        "angle": 1,
+        "style": 2
+      },
+      "r1_manual": false
     },
     {
-      "rank": 39,
+      "rank": 37,
       "seed": 39,
       "name": "Dima Ovcharov",
       "car": "BMW F20 2JZ-GTE",
       "number": "39",
       "group": "E",
-      "run1": 0,
+      "run1": 45,
       "run2": 0,
-      "best": 0,
+      "best": 45,
       "status": "registered",
       "is_placeholder": false,
-      "total": 0,
-      "single_best": 0,
-      "worse": 0
+      "total": 45,
+      "single_best": 45,
+      "worse": 0,
+      "r1_cats": {
+        "line": 32,
+        "angle": 8,
+        "style": 5
+      },
+      "r1_manual": false,
+      "_local_edit_time": 1797009786789,
+      "r2_cats": {
+        "line": 0,
+        "angle": 0,
+        "style": 0
+      },
+      "r2_manual": false
     },
     {
-      "rank": 40,
+      "rank": 38,
       "seed": 40,
       "name": "Danil Plaksin",
       "car": "Flanker F VR38-DET",
       "number": "40",
       "group": "E",
-      "run1": 0,
-      "run2": 0,
-      "best": 0,
+      "run1": 80,
+      "run2": 73,
+      "best": 80,
       "status": "registered",
       "is_placeholder": false,
-      "total": 0,
-      "single_best": 0,
-      "worse": 0
+      "total": 153,
+      "single_best": 80,
+      "worse": 73,
+      "r1_cats": {
+        "line": 51,
+        "angle": 15,
+        "style": 14
+      },
+      "r1_manual": false,
+      "_local_edit_time": 1797010069764,
+      "r2_cats": {
+        "line": 46,
+        "angle": 14,
+        "style": 13
+      },
+      "r2_manual": false
     },
     {
-      "rank": 41,
+      "rank": 39,
       "seed": 41,
       "name": "Nikolai Plaksin",
       "car": "Flanker F VR38-DET",
       "number": "41",
       "group": "E",
-      "run1": 0,
-      "run2": 0,
-      "best": 0,
+      "run1": 72,
+      "run2": 57,
+      "best": 72,
       "status": "registered",
       "is_placeholder": false,
-      "total": 0,
-      "single_best": 0,
-      "worse": 0
+      "total": 129,
+      "single_best": 72,
+      "worse": 57,
+      "r2_cats": {
+        "line": 48,
+        "angle": 3,
+        "style": 6
+      },
+      "r2_manual": false,
+      "_local_edit_time": 1797010230333,
+      "r1_cats": {
+        "line": 48,
+        "angle": 12,
+        "style": 12
+      },
+      "r1_manual": false
     },
     {
-      "rank": 42,
+      "rank": 40,
       "seed": 42,
       "name": "Ruslan Rzhevskii (ТУРБОДЕТКИ)",
       "car": "BMW F20 2JZ-GTE",
       "number": "42",
       "group": "E",
-      "run1": 0,
-      "run2": 0,
-      "best": 0,
+      "run1": 77,
+      "run2": 73,
+      "best": 77,
       "status": "registered",
       "is_placeholder": false,
-      "total": 0,
-      "single_best": 0,
-      "worse": 0
+      "total": 150,
+      "single_best": 77,
+      "worse": 73,
+      "r1_cats": {
+        "line": 48,
+        "angle": 14,
+        "style": 15
+      },
+      "r1_manual": false,
+      "_local_edit_time": 1797010379225,
+      "r2_cats": {
+        "line": 46,
+        "angle": 13,
+        "style": 14
+      },
+      "r2_manual": false
     },
     {
-      "rank": 43,
+      "rank": 41,
       "seed": 43,
       "name": "Ilnur Sembayev",
       "car": "BMW F20 2JZ-GTE",
       "number": "43",
       "group": "E",
-      "run1": 0,
-      "run2": 0,
-      "best": 0,
+      "run1": 74,
+      "run2": 82,
+      "best": 82,
       "status": "registered",
       "is_placeholder": false,
-      "total": 0,
-      "single_best": 0,
-      "worse": 0
+      "total": 156,
+      "single_best": 82,
+      "worse": 74,
+      "r1_cats": {
+        "line": 48,
+        "angle": 13,
+        "style": 13
+      },
+      "r1_manual": false,
+      "_local_edit_time": 1797010508792,
+      "r2_cats": {
+        "line": 52,
+        "angle": 15,
+        "style": 15
+      },
+      "r2_manual": false
     },
     {
-      "rank": 44,
+      "rank": 42,
       "seed": 44,
       "name": "Vladimir Shishkin (ЮК \"ВАШ ЮРИСТ\")",
       "car": "Flanker F VR38-DET",
       "number": "44",
       "group": "E",
-      "run1": 0,
-      "run2": 0,
-      "best": 0,
+      "run1": 56,
+      "run2": 57,
+      "best": 57,
       "status": "registered",
       "is_placeholder": false,
-      "total": 0,
-      "single_best": 0,
-      "worse": 0
+      "total": 113,
+      "single_best": 57,
+      "worse": 56,
+      "r1_cats": {
+        "line": 36,
+        "angle": 10,
+        "style": 10
+      },
+      "r1_manual": false,
+      "_local_edit_time": 1797010638862,
+      "r2_cats": {
+        "line": 36,
+        "angle": 13,
+        "style": 8
+      },
+      "r2_manual": false
     },
     {
-      "rank": 45,
+      "rank": 43,
       "seed": 45,
       "name": "Ilya Shlykov",
       "car": "Nissan Skyline R32 1.5JZ-GTE",
       "number": "45",
       "group": "E",
-      "run1": 0,
-      "run2": 0,
-      "best": 0,
+      "run1": 71,
+      "run2": 70,
+      "best": 71,
       "status": "registered",
       "is_placeholder": false,
-      "total": 0,
-      "single_best": 0,
-      "worse": 0
+      "total": 141,
+      "single_best": 71,
+      "worse": 70,
+      "r2_cats": {
+        "line": 46,
+        "angle": 12,
+        "style": 12
+      },
+      "r2_manual": false,
+      "_local_edit_time": 1797010774297,
+      "r1_cats": {
+        "line": 48,
+        "angle": 11,
+        "style": 12
+      },
+      "r1_manual": false
     },
     {
-      "rank": 46,
+      "rank": 44,
       "seed": 46,
       "name": "Oleg Shpiner",
       "car": "Toyota Chaser JZX90 2JZ-GTE",
       "number": "46",
       "group": "F",
-      "run1": 0,
-      "run2": 0,
-      "best": 0,
+      "run1": 87,
+      "run2": 87,
+      "best": 87,
       "status": "registered",
       "is_placeholder": false,
-      "total": 0,
-      "single_best": 0,
-      "worse": 0
+      "total": 174,
+      "single_best": 87,
+      "worse": 87,
+      "r1_cats": {
+        "line": 56,
+        "angle": 16,
+        "style": 15
+      },
+      "r1_manual": false,
+      "_local_edit_time": 1797011236100,
+      "r2_cats": {
+        "line": 56,
+        "angle": 16,
+        "style": 15
+      },
+      "r2_manual": false
     },
     {
-      "rank": 47,
+      "rank": 45,
       "seed": 47,
       "name": "Grisha Shvedov (ТУРБОДЕТКИ)",
       "car": "Toyota Supra A80 2JZ-GTE",
       "number": "47",
       "group": "F",
-      "run1": 0,
-      "run2": 0,
-      "best": 0,
+      "run1": 67,
+      "run2": 66,
+      "best": 67,
       "status": "registered",
       "is_placeholder": false,
-      "total": 0,
-      "single_best": 0,
-      "worse": 0
+      "total": 133,
+      "single_best": 67,
+      "worse": 66,
+      "r1_cats": {
+        "line": 39,
+        "angle": 14,
+        "style": 14
+      },
+      "r1_manual": false,
+      "_local_edit_time": 1797011374187,
+      "r2_cats": {
+        "line": 36,
+        "angle": 15,
+        "style": 15
+      },
+      "r2_manual": false
     },
     {
-      "rank": 48,
+      "rank": 46,
       "seed": 48,
       "name": "Nikita Sidorin",
       "car": "BMW E30 B58B30",
       "number": "48",
       "group": "F",
-      "run1": 0,
-      "run2": 0,
-      "best": 0,
+      "run1": 81,
+      "run2": 70,
+      "best": 81,
       "status": "registered",
       "is_placeholder": false,
-      "total": 0,
-      "single_best": 0,
-      "worse": 0
+      "total": 151,
+      "single_best": 81,
+      "worse": 70,
+      "r1_cats": {
+        "line": 52,
+        "angle": 16,
+        "style": 13
+      },
+      "r1_manual": false,
+      "_local_edit_time": 1797011501697,
+      "r2_cats": {
+        "line": 42,
+        "angle": 16,
+        "style": 12
+      },
+      "r2_manual": false
     },
     {
-      "rank": 49,
+      "rank": 47,
       "seed": 49,
       "name": "Vladimir Silkin (ЮК \"ВАШ ЮРИСТ\")",
       "car": "Nissan 400z VR38-DET",
       "number": "49",
       "group": "F",
-      "run1": 0,
-      "run2": 0,
-      "best": 0,
+      "run1": 70,
+      "run2": 77,
+      "best": 77,
       "status": "registered",
       "is_placeholder": false,
-      "total": 0,
-      "single_best": 0,
-      "worse": 0
+      "total": 147,
+      "single_best": 77,
+      "worse": 70,
+      "r1_cats": {
+        "line": 43,
+        "angle": 13,
+        "style": 14
+      },
+      "r1_manual": false,
+      "_local_edit_time": 1797011622557,
+      "r2_cats": {
+        "line": 47,
+        "angle": 15,
+        "style": 15
+      },
+      "r2_manual": false
     },
     {
-      "rank": 50,
+      "rank": 48,
       "seed": 50,
       "name": "Kirill Smorogov",
       "car": "Flanker F VR38-DET",
       "number": "50",
       "group": "F",
-      "run1": 0,
-      "run2": 0,
-      "best": 0,
+      "run1": 56,
+      "run2": 59,
+      "best": 59,
       "status": "registered",
       "is_placeholder": false,
-      "total": 0,
-      "single_best": 0,
-      "worse": 0
+      "total": 115,
+      "single_best": 59,
+      "worse": 56,
+      "r1_cats": {
+        "line": 30,
+        "angle": 14,
+        "style": 12
+      },
+      "r1_manual": false,
+      "_local_edit_time": 1797011763883,
+      "r2_cats": {
+        "line": 32,
+        "angle": 17,
+        "style": 10
+      },
+      "r2_manual": false
     },
     {
-      "rank": 51,
+      "rank": 49,
       "seed": 51,
       "name": "Konstantin Soldatkin",
       "car": "BMW E46 LS2",
       "number": "51",
       "group": "F",
-      "run1": 0,
-      "run2": 0,
-      "best": 0,
+      "run1": 90.5,
+      "run2": 84.5,
+      "best": 90.5,
       "status": "registered",
       "is_placeholder": false,
-      "total": 0,
-      "single_best": 0,
-      "worse": 0
+      "total": 175,
+      "single_best": 90.5,
+      "worse": 84.5,
+      "r2_cats": {
+        "line": 55,
+        "angle": 17.5,
+        "style": 12
+      },
+      "r2_manual": false,
+      "_local_edit_time": 1797011914252,
+      "r1_cats": {
+        "line": 56,
+        "angle": 18.5,
+        "style": 16
+      },
+      "r1_manual": false
     },
     {
-      "rank": 52,
+      "rank": 50,
       "seed": 52,
       "name": "Denis Sorokopud (СОРОКОПУДИКИ)",
       "car": "Toyota Supra A80 2JZ-GTE",
       "number": "52",
       "group": "F",
-      "run1": 0,
-      "run2": 0,
-      "best": 0,
+      "run1": 97,
+      "run2": 96,
+      "best": 97,
       "status": "registered",
       "is_placeholder": false,
-      "total": 0,
-      "single_best": 0,
-      "worse": 0
+      "total": 193,
+      "single_best": 97,
+      "worse": 96,
+      "r2_cats": {
+        "line": 60,
+        "angle": 19,
+        "style": 17
+      },
+      "r2_manual": false,
+      "_local_edit_time": 1797012065922,
+      "r1_cats": {
+        "line": 60,
+        "angle": 19,
+        "style": 18
+      },
+      "r1_manual": false
     },
     {
-      "rank": 53,
+      "rank": 51,
       "seed": 53,
       "name": "Alexander Svidlov (LSE Drift Team)",
       "car": "Flanker F VR38-DET",
       "number": "53",
       "group": "F",
-      "run1": 0,
-      "run2": 0,
-      "best": 0,
+      "run1": 74,
+      "run2": 80,
+      "best": 80,
       "status": "registered",
       "is_placeholder": false,
-      "total": 0,
-      "single_best": 0,
-      "worse": 0
+      "total": 154,
+      "single_best": 80,
+      "worse": 74,
+      "r2_cats": {
+        "line": 47,
+        "angle": 17,
+        "style": 16
+      },
+      "r2_manual": false,
+      "_local_edit_time": 1797012561631,
+      "r1_cats": {
+        "line": 42,
+        "angle": 17,
+        "style": 15
+      },
+      "r1_manual": false
     },
     {
-      "rank": 54,
+      "rank": 52,
       "seed": 54,
       "name": "Arseniy Tsaregradtsev (ТУРБОДЕТКИ)",
       "car": "Toyota Supra A80 2JZ-GTE",
       "number": "54",
       "group": "F",
-      "run1": 0,
-      "run2": 0,
-      "best": 0,
+      "run1": 96.5,
+      "run2": 91.5,
+      "best": 96.5,
       "status": "registered",
       "is_placeholder": false,
-      "total": 0,
-      "single_best": 0,
-      "worse": 0
+      "total": 188,
+      "single_best": 96.5,
+      "worse": 91.5,
+      "r2_cats": {
+        "line": 56,
+        "angle": 18.5,
+        "style": 17
+      },
+      "r2_manual": false,
+      "_local_edit_time": 1797012477927,
+      "r1_cats": {
+        "line": 60,
+        "angle": 18.5,
+        "style": 18
+      },
+      "r1_manual": false
     },
     {
-      "rank": 55,
+      "rank": 53,
       "seed": 55,
       "name": "Aleksandr Tsepelev (ЮК \"ВАШ ЮРИСТ\")",
       "car": "BMW E46 LS2",
       "number": "55",
       "group": "G",
-      "run1": 0,
-      "run2": 0,
-      "best": 0,
+      "run1": 91.5,
+      "run2": 99,
+      "best": 99,
       "status": "registered",
       "is_placeholder": false,
-      "total": 0,
-      "single_best": 0,
-      "worse": 0
+      "total": 190.5,
+      "single_best": 99,
+      "worse": 91.5,
+      "r2_cats": {
+        "line": 60,
+        "angle": 19.5,
+        "style": 19.5
+      },
+      "r2_manual": false,
+      "_local_edit_time": 1797013543714,
+      "r1_cats": {
+        "line": 55,
+        "angle": 18.5,
+        "style": 18
+      },
+      "r1_manual": false
     },
     {
-      "rank": 56,
+      "rank": 54,
       "seed": 56,
       "name": "Bulat Tukhvatullin",
       "car": "BMW M4 G82 S55B30",
       "number": "56",
       "group": "G",
-      "run1": 0,
-      "run2": 0,
-      "best": 0,
+      "run1": 74,
+      "run2": 87.5,
+      "best": 87.5,
       "status": "registered",
       "is_placeholder": false,
-      "total": 0,
-      "single_best": 0,
-      "worse": 0
+      "total": 161.5,
+      "single_best": 87.5,
+      "worse": 74,
+      "r1_cats": {
+        "line": 42,
+        "angle": 16,
+        "style": 16
+      },
+      "r1_manual": false,
+      "_local_edit_time": 1797013701683,
+      "r2_cats": {
+        "line": 56,
+        "angle": 16.5,
+        "style": 15
+      },
+      "r2_manual": false
     },
     {
-      "rank": 57,
+      "rank": 55,
       "seed": 57,
       "name": "Mikhail Ungefuht (Assetto Drift School)",
       "car": "Toyota Supra A80 2JZ-GTE",
       "number": "57",
       "group": "G",
-      "run1": 0,
-      "run2": 0,
-      "best": 0,
+      "run1": 98,
+      "run2": 98.5,
+      "best": 98.5,
       "status": "registered",
       "is_placeholder": false,
-      "total": 0,
-      "single_best": 0,
-      "worse": 0
+      "total": 196.5,
+      "single_best": 98.5,
+      "worse": 98,
+      "r1_cats": {
+        "line": 60,
+        "angle": 20,
+        "style": 18
+      },
+      "r1_manual": false,
+      "_local_edit_time": 1797013880190,
+      "r2_cats": {
+        "line": 60,
+        "angle": 19.5,
+        "style": 19
+      },
+      "r2_manual": false
     },
     {
-      "rank": 58,
+      "rank": 56,
       "seed": 58,
       "name": "Aleksey Ushkalov",
       "car": "Lexus IS300 1JZ-GTE",
       "number": "58",
       "group": "G",
-      "run1": 0,
-      "run2": 0,
-      "best": 0,
+      "run1": 86,
+      "run2": 89,
+      "best": 89,
       "status": "registered",
       "is_placeholder": false,
-      "total": 0,
-      "single_best": 0,
-      "worse": 0
+      "total": 175,
+      "single_best": 89,
+      "worse": 86,
+      "r1_cats": {
+        "line": 53,
+        "angle": 18,
+        "style": 15
+      },
+      "r1_manual": false,
+      "_local_edit_time": 1797014031384,
+      "r2_cats": {
+        "line": 55,
+        "angle": 18,
+        "style": 16
+      },
+      "r2_manual": false
     },
     {
-      "rank": 59,
+      "rank": 57,
       "seed": 59,
       "name": "Nikita Yaparov (XyYaris Team)",
       "car": "BMW M2 G87 S58B30",
       "number": "59",
       "group": "G",
-      "run1": 0,
-      "run2": 0,
-      "best": 0,
+      "run1": 70.5,
+      "run2": 77,
+      "best": 77,
       "status": "registered",
       "is_placeholder": false,
-      "total": 0,
-      "single_best": 0,
-      "worse": 0
+      "total": 147.5,
+      "single_best": 77,
+      "worse": 70.5,
+      "r1_cats": {
+        "line": 40,
+        "angle": 16.5,
+        "style": 14
+      },
+      "r1_manual": false,
+      "_local_edit_time": 1797014175611,
+      "r2_cats": {
+        "line": 47,
+        "angle": 16,
+        "style": 14
+      },
+      "r2_manual": false
     },
     {
-      "rank": 60,
+      "rank": 58,
       "seed": "60",
       "name": "Nikita Volskiy",
       "car": "Toyota Supra A80 2JZ-GTE",
@@ -983,6 +1684,64 @@
       "status": "pending",
       "is_placeholder": false,
       "group": "B"
+    },
+    {
+      "rank": 59,
+      "seed": 21,
+      "name": "Daniil Kondratenko",
+      "car": "BMW E46 LS2",
+      "number": "21",
+      "group": "C",
+      "run1": 79,
+      "run2": 77,
+      "best": 79,
+      "status": "registered",
+      "is_placeholder": false,
+      "total": 156,
+      "single_best": 79,
+      "worse": 77,
+      "r1_cats": {
+        "line": 47,
+        "angle": 17,
+        "style": 15
+      },
+      "r1_manual": false,
+      "_local_edit_time": 1797006831783,
+      "r2_cats": {
+        "line": 48,
+        "angle": 17,
+        "style": 12
+      },
+      "r2_manual": false
+    },
+    {
+      "rank": 60,
+      "seed": 19,
+      "name": "Pavel Khazanov",
+      "car": "Toyota Supra A80 2JZ-GTE",
+      "number": "19",
+      "group": "HEALTH",
+      "run1": 0,
+      "run2": 67.5,
+      "best": 67.5,
+      "status": "registered",
+      "is_placeholder": false,
+      "total": 67.5,
+      "single_best": 67.5,
+      "worse": 0,
+      "r2_cats": {
+        "line": 36,
+        "angle": 17.5,
+        "style": 14
+      },
+      "r2_manual": false,
+      "_local_edit_time": 1797014254824,
+      "r1_cats": {
+        "line": 0,
+        "angle": 0,
+        "style": 0
+      },
+      "r1_manual": false
     },
     {
       "rank": 61,
@@ -2870,7 +3629,7 @@
     "tickerLead": "📢 ИНФОРМАЦИЯ",
     "tickerText": "📱 ОНЛАЙН СЕТКА: Наведите камеру смартфона на QR-код на экране | 🏆 ТУРНИРНАЯ ТАБЛИЦА: Результаты заездов и судейские баллы в реальном времени | 📊 СТАТИСТИКА: Следите за каждым хитом с мобильного",
     "tickerFontSize": 15,
-    "timerLabel": "⚔️ ДО ПАРНЫХ ЗАЕЗДОВ ТОП-32",
+    "timerLabel": "🏁 ДО НАЧАЛА КВАЛИФИКАЦИИ",
     "showTimerLabel": true,
     "timerLabelFontSize": 17,
     "timerLabelColor": "gold",
@@ -2928,8 +3687,8 @@
     "featuredChaseName": "",
     "featuredChaseCar": "",
     "layout": "compact",
-    "timerMinutes": 20,
-    "timerSeconds": 1200,
+    "timerMinutes": 15,
+    "timerSeconds": 900,
     "timerPaused": false,
     "bgTransparent": true,
     "showTimer": true,
@@ -2937,9 +3696,9 @@
     "showPilot": false,
     "showQr": true,
     "showTicker": false,
-    "lastUpdated": 1797014325382,
-    "timerTargetTimestamp": 1797015525382,
-    "timerRemainingOnPause": 1200,
+    "lastUpdated": 1796783260691,
+    "timerTargetTimestamp": 1796688397378,
+    "timerRemainingOnPause": 900,
     "qrLayout": "mini-side"
   },
   "stage_mode": "quali",
@@ -2952,8 +3711,8 @@
   "custom_stage_title": "СЕТКА ТОП-32",
   "quali_capacity": 100,
   "obs_director": {
-    "mode": "tree",
-    "stage": "quali",
+    "mode": "grid",
+    "stage": "top32",
     "activeBattleIndex": 0,
     "cleanBorder": true,
     "heroPos": "top",
@@ -2962,21 +3721,21 @@
     "accentColor": "gold",
     "omtActive": false,
     "omtDuration": 8,
-    "omtTimestamp": 1795474444519,
-    "overlayTitle": "ИНФОРМАЦИЯ",
-    "overlaySubtitle": "",
-    "overlayTicker": "ТРАССА: РУССКИЕ ГОРКИ • МАШИНЫ: VERDO DRIFT CUP • ГЛАВНЫЙ ПАРТНЕР: ГАЗДЕРЖИМ.РФ • ТГ КАНАЛ: Virtual_Drift_Challenge • ОНЛАЙН СЕТКА: ПИШИ В ЧАТ !top32",
+    "omtTimestamp": 0,
+    "overlayTitle": "DRIFT BANDA CUP",
+    "overlaySubtitle": "ASSETTO CORSA PRO BROADCAST",
+    "overlayTicker": "🌐 ГАЗДЕРЖИМ.РФ • 📺 TWITCH / SERGEYPRIMO • 💬 VK: /DRIFTBANDA",
     "nextBattleCustomText": "",
     "showBattleBar": true,
-    "showTelemetry": false,
-    "showZones": false,
+    "showTelemetry": true,
+    "showZones": true,
     "showTower": true,
-    "showNextBattle": false,
+    "showNextBattle": true,
     "showReplayBug": false,
     "showTicker": true,
-    "headerMode": "battle",
+    "headerMode": "auto",
     "forcedRun": "auto",
-    "lastUpdated": 1796684218528
+    "lastUpdated": 1796993407313
   },
   "qualification_cleared": false,
   "battles_top24": [
@@ -3399,24 +4158,28 @@
   "auth_revoked_at": 1796782338642,
   "quali_scores_reset_at": 1795906339109,
   "active_quali_pilot": {
-    "name": "Vadim Abramov (Assetto Drift School)",
-    "car": "BMW E46 LS2",
-    "number": "1",
-    "seed": 1,
-    "group": "A",
-    "runAttempt": 1,
+    "name": "Pavel Khazanov",
+    "car": "Toyota Supra A80 2JZ-GTE",
+    "number": "19",
+    "seed": 19,
+    "group": "HEALTH",
+    "runAttempt": 2,
     "run1": 0,
-    "run2": 0,
+    "run2": 67.5,
     "r1_cats": {
       "line": 0,
       "angle": 0,
       "style": 0
     },
-    "r2_cats": null,
+    "r2_cats": {
+      "line": 36,
+      "angle": 17.5,
+      "style": 14
+    },
     "r1_manual": false,
     "r2_manual": false,
-    "best": 0,
-    "timestamp": 1796999159926
+    "best": 67.5,
+    "timestamp": 1797014254827
   },
   "telemetry_url": "https://d8542fc4c59ae8.app.lhr.life",
   "quali_limits": {
