@@ -9,7 +9,7 @@
   "stage": "quali",
   "active_battle_id": 1,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1hb7HCRr4IHFVkWJQx5Ud_v9-am2d7UwDyb_bImFKiCQ/export?format=csv",
-  "last_updated": 1797013039317,
+  "last_updated": 1797013119598,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -894,13 +894,20 @@
       "number": "33",
       "group": "G",
       "run1": 0,
-      "run2": 0,
-      "best": 0,
+      "run2": 18,
+      "best": 18,
       "status": "registered",
       "is_placeholder": false,
-      "total": 0,
-      "single_best": 0,
-      "worse": 0
+      "total": 18,
+      "single_best": 18,
+      "worse": 0,
+      "r2_cats": {
+        "line": 0,
+        "angle": 0,
+        "style": 18
+      },
+      "r2_manual": false,
+      "_local_edit_time": 1797013119597
     },
     {
       "rank": 32,
@@ -4080,28 +4087,24 @@
   "auth_revoked_at": 1796782338642,
   "quali_scores_reset_at": 1795906339109,
   "active_quali_pilot": {
-    "name": "Rostik Islamov",
-    "car": "Toyota Chaser JZX100 1.5JZ-GTE",
-    "number": "18",
-    "seed": 18,
+    "name": "Nikita Melnikov (LSE Drift Team)",
+    "car": "Toyota Supra A80 2JZ-GTE",
+    "number": "33",
+    "seed": 33,
     "group": "G",
     "runAttempt": 2,
-    "run1": 65,
-    "run2": 68,
-    "r1_cats": {
-      "line": 39,
-      "angle": 14,
-      "style": 12
-    },
+    "run1": 0,
+    "run2": 18,
+    "r1_cats": null,
     "r2_cats": {
-      "line": 42,
-      "angle": 12,
-      "style": 14
+      "line": 0,
+      "angle": 0,
+      "style": 18
     },
     "r1_manual": false,
     "r2_manual": false,
-    "best": 68,
-    "timestamp": 1797013039318
+    "best": 18,
+    "timestamp": 1797013119599
   },
   "telemetry_url": "https://d8542fc4c59ae8.app.lhr.life",
   "quali_limits": {
