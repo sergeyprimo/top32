@@ -7,9 +7,9 @@
   "public_url": "https://sergeyprimo.github.io/top32/",
   "backup_sheet_webhook": "https://script.google.com/macros/s/AKfycbwiJ6dGQyGtrHhoi5Ri1OOJD5RuPbkQAF8JfgAGZ3RiObIXpbBywmFEJmyGVjpJ6G_6uQ/exec",
   "stage": "top32",
-  "active_battle_id": 9,
+  "active_battle_id": 10,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1hb7HCRr4IHFVkWJQx5Ud_v9-am2d7UwDyb_bImFKiCQ/export?format=csv",
-  "last_updated": 1797017983532,
+  "last_updated": 1797018968153,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -2696,21 +2696,21 @@
         "is_placeholder": false,
         "best": 80
       },
-      "winner": null,
-      "status": "live",
+      "winner": "chase",
+      "status": "finished",
       "is_direct_quali": true,
       "judges": [
         {
           "name": "С1",
-          "vote": null
+          "vote": "chase"
         },
         {
           "name": "С2",
-          "vote": null
+          "vote": "chase"
         },
         {
           "name": "С3",
-          "vote": null
+          "vote": "chase"
         }
       ]
     },
@@ -2738,7 +2738,7 @@
         "best": 87.5
       },
       "winner": null,
-      "status": "upcoming",
+      "status": "live",
       "is_direct_quali": true,
       "judges": [
         {
@@ -3174,10 +3174,13 @@
       "bracket": "right",
       "pair_title": "ТОП-16 • ХИТ #5",
       "lead": {
-        "seed": "—",
-        "name": "Победитель Хита #9",
-        "car": "Ожидание заезда",
-        "is_placeholder": true
+        "seed": 31,
+        "name": "Artem Duntsov",
+        "car": "Toyota Supra A80 2JZ-GTE",
+        "number": "31",
+        "quali_score": 80,
+        "is_placeholder": false,
+        "best": 80
       },
       "chase": {
         "seed": "—",
