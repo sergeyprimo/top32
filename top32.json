@@ -9,7 +9,7 @@
   "stage": "quali",
   "active_battle_id": 1,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1hb7HCRr4IHFVkWJQx5Ud_v9-am2d7UwDyb_bImFKiCQ/export?format=csv",
-  "last_updated": 1797013138200,
+  "last_updated": 1797013146738,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -893,21 +893,27 @@
       "car": "Toyota Supra A80 2JZ-GTE",
       "number": "33",
       "group": "G",
-      "run1": 0,
+      "run1": 19,
       "run2": 97,
       "best": 97,
       "status": "registered",
       "is_placeholder": false,
-      "total": 97,
+      "total": 116,
       "single_best": 97,
-      "worse": 0,
+      "worse": 19,
       "r2_cats": {
         "line": 60,
         "angle": 19,
         "style": 18
       },
       "r2_manual": false,
-      "_local_edit_time": 1797013138198
+      "_local_edit_time": 1797013146737,
+      "r1_cats": {
+        "line": 0,
+        "angle": 19,
+        "style": 0
+      },
+      "r1_manual": false
     },
     {
       "rank": 32,
@@ -4092,10 +4098,14 @@
     "number": "33",
     "seed": 33,
     "group": "G",
-    "runAttempt": 2,
-    "run1": 0,
+    "runAttempt": 1,
+    "run1": 19,
     "run2": 97,
-    "r1_cats": null,
+    "r1_cats": {
+      "line": 0,
+      "angle": 19,
+      "style": 0
+    },
     "r2_cats": {
       "line": 60,
       "angle": 19,
@@ -4104,7 +4114,7 @@
     "r1_manual": false,
     "r2_manual": false,
     "best": 97,
-    "timestamp": 1797013138201
+    "timestamp": 1797013146739
   },
   "telemetry_url": "https://d8542fc4c59ae8.app.lhr.life",
   "quali_limits": {
