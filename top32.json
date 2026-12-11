@@ -9,7 +9,7 @@
   "stage": "quali",
   "active_battle_id": 1,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1hb7HCRr4IHFVkWJQx5Ud_v9-am2d7UwDyb_bImFKiCQ/export?format=csv",
-  "last_updated": 1797006693176,
+  "last_updated": 1797006704439,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -514,35 +514,6 @@
     },
     {
       "rank": 19,
-      "seed": 19,
-      "name": "Pavel Khazanov",
-      "car": "Toyota Supra A80 2JZ-GTE",
-      "number": "19",
-      "group": "C",
-      "run1": 0,
-      "run2": 0,
-      "best": 0,
-      "status": "registered",
-      "is_placeholder": false,
-      "total": 0,
-      "single_best": 0,
-      "worse": 0,
-      "r2_cats": {
-        "line": 0,
-        "angle": 0,
-        "style": 0
-      },
-      "r2_manual": false,
-      "_local_edit_time": 1797006617338,
-      "r1_cats": {
-        "line": 0,
-        "angle": 0,
-        "style": 0
-      },
-      "r1_manual": false
-    },
-    {
-      "rank": 20,
       "seed": 20,
       "name": "Vadim Kiselev",
       "car": "Toyota Supra A80 2JZ-GTE",
@@ -571,7 +542,7 @@
       "r2_manual": false
     },
     {
-      "rank": 21,
+      "rank": 20,
       "seed": 22,
       "name": "Roman Kontievskii",
       "car": "BMW E36 M60B40 T",
@@ -587,7 +558,7 @@
       "worse": 0
     },
     {
-      "rank": 22,
+      "rank": 21,
       "seed": 23,
       "name": "Artem Koryakov",
       "car": "Toyota Chaser JZX100 1.5JZ-GTE",
@@ -603,7 +574,7 @@
       "worse": 0
     },
     {
-      "rank": 23,
+      "rank": 22,
       "seed": 24,
       "name": "Nikolay Kraevskiy",
       "car": "Flanker F VR38-DET",
@@ -619,7 +590,7 @@
       "worse": 0
     },
     {
-      "rank": 24,
+      "rank": 23,
       "seed": 25,
       "name": "Vladimir Krotov (Assetto Drift School)",
       "car": "Toyota Supra A80 2JZ-GTE",
@@ -635,7 +606,7 @@
       "worse": 0
     },
     {
-      "rank": 25,
+      "rank": 24,
       "seed": 26,
       "name": "Aleksandr Kulikov",
       "car": "Toyota Supra A80 2JZ-GTE",
@@ -651,7 +622,7 @@
       "worse": 0
     },
     {
-      "rank": 26,
+      "rank": 25,
       "seed": 27,
       "name": "Aleksandr Lazorenko (СОРОКОПУДИКИ)",
       "car": "BMW E30 B58B30",
@@ -667,7 +638,7 @@
       "worse": 0
     },
     {
-      "rank": 27,
+      "rank": 26,
       "seed": 28,
       "name": "Vyacheslav Leontev (СОРОКОПУДИКИ)",
       "car": "Toyota Supra A80 2JZ-GTE",
@@ -683,7 +654,7 @@
       "worse": 0
     },
     {
-      "rank": 28,
+      "rank": 27,
       "seed": 29,
       "name": "Kira Levchenko (XyYaris Team)",
       "car": "Toyota Yaris GR 13B-REV",
@@ -699,7 +670,7 @@
       "worse": 0
     },
     {
-      "rank": 29,
+      "rank": 28,
       "seed": 30,
       "name": "Kai Lishevskiy",
       "car": "BMW F20 2JZ-GTE",
@@ -715,7 +686,7 @@
       "worse": 0
     },
     {
-      "rank": 30,
+      "rank": 29,
       "seed": 31,
       "name": "Vladimir Loginov",
       "car": "Toyota Supra A80 2JZ-GTE",
@@ -731,7 +702,7 @@
       "worse": 0
     },
     {
-      "rank": 31,
+      "rank": 30,
       "seed": 32,
       "name": "Azamat Maigarin",
       "car": "Nissan Skyline R32 1.5JZ-GTE",
@@ -747,7 +718,7 @@
       "worse": 0
     },
     {
-      "rank": 32,
+      "rank": 31,
       "seed": 33,
       "name": "Nikita Melnikov (LSE Drift Team)",
       "car": "Toyota Supra A80 2JZ-GTE",
@@ -763,7 +734,7 @@
       "worse": 0
     },
     {
-      "rank": 33,
+      "rank": 32,
       "seed": 34,
       "name": "Dmitry Mitin (Assetto Drift School)",
       "car": "Toyota Supra A80 2JZ-GTE",
@@ -779,7 +750,7 @@
       "worse": 0
     },
     {
-      "rank": 34,
+      "rank": 33,
       "seed": 35,
       "name": "Vladislav Mokritskiy",
       "car": "Toyota Supra A80 2JZ-GTE",
@@ -795,7 +766,7 @@
       "worse": 0
     },
     {
-      "rank": 35,
+      "rank": 34,
       "seed": 36,
       "name": "Volodymyr Mskyi",
       "car": "Mercedes W140 V12",
@@ -811,7 +782,7 @@
       "worse": 0
     },
     {
-      "rank": 36,
+      "rank": 35,
       "seed": 37,
       "name": "Aleksey Neshadim",
       "car": "BMW F20 2JZ-GTE",
@@ -827,7 +798,7 @@
       "worse": 0
     },
     {
-      "rank": 37,
+      "rank": 36,
       "seed": 38,
       "name": "Ruslan Nevskii",
       "car": "Toyota Chaser JZX90 2JZ-GTE",
@@ -843,7 +814,7 @@
       "worse": 0
     },
     {
-      "rank": 38,
+      "rank": 37,
       "seed": 39,
       "name": "Dima Ovcharov",
       "car": "BMW F20 2JZ-GTE",
@@ -859,7 +830,7 @@
       "worse": 0
     },
     {
-      "rank": 39,
+      "rank": 38,
       "seed": 40,
       "name": "Danil Plaksin",
       "car": "Flanker F VR38-DET",
@@ -875,7 +846,7 @@
       "worse": 0
     },
     {
-      "rank": 40,
+      "rank": 39,
       "seed": 41,
       "name": "Nikolai Plaksin",
       "car": "Flanker F VR38-DET",
@@ -891,7 +862,7 @@
       "worse": 0
     },
     {
-      "rank": 41,
+      "rank": 40,
       "seed": 42,
       "name": "Ruslan Rzhevskii (ТУРБОДЕТКИ)",
       "car": "BMW F20 2JZ-GTE",
@@ -907,7 +878,7 @@
       "worse": 0
     },
     {
-      "rank": 42,
+      "rank": 41,
       "seed": 43,
       "name": "Ilnur Sembayev",
       "car": "BMW F20 2JZ-GTE",
@@ -923,7 +894,7 @@
       "worse": 0
     },
     {
-      "rank": 43,
+      "rank": 42,
       "seed": 44,
       "name": "Vladimir Shishkin (ЮК \"ВАШ ЮРИСТ\")",
       "car": "Flanker F VR38-DET",
@@ -939,7 +910,7 @@
       "worse": 0
     },
     {
-      "rank": 44,
+      "rank": 43,
       "seed": 45,
       "name": "Ilya Shlykov",
       "car": "Nissan Skyline R32 1.5JZ-GTE",
@@ -955,7 +926,7 @@
       "worse": 0
     },
     {
-      "rank": 45,
+      "rank": 44,
       "seed": 46,
       "name": "Oleg Shpiner",
       "car": "Toyota Chaser JZX90 2JZ-GTE",
@@ -971,7 +942,7 @@
       "worse": 0
     },
     {
-      "rank": 46,
+      "rank": 45,
       "seed": 47,
       "name": "Grisha Shvedov (ТУРБОДЕТКИ)",
       "car": "Toyota Supra A80 2JZ-GTE",
@@ -987,7 +958,7 @@
       "worse": 0
     },
     {
-      "rank": 47,
+      "rank": 46,
       "seed": 48,
       "name": "Nikita Sidorin",
       "car": "BMW E30 B58B30",
@@ -1003,7 +974,7 @@
       "worse": 0
     },
     {
-      "rank": 48,
+      "rank": 47,
       "seed": 49,
       "name": "Vladimir Silkin (ЮК \"ВАШ ЮРИСТ\")",
       "car": "Nissan 400z VR38-DET",
@@ -1019,7 +990,7 @@
       "worse": 0
     },
     {
-      "rank": 49,
+      "rank": 48,
       "seed": 50,
       "name": "Kirill Smorogov",
       "car": "Flanker F VR38-DET",
@@ -1035,7 +1006,7 @@
       "worse": 0
     },
     {
-      "rank": 50,
+      "rank": 49,
       "seed": 51,
       "name": "Konstantin Soldatkin",
       "car": "BMW E46 LS2",
@@ -1051,7 +1022,7 @@
       "worse": 0
     },
     {
-      "rank": 51,
+      "rank": 50,
       "seed": 52,
       "name": "Denis Sorokopud (СОРОКОПУДИКИ)",
       "car": "Toyota Supra A80 2JZ-GTE",
@@ -1067,7 +1038,7 @@
       "worse": 0
     },
     {
-      "rank": 52,
+      "rank": 51,
       "seed": 53,
       "name": "Alexander Svidlov (LSE Drift Team)",
       "car": "Flanker F VR38-DET",
@@ -1083,7 +1054,7 @@
       "worse": 0
     },
     {
-      "rank": 53,
+      "rank": 52,
       "seed": 54,
       "name": "Arseniy Tsaregradtsev (ТУРБОДЕТКИ)",
       "car": "Toyota Supra A80 2JZ-GTE",
@@ -1099,7 +1070,7 @@
       "worse": 0
     },
     {
-      "rank": 54,
+      "rank": 53,
       "seed": 55,
       "name": "Aleksandr Tsepelev (ЮК \"ВАШ ЮРИСТ\")",
       "car": "BMW E46 LS2",
@@ -1115,7 +1086,7 @@
       "worse": 0
     },
     {
-      "rank": 55,
+      "rank": 54,
       "seed": 56,
       "name": "Bulat Tukhvatullin",
       "car": "BMW M4 G82 S55B30",
@@ -1131,7 +1102,7 @@
       "worse": 0
     },
     {
-      "rank": 56,
+      "rank": 55,
       "seed": 57,
       "name": "Mikhail Ungefuht (Assetto Drift School)",
       "car": "Toyota Supra A80 2JZ-GTE",
@@ -1147,7 +1118,7 @@
       "worse": 0
     },
     {
-      "rank": 57,
+      "rank": 56,
       "seed": 58,
       "name": "Aleksey Ushkalov",
       "car": "Lexus IS300 1JZ-GTE",
@@ -1163,7 +1134,7 @@
       "worse": 0
     },
     {
-      "rank": 58,
+      "rank": 57,
       "seed": 59,
       "name": "Nikita Yaparov (XyYaris Team)",
       "car": "BMW M2 G87 S58B30",
@@ -1179,7 +1150,7 @@
       "worse": 0
     },
     {
-      "rank": 59,
+      "rank": 58,
       "seed": "60",
       "name": "Nikita Volskiy",
       "car": "Toyota Supra A80 2JZ-GTE",
@@ -1195,7 +1166,7 @@
       "group": "B"
     },
     {
-      "rank": 60,
+      "rank": 59,
       "seed": 21,
       "name": "Daniil Kondratenko",
       "car": "BMW E46 LS2",
@@ -1209,6 +1180,35 @@
       "total": 0,
       "single_best": 0,
       "worse": 0
+    },
+    {
+      "rank": 60,
+      "seed": 19,
+      "name": "Pavel Khazanov",
+      "car": "Toyota Supra A80 2JZ-GTE",
+      "number": "19",
+      "group": "HEALTH",
+      "run1": 0,
+      "run2": 0,
+      "best": 0,
+      "status": "registered",
+      "is_placeholder": false,
+      "total": 0,
+      "single_best": 0,
+      "worse": 0,
+      "r2_cats": {
+        "line": 0,
+        "angle": 0,
+        "style": 0
+      },
+      "r2_manual": false,
+      "_local_edit_time": 1797006617338,
+      "r1_cats": {
+        "line": 0,
+        "angle": 0,
+        "style": 0
+      },
+      "r1_manual": false
     },
     {
       "rank": 61,
