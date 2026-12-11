@@ -9,7 +9,7 @@
   "stage": "quali",
   "active_battle_id": 1,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1hb7HCRr4IHFVkWJQx5Ud_v9-am2d7UwDyb_bImFKiCQ/export?format=csv",
-  "last_updated": 1797013701685,
+  "last_updated": 1797013786558,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -1589,14 +1589,21 @@
       "car": "Toyota Supra A80 2JZ-GTE",
       "number": "57",
       "group": "G",
-      "run1": 0,
+      "run1": 20,
       "run2": 0,
-      "best": 0,
+      "best": 20,
       "status": "registered",
       "is_placeholder": false,
-      "total": 0,
-      "single_best": 0,
-      "worse": 0
+      "total": 20,
+      "single_best": 20,
+      "worse": 0,
+      "r1_cats": {
+        "line": 0,
+        "angle": 20,
+        "style": 0
+      },
+      "r1_manual": false,
+      "_local_edit_time": 1797013786556
     },
     {
       "rank": 56,
@@ -4119,28 +4126,24 @@
   "auth_revoked_at": 1796782338642,
   "quali_scores_reset_at": 1795906339109,
   "active_quali_pilot": {
-    "name": "Bulat Tukhvatullin",
-    "car": "BMW M4 G82 S55B30",
-    "number": "56",
-    "seed": 56,
+    "name": "Mikhail Ungefuht (Assetto Drift School)",
+    "car": "Toyota Supra A80 2JZ-GTE",
+    "number": "57",
+    "seed": 57,
     "group": "G",
-    "runAttempt": 2,
-    "run1": 74,
-    "run2": 87.5,
+    "runAttempt": 1,
+    "run1": 20,
+    "run2": 0,
     "r1_cats": {
-      "line": 42,
-      "angle": 16,
-      "style": 16
+      "line": 0,
+      "angle": 20,
+      "style": 0
     },
-    "r2_cats": {
-      "line": 56,
-      "angle": 16.5,
-      "style": 15
-    },
+    "r2_cats": null,
     "r1_manual": false,
     "r2_manual": false,
-    "best": 87.5,
-    "timestamp": 1797013701686
+    "best": 20,
+    "timestamp": 1797013786559
   },
   "telemetry_url": "https://d8542fc4c59ae8.app.lhr.life",
   "quali_limits": {
