@@ -7,9 +7,9 @@
   "public_url": "https://sergeyprimo.github.io/top32/",
   "backup_sheet_webhook": "https://script.google.com/macros/s/AKfycbwiJ6dGQyGtrHhoi5Ri1OOJD5RuPbkQAF8JfgAGZ3RiObIXpbBywmFEJmyGVjpJ6G_6uQ/exec",
   "stage": "top16",
-  "active_battle_id": 107,
+  "active_battle_id": 108,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1hb7HCRr4IHFVkWJQx5Ud_v9-am2d7UwDyb_bImFKiCQ/export?format=csv",
-  "last_updated": 1797021902187,
+  "last_updated": 1797022599764,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -3273,20 +3273,20 @@
         "is_placeholder": false,
         "best": 91
       },
-      "winner": null,
-      "status": "live",
+      "winner": "chase",
+      "status": "finished",
       "judges": [
         {
           "name": "С1",
-          "vote": null
+          "vote": "chase"
         },
         {
           "name": "С2",
-          "vote": null
+          "vote": "chase"
         },
         {
           "name": "С3",
-          "vote": null
+          "vote": "chase"
         }
       ]
     },
@@ -3315,7 +3315,7 @@
         "best": 87
       },
       "winner": null,
-      "status": "upcoming",
+      "status": "live",
       "judges": [
         {
           "name": "С1",
@@ -3463,10 +3463,13 @@
       "bracket": "right",
       "pair_title": "ТОП-8 • ХИТ #4",
       "lead": {
-        "seed": "—",
-        "name": "Победитель ТОП-16 #7",
-        "car": "Ожидание заезда",
-        "is_placeholder": true
+        "seed": 14,
+        "name": "Stepan Bezuglov (СОРОКОПУДИКИ)",
+        "car": "Toyota Supra A80 2JZ-GTE",
+        "number": "14",
+        "quali_score": 91,
+        "is_placeholder": false,
+        "best": 91
       },
       "chase": {
         "seed": "—",
