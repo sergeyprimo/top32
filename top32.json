@@ -9,7 +9,7 @@
   "stage": "quali",
   "active_battle_id": 1,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1hb7HCRr4IHFVkWJQx5Ud_v9-am2d7UwDyb_bImFKiCQ/export?format=csv",
-  "last_updated": 1797009043966,
+  "last_updated": 1797009047633,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -941,21 +941,21 @@
       "car": "Mercedes W140 V12",
       "number": "36",
       "group": "D",
-      "run1": 32,
+      "run1": 92,
       "run2": 0,
-      "best": 32,
+      "best": 92,
       "status": "registered",
       "is_placeholder": false,
-      "total": 32,
-      "single_best": 32,
+      "total": 92,
+      "single_best": 92,
       "worse": 0,
       "r1_cats": {
-        "line": 0,
+        "line": 60,
         "angle": 17,
         "style": 15
       },
       "r1_manual": false,
-      "_local_edit_time": 1797009043964
+      "_local_edit_time": 1797009047631
     },
     {
       "rank": 35,
@@ -3820,18 +3820,18 @@
     "seed": 36,
     "group": "D",
     "runAttempt": 1,
-    "run1": 32,
+    "run1": 92,
     "run2": 0,
     "r1_cats": {
-      "line": 0,
+      "line": 60,
       "angle": 17,
       "style": 15
     },
     "r2_cats": null,
     "r1_manual": false,
     "r2_manual": false,
-    "best": 32,
-    "timestamp": 1797009043966
+    "best": 92,
+    "timestamp": 1797009047634
   },
   "telemetry_url": "https://d8542fc4c59ae8.app.lhr.life",
   "quali_limits": {
