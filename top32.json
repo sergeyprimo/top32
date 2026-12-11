@@ -9,7 +9,7 @@
   "stage": "quali",
   "active_battle_id": 1,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1hb7HCRr4IHFVkWJQx5Ud_v9-am2d7UwDyb_bImFKiCQ/export?format=csv",
-  "last_updated": 1797014031386,
+  "last_updated": 1797014113510,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -1647,14 +1647,21 @@
       "car": "BMW M2 G87 S58B30",
       "number": "59",
       "group": "G",
-      "run1": 0,
+      "run1": 17,
       "run2": 0,
-      "best": 0,
+      "best": 17,
       "status": "registered",
       "is_placeholder": false,
-      "total": 0,
-      "single_best": 0,
-      "worse": 0
+      "total": 17,
+      "single_best": 17,
+      "worse": 0,
+      "r1_cats": {
+        "line": 0,
+        "angle": 17,
+        "style": 0
+      },
+      "r1_manual": false,
+      "_local_edit_time": 1797014113508
     },
     {
       "rank": 58,
@@ -4145,28 +4152,24 @@
   "auth_revoked_at": 1796782338642,
   "quali_scores_reset_at": 1795906339109,
   "active_quali_pilot": {
-    "name": "Aleksey Ushkalov",
-    "car": "Lexus IS300 1JZ-GTE",
-    "number": "58",
-    "seed": 58,
+    "name": "Nikita Yaparov (XyYaris Team)",
+    "car": "BMW M2 G87 S58B30",
+    "number": "59",
+    "seed": 59,
     "group": "G",
-    "runAttempt": 2,
-    "run1": 86,
-    "run2": 89,
+    "runAttempt": 1,
+    "run1": 17,
+    "run2": 0,
     "r1_cats": {
-      "line": 53,
-      "angle": 18,
-      "style": 15
+      "line": 0,
+      "angle": 17,
+      "style": 0
     },
-    "r2_cats": {
-      "line": 55,
-      "angle": 18,
-      "style": 16
-    },
+    "r2_cats": null,
     "r1_manual": false,
     "r2_manual": false,
-    "best": 89,
-    "timestamp": 1797014031387
+    "best": 17,
+    "timestamp": 1797014113511
   },
   "telemetry_url": "https://d8542fc4c59ae8.app.lhr.life",
   "quali_limits": {
