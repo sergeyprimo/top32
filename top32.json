@@ -9,7 +9,7 @@
   "stage": "quali",
   "active_battle_id": 1,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1hb7HCRr4IHFVkWJQx5Ud_v9-am2d7UwDyb_bImFKiCQ/export?format=csv",
-  "last_updated": 1797008230732,
+  "last_updated": 1797008232428,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -765,7 +765,7 @@
         "style": 0
       },
       "r2_manual": false,
-      "_local_edit_time": 1797008230730,
+      "_local_edit_time": 1797008232427,
       "r1_cats": {
         "line": 0,
         "angle": 0,
@@ -3763,7 +3763,7 @@
     "r1_manual": false,
     "r2_manual": false,
     "best": 0,
-    "timestamp": 1797008230733
+    "timestamp": 1797008232429
   },
   "telemetry_url": "https://d8542fc4c59ae8.app.lhr.life",
   "quali_limits": {
