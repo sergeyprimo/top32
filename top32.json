@@ -9,7 +9,7 @@
   "stage": "quali",
   "active_battle_id": 1,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1hb7HCRr4IHFVkWJQx5Ud_v9-am2d7UwDyb_bImFKiCQ/export?format=csv",
-  "last_updated": 1797005858701,
+  "last_updated": 1797005956210,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -475,13 +475,20 @@
       "number": "17",
       "group": "B",
       "run1": 0,
-      "run2": 0,
-      "best": 0,
+      "run2": 16,
+      "best": 16,
       "status": "registered",
       "is_placeholder": false,
-      "total": 0,
-      "single_best": 0,
-      "worse": 0
+      "total": 16,
+      "single_best": 16,
+      "worse": 0,
+      "r2_cats": {
+        "line": 0,
+        "angle": 16,
+        "style": 0
+      },
+      "r2_manual": false,
+      "_local_edit_time": 1797005956208
     },
     {
       "rank": 18,
@@ -3586,28 +3593,24 @@
   "auth_revoked_at": 1796782338642,
   "quali_scores_reset_at": 1795906339109,
   "active_quali_pilot": {
-    "name": "Artem Evdokimov",
-    "car": "BMW F20 2JZ-GTE",
-    "number": "16",
-    "seed": 16,
+    "name": "Roman Fedorov",
+    "car": "Nissan 400z VR38-DET",
+    "number": "17",
+    "seed": 17,
     "group": "B",
     "runAttempt": 2,
-    "run1": 54,
-    "run2": 87,
-    "r1_cats": {
-      "line": 35,
-      "angle": 12,
-      "style": 7
-    },
+    "run1": 0,
+    "run2": 16,
+    "r1_cats": null,
     "r2_cats": {
-      "line": 56,
-      "angle": 17,
-      "style": 14
+      "line": 0,
+      "angle": 16,
+      "style": 0
     },
     "r1_manual": false,
     "r2_manual": false,
-    "best": 87,
-    "timestamp": 1797005858701
+    "best": 16,
+    "timestamp": 1797005956210
   },
   "telemetry_url": "https://d8542fc4c59ae8.app.lhr.life",
   "quali_limits": {
