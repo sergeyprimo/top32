@@ -9,7 +9,7 @@
   "stage": "quali",
   "active_battle_id": 1,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1hb7HCRr4IHFVkWJQx5Ud_v9-am2d7UwDyb_bImFKiCQ/export?format=csv",
-  "last_updated": 1797004620064,
+  "last_updated": 1797004621918,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -255,25 +255,25 @@
       "car": "Nissan Skyline R32 1.5JZ-GTE",
       "number": "9",
       "group": "A",
-      "run1": 67,
+      "run1": 75,
       "run2": 75,
       "best": 75,
       "status": "registered",
       "is_placeholder": false,
-      "total": 142,
+      "total": 150,
       "single_best": 75,
-      "worse": 67,
+      "worse": 75,
       "r2_cats": {
         "line": 51,
         "angle": 16,
         "style": 8
       },
       "r2_manual": false,
-      "_local_edit_time": 1797004620062,
+      "_local_edit_time": 1797004621917,
       "r1_cats": {
         "line": 51,
         "angle": 16,
-        "style": 0
+        "style": 8
       },
       "r1_manual": false
     },
@@ -3514,12 +3514,12 @@
     "seed": 9,
     "group": "A",
     "runAttempt": 1,
-    "run1": 67,
+    "run1": 75,
     "run2": 75,
     "r1_cats": {
       "line": 51,
       "angle": 16,
-      "style": 0
+      "style": 8
     },
     "r2_cats": {
       "line": 51,
@@ -3529,7 +3529,7 @@
     "r1_manual": false,
     "r2_manual": false,
     "best": 75,
-    "timestamp": 1797004620065
+    "timestamp": 1797004621919
   },
   "telemetry_url": "https://d8542fc4c59ae8.app.lhr.life",
   "quali_limits": {
