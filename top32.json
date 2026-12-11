@@ -9,7 +9,7 @@
   "stage": "quali",
   "active_battle_id": 1,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1hb7HCRr4IHFVkWJQx5Ud_v9-am2d7UwDyb_bImFKiCQ/export?format=csv",
-  "last_updated": 1797006045162,
+  "last_updated": 1797006074594,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -502,7 +502,7 @@
       "name": "Rostik Islamov",
       "car": "Toyota Chaser JZX100 1.5JZ-GTE",
       "number": "18",
-      "group": "B",
+      "group": "G",
       "run1": 0,
       "run2": 0,
       "best": 0,
