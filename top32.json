@@ -9,7 +9,7 @@
   "stage": "quali",
   "active_battle_id": 1,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1hb7HCRr4IHFVkWJQx5Ud_v9-am2d7UwDyb_bImFKiCQ/export?format=csv",
-  "last_updated": 1797009615558,
+  "last_updated": 1797009622002,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -970,21 +970,21 @@
       "car": "BMW F20 2JZ-GTE",
       "number": "37",
       "group": "E",
-      "run1": 12,
+      "run1": 27,
       "run2": 0,
-      "best": 12,
+      "best": 27,
       "status": "registered",
       "is_placeholder": false,
-      "total": 12,
-      "single_best": 12,
+      "total": 27,
+      "single_best": 27,
       "worse": 0,
       "r1_cats": {
         "line": 0,
-        "angle": 0,
+        "angle": 15,
         "style": 12
       },
       "r1_manual": false,
-      "_local_edit_time": 1797009615556
+      "_local_edit_time": 1797009622000
     },
     {
       "rank": 36,
@@ -3846,18 +3846,18 @@
     "seed": 37,
     "group": "E",
     "runAttempt": 1,
-    "run1": 12,
+    "run1": 27,
     "run2": 0,
     "r1_cats": {
       "line": 0,
-      "angle": 0,
+      "angle": 15,
       "style": 12
     },
     "r2_cats": null,
     "r1_manual": false,
     "r2_manual": false,
-    "best": 12,
-    "timestamp": 1797009615558
+    "best": 27,
+    "timestamp": 1797009622002
   },
   "telemetry_url": "https://d8542fc4c59ae8.app.lhr.life",
   "quali_limits": {
