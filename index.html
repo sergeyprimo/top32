@@ -2408,27 +2408,46 @@ if (!window.AC_TOP32_DATA) {
       // CONCEPT 1: LIVE ON-TRACK PINNED CARD (FD & DMEC STYLE)
       // ========================================================
       var activePilot = null;
+      var activeAttemptOverride = null;
       var nextPilot = null;
 
       if (pilots.length > 0) {
         if (data.active_quali_pilot && data.active_quali_pilot.name) {
           var aName = data.active_quali_pilot.name.trim().toLowerCase();
-          activePilot = pilots.find(function(p) { return p.name && p.name.trim().toLowerCase() === aName; }) || data.active_quali_pilot;
-        } else if (data.quali && data.quali.name) {
+          var matchedActive = pilots.find(function(p) { return p.name && p.name.trim().toLowerCase() === aName; });
+          if (matchedActive) {
+            activePilot = matchedActive;
+            if (data.active_quali_pilot.runAttempt) activeAttemptOverride = parseInt(data.active_quali_pilot.runAttempt, 10) || null;
+          }
+        }
+        if (!activePilot && data.quali && data.quali.name) {
           var qName = data.quali.name.trim().toLowerCase();
-          activePilot = pilots.find(function(p) { return p.name && p.name.trim().toLowerCase() === qName; }) || data.quali;
-        } else if (data.intro_settings && data.intro_settings.featuredLeadName) {
+          activePilot = pilots.find(function(p) { return p.name && p.name.trim().toLowerCase() === qName; }) || null;
+        }
+        if (!activePilot && data.intro_settings && data.intro_settings.featuredLeadName) {
           var fName = data.intro_settings.featuredLeadName.trim().toLowerCase();
-          activePilot = pilots.find(function(p) { return p.name && p.name.trim().toLowerCase() === fName; });
+          activePilot = pilots.find(function(p) { return p.name && p.name.trim().toLowerCase() === fName; }) || null;
         }
       }
 
       if (!activePilot && pilots.length > 0) {
-        activePilot = pilots.find(function(p) {
-          var r1 = parseFloat(p.run1) || 0;
-          var r2 = parseFloat(p.run2) || 0;
-          return r1 > 0 && r2 === 0;
+        var latestEdited = null;
+        var latestTs = 0;
+        pilots.forEach(function(p) {
+          var ts = parseInt(p._local_edit_time, 10) || 0;
+          if (ts > latestTs) {
+            latestTs = ts;
+            latestEdited = p;
+          }
         });
+        if (latestEdited) activePilot = latestEdited;
+        if (!activePilot) {
+          activePilot = pilots.find(function(p) {
+            var r1 = parseFloat(p.run1) || 0;
+            var r2 = parseFloat(p.run2) || 0;
+            return r1 > 0 && r2 === 0;
+          });
+        }
         if (!activePilot) {
           activePilot = pilots.find(function(p) {
             var r1 = parseFloat(p.run1) || 0;
@@ -2450,7 +2469,7 @@ if (!window.AC_TOP32_DATA) {
       if (activePilot) {
         var actR1 = parseFloat(activePilot.run1) || 0;
         var actR2 = parseFloat(activePilot.run2) || 0;
-        var activeAttempt = (actR1 > 0 && actR2 === 0) ? 2 : (actR2 > 0 ? 2 : 1);
+        var activeAttempt = activeAttemptOverride || ((actR1 > 0 && actR2 === 0) ? 2 : (actR2 > 0 ? 2 : 1));
         var currentBest = Math.max(actR1, actR2);
         var standingText = actR1 > 0
           ? ('Попытка 1: <b>' + actR1 + ' б.</b> • ' + (actR2 > 0 ? ('Попытка 2: <b>' + actR2 + ' б.</b>') : 'Ожидание Попытки 2'))

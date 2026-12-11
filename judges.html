@@ -10828,6 +10828,24 @@ function applyQualiPreset(type) {
       }
 
       // Synchronously write to localStorage
+      if (p.name && p.name.trim() && p.name !== 'ОЖИДАНИЕ ПИЛОТА') {
+        tourneyData.active_quali_pilot = {
+          name: p.name,
+          car: p.car || '',
+          number: p.number || String(idx + 1),
+          seed: p.seed || (idx + 1),
+          group: p.group || '',
+          runAttempt: runNum,
+          run1: r1,
+          run2: r2,
+          r1_cats: p.r1_cats || null,
+          r2_cats: p.r2_cats || null,
+          r1_manual: !!p.r1_manual,
+          r2_manual: !!p.r2_manual,
+          best: p.best || 0,
+          timestamp: Date.now()
+        };
+      }
       tourneyData.last_updated = Date.now();
       syncQualiScoresToBattles(tourneyData);
       try {
