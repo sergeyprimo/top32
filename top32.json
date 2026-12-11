@@ -9,7 +9,7 @@
   "stage": "quali",
   "active_battle_id": 1,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1hb7HCRr4IHFVkWJQx5Ud_v9-am2d7UwDyb_bImFKiCQ/export?format=csv",
-  "last_updated": 1797012134903,
+  "last_updated": 1797012137037,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -1434,25 +1434,25 @@
       "car": "Flanker F VR38-DET",
       "number": "53",
       "group": "F",
-      "run1": 17,
+      "run1": 32,
       "run2": 74,
       "best": 74,
       "status": "registered",
       "is_placeholder": false,
-      "total": 91,
+      "total": 106,
       "single_best": 74,
-      "worse": 17,
+      "worse": 32,
       "r2_cats": {
         "line": 42,
         "angle": 17,
         "style": 15
       },
       "r2_manual": false,
-      "_local_edit_time": 1797012134901,
+      "_local_edit_time": 1797012137035,
       "r1_cats": {
         "line": 0,
         "angle": 17,
-        "style": 0
+        "style": 15
       },
       "r1_manual": false
     },
@@ -4047,12 +4047,12 @@
     "seed": 53,
     "group": "F",
     "runAttempt": 1,
-    "run1": 17,
+    "run1": 32,
     "run2": 74,
     "r1_cats": {
       "line": 0,
       "angle": 17,
-      "style": 0
+      "style": 15
     },
     "r2_cats": {
       "line": 42,
@@ -4062,7 +4062,7 @@
     "r1_manual": false,
     "r2_manual": false,
     "best": 74,
-    "timestamp": 1797012134903
+    "timestamp": 1797012137037
   },
   "telemetry_url": "https://d8542fc4c59ae8.app.lhr.life",
   "quali_limits": {
