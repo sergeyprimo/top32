@@ -9,7 +9,7 @@
   "stage": "quali",
   "active_battle_id": 1,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1hb7HCRr4IHFVkWJQx5Ud_v9-am2d7UwDyb_bImFKiCQ/export?format=csv",
-  "last_updated": 1797006704439,
+  "last_updated": 1797006768774,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -1172,14 +1172,21 @@
       "car": "BMW E46 LS2",
       "number": "21",
       "group": "C",
-      "run1": 0,
+      "run1": 15,
       "run2": 0,
-      "best": 0,
+      "best": 15,
       "status": "registered",
       "is_placeholder": false,
-      "total": 0,
-      "single_best": 0,
-      "worse": 0
+      "total": 15,
+      "single_best": 15,
+      "worse": 0,
+      "r1_cats": {
+        "line": 0,
+        "angle": 0,
+        "style": 15
+      },
+      "r1_manual": false,
+      "_local_edit_time": 1797006768773
     },
     {
       "rank": 60,
@@ -3625,28 +3632,24 @@
   "auth_revoked_at": 1796782338642,
   "quali_scores_reset_at": 1795906339109,
   "active_quali_pilot": {
-    "name": "Pavel Khazanov",
-    "car": "Toyota Supra A80 2JZ-GTE",
-    "number": "19",
-    "seed": 19,
+    "name": "Daniil Kondratenko",
+    "car": "BMW E46 LS2",
+    "number": "21",
+    "seed": 21,
     "group": "C",
     "runAttempt": 1,
-    "run1": 0,
+    "run1": 15,
     "run2": 0,
     "r1_cats": {
       "line": 0,
       "angle": 0,
-      "style": 0
+      "style": 15
     },
-    "r2_cats": {
-      "line": 0,
-      "angle": 0,
-      "style": 0
-    },
+    "r2_cats": null,
     "r1_manual": false,
     "r2_manual": false,
-    "best": 0,
-    "timestamp": 1797006617340
+    "best": 15,
+    "timestamp": 1797006768775
   },
   "telemetry_url": "https://d8542fc4c59ae8.app.lhr.life",
   "quali_limits": {
