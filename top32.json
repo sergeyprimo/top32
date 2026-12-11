@@ -9,7 +9,7 @@
   "stage": "quali",
   "active_battle_id": 1,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1hb7HCRr4IHFVkWJQx5Ud_v9-am2d7UwDyb_bImFKiCQ/export?format=csv",
-  "last_updated": 1797005322185,
+  "last_updated": 1797005329306,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -342,14 +342,21 @@
       "car": "Toyota Supra A80 2JZ-GTE",
       "number": "12",
       "group": "B",
-      "run1": 0,
+      "run1": 16,
       "run2": 0,
-      "best": 0,
+      "best": 16,
       "status": "registered",
       "is_placeholder": false,
-      "total": 0,
-      "single_best": 0,
-      "worse": 0
+      "total": 16,
+      "single_best": 16,
+      "worse": 0,
+      "r1_cats": {
+        "line": 0,
+        "angle": 16,
+        "style": 0
+      },
+      "r1_manual": false,
+      "_local_edit_time": 1797005329304
     },
     {
       "rank": 13,
@@ -3534,28 +3541,24 @@
   "auth_revoked_at": 1796782338642,
   "quali_scores_reset_at": 1795906339109,
   "active_quali_pilot": {
-    "name": "Artem Drozdov (ЮК \"ВАШ ЮРИСТ\")",
-    "car": "Nissan Silvia S15 SR20-DET",
-    "number": "11",
-    "seed": 11,
+    "name": "Artem Duntsov",
+    "car": "Toyota Supra A80 2JZ-GTE",
+    "number": "12",
+    "seed": 12,
     "group": "B",
-    "runAttempt": 2,
-    "run1": 0,
-    "run2": 34,
+    "runAttempt": 1,
+    "run1": 16,
+    "run2": 0,
     "r1_cats": {
       "line": 0,
-      "angle": 0,
+      "angle": 16,
       "style": 0
     },
-    "r2_cats": {
-      "line": 32,
-      "angle": 1,
-      "style": 1
-    },
+    "r2_cats": null,
     "r1_manual": false,
     "r2_manual": false,
-    "best": 34,
-    "timestamp": 1797005234745
+    "best": 16,
+    "timestamp": 1797005329307
   },
   "telemetry_url": "https://d8542fc4c59ae8.app.lhr.life",
   "quali_limits": {
