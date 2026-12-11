@@ -9,7 +9,7 @@
   "stage": "quali",
   "active_battle_id": 1,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1hb7HCRr4IHFVkWJQx5Ud_v9-am2d7UwDyb_bImFKiCQ/export?format=csv",
-  "last_updated": 1797008277066,
+  "last_updated": 1797008356005,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -781,13 +781,20 @@
       "number": "30",
       "group": "D",
       "run1": 0,
-      "run2": 0,
-      "best": 0,
+      "run2": 10,
+      "best": 10,
       "status": "registered",
       "is_placeholder": false,
-      "total": 0,
-      "single_best": 0,
-      "worse": 0
+      "total": 10,
+      "single_best": 10,
+      "worse": 0,
+      "r2_cats": {
+        "line": 0,
+        "angle": 0,
+        "style": 10
+      },
+      "r2_manual": false,
+      "_local_edit_time": 1797008356003
     },
     {
       "rank": 29,
@@ -3742,28 +3749,24 @@
   "auth_revoked_at": 1796782338642,
   "quali_scores_reset_at": 1795906339109,
   "active_quali_pilot": {
-    "name": "Kira Levchenko (XyYaris Team)",
-    "car": "Toyota Yaris GR 13B-REV",
-    "number": "29",
-    "seed": 29,
+    "name": "Kai Lishevskiy",
+    "car": "BMW F20 2JZ-GTE",
+    "number": "30",
+    "seed": 30,
     "group": "D",
     "runAttempt": 2,
     "run1": 0,
-    "run2": 3,
-    "r1_cats": {
+    "run2": 10,
+    "r1_cats": null,
+    "r2_cats": {
       "line": 0,
       "angle": 0,
-      "style": 0
-    },
-    "r2_cats": {
-      "line": 1,
-      "angle": 1,
-      "style": 1
+      "style": 10
     },
     "r1_manual": false,
     "r2_manual": false,
-    "best": 3,
-    "timestamp": 1797008277066
+    "best": 10,
+    "timestamp": 1797008356006
   },
   "telemetry_url": "https://d8542fc4c59ae8.app.lhr.life",
   "quali_limits": {
