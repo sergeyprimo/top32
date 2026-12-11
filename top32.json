@@ -9,7 +9,7 @@
   "stage": "quali",
   "active_battle_id": 1,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1hb7HCRr4IHFVkWJQx5Ud_v9-am2d7UwDyb_bImFKiCQ/export?format=csv",
-  "last_updated": 1797012882624,
+  "last_updated": 1797012983415,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -516,14 +516,21 @@
       "car": "Toyota Chaser JZX100 1.5JZ-GTE",
       "number": "18",
       "group": "G",
-      "run1": 0,
+      "run1": 12,
       "run2": 0,
-      "best": 0,
+      "best": 12,
       "status": "registered",
       "is_placeholder": false,
-      "total": 0,
-      "single_best": 0,
-      "worse": 0
+      "total": 12,
+      "single_best": 12,
+      "worse": 0,
+      "r1_cats": {
+        "line": 0,
+        "angle": 0,
+        "style": 12
+      },
+      "r1_manual": false,
+      "_local_edit_time": 1797012983414
     },
     {
       "rank": 19,
@@ -4067,28 +4074,24 @@
   "auth_revoked_at": 1796782338642,
   "quali_scores_reset_at": 1795906339109,
   "active_quali_pilot": {
-    "name": "Maksim Dvoeglazov (LSE Drift Team)",
+    "name": "Rostik Islamov",
     "car": "Toyota Chaser JZX100 1.5JZ-GTE",
-    "number": "13",
-    "seed": "60",
+    "number": "18",
+    "seed": 18,
     "group": "G",
-    "runAttempt": 2,
-    "run1": 95,
-    "run2": 89,
+    "runAttempt": 1,
+    "run1": 12,
+    "run2": 0,
     "r1_cats": {
-      "line": 60,
-      "angle": 18,
-      "style": 17
+      "line": 0,
+      "angle": 0,
+      "style": 12
     },
-    "r2_cats": {
-      "line": 56,
-      "angle": 17,
-      "style": 16
-    },
+    "r2_cats": null,
     "r1_manual": false,
     "r2_manual": false,
-    "best": 95,
-    "timestamp": 1797012882625
+    "best": 12,
+    "timestamp": 1797012983416
   },
   "telemetry_url": "https://d8542fc4c59ae8.app.lhr.life",
   "quali_limits": {
