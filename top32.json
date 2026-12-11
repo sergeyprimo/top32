@@ -9,7 +9,7 @@
   "stage": "quali",
   "active_battle_id": 1,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1hb7HCRr4IHFVkWJQx5Ud_v9-am2d7UwDyb_bImFKiCQ/export?format=csv",
-  "last_updated": 1797012065923,
+  "last_updated": 1797012122461,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -1435,13 +1435,20 @@
       "number": "53",
       "group": "F",
       "run1": 0,
-      "run2": 0,
-      "best": 0,
+      "run2": 17,
+      "best": 17,
       "status": "registered",
       "is_placeholder": false,
-      "total": 0,
-      "single_best": 0,
-      "worse": 0
+      "total": 17,
+      "single_best": 17,
+      "worse": 0,
+      "r2_cats": {
+        "line": 0,
+        "angle": 17,
+        "style": 0
+      },
+      "r2_manual": false,
+      "_local_edit_time": 1797012122459
     },
     {
       "rank": 52,
@@ -4028,28 +4035,24 @@
   "auth_revoked_at": 1796782338642,
   "quali_scores_reset_at": 1795906339109,
   "active_quali_pilot": {
-    "name": "Denis Sorokopud (СОРОКОПУДИКИ)",
-    "car": "Toyota Supra A80 2JZ-GTE",
-    "number": "52",
-    "seed": 52,
+    "name": "Alexander Svidlov (LSE Drift Team)",
+    "car": "Flanker F VR38-DET",
+    "number": "53",
+    "seed": 53,
     "group": "F",
     "runAttempt": 2,
-    "run1": 97,
-    "run2": 96,
-    "r1_cats": {
-      "line": 60,
-      "angle": 19,
-      "style": 18
-    },
+    "run1": 0,
+    "run2": 17,
+    "r1_cats": null,
     "r2_cats": {
-      "line": 60,
-      "angle": 19,
-      "style": 17
+      "line": 0,
+      "angle": 17,
+      "style": 0
     },
     "r1_manual": false,
     "r2_manual": false,
-    "best": 97,
-    "timestamp": 1797012065924
+    "best": 17,
+    "timestamp": 1797012122462
   },
   "telemetry_url": "https://d8542fc4c59ae8.app.lhr.life",
   "quali_limits": {
