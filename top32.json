@@ -9,7 +9,7 @@
   "stage": "quali",
   "active_battle_id": 1,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1hb7HCRr4IHFVkWJQx5Ud_v9-am2d7UwDyb_bImFKiCQ/export?format=csv",
-  "last_updated": 1797004440199,
+  "last_updated": 1797004443338,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -226,13 +226,13 @@
       "car": "BMW E30 B58B30",
       "number": "8",
       "group": "A",
-      "run1": 0,
+      "run1": 17,
       "run2": 0,
-      "best": 0,
+      "best": 17,
       "status": "registered",
       "is_placeholder": false,
-      "total": 0,
-      "single_best": 0,
+      "total": 17,
+      "single_best": 17,
       "worse": 0,
       "r2_cats": {
         "line": 0,
@@ -240,7 +240,13 @@
         "style": 0
       },
       "r2_manual": false,
-      "_local_edit_time": 1797004440197
+      "_local_edit_time": 1797004443336,
+      "r1_cats": {
+        "line": 0,
+        "angle": 17,
+        "style": 0
+      },
+      "r1_manual": false
     },
     {
       "rank": 9,
@@ -3494,10 +3500,14 @@
     "number": "8",
     "seed": 8,
     "group": "A",
-    "runAttempt": 2,
-    "run1": 0,
+    "runAttempt": 1,
+    "run1": 17,
     "run2": 0,
-    "r1_cats": null,
+    "r1_cats": {
+      "line": 0,
+      "angle": 17,
+      "style": 0
+    },
     "r2_cats": {
       "line": 0,
       "angle": 0,
@@ -3505,8 +3515,8 @@
     },
     "r1_manual": false,
     "r2_manual": false,
-    "best": 0,
-    "timestamp": 1797004440200
+    "best": 17,
+    "timestamp": 1797004443339
   },
   "telemetry_url": "https://d8542fc4c59ae8.app.lhr.life",
   "quali_limits": {
