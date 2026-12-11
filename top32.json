@@ -9,7 +9,7 @@
   "stage": "quali",
   "active_battle_id": 1,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1hb7HCRr4IHFVkWJQx5Ud_v9-am2d7UwDyb_bImFKiCQ/export?format=csv",
-  "last_updated": 1797006831784,
+  "last_updated": 1797006921840,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -565,13 +565,20 @@
       "number": "23",
       "group": "C",
       "run1": 0,
-      "run2": 0,
-      "best": 0,
+      "run2": 1,
+      "best": 1,
       "status": "registered",
       "is_placeholder": false,
-      "total": 0,
-      "single_best": 0,
-      "worse": 0
+      "total": 1,
+      "single_best": 1,
+      "worse": 0,
+      "r2_cats": {
+        "line": 0,
+        "angle": 1,
+        "style": 0
+      },
+      "r2_manual": false,
+      "_local_edit_time": 1797006921839
     },
     {
       "rank": 22,
@@ -3638,28 +3645,24 @@
   "auth_revoked_at": 1796782338642,
   "quali_scores_reset_at": 1795906339109,
   "active_quali_pilot": {
-    "name": "Daniil Kondratenko",
-    "car": "BMW E46 LS2",
-    "number": "21",
-    "seed": 21,
+    "name": "Artem Koryakov",
+    "car": "Toyota Chaser JZX100 1.5JZ-GTE",
+    "number": "23",
+    "seed": 23,
     "group": "C",
     "runAttempt": 2,
-    "run1": 79,
-    "run2": 77,
-    "r1_cats": {
-      "line": 47,
-      "angle": 17,
-      "style": 15
-    },
+    "run1": 0,
+    "run2": 1,
+    "r1_cats": null,
     "r2_cats": {
-      "line": 48,
-      "angle": 17,
-      "style": 12
+      "line": 0,
+      "angle": 1,
+      "style": 0
     },
     "r1_manual": false,
     "r2_manual": false,
-    "best": 79,
-    "timestamp": 1797006831785
+    "best": 1,
+    "timestamp": 1797006921841
   },
   "telemetry_url": "https://d8542fc4c59ae8.app.lhr.life",
   "quali_limits": {
