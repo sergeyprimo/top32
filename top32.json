@@ -9,7 +9,7 @@
   "stage": "quali",
   "active_battle_id": 1,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1hb7HCRr4IHFVkWJQx5Ud_v9-am2d7UwDyb_bImFKiCQ/export?format=csv",
-  "last_updated": 1797005502509,
+  "last_updated": 1797005504292,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -387,21 +387,21 @@
       "car": "BMW M2 G87 S58B30",
       "number": "14",
       "group": "B",
-      "run1": 11,
+      "run1": 50,
       "run2": 0,
-      "best": 11,
+      "best": 50,
       "status": "registered",
       "is_placeholder": false,
-      "total": 11,
-      "single_best": 11,
+      "total": 50,
+      "single_best": 50,
       "worse": 0,
       "r1_cats": {
-        "line": 0,
+        "line": 39,
         "angle": 5,
         "style": 6
       },
       "r1_manual": false,
-      "_local_edit_time": 1797005502507
+      "_local_edit_time": 1797005504290
     },
     {
       "rank": 15,
@@ -3560,18 +3560,18 @@
     "seed": 14,
     "group": "B",
     "runAttempt": 1,
-    "run1": 11,
+    "run1": 50,
     "run2": 0,
     "r1_cats": {
-      "line": 0,
+      "line": 39,
       "angle": 5,
       "style": 6
     },
     "r2_cats": null,
     "r1_manual": false,
     "r2_manual": false,
-    "best": 11,
-    "timestamp": 1797005502509
+    "best": 50,
+    "timestamp": 1797005504292
   },
   "telemetry_url": "https://d8542fc4c59ae8.app.lhr.life",
   "quali_limits": {
