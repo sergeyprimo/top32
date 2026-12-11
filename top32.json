@@ -9,7 +9,7 @@
   "stage": "quali",
   "active_battle_id": 1,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1hb7HCRr4IHFVkWJQx5Ud_v9-am2d7UwDyb_bImFKiCQ/export?format=csv",
-  "last_updated": 1797007069284,
+  "last_updated": 1797007070781,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -548,21 +548,21 @@
       "car": "BMW E36 M60B40 T",
       "number": "22",
       "group": "C",
-      "run1": 32,
+      "run1": 85,
       "run2": 0,
-      "best": 32,
+      "best": 85,
       "status": "registered",
       "is_placeholder": false,
-      "total": 32,
-      "single_best": 32,
+      "total": 85,
+      "single_best": 85,
       "worse": 0,
       "r1_cats": {
-        "line": 0,
+        "line": 53,
         "angle": 16,
         "style": 16
       },
       "r1_manual": false,
-      "_local_edit_time": 1797007069283
+      "_local_edit_time": 1797007070779
     },
     {
       "rank": 21,
@@ -3664,18 +3664,18 @@
     "seed": 22,
     "group": "C",
     "runAttempt": 1,
-    "run1": 32,
+    "run1": 85,
     "run2": 0,
     "r1_cats": {
-      "line": 0,
+      "line": 53,
       "angle": 16,
       "style": 16
     },
     "r2_cats": null,
     "r1_manual": false,
     "r2_manual": false,
-    "best": 32,
-    "timestamp": 1797007069285
+    "best": 85,
+    "timestamp": 1797007070782
   },
   "telemetry_url": "https://d8542fc4c59ae8.app.lhr.life",
   "quali_limits": {
