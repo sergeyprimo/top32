@@ -9,7 +9,7 @@
   "stage": "quali",
   "active_battle_id": 1,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1hb7HCRr4IHFVkWJQx5Ud_v9-am2d7UwDyb_bImFKiCQ/export?format=csv",
-  "last_updated": 1797013880192,
+  "last_updated": 1797013964050,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -1618,14 +1618,21 @@
       "car": "Lexus IS300 1JZ-GTE",
       "number": "58",
       "group": "G",
-      "run1": 0,
+      "run1": 18,
       "run2": 0,
-      "best": 0,
+      "best": 18,
       "status": "registered",
       "is_placeholder": false,
-      "total": 0,
-      "single_best": 0,
-      "worse": 0
+      "total": 18,
+      "single_best": 18,
+      "worse": 0,
+      "r1_cats": {
+        "line": 0,
+        "angle": 18,
+        "style": 0
+      },
+      "r1_manual": false,
+      "_local_edit_time": 1797013964048
     },
     {
       "rank": 57,
@@ -4132,28 +4139,24 @@
   "auth_revoked_at": 1796782338642,
   "quali_scores_reset_at": 1795906339109,
   "active_quali_pilot": {
-    "name": "Mikhail Ungefuht (Assetto Drift School)",
-    "car": "Toyota Supra A80 2JZ-GTE",
-    "number": "57",
-    "seed": 57,
+    "name": "Aleksey Ushkalov",
+    "car": "Lexus IS300 1JZ-GTE",
+    "number": "58",
+    "seed": 58,
     "group": "G",
-    "runAttempt": 2,
-    "run1": 98,
-    "run2": 98.5,
+    "runAttempt": 1,
+    "run1": 18,
+    "run2": 0,
     "r1_cats": {
-      "line": 60,
-      "angle": 20,
-      "style": 18
+      "line": 0,
+      "angle": 18,
+      "style": 0
     },
-    "r2_cats": {
-      "line": 60,
-      "angle": 19.5,
-      "style": 19
-    },
+    "r2_cats": null,
     "r1_manual": false,
     "r2_manual": false,
-    "best": 98.5,
-    "timestamp": 1797013880193
+    "best": 18,
+    "timestamp": 1797013964051
   },
   "telemetry_url": "https://d8542fc4c59ae8.app.lhr.life",
   "quali_limits": {
