@@ -9,7 +9,7 @@
   "stage": "quali",
   "active_battle_id": 1,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1hb7HCRr4IHFVkWJQx5Ud_v9-am2d7UwDyb_bImFKiCQ/export?format=csv",
-  "last_updated": 1797010230334,
+  "last_updated": 1797010311475,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -1115,14 +1115,21 @@
       "car": "BMW F20 2JZ-GTE",
       "number": "42",
       "group": "E",
-      "run1": 0,
+      "run1": 15,
       "run2": 0,
-      "best": 0,
+      "best": 15,
       "status": "registered",
       "is_placeholder": false,
-      "total": 0,
-      "single_best": 0,
-      "worse": 0
+      "total": 15,
+      "single_best": 15,
+      "worse": 0,
+      "r1_cats": {
+        "line": 0,
+        "angle": 15,
+        "style": 0
+      },
+      "r1_manual": false,
+      "_local_edit_time": 1797010311474
     },
     {
       "rank": 41,
@@ -3885,28 +3892,24 @@
   "auth_revoked_at": 1796782338642,
   "quali_scores_reset_at": 1795906339109,
   "active_quali_pilot": {
-    "name": "Nikolai Plaksin",
-    "car": "Flanker F VR38-DET",
-    "number": "41",
-    "seed": 41,
+    "name": "Ruslan Rzhevskii (ТУРБОДЕТКИ)",
+    "car": "BMW F20 2JZ-GTE",
+    "number": "42",
+    "seed": 42,
     "group": "E",
-    "runAttempt": 2,
-    "run1": 72,
-    "run2": 57,
+    "runAttempt": 1,
+    "run1": 15,
+    "run2": 0,
     "r1_cats": {
-      "line": 48,
-      "angle": 12,
-      "style": 12
+      "line": 0,
+      "angle": 15,
+      "style": 0
     },
-    "r2_cats": {
-      "line": 48,
-      "angle": 3,
-      "style": 6
-    },
+    "r2_cats": null,
     "r1_manual": false,
     "r2_manual": false,
-    "best": 72,
-    "timestamp": 1797010230335
+    "best": 15,
+    "timestamp": 1797010311476
   },
   "telemetry_url": "https://d8542fc4c59ae8.app.lhr.life",
   "quali_limits": {
