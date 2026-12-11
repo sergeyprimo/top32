@@ -9,7 +9,7 @@
   "stage": "quali",
   "active_battle_id": 1,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1hb7HCRr4IHFVkWJQx5Ud_v9-am2d7UwDyb_bImFKiCQ/export?format=csv",
-  "last_updated": 1797012406810,
+  "last_updated": 1797012412093,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -1464,20 +1464,20 @@
       "number": "54",
       "group": "F",
       "run1": 0,
-      "run2": 37,
-      "best": 37,
+      "run2": 97,
+      "best": 97,
       "status": "registered",
       "is_placeholder": false,
-      "total": 37,
-      "single_best": 37,
+      "total": 97,
+      "single_best": 97,
       "worse": 0,
       "r2_cats": {
-        "line": 0,
+        "line": 60,
         "angle": 19,
         "style": 18
       },
       "r2_manual": false,
-      "_local_edit_time": 1797012406808
+      "_local_edit_time": 1797012412091
     },
     {
       "rank": 53,
@@ -4055,17 +4055,17 @@
     "group": "F",
     "runAttempt": 2,
     "run1": 0,
-    "run2": 37,
+    "run2": 97,
     "r1_cats": null,
     "r2_cats": {
-      "line": 0,
+      "line": 60,
       "angle": 19,
       "style": 18
     },
     "r1_manual": false,
     "r2_manual": false,
-    "best": 37,
-    "timestamp": 1797012406811
+    "best": 97,
+    "timestamp": 1797012412093
   },
   "telemetry_url": "https://d8542fc4c59ae8.app.lhr.life",
   "quali_limits": {
