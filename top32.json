@@ -9,7 +9,7 @@
   "stage": "quali",
   "active_battle_id": 1,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1iJmZQVZWJNTDS436UR_lrh780GLUlIdWcRUNne0muXc/export?format=csv&gid=0",
-  "last_updated": 1797113145122,
+  "last_updated": 1797113161008,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -53,7 +53,7 @@
       "seed": 3,
       "name": "Царегородцев Юрий",
       "group": "",
-      "car": "DRIFT CAR",
+      "car": "Corvette C6",
       "number": "3",
       "run1": 0,
       "run2": 0,
