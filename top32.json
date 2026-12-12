@@ -9,7 +9,7 @@
   "stage": "quali",
   "active_battle_id": 1,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1iJmZQVZWJNTDS436UR_lrh780GLUlIdWcRUNne0muXc/export?format=csv&gid=0",
-  "last_updated": 1797113265587,
+  "last_updated": 1797113276779,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -165,7 +165,7 @@
       "seed": 10,
       "name": "Никита Демидов",
       "group": "",
-      "car": "DRIFT CAR",
+      "car": "BMW E92",
       "number": "10",
       "run1": 0,
       "run2": 0,
