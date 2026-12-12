@@ -9,7 +9,7 @@
   "stage": "quali",
   "active_battle_id": 1,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1iJmZQVZWJNTDS436UR_lrh780GLUlIdWcRUNne0muXc/export?format=csv&gid=0",
-  "last_updated": 1797113487105,
+  "last_updated": 1797113511571,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -309,7 +309,7 @@
       "seed": 19,
       "name": "Кирилл Мацкевич",
       "group": "",
-      "car": "DRIFT CAR",
+      "car": "BMW M2 G87",
       "number": "19",
       "run1": 0,
       "run2": 0,
