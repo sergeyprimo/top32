@@ -9,7 +9,7 @@
   "stage": "quali",
   "active_battle_id": 1,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1iJmZQVZWJNTDS436UR_lrh780GLUlIdWcRUNne0muXc/export?format=csv&gid=0",
-  "last_updated": 1797113129188,
+  "last_updated": 1797113136885,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -21,7 +21,7 @@
       "seed": 1,
       "name": "Arhip Mashurin",
       "group": "",
-      "car": "BMW E36",
+      "car": "BMW E36 Compact",
       "number": "1",
       "run1": 0,
       "run2": 0,
