@@ -9,7 +9,7 @@
   "stage": "quali",
   "active_battle_id": 1,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1iJmZQVZWJNTDS436UR_lrh780GLUlIdWcRUNne0muXc/export?format=csv&gid=0",
-  "last_updated": 1797113351531,
+  "last_updated": 1797113372266,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -197,7 +197,7 @@
       "seed": 12,
       "name": "Николай Краевский",
       "group": "",
-      "car": "DRIFT CAR",
+      "car": "MARK II JZX 90",
       "number": "12",
       "run1": 0,
       "run2": 0,
