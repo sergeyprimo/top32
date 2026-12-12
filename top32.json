@@ -9,7 +9,7 @@
   "stage": "quali",
   "active_battle_id": 1,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1iJmZQVZWJNTDS436UR_lrh780GLUlIdWcRUNne0muXc/export?format=csv&gid=0",
-  "last_updated": 1797113176789,
+  "last_updated": 1797113187693,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -85,7 +85,7 @@
       "seed": 5,
       "name": "Загуменников Андрей",
       "group": "",
-      "car": "DRIFT CAR",
+      "car": "Mark II 100",
       "number": "5",
       "run1": 0,
       "run2": 0,
