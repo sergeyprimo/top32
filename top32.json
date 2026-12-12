@@ -2824,26 +2824,6 @@
       {
         "name": "ГАЗДЕРЖИМ.РФ",
         "logo": ""
-      },
-      {
-        "name": "Ваш Юрист",
-        "logo": ""
-      },
-      {
-        "name": "UDS Drift School",
-        "logo": ""
-      },
-      {
-        "name": "Dehuze",
-        "logo": ""
-      },
-      {
-        "name": "DxnKor",
-        "logo": ""
-      },
-      {
-        "name": "Yoklmn",
-        "logo": ""
       }
     ],
     "featuredStage": "quali",
@@ -2865,7 +2845,7 @@
     "showPilot": false,
     "showQr": true,
     "showTicker": false,
-    "lastUpdated": 1797107178518,
+    "lastUpdated": 1797107180841,
     "timerTargetTimestamp": 1797015825382,
     "timerRemainingOnPause": 1200,
     "qrLayout": "mini-side"
