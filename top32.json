@@ -2796,7 +2796,7 @@
     "tournamentTitle": "RACE CREW DRIFT CUP",
     "tournamentSub": "ГАЗДЕРЖИМ",
     "statusText": "Скоро квалификация",
-    "metaServer": "Vedro Drift Cup",
+    "metaServer": "R",
     "metaTrack": "Камская Долина (DWC 2024)",
     "headerFontSize": 24,
     "tickerLead": "📢 ИНФОРМАЦИЯ",
@@ -2853,7 +2853,7 @@
     "showPilot": false,
     "showQr": true,
     "showTicker": false,
-    "lastUpdated": 1797111086364,
+    "lastUpdated": 1797111094104,
     "timerTargetTimestamp": 1797015825382,
     "timerRemainingOnPause": 1200,
     "qrLayout": "mini-side"
