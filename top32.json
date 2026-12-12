@@ -7,9 +7,9 @@
   "public_url": "https://sergeyprimo.github.io/top32/",
   "backup_sheet_webhook": "https://script.google.com/macros/s/AKfycbwiJ6dGQyGtrHhoi5Ri1OOJD5RuPbkQAF8JfgAGZ3RiObIXpbBywmFEJmyGVjpJ6G_6uQ/exec",
   "stage": "top32",
-  "active_battle_id": 304,
+  "active_battle_id": 1,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1hb7HCRr4IHFVkWJQx5Ud_v9-am2d7UwDyb_bImFKiCQ/export?format=csv",
-  "last_updated": 1797106574014,
+  "last_updated": 1797106894540,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -1525,37 +1525,35 @@
       "stage": "top32",
       "lead": {
         "seed": 1,
-        "name": "Aleksandr Tsepelev (ЮК \"ВАШ ЮРИСТ\")",
-        "car": "BMW E46 LS2",
+        "name": "ОЖИДАНИЕ ПИЛОТА",
+        "car": "---",
         "number": "1",
-        "quali_score": 99,
-        "is_placeholder": false,
-        "best": 99
+        "country": "RU",
+        "is_placeholder": true
       },
       "chase": {
         "seed": 32,
-        "name": "Alexander Svidlov (LSE Drift Team)",
-        "car": "Flanker F VR38-DET",
+        "name": "ОЖИДАНИЕ ПИЛОТА",
+        "car": "---",
         "number": "32",
-        "quali_score": 80,
-        "is_placeholder": false,
-        "best": 80
+        "country": "RU",
+        "is_placeholder": true
       },
-      "winner": "lead",
-      "status": "finished",
-      "is_direct_quali": true,
+      "winner": null,
+      "status": "live",
+      "is_direct_quali": false,
       "judges": [
         {
           "name": "С1",
-          "vote": "lead"
+          "vote": null
         },
         {
           "name": "С2",
-          "vote": "lead"
+          "vote": null
         },
         {
           "name": "С3",
-          "vote": "lead"
+          "vote": null
         }
       ]
     },
@@ -1566,37 +1564,35 @@
       "stage": "top32",
       "lead": {
         "seed": 16,
-        "name": "Grigoriy Andreev",
-        "car": "Toyota Supra A80 2JZ-GTE",
+        "name": "ОЖИДАНИЕ ПИЛОТА",
+        "car": "---",
         "number": "16",
-        "quali_score": 89,
-        "is_placeholder": false,
-        "best": 89
+        "country": "RU",
+        "is_placeholder": true
       },
       "chase": {
         "seed": 17,
-        "name": "Aleksey Ushkalov",
-        "car": "Lexus IS300 1JZ-GTE",
+        "name": "ОЖИДАНИЕ ПИЛОТА",
+        "car": "---",
         "number": "17",
-        "quali_score": 89,
-        "is_placeholder": false,
-        "best": 89
+        "country": "RU",
+        "is_placeholder": true
       },
-      "winner": "lead",
-      "status": "finished",
-      "is_direct_quali": true,
+      "winner": null,
+      "status": "upcoming",
+      "is_direct_quali": false,
       "judges": [
         {
           "name": "С1",
-          "vote": "lead"
+          "vote": null
         },
         {
           "name": "С2",
-          "vote": "lead"
+          "vote": null
         },
         {
           "name": "С3",
-          "vote": "lead"
+          "vote": null
         }
       ]
     },
@@ -1607,37 +1603,35 @@
       "stage": "top32",
       "lead": {
         "seed": 8,
-        "name": "Aleksandr Lazorenko (СОРОКОПУДИКИ)",
-        "car": "BMW E30 B58B30",
+        "name": "ОЖИДАНИЕ ПИЛОТА",
+        "car": "---",
         "number": "8",
-        "quali_score": 94,
-        "is_placeholder": false,
-        "best": 94
+        "country": "RU",
+        "is_placeholder": true
       },
       "chase": {
         "seed": 25,
-        "name": "Roman Kontievskii",
-        "car": "BMW E36 M60B40 T",
+        "name": "ОЖИДАНИЕ ПИЛОТА",
+        "car": "---",
         "number": "25",
-        "quali_score": 84,
-        "is_placeholder": false,
-        "best": 84
+        "country": "RU",
+        "is_placeholder": true
       },
-      "winner": "lead",
-      "status": "finished",
-      "is_direct_quali": true,
+      "winner": null,
+      "status": "upcoming",
+      "is_direct_quali": false,
       "judges": [
         {
           "name": "С1",
-          "vote": "lead"
+          "vote": null
         },
         {
           "name": "С2",
-          "vote": "lead"
+          "vote": null
         },
         {
           "name": "С3",
-          "vote": "lead"
+          "vote": null
         }
       ]
     },
@@ -1648,37 +1642,35 @@
       "stage": "top32",
       "lead": {
         "seed": 9,
-        "name": "Vadim Abramov (Assetto Drift School)",
-        "car": "BMW E46 LS2",
+        "name": "ОЖИДАНИЕ ПИЛОТА",
+        "car": "---",
         "number": "9",
-        "quali_score": 93.5,
-        "is_placeholder": false,
-        "best": 93.5
+        "country": "RU",
+        "is_placeholder": true
       },
       "chase": {
         "seed": 24,
-        "name": "Vyacheslav Leontev (СОРОКОПУДИКИ)",
-        "car": "Toyota Supra A80 2JZ-GTE",
+        "name": "ОЖИДАНИЕ ПИЛОТА",
+        "car": "---",
         "number": "24",
-        "quali_score": 85.5,
-        "is_placeholder": false,
-        "best": 85.5
+        "country": "RU",
+        "is_placeholder": true
       },
-      "winner": "lead",
-      "status": "finished",
-      "is_direct_quali": true,
+      "winner": null,
+      "status": "upcoming",
+      "is_direct_quali": false,
       "judges": [
         {
           "name": "С1",
-          "vote": "lead"
+          "vote": null
         },
         {
           "name": "С2",
-          "vote": "lead"
+          "vote": null
         },
         {
           "name": "С3",
-          "vote": "lead"
+          "vote": null
         }
       ]
     },
@@ -1689,37 +1681,35 @@
       "stage": "top32",
       "lead": {
         "seed": 4,
-        "name": "Nikita Melnikov (LSE Drift Team)",
-        "car": "Toyota Supra A80 2JZ-GTE",
+        "name": "ОЖИДАНИЕ ПИЛОТА",
+        "car": "---",
         "number": "4",
-        "quali_score": 97,
-        "is_placeholder": false,
-        "best": 97
+        "country": "RU",
+        "is_placeholder": true
       },
       "chase": {
         "seed": 29,
-        "name": "Nikita Sidorin",
-        "car": "BMW E30 B58B30",
+        "name": "ОЖИДАНИЕ ПИЛОТА",
+        "car": "---",
         "number": "29",
-        "quali_score": 81,
-        "is_placeholder": false,
-        "best": 81
+        "country": "RU",
+        "is_placeholder": true
       },
-      "winner": "lead",
-      "status": "finished",
-      "is_direct_quali": true,
+      "winner": null,
+      "status": "upcoming",
+      "is_direct_quali": false,
       "judges": [
         {
           "name": "С1",
-          "vote": "lead"
+          "vote": null
         },
         {
           "name": "С2",
-          "vote": "lead"
+          "vote": null
         },
         {
           "name": "С3",
-          "vote": "lead"
+          "vote": null
         }
       ]
     },
@@ -1730,37 +1720,35 @@
       "stage": "top32",
       "lead": {
         "seed": 13,
-        "name": "Ivan Aleshko",
-        "car": "Toyota Supra A80 2JZ-GTE",
+        "name": "ОЖИДАНИЕ ПИЛОТА",
+        "car": "---",
         "number": "13",
-        "quali_score": 91,
-        "is_placeholder": false,
-        "best": 91
+        "country": "RU",
+        "is_placeholder": true
       },
       "chase": {
         "seed": 20,
-        "name": "Aleksey Neshadim",
-        "car": "BMW F20 2JZ-GTE",
+        "name": "ОЖИДАНИЕ ПИЛОТА",
+        "car": "---",
         "number": "20",
-        "quali_score": 87,
-        "is_placeholder": false,
-        "best": 87
+        "country": "RU",
+        "is_placeholder": true
       },
-      "winner": "lead",
-      "status": "finished",
-      "is_direct_quali": true,
+      "winner": null,
+      "status": "upcoming",
+      "is_direct_quali": false,
       "judges": [
         {
           "name": "С1",
-          "vote": "lead"
+          "vote": null
         },
         {
           "name": "С2",
-          "vote": "lead"
+          "vote": null
         },
         {
           "name": "С3",
-          "vote": "lead"
+          "vote": null
         }
       ]
     },
@@ -1771,37 +1759,35 @@
       "stage": "top32",
       "lead": {
         "seed": 5,
-        "name": "Arseniy Tsaregradtsev (ТУРБОДЕТКИ)",
-        "car": "Toyota Supra A80 2JZ-GTE",
+        "name": "ОЖИДАНИЕ ПИЛОТА",
+        "car": "---",
         "number": "5",
-        "quali_score": 96.5,
-        "is_placeholder": false,
-        "best": 96.5
+        "country": "RU",
+        "is_placeholder": true
       },
       "chase": {
         "seed": 28,
-        "name": "Andrew Bannykh",
-        "car": "BMW E46 LS2",
+        "name": "ОЖИДАНИЕ ПИЛОТА",
+        "car": "---",
         "number": "28",
-        "quali_score": 81,
-        "is_placeholder": false,
-        "best": 81
+        "country": "RU",
+        "is_placeholder": true
       },
-      "winner": "lead",
-      "status": "finished",
-      "is_direct_quali": true,
+      "winner": null,
+      "status": "upcoming",
+      "is_direct_quali": false,
       "judges": [
         {
           "name": "С1",
-          "vote": "lead"
+          "vote": null
         },
         {
           "name": "С2",
-          "vote": "lead"
+          "vote": null
         },
         {
           "name": "С3",
-          "vote": "lead"
+          "vote": null
         }
       ]
     },
@@ -1812,37 +1798,35 @@
       "stage": "top32",
       "lead": {
         "seed": 12,
-        "name": "Volodymyr Mskyi",
-        "car": "Mercedes W140 V12",
+        "name": "ОЖИДАНИЕ ПИЛОТА",
+        "car": "---",
         "number": "12",
-        "quali_score": 92,
-        "is_placeholder": false,
-        "best": 92
+        "country": "RU",
+        "is_placeholder": true
       },
       "chase": {
         "seed": 21,
-        "name": "Roman Fedorov",
-        "car": "Nissan 400z VR38-DET",
+        "name": "ОЖИДАНИЕ ПИЛОТА",
+        "car": "---",
         "number": "21",
-        "quali_score": 87,
-        "is_placeholder": false,
-        "best": 87
+        "country": "RU",
+        "is_placeholder": true
       },
-      "winner": "chase",
-      "status": "finished",
-      "is_direct_quali": true,
+      "winner": null,
+      "status": "upcoming",
+      "is_direct_quali": false,
       "judges": [
         {
           "name": "С1",
-          "vote": "chase"
+          "vote": null
         },
         {
           "name": "С2",
-          "vote": "chase"
+          "vote": null
         },
         {
           "name": "С3",
-          "vote": "chase"
+          "vote": null
         }
       ]
     },
@@ -1853,37 +1837,35 @@
       "stage": "top32",
       "lead": {
         "seed": 2,
-        "name": "Mikhail Ungefuht (Assetto Drift School)",
-        "car": "Toyota Supra A80 2JZ-GTE",
+        "name": "ОЖИДАНИЕ ПИЛОТА",
+        "car": "---",
         "number": "2",
-        "quali_score": 98.5,
-        "is_placeholder": false,
-        "best": 98.5
+        "country": "RU",
+        "is_placeholder": true
       },
       "chase": {
         "seed": 31,
-        "name": "Artem Duntsov",
-        "car": "Toyota Supra A80 2JZ-GTE",
+        "name": "ОЖИДАНИЕ ПИЛОТА",
+        "car": "---",
         "number": "31",
-        "quali_score": 80,
-        "is_placeholder": false,
-        "best": 80
+        "country": "RU",
+        "is_placeholder": true
       },
-      "winner": "chase",
-      "status": "finished",
-      "is_direct_quali": true,
+      "winner": null,
+      "status": "upcoming",
+      "is_direct_quali": false,
       "judges": [
         {
           "name": "С1",
-          "vote": "chase"
+          "vote": null
         },
         {
           "name": "С2",
-          "vote": "chase"
+          "vote": null
         },
         {
           "name": "С3",
-          "vote": "chase"
+          "vote": null
         }
       ]
     },
@@ -1894,37 +1876,35 @@
       "stage": "top32",
       "lead": {
         "seed": 15,
-        "name": "Konstantin Soldatkin",
-        "car": "BMW E46 LS2",
+        "name": "ОЖИДАНИЕ ПИЛОТА",
+        "car": "---",
         "number": "15",
-        "quali_score": 90.5,
-        "is_placeholder": false,
-        "best": 90.5
+        "country": "RU",
+        "is_placeholder": true
       },
       "chase": {
         "seed": 18,
-        "name": "Bulat Tukhvatullin",
-        "car": "BMW M4 G82 S55B30",
+        "name": "ОЖИДАНИЕ ПИЛОТА",
+        "car": "---",
         "number": "18",
-        "quali_score": 87.5,
-        "is_placeholder": false,
-        "best": 87.5
+        "country": "RU",
+        "is_placeholder": true
       },
-      "winner": "lead",
-      "status": "finished",
-      "is_direct_quali": true,
+      "winner": null,
+      "status": "upcoming",
+      "is_direct_quali": false,
       "judges": [
         {
           "name": "С1",
-          "vote": "lead"
+          "vote": null
         },
         {
           "name": "С2",
-          "vote": "lead"
+          "vote": null
         },
         {
           "name": "С3",
-          "vote": "lead"
+          "vote": null
         }
       ]
     },
@@ -1935,37 +1915,35 @@
       "stage": "top32",
       "lead": {
         "seed": 7,
-        "name": "Maksim Dvoeglazov (LSE Drift Team)",
-        "car": "Toyota Chaser JZX100 1.5JZ-GTE",
+        "name": "ОЖИДАНИЕ ПИЛОТА",
+        "car": "---",
         "number": "7",
-        "quali_score": 95,
-        "is_placeholder": false,
-        "best": 95
+        "country": "RU",
+        "is_placeholder": true
       },
       "chase": {
         "seed": 26,
-        "name": "Aleksandr Kulikov",
-        "car": "Toyota Supra A80 2JZ-GTE",
+        "name": "ОЖИДАНИЕ ПИЛОТА",
+        "car": "---",
         "number": "26",
-        "quali_score": 83,
-        "is_placeholder": false,
-        "best": 83
+        "country": "RU",
+        "is_placeholder": true
       },
-      "winner": "lead",
-      "status": "finished",
-      "is_direct_quali": true,
+      "winner": null,
+      "status": "upcoming",
+      "is_direct_quali": false,
       "judges": [
         {
           "name": "С1",
-          "vote": "lead"
+          "vote": null
         },
         {
           "name": "С2",
-          "vote": "lead"
+          "vote": null
         },
         {
           "name": "С3",
-          "vote": "lead"
+          "vote": null
         }
       ]
     },
@@ -1976,37 +1954,35 @@
       "stage": "top32",
       "lead": {
         "seed": 10,
-        "name": "Vladimir Krotov (Assetto Drift School)",
-        "car": "Toyota Supra A80 2JZ-GTE",
+        "name": "ОЖИДАНИЕ ПИЛОТА",
+        "car": "---",
         "number": "10",
-        "quali_score": 93,
-        "is_placeholder": false,
-        "best": 93
+        "country": "RU",
+        "is_placeholder": true
       },
       "chase": {
         "seed": 23,
-        "name": "Artem Evdokimov",
-        "car": "BMW F20 2JZ-GTE",
+        "name": "ОЖИДАНИЕ ПИЛОТА",
+        "car": "---",
         "number": "23",
-        "quali_score": 87,
-        "is_placeholder": false,
-        "best": 87
+        "country": "RU",
+        "is_placeholder": true
       },
-      "winner": "chase",
-      "status": "finished",
-      "is_direct_quali": true,
+      "winner": null,
+      "status": "upcoming",
+      "is_direct_quali": false,
       "judges": [
         {
           "name": "С1",
-          "vote": "chase"
+          "vote": null
         },
         {
           "name": "С2",
-          "vote": "chase"
+          "vote": null
         },
         {
           "name": "С3",
-          "vote": "chase"
+          "vote": null
         }
       ]
     },
@@ -2017,37 +1993,35 @@
       "stage": "top32",
       "lead": {
         "seed": 3,
-        "name": "Denis Sorokopud (СОРОКОПУДИКИ)",
-        "car": "Toyota Supra A80 2JZ-GTE",
+        "name": "ОЖИДАНИЕ ПИЛОТА",
+        "car": "---",
         "number": "3",
-        "quali_score": 97,
-        "is_placeholder": false,
-        "best": 97
+        "country": "RU",
+        "is_placeholder": true
       },
       "chase": {
         "seed": 30,
-        "name": "Kai Lishevskiy",
-        "car": "BMW F20 2JZ-GTE",
+        "name": "ОЖИДАНИЕ ПИЛОТА",
+        "car": "---",
         "number": "30",
-        "quali_score": 80.5,
-        "is_placeholder": false,
-        "best": 80.5
+        "country": "RU",
+        "is_placeholder": true
       },
-      "winner": "lead",
-      "status": "finished",
-      "is_direct_quali": true,
+      "winner": null,
+      "status": "upcoming",
+      "is_direct_quali": false,
       "judges": [
         {
           "name": "С1",
-          "vote": "lead"
+          "vote": null
         },
         {
           "name": "С2",
-          "vote": "lead"
+          "vote": null
         },
         {
           "name": "С3",
-          "vote": "lead"
+          "vote": null
         }
       ]
     },
@@ -2058,37 +2032,35 @@
       "stage": "top32",
       "lead": {
         "seed": 14,
-        "name": "Stepan Bezuglov (СОРОКОПУДИКИ)",
-        "car": "Toyota Supra A80 2JZ-GTE",
+        "name": "ОЖИДАНИЕ ПИЛОТА",
+        "car": "---",
         "number": "14",
-        "quali_score": 91,
-        "is_placeholder": false,
-        "best": 91
+        "country": "RU",
+        "is_placeholder": true
       },
       "chase": {
         "seed": 19,
-        "name": "Oleg Shpiner",
-        "car": "Toyota Chaser JZX90 2JZ-GTE",
+        "name": "ОЖИДАНИЕ ПИЛОТА",
+        "car": "---",
         "number": "19",
-        "quali_score": 87,
-        "is_placeholder": false,
-        "best": 87
+        "country": "RU",
+        "is_placeholder": true
       },
-      "winner": "lead",
-      "status": "finished",
-      "is_direct_quali": true,
+      "winner": null,
+      "status": "upcoming",
+      "is_direct_quali": false,
       "judges": [
         {
           "name": "С1",
-          "vote": "lead"
+          "vote": null
         },
         {
           "name": "С2",
-          "vote": "lead"
+          "vote": null
         },
         {
           "name": "С3",
-          "vote": "lead"
+          "vote": null
         }
       ]
     },
@@ -2099,37 +2071,35 @@
       "stage": "top32",
       "lead": {
         "seed": 6,
-        "name": "Dmitry Mitin (Assetto Drift School)",
-        "car": "Toyota Supra A80 2JZ-GTE",
+        "name": "ОЖИДАНИЕ ПИЛОТА",
+        "car": "---",
         "number": "6",
-        "quali_score": 95,
-        "is_placeholder": false,
-        "best": 95
+        "country": "RU",
+        "is_placeholder": true
       },
       "chase": {
         "seed": 27,
-        "name": "Ilnur Sembayev",
-        "car": "BMW F20 2JZ-GTE",
+        "name": "ОЖИДАНИЕ ПИЛОТА",
+        "car": "---",
         "number": "27",
-        "quali_score": 82,
-        "is_placeholder": false,
-        "best": 82
+        "country": "RU",
+        "is_placeholder": true
       },
-      "winner": "lead",
-      "status": "finished",
-      "is_direct_quali": true,
+      "winner": null,
+      "status": "upcoming",
+      "is_direct_quali": false,
       "judges": [
         {
           "name": "С1",
-          "vote": "lead"
+          "vote": null
         },
         {
           "name": "С2",
-          "vote": "lead"
+          "vote": null
         },
         {
           "name": "С3",
-          "vote": "lead"
+          "vote": null
         }
       ]
     },
@@ -2140,37 +2110,35 @@
       "stage": "top32",
       "lead": {
         "seed": 11,
-        "name": "Nikolay Kraevskiy",
-        "car": "Flanker F VR38-DET",
+        "name": "ОЖИДАНИЕ ПИЛОТА",
+        "car": "---",
         "number": "11",
-        "quali_score": 92,
-        "is_placeholder": false,
-        "best": 92
+        "country": "RU",
+        "is_placeholder": true
       },
       "chase": {
         "seed": 22,
-        "name": "Artem Chemodanov",
-        "car": "BMW E30 B58B30",
+        "name": "ОЖИДАНИЕ ПИЛОТА",
+        "car": "---",
         "number": "22",
-        "quali_score": 87,
-        "is_placeholder": false,
-        "best": 87
+        "country": "RU",
+        "is_placeholder": true
       },
-      "winner": "chase",
-      "status": "finished",
-      "is_direct_quali": true,
+      "winner": null,
+      "status": "upcoming",
+      "is_direct_quali": false,
       "judges": [
         {
           "name": "С1",
-          "vote": "chase"
+          "vote": null
         },
         {
           "name": "С2",
-          "vote": "chase"
+          "vote": null
         },
         {
           "name": "С3",
-          "vote": "chase"
+          "vote": null
         }
       ]
     }
@@ -2183,37 +2151,36 @@
       "bracket": "left",
       "pair_title": "ТОП-16 • ХИТ #1",
       "lead": {
-        "seed": 1,
-        "name": "Aleksandr Tsepelev (ЮК \"ВАШ ЮРИСТ\")",
-        "car": "BMW E46 LS2",
-        "number": "1",
-        "quali_score": 99,
-        "is_placeholder": false,
-        "best": 99
+        "seed": "—",
+        "name": "ОЖИДАНИЕ ПИЛОТА",
+        "car": "---",
+        "number": "—",
+        "country": "RU",
+        "is_placeholder": true
       },
       "chase": {
-        "seed": 16,
-        "name": "Grigoriy Andreev",
-        "car": "Toyota Supra A80 2JZ-GTE",
-        "number": "16",
-        "quali_score": 89,
-        "is_placeholder": false,
-        "best": 89
+        "seed": "—",
+        "name": "ОЖИДАНИЕ ПИЛОТА",
+        "car": "---",
+        "number": "—",
+        "country": "RU",
+        "is_placeholder": true
       },
-      "winner": "lead",
-      "status": "finished",
+      "winner": null,
+      "status": "waiting",
+      "is_direct_quali": false,
       "judges": [
         {
           "name": "С1",
-          "vote": "lead"
+          "vote": null
         },
         {
           "name": "С2",
-          "vote": "lead"
+          "vote": null
         },
         {
           "name": "С3",
-          "vote": "lead"
+          "vote": null
         }
       ]
     },
@@ -2224,37 +2191,36 @@
       "bracket": "left",
       "pair_title": "ТОП-16 • ХИТ #2",
       "lead": {
-        "seed": 8,
-        "name": "Aleksandr Lazorenko (СОРОКОПУДИКИ)",
-        "car": "BMW E30 B58B30",
-        "number": "8",
-        "quali_score": 94,
-        "is_placeholder": false,
-        "best": 94
+        "seed": "—",
+        "name": "ОЖИДАНИЕ ПИЛОТА",
+        "car": "---",
+        "number": "—",
+        "country": "RU",
+        "is_placeholder": true
       },
       "chase": {
-        "seed": 9,
-        "name": "Vadim Abramov (Assetto Drift School)",
-        "car": "BMW E46 LS2",
-        "number": "9",
-        "quali_score": 93.5,
-        "is_placeholder": false,
-        "best": 93.5
+        "seed": "—",
+        "name": "ОЖИДАНИЕ ПИЛОТА",
+        "car": "---",
+        "number": "—",
+        "country": "RU",
+        "is_placeholder": true
       },
-      "winner": "chase",
-      "status": "finished",
+      "winner": null,
+      "status": "waiting",
+      "is_direct_quali": false,
       "judges": [
         {
           "name": "С1",
-          "vote": "chase"
+          "vote": null
         },
         {
           "name": "С2",
-          "vote": "chase"
+          "vote": null
         },
         {
           "name": "С3",
-          "vote": "chase"
+          "vote": null
         }
       ]
     },
@@ -2265,37 +2231,36 @@
       "bracket": "left",
       "pair_title": "ТОП-16 • ХИТ #3",
       "lead": {
-        "seed": 4,
-        "name": "Nikita Melnikov (LSE Drift Team)",
-        "car": "Toyota Supra A80 2JZ-GTE",
-        "number": "4",
-        "quali_score": 97,
-        "is_placeholder": false,
-        "best": 97
+        "seed": "—",
+        "name": "ОЖИДАНИЕ ПИЛОТА",
+        "car": "---",
+        "number": "—",
+        "country": "RU",
+        "is_placeholder": true
       },
       "chase": {
-        "seed": 13,
-        "name": "Ivan Aleshko",
-        "car": "Toyota Supra A80 2JZ-GTE",
-        "number": "13",
-        "quali_score": 91,
-        "is_placeholder": false,
-        "best": 91
+        "seed": "—",
+        "name": "ОЖИДАНИЕ ПИЛОТА",
+        "car": "---",
+        "number": "—",
+        "country": "RU",
+        "is_placeholder": true
       },
-      "winner": "chase",
-      "status": "finished",
+      "winner": null,
+      "status": "waiting",
+      "is_direct_quali": false,
       "judges": [
         {
           "name": "С1",
-          "vote": "chase"
+          "vote": null
         },
         {
           "name": "С2",
-          "vote": "chase"
+          "vote": null
         },
         {
           "name": "С3",
-          "vote": "chase"
+          "vote": null
         }
       ]
     },
@@ -2306,37 +2271,36 @@
       "bracket": "left",
       "pair_title": "ТОП-16 • ХИТ #4",
       "lead": {
-        "seed": 5,
-        "name": "Arseniy Tsaregradtsev (ТУРБОДЕТКИ)",
-        "car": "Toyota Supra A80 2JZ-GTE",
-        "number": "5",
-        "quali_score": 96.5,
-        "is_placeholder": false,
-        "best": 96.5
+        "seed": "—",
+        "name": "ОЖИДАНИЕ ПИЛОТА",
+        "car": "---",
+        "number": "—",
+        "country": "RU",
+        "is_placeholder": true
       },
       "chase": {
-        "seed": 21,
-        "name": "Roman Fedorov",
-        "car": "Nissan 400z VR38-DET",
-        "number": "21",
-        "quali_score": 87,
-        "is_placeholder": false,
-        "best": 87
+        "seed": "—",
+        "name": "ОЖИДАНИЕ ПИЛОТА",
+        "car": "---",
+        "number": "—",
+        "country": "RU",
+        "is_placeholder": true
       },
-      "winner": "lead",
-      "status": "finished",
+      "winner": null,
+      "status": "waiting",
+      "is_direct_quali": false,
       "judges": [
         {
           "name": "С1",
-          "vote": "lead"
+          "vote": null
         },
         {
           "name": "С2",
-          "vote": "lead"
+          "vote": null
         },
         {
           "name": "С3",
-          "vote": "lead"
+          "vote": null
         }
       ]
     },
@@ -2347,37 +2311,36 @@
       "bracket": "right",
       "pair_title": "ТОП-16 • ХИТ #5",
       "lead": {
-        "seed": 15,
-        "name": "Konstantin Soldatkin",
-        "car": "BMW E46 LS2",
-        "number": "15",
-        "quali_score": 90.5,
-        "is_placeholder": false,
-        "best": 90.5
+        "seed": "—",
+        "name": "ОЖИДАНИЕ ПИЛОТА",
+        "car": "---",
+        "number": "—",
+        "country": "RU",
+        "is_placeholder": true
       },
       "chase": {
-        "seed": 31,
-        "name": "Artem Duntsov",
-        "car": "Toyota Supra A80 2JZ-GTE",
-        "number": "31",
-        "quali_score": 80,
-        "is_placeholder": false,
-        "best": 80
+        "seed": "—",
+        "name": "ОЖИДАНИЕ ПИЛОТА",
+        "car": "---",
+        "number": "—",
+        "country": "RU",
+        "is_placeholder": true
       },
-      "winner": "lead",
-      "status": "finished",
+      "winner": null,
+      "status": "waiting",
+      "is_direct_quali": false,
       "judges": [
         {
           "name": "С1",
-          "vote": "lead"
+          "vote": null
         },
         {
           "name": "С2",
-          "vote": "lead"
+          "vote": null
         },
         {
           "name": "С3",
-          "vote": "lead"
+          "vote": null
         }
       ]
     },
@@ -2388,37 +2351,36 @@
       "bracket": "right",
       "pair_title": "ТОП-16 • ХИТ #6",
       "lead": {
-        "seed": 7,
-        "name": "Maksim Dvoeglazov (LSE Drift Team)",
-        "car": "Toyota Chaser JZX100 1.5JZ-GTE",
-        "number": "7",
-        "quali_score": 95,
-        "is_placeholder": false,
-        "best": 95
+        "seed": "—",
+        "name": "ОЖИДАНИЕ ПИЛОТА",
+        "car": "---",
+        "number": "—",
+        "country": "RU",
+        "is_placeholder": true
       },
       "chase": {
-        "seed": 23,
-        "name": "Artem Evdokimov",
-        "car": "BMW F20 2JZ-GTE",
-        "number": "23",
-        "quali_score": 87,
-        "is_placeholder": false,
-        "best": 87
+        "seed": "—",
+        "name": "ОЖИДАНИЕ ПИЛОТА",
+        "car": "---",
+        "number": "—",
+        "country": "RU",
+        "is_placeholder": true
       },
-      "winner": "chase",
-      "status": "finished",
+      "winner": null,
+      "status": "waiting",
+      "is_direct_quali": false,
       "judges": [
         {
           "name": "С1",
-          "vote": "chase"
+          "vote": null
         },
         {
           "name": "С2",
-          "vote": "chase"
+          "vote": null
         },
         {
           "name": "С3",
-          "vote": "chase"
+          "vote": null
         }
       ]
     },
@@ -2429,37 +2391,36 @@
       "bracket": "right",
       "pair_title": "ТОП-16 • ХИТ #7",
       "lead": {
-        "seed": 3,
-        "name": "Denis Sorokopud (СОРОКОПУДИКИ)",
-        "car": "Toyota Supra A80 2JZ-GTE",
-        "number": "3",
-        "quali_score": 97,
-        "is_placeholder": false,
-        "best": 97
+        "seed": "—",
+        "name": "ОЖИДАНИЕ ПИЛОТА",
+        "car": "---",
+        "number": "—",
+        "country": "RU",
+        "is_placeholder": true
       },
       "chase": {
-        "seed": 14,
-        "name": "Stepan Bezuglov (СОРОКОПУДИКИ)",
-        "car": "Toyota Supra A80 2JZ-GTE",
-        "number": "14",
-        "quali_score": 91,
-        "is_placeholder": false,
-        "best": 91
+        "seed": "—",
+        "name": "ОЖИДАНИЕ ПИЛОТА",
+        "car": "---",
+        "number": "—",
+        "country": "RU",
+        "is_placeholder": true
       },
-      "winner": "chase",
-      "status": "finished",
+      "winner": null,
+      "status": "waiting",
+      "is_direct_quali": false,
       "judges": [
         {
           "name": "С1",
-          "vote": "chase"
+          "vote": null
         },
         {
           "name": "С2",
-          "vote": "chase"
+          "vote": null
         },
         {
           "name": "С3",
-          "vote": "chase"
+          "vote": null
         }
       ]
     },
@@ -2470,37 +2431,36 @@
       "bracket": "right",
       "pair_title": "ТОП-16 • ХИТ #8",
       "lead": {
-        "seed": 6,
-        "name": "Dmitry Mitin (Assetto Drift School)",
-        "car": "Toyota Supra A80 2JZ-GTE",
-        "number": "6",
-        "quali_score": 95,
-        "is_placeholder": false,
-        "best": 95
+        "seed": "—",
+        "name": "ОЖИДАНИЕ ПИЛОТА",
+        "car": "---",
+        "number": "—",
+        "country": "RU",
+        "is_placeholder": true
       },
       "chase": {
-        "seed": 22,
-        "name": "Artem Chemodanov",
-        "car": "BMW E30 B58B30",
-        "number": "22",
-        "quali_score": 87,
-        "is_placeholder": false,
-        "best": 87
+        "seed": "—",
+        "name": "ОЖИДАНИЕ ПИЛОТА",
+        "car": "---",
+        "number": "—",
+        "country": "RU",
+        "is_placeholder": true
       },
-      "winner": "lead",
-      "status": "finished",
+      "winner": null,
+      "status": "waiting",
+      "is_direct_quali": false,
       "judges": [
         {
           "name": "С1",
-          "vote": "lead"
+          "vote": null
         },
         {
           "name": "С2",
-          "vote": "lead"
+          "vote": null
         },
         {
           "name": "С3",
-          "vote": "lead"
+          "vote": null
         }
       ]
     }
@@ -2513,37 +2473,36 @@
       "bracket": "left",
       "pair_title": "ТОП-8 • ХИТ #1",
       "lead": {
-        "seed": 1,
-        "name": "Aleksandr Tsepelev (ЮК \"ВАШ ЮРИСТ\")",
-        "car": "BMW E46 LS2",
-        "number": "1",
-        "quali_score": 99,
-        "is_placeholder": false,
-        "best": 99
+        "seed": "—",
+        "name": "ОЖИДАНИЕ ПИЛОТА",
+        "car": "---",
+        "number": "—",
+        "country": "RU",
+        "is_placeholder": true
       },
       "chase": {
-        "seed": 9,
-        "name": "Vadim Abramov (Assetto Drift School)",
-        "car": "BMW E46 LS2",
-        "number": "9",
-        "quali_score": 93.5,
-        "is_placeholder": false,
-        "best": 93.5
+        "seed": "—",
+        "name": "ОЖИДАНИЕ ПИЛОТА",
+        "car": "---",
+        "number": "—",
+        "country": "RU",
+        "is_placeholder": true
       },
-      "winner": "chase",
-      "status": "finished",
+      "winner": null,
+      "status": "waiting",
+      "is_direct_quali": false,
       "judges": [
         {
           "name": "С1",
-          "vote": "chase"
+          "vote": null
         },
         {
           "name": "С2",
-          "vote": "chase"
+          "vote": null
         },
         {
           "name": "С3",
-          "vote": "chase"
+          "vote": null
         }
       ]
     },
@@ -2554,37 +2513,36 @@
       "bracket": "left",
       "pair_title": "ТОП-8 • ХИТ #2",
       "lead": {
-        "seed": 5,
-        "name": "Arseniy Tsaregradtsev (ТУРБОДЕТКИ)",
-        "car": "Toyota Supra A80 2JZ-GTE",
-        "number": "5",
-        "quali_score": 96.5,
-        "is_placeholder": false,
-        "best": 96.5
+        "seed": "—",
+        "name": "ОЖИДАНИЕ ПИЛОТА",
+        "car": "---",
+        "number": "—",
+        "country": "RU",
+        "is_placeholder": true
       },
       "chase": {
-        "seed": 13,
-        "name": "Ivan Aleshko",
-        "car": "Toyota Supra A80 2JZ-GTE",
-        "number": "13",
-        "quali_score": 91,
-        "is_placeholder": false,
-        "best": 91
+        "seed": "—",
+        "name": "ОЖИДАНИЕ ПИЛОТА",
+        "car": "---",
+        "number": "—",
+        "country": "RU",
+        "is_placeholder": true
       },
-      "winner": "lead",
-      "status": "finished",
+      "winner": null,
+      "status": "waiting",
+      "is_direct_quali": false,
       "judges": [
         {
           "name": "С1",
-          "vote": "lead"
+          "vote": null
         },
         {
           "name": "С2",
-          "vote": "lead"
+          "vote": null
         },
         {
           "name": "С3",
-          "vote": "lead"
+          "vote": null
         }
       ]
     },
@@ -2595,37 +2553,36 @@
       "bracket": "right",
       "pair_title": "ТОП-8 • ХИТ #3",
       "lead": {
-        "seed": 15,
-        "name": "Konstantin Soldatkin",
-        "car": "BMW E46 LS2",
-        "number": "15",
-        "quali_score": 90.5,
-        "is_placeholder": false,
-        "best": 90.5
+        "seed": "—",
+        "name": "ОЖИДАНИЕ ПИЛОТА",
+        "car": "---",
+        "number": "—",
+        "country": "RU",
+        "is_placeholder": true
       },
       "chase": {
-        "seed": 23,
-        "name": "Artem Evdokimov",
-        "car": "BMW F20 2JZ-GTE",
-        "number": "23",
-        "quali_score": 87,
-        "is_placeholder": false,
-        "best": 87
+        "seed": "—",
+        "name": "ОЖИДАНИЕ ПИЛОТА",
+        "car": "---",
+        "number": "—",
+        "country": "RU",
+        "is_placeholder": true
       },
-      "winner": "chase",
-      "status": "finished",
+      "winner": null,
+      "status": "waiting",
+      "is_direct_quali": false,
       "judges": [
         {
           "name": "С1",
-          "vote": "chase"
+          "vote": null
         },
         {
           "name": "С2",
-          "vote": "chase"
+          "vote": null
         },
         {
           "name": "С3",
-          "vote": "chase"
+          "vote": null
         }
       ]
     },
@@ -2636,37 +2593,36 @@
       "bracket": "right",
       "pair_title": "ТОП-8 • ХИТ #4",
       "lead": {
-        "seed": 6,
-        "name": "Dmitry Mitin (Assetto Drift School)",
-        "car": "Toyota Supra A80 2JZ-GTE",
-        "number": "6",
-        "quali_score": 95,
-        "is_placeholder": false,
-        "best": 95
+        "seed": "—",
+        "name": "ОЖИДАНИЕ ПИЛОТА",
+        "car": "---",
+        "number": "—",
+        "country": "RU",
+        "is_placeholder": true
       },
       "chase": {
-        "seed": 14,
-        "name": "Stepan Bezuglov (СОРОКОПУДИКИ)",
-        "car": "Toyota Supra A80 2JZ-GTE",
-        "number": "14",
-        "quali_score": 91,
-        "is_placeholder": false,
-        "best": 91
+        "seed": "—",
+        "name": "ОЖИДАНИЕ ПИЛОТА",
+        "car": "---",
+        "number": "—",
+        "country": "RU",
+        "is_placeholder": true
       },
-      "winner": "chase",
-      "status": "finished",
+      "winner": null,
+      "status": "waiting",
+      "is_direct_quali": false,
       "judges": [
         {
           "name": "С1",
-          "vote": "chase"
+          "vote": null
         },
         {
           "name": "С2",
-          "vote": "chase"
+          "vote": null
         },
         {
           "name": "С3",
-          "vote": "chase"
+          "vote": null
         }
       ]
     }
@@ -2679,37 +2635,36 @@
       "stage": "semifinal",
       "pair_title": "ПОЛУФИНАЛ 1",
       "lead": {
-        "seed": 5,
-        "name": "Arseniy Tsaregradtsev (ТУРБОДЕТКИ)",
-        "car": "Toyota Supra A80 2JZ-GTE",
-        "number": "5",
-        "quali_score": 96.5,
-        "is_placeholder": false,
-        "best": 96.5
+        "seed": "—",
+        "name": "ОЖИДАНИЕ ПИЛОТА",
+        "car": "---",
+        "number": "—",
+        "country": "RU",
+        "is_placeholder": true
       },
       "chase": {
-        "seed": 9,
-        "name": "Vadim Abramov (Assetto Drift School)",
-        "car": "BMW E46 LS2",
-        "number": "9",
-        "quali_score": 93.5,
-        "is_placeholder": false,
-        "best": 93.5
+        "seed": "—",
+        "name": "ОЖИДАНИЕ ПИЛОТА",
+        "car": "---",
+        "number": "—",
+        "country": "RU",
+        "is_placeholder": true
       },
-      "winner": "chase",
-      "status": "finished",
+      "winner": null,
+      "status": "waiting",
+      "is_direct_quali": false,
       "judges": [
         {
           "name": "С1",
-          "vote": "chase"
+          "vote": null
         },
         {
           "name": "С2",
-          "vote": "chase"
+          "vote": null
         },
         {
           "name": "С3",
-          "vote": "chase"
+          "vote": null
         }
       ]
     },
@@ -2720,37 +2675,36 @@
       "stage": "semifinal",
       "pair_title": "ПОЛУФИНАЛ 2",
       "lead": {
-        "seed": 14,
-        "name": "Stepan Bezuglov (СОРОКОПУДИКИ)",
-        "car": "Toyota Supra A80 2JZ-GTE",
-        "number": "14",
-        "quali_score": 91,
-        "is_placeholder": false,
-        "best": 91
+        "seed": "—",
+        "name": "ОЖИДАНИЕ ПИЛОТА",
+        "car": "---",
+        "number": "—",
+        "country": "RU",
+        "is_placeholder": true
       },
       "chase": {
-        "seed": 23,
-        "name": "Artem Evdokimov",
-        "car": "BMW F20 2JZ-GTE",
-        "number": "23",
-        "quali_score": 87,
-        "is_placeholder": false,
-        "best": 87
+        "seed": "—",
+        "name": "ОЖИДАНИЕ ПИЛОТА",
+        "car": "---",
+        "number": "—",
+        "country": "RU",
+        "is_placeholder": true
       },
-      "winner": "chase",
-      "status": "finished",
+      "winner": null,
+      "status": "waiting",
+      "is_direct_quali": false,
       "judges": [
         {
           "name": "С1",
-          "vote": "chase"
+          "vote": null
         },
         {
           "name": "С2",
-          "vote": "chase"
+          "vote": null
         },
         {
           "name": "С3",
-          "vote": "chase"
+          "vote": null
         }
       ]
     },
@@ -2761,37 +2715,36 @@
       "stage": "bronze",
       "pair_title": "🥉 ЗАЕЗД ЗА 3-Е МЕСТО (БРОНЗА)",
       "lead": {
-        "seed": 5,
-        "name": "Arseniy Tsaregradtsev (ТУРБОДЕТКИ)",
-        "car": "Toyota Supra A80 2JZ-GTE",
-        "number": "5",
-        "quali_score": 96.5,
-        "is_placeholder": false,
-        "best": 96.5
+        "seed": "—",
+        "name": "ОЖИДАНИЕ ПИЛОТА",
+        "car": "---",
+        "number": "—",
+        "country": "RU",
+        "is_placeholder": true
       },
       "chase": {
-        "seed": 14,
-        "name": "Stepan Bezuglov (СОРОКОПУДИКИ)",
-        "car": "Toyota Supra A80 2JZ-GTE",
-        "number": "14",
-        "quali_score": 91,
-        "is_placeholder": false,
-        "best": 91
+        "seed": "—",
+        "name": "ОЖИДАНИЕ ПИЛОТА",
+        "car": "---",
+        "number": "—",
+        "country": "RU",
+        "is_placeholder": true
       },
-      "winner": "lead",
-      "status": "finished",
+      "winner": null,
+      "status": "waiting",
+      "is_direct_quali": false,
       "judges": [
         {
           "name": "С1",
-          "vote": "lead"
+          "vote": null
         },
         {
           "name": "С2",
-          "vote": "lead"
+          "vote": null
         },
         {
           "name": "С3",
-          "vote": "lead"
+          "vote": null
         }
       ]
     },
@@ -2802,37 +2755,36 @@
       "stage": "final",
       "pair_title": "🥇 ГЛАВНЫЙ ФИНАЛ (1-Е И 2-Е МЕСТО) 🏆",
       "lead": {
-        "seed": 9,
-        "name": "Vadim Abramov (Assetto Drift School)",
-        "car": "BMW E46 LS2",
-        "number": "9",
-        "quali_score": 93.5,
-        "is_placeholder": false,
-        "best": 93.5
+        "seed": "—",
+        "name": "ОЖИДАНИЕ ПИЛОТА",
+        "car": "---",
+        "number": "—",
+        "country": "RU",
+        "is_placeholder": true
       },
       "chase": {
-        "seed": 23,
-        "name": "Artem Evdokimov",
-        "car": "BMW F20 2JZ-GTE",
-        "number": "23",
-        "quali_score": 87,
-        "is_placeholder": false,
-        "best": 87
+        "seed": "—",
+        "name": "ОЖИДАНИЕ ПИЛОТА",
+        "car": "---",
+        "number": "—",
+        "country": "RU",
+        "is_placeholder": true
       },
-      "winner": "lead",
-      "status": "finished",
+      "winner": null,
+      "status": "waiting",
+      "is_direct_quali": false,
       "judges": [
         {
           "name": "С1",
-          "vote": "lead"
+          "vote": null
         },
         {
           "name": "С2",
-          "vote": "lead"
+          "vote": null
         },
         {
           "name": "С3",
-          "vote": "lead"
+          "vote": null
         }
       ]
     }
@@ -3358,7 +3310,7 @@
       }
     }
   ],
-  "brackets_cleared": false,
+  "brackets_cleared": true,
   "force_sync_token": 1796845188726,
   "has_demo_scores": true,
   "ticker": {
