@@ -9,7 +9,7 @@
   "stage": "quali",
   "active_battle_id": 1,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1iJmZQVZWJNTDS436UR_lrh780GLUlIdWcRUNne0muXc/export?format=csv&gid=0",
-  "last_updated": 1797113969453,
+  "last_updated": 1797113975934,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -485,7 +485,7 @@
       "seed": 30,
       "name": "Даниил Мигунов",
       "group": "",
-      "car": "DRIFT CAR",
+      "car": "BMW G87",
       "number": "30",
       "run1": 0,
       "run2": 0,
