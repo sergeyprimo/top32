@@ -2792,7 +2792,7 @@
   "quali_calc_mode": "best",
   "tournament_title": "RACE CREW DRIFT CUP",
   "intro_settings": {
-    "headerLogo": "VD",
+    "headerLogo": "R",
     "tournamentTitle": "RACE CREW DRIFT CUP",
     "tournamentSub": "ГАЗДЕРЖИМ",
     "statusText": "Скоро квалификация",
@@ -2853,7 +2853,7 @@
     "showPilot": false,
     "showQr": true,
     "showTicker": false,
-    "lastUpdated": 1797111074476,
+    "lastUpdated": 1797111082989,
     "timerTargetTimestamp": 1797015825382,
     "timerRemainingOnPause": 1200,
     "qrLayout": "mini-side"
