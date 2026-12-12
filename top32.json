@@ -9,7 +9,7 @@
   "stage": "quali",
   "active_battle_id": 1,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1iJmZQVZWJNTDS436UR_lrh780GLUlIdWcRUNne0muXc/export?format=csv&gid=0",
-  "last_updated": 1797113585173,
+  "last_updated": 1797113602582,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -421,7 +421,7 @@
       "seed": 26,
       "name": "Артем Чемоданов",
       "group": "",
-      "car": "DRIFT CAR",
+      "car": "BMW M2 G87 Long",
       "number": "26",
       "run1": 0,
       "run2": 0,
