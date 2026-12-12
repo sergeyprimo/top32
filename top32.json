@@ -2797,7 +2797,7 @@
     "tournamentSub": "ГАЗДЕРЖИМ",
     "statusText": "Скоро квалификация",
     "metaServer": "RACECREW",
-    "metaTrack": "MRW Moscow Race Way Reverce",
+    "metaTrack": "MRW Moscow Race Way Revers",
     "headerFontSize": 24,
     "tickerLead": "📢 ИНФОРМАЦИЯ",
     "tickerText": "📱 ОНЛАЙН СЕТКА: Наведите камеру смартфона на QR-код на экране | 🏆 ТУРНИРНАЯ ТАБЛИЦА: Результаты заездов и судейские баллы в реальном времени | 📊 СТАТИСТИКА: Следите за каждым хитом с мобильного",
@@ -2853,7 +2853,7 @@
     "showPilot": false,
     "showQr": true,
     "showTicker": false,
-    "lastUpdated": 1797111109854,
+    "lastUpdated": 1797111111714,
     "timerTargetTimestamp": 1797015825382,
     "timerRemainingOnPause": 1200,
     "qrLayout": "mini-side"
