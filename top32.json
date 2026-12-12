@@ -2824,6 +2824,10 @@
       {
         "name": "ГАЗДЕРЖИМ.РФ",
         "logo": ""
+      },
+      {
+        "name": "VSXXRPS",
+        "logo": ""
       }
     ],
     "featuredStage": "quali",
@@ -2845,7 +2849,7 @@
     "showPilot": false,
     "showQr": true,
     "showTicker": false,
-    "lastUpdated": 1797107227513,
+    "lastUpdated": 1797107252256,
     "timerTargetTimestamp": 1797015825382,
     "timerRemainingOnPause": 1200,
     "qrLayout": "mini-side"
