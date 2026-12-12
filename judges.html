@@ -3715,6 +3715,7 @@
       <button class="btn" id="btnUndoLastAction" onclick="undoLastJudgeAction()" disabled style="background:#1e293b; color:#cbd5e1; border:1px solid rgba(255,255,255,0.2); font-weight:800; font-size:12px; padding:7px 12px; opacity:0.5;" title="Отменить последнее изменение в сетке или квалификации">↩️ Отменить</button>
       <button class="btn admin-only" id="btnAuditLogHeader" onclick="openAuditLogModal()" style="background:#1e293b; color:#38bdf8; border:1px solid rgba(56,189,248,0.35); font-weight:800; font-size:12px; padding:7px 12px;" title="Открыть журнал действий судей и администратора">📜 Журнал</button>
       <button class="btn admin-only" id="btnRestoreHistoryHeader" onclick="openRestoreHistoryModal()" style="background:#1e293b; color:#f59e0b; border:1px solid rgba(245,158,11,0.45); font-weight:800; font-size:12px; padding:7px 12px;" title="Восстановить баллы квалификации или пилотов из истории сохранений GitHub">Восстановить</button>
+      <button class="btn" id="btnSocialShotHeader" onclick="openSocialShotModal()" style="background:#1e293b; color:#34d399; border:1px solid rgba(52,211,153,0.45); font-weight:800; font-size:12px; padding:7px 12px;" title="Сделать PNG-скриншот квалификации, сетки ТОП-32 или подиума для соцсетей">Скриншот</button>
 
       <!-- Force Pull From Admin Server (Judges Only) -->
       <button class="btn judge-only" id="btnJudgeForceRefresh" style="background:#1e293b; color:#38bdf8; border:1px solid #38bdf8; font-weight:800; font-size:12px; padding:7px 14px;" onclick="forceJudgePullFromServer()" title="Загрузить актуальную сетку и квалификацию от Администратора">🔄 Обновить сетку</button>
@@ -20636,6 +20637,306 @@ async function saveData() {
         showSyncToast('Восстановлено из ' + sha.slice(0, 7) + ': ' + st.real + ' пилотов (' + st.scored + ' с баллами)');
       }
       closeRestoreHistoryModal();
+    }
+  </script>
+
+  <!-- Social Media PNG Screenshot Generator Modal (Admin & Judges) -->
+  <div id="socialShotModal" style="display:none; position:fixed; inset:0; background:rgba(5,7,11,0.85); z-index:99999; align-items:center; justify-content:center; padding:16px;">
+    <div style="background:#12161E; border:1px solid #232A36; border-radius:8px; width:100%; max-width:980px; max-height:92vh; display:flex; flex-direction:column; overflow:hidden; color:#F3F5F8;">
+      <div style="display:flex; align-items:center; justify-content:space-between; padding:14px 18px; border-bottom:1px solid #232A36; background:#0A0C10;">
+        <div>
+          <div style="font-size:15px; font-weight:900; letter-spacing:0.04em; text-transform:uppercase; color:#34D399;">Скриншот для соцсетей (PNG)</div>
+          <div style="font-size:12px; color:#94A3B8; margin-top:2px;">Чистая карточка результатов без лишнего интерфейса • Скачать или вставить в Telegram/VK</div>
+        </div>
+        <button type="button" onclick="closeSocialShotModal()" style="background:#1E2430; color:#CBD5E1; border:1px solid #333D4E; border-radius:4px; padding:6px 12px; font-weight:800; cursor:pointer;">✕</button>
+      </div>
+
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; padding:12px 18px; border-bottom:1px solid #232A36; background:#0E1219;">
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button type="button" class="ss-mode-btn" data-mode="quali" onclick="setSocialShotMode('quali')" style="background:#F59E0B; color:#0A0C10; border:1px solid #F59E0B; border-radius:4px; padding:6px 12px; font-size:12px; font-weight:800; cursor:pointer;">Квалификация</button>
+          <button type="button" class="ss-mode-btn" data-mode="top32" onclick="setSocialShotMode('top32')" style="background:#1E2430; color:#CBD5E1; border:1px solid #333D4E; border-radius:4px; padding:6px 12px; font-size:12px; font-weight:700; cursor:pointer;">Сетка ТОП-32</button>
+          <button type="button" class="ss-mode-btn" data-mode="podium" onclick="setSocialShotMode('podium')" style="background:#1E2430; color:#CBD5E1; border:1px solid #333D4E; border-radius:4px; padding:6px 12px; font-size:12px; font-weight:700; cursor:pointer;">Подиум этапа</button>
+        </div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+          <button type="button" class="ss-fmt-btn" data-fmt="16:9" onclick="setSocialShotFormat('16:9')" style="background:#38BDF8; color:#0A0C10; border:1px solid #38BDF8; border-radius:4px; padding:6px 10px; font-size:11px; font-weight:800; cursor:pointer;">16:9 (1920×1080)</button>
+          <button type="button" class="ss-fmt-btn" data-fmt="4:5" onclick="setSocialShotFormat('4:5')" style="background:#1E2430; color:#CBD5E1; border:1px solid #333D4E; border-radius:4px; padding:6px 10px; font-size:11px; font-weight:700; cursor:pointer;">4:5 (1080×1350)</button>
+        </div>
+      </div>
+
+      <div style="padding:14px 18px; overflow:auto; flex:1; display:flex; align-items:center; justify-content:center; background:#07090D;">
+        <canvas id="socialShotCanvas" style="max-width:100%; max-height:60vh; border:1px solid #232A36; border-radius:4px; background:#0A0C10;"></canvas>
+      </div>
+
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; padding:12px 18px; border-top:1px solid #232A36; background:#0A0C10;">
+        <span id="socialShotStatus" style="font-size:12px; color:#94A3B8; font-family:'JetBrains Mono',monospace;">Готово к экспорту</span>
+        <div style="display:flex; gap:8px;">
+          <button type="button" onclick="copySocialShotToClipboard()" style="background:#1E2430; color:#38BDF8; border:1px solid rgba(56,189,248,0.45); border-radius:4px; padding:8px 14px; font-size:12px; font-weight:800; cursor:pointer;">Копировать в буфер</button>
+          <button type="button" onclick="downloadSocialShotPng()" style="background:#10B981; color:#0A0C10; border:none; border-radius:4px; padding:8px 16px; font-size:12px; font-weight:900; cursor:pointer;">Скачать PNG</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    var _ssMode = 'quali';
+    var _ssFormat = '16:9';
+
+    function openSocialShotModal() {
+      var m = document.getElementById('socialShotModal');
+      if (!m) return;
+      m.style.display = 'flex';
+      renderSocialShotCanvas();
+    }
+
+    function closeSocialShotModal() {
+      var m = document.getElementById('socialShotModal');
+      if (m) m.style.display = 'none';
+    }
+
+    function setSocialShotMode(mode) {
+      _ssMode = mode;
+      document.querySelectorAll('.ss-mode-btn').forEach(function(b) {
+        var act = b.getAttribute('data-mode') === mode;
+        b.style.background = act ? '#F59E0B' : '#1E2430';
+        b.style.color = act ? '#0A0C10' : '#CBD5E1';
+        b.style.borderColor = act ? '#F59E0B' : '#333D4E';
+      });
+      renderSocialShotCanvas();
+    }
+
+    function setSocialShotFormat(fmt) {
+      _ssFormat = fmt;
+      document.querySelectorAll('.ss-fmt-btn').forEach(function(b) {
+        var act = b.getAttribute('data-fmt') === fmt;
+        b.style.background = act ? '#38BDF8' : '#1E2430';
+        b.style.color = act ? '#0A0C10' : '#CBD5E1';
+        b.style.borderColor = act ? '#38BDF8' : '#333D4E';
+      });
+      renderSocialShotCanvas();
+    }
+
+    function _ssTrunc(ctx, text, maxW) {
+      var s = String(text || '—');
+      if (ctx.measureText(s).width <= maxW) return s;
+      while (s.length > 1 && ctx.measureText(s + '…').width > maxW) s = s.slice(0, -1);
+      return s + '…';
+    }
+
+    function _ssDrawHeader(ctx, W, title, subtitle) {
+      ctx.fillStyle = '#0A0C10';
+      ctx.fillRect(0, 0, W, ctx.canvas.height);
+      ctx.fillStyle = '#12161E';
+      ctx.fillRect(0, 0, W, 92);
+      ctx.fillStyle = '#F59E0B';
+      ctx.fillRect(0, 89, W, 3);
+
+      // Brand badge
+      ctx.fillStyle = '#F59E0B';
+      ctx.fillRect(36, 22, 64, 48);
+      ctx.fillStyle = '#0A0C10';
+      ctx.font = '900 28px Oswald, Arial, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('RC', 68, 56);
+
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#F3F5F8';
+      ctx.font = '800 32px Oswald, Arial, sans-serif';
+      ctx.fillText(title, 118, 50);
+
+      ctx.fillStyle = '#94A3B8';
+      ctx.font = '600 15px "IBM Plex Sans", Arial, sans-serif';
+      ctx.fillText(subtitle, 118, 74);
+
+      var dt = new Date().toLocaleDateString('ru-RU');
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#64748B';
+      ctx.font = '700 14px "JetBrains Mono", monospace';
+      ctx.fillText('ГАЗДЕРЖИМ.РФ • ' + dt, W - 36, 54);
+      ctx.textAlign = 'left';
+    }
+
+    function renderSocialShotCanvas() {
+      var canvas = document.getElementById('socialShotCanvas');
+      if (!canvas) return;
+      var W = (_ssFormat === '4:5') ? 1080 : 1920;
+      var H = (_ssFormat === '4:5') ? 1350 : 1080;
+      canvas.width = W;
+      canvas.height = H;
+      var ctx = canvas.getContext('2d');
+      var data = (typeof tourneyData !== 'undefined' && tourneyData) ? tourneyData : {};
+      var eventTitle = (data.tournament_name || 'RACE CREW DRIFT CUP').toUpperCase();
+
+      if (_ssMode === 'quali') {
+        _ssDrawHeader(ctx, W, eventTitle + ' — КВАЛИФИКАЦИЯ', 'ОФИЦИАЛЬНЫЕ РЕЗУЛЬТАТЫ КВАЛИФИКАЦИИ');
+        var q = (data.qualification || []).filter(function(p) {
+          return p && p.name && p.name.trim() && p.name !== 'ОЖИДАНИЕ ПИЛОТА';
+        });
+        var sorted = q.slice().sort(function(a, b) {
+          var ba = parseFloat(a.best) || Math.max(parseFloat(a.run1) || 0, parseFloat(a.run2) || 0);
+          var bb = parseFloat(b.best) || Math.max(parseFloat(b.run1) || 0, parseFloat(b.run2) || 0);
+          return bb - ba;
+        }).slice(0, 32);
+
+        var cols = (_ssFormat === '4:5') ? 1 : 2;
+        var rowsPerCol = Math.ceil(sorted.length / cols) || 1;
+        if (_ssFormat === '4:5') { sorted = sorted.slice(0, 20); rowsPerCol = sorted.length || 1; }
+        var padX = 36, startY = 112, availH = H - startY - 36;
+        var rowH = Math.min(54, Math.floor(availH / Math.max(1, rowsPerCol)) - 4);
+        var colW = (W - padX * 2 - (cols - 1) * 24) / cols;
+
+        sorted.forEach(function(p, idx) {
+          var c = Math.floor(idx / rowsPerCol);
+          var r = idx % rowsPerCol;
+          var x = padX + c * (colW + 24);
+          var y = startY + r * (rowH + 4);
+
+          ctx.fillStyle = (idx < 3) ? '#171C26' : '#12161E';
+          ctx.fillRect(x, y, colW, rowH);
+          ctx.strokeStyle = (idx === 0) ? '#F59E0B' : '#232A36';
+          ctx.lineWidth = 1;
+          ctx.strokeRect(x + 0.5, y + 0.5, colW - 1, rowH - 1);
+
+          // Rank
+          ctx.fillStyle = (idx === 0) ? '#F59E0B' : (idx === 1 ? '#CBD5E1' : (idx === 2 ? '#D97706' : '#64748B'));
+          ctx.font = '800 18px "JetBrains Mono", monospace';
+          ctx.fillText('#' + (idx + 1), x + 12, y + Math.round(rowH * 0.64));
+
+          // Name & car
+          ctx.fillStyle = '#F3F5F8';
+          ctx.font = '700 17px "IBM Plex Sans", Arial, sans-serif';
+          ctx.fillText(_ssTrunc(ctx, p.name, colW - 250), x + 64, y + Math.round(rowH * 0.48));
+          ctx.fillStyle = '#64748B';
+          ctx.font = '500 12px "IBM Plex Sans", Arial, sans-serif';
+          ctx.fillText(_ssTrunc(ctx, p.car || '', colW - 250), x + 64, y + Math.round(rowH * 0.82));
+
+          // Scores
+          var r1 = parseFloat(p.run1) || 0;
+          var r2 = parseFloat(p.run2) || 0;
+          var best = parseFloat(p.best) || Math.max(r1, r2);
+          ctx.textAlign = 'right';
+          ctx.fillStyle = '#94A3B8';
+          ctx.font = '600 13px "JetBrains Mono", monospace';
+          ctx.fillText('П1:' + r1 + '  П2:' + r2, x + colW - 88, y + Math.round(rowH * 0.62));
+          ctx.fillStyle = (best > 0) ? '#F59E0B' : '#475569';
+          ctx.font = '900 20px "JetBrains Mono", monospace';
+          ctx.fillText(best > 0 ? String(best) : '—', x + colW - 14, y + Math.round(rowH * 0.65));
+          ctx.textAlign = 'left';
+        });
+      } else if (_ssMode === 'top32') {
+        _ssDrawHeader(ctx, W, eventTitle + ' — СЕТКА ТОП-32', 'ПАРНЫЕ ЗАЕЗДЫ И ПРОХОД ПО СЕТКЕ');
+        var b32 = data.battles || [];
+        var b16 = data.battles_top16 || [];
+        var b8 = data.battles_top8 || [];
+        var b4 = data.battles_top4 || [];
+
+        var drawMatchBox = function(x, y, w, h, m) {
+          ctx.fillStyle = '#12161E';
+          ctx.fillRect(x, y, w, h);
+          ctx.strokeStyle = '#232A36';
+          ctx.strokeRect(x + 0.5, y + 0.5, w - 1, h - 1);
+          if (!m) return;
+          var p1 = (m.lead && m.lead.name) ? m.lead.name : '—';
+          var p2 = (m.chase && m.chase.name) ? m.chase.name : '—';
+          var wRole = m.winner || '';
+          ctx.font = '700 13px "IBM Plex Sans", Arial, sans-serif';
+          ctx.fillStyle = (wRole === 'lead') ? '#34D399' : '#E2E8F0';
+          ctx.fillText(_ssTrunc(ctx, p1, w - 16), x + 8, y + Math.round(h * 0.4));
+          ctx.strokeStyle = '#1E2430';
+          ctx.beginPath(); ctx.moveTo(x, y + h / 2); ctx.lineTo(x + w, y + h / 2); ctx.stroke();
+          ctx.fillStyle = (wRole === 'chase') ? '#34D399' : '#E2E8F0';
+          ctx.fillText(_ssTrunc(ctx, p2, w - 16), x + 8, y + Math.round(h * 0.85));
+        };
+
+        var bw = Math.floor((W - 120) / 7);
+        var gapX = Math.floor((W - 72 - bw * 7) / 6);
+        var topY = 120, availH = H - 150;
+        var colsX = [];
+        for (var ci = 0; ci < 7; ci++) colsX.push(36 + ci * (bw + gapX));
+
+        // Left: Top32 (0..7), Top16 (0..3), Top8 (0..1)
+        for (var i = 0; i < 8; i++) drawMatchBox(colsX[0], topY + i * (availH / 8), bw, (availH / 8) - 8, b32[i]);
+        for (var i = 0; i < 4; i++) drawMatchBox(colsX[1], topY + (i + 0.25) * (availH / 4), bw, 56, b16[i]);
+        for (var i = 0; i < 2; i++) drawMatchBox(colsX[2], topY + (i + 0.35) * (availH / 2), bw, 60, b8[i]);
+
+        // Center: Finals (Semi 1, Semi 2, Final, 3rd)
+        for (var i = 0; i < Math.min(4, b4.length); i++) {
+          drawMatchBox(colsX[3], topY + 60 + i * 110, bw, 68, b4[i]);
+        }
+
+        // Right: Top8 (2..3), Top16 (4..7), Top32 (8..15)
+        for (var i = 0; i < 2; i++) drawMatchBox(colsX[4], topY + (i + 0.35) * (availH / 2), bw, 60, b8[i + 2]);
+        for (var i = 0; i < 4; i++) drawMatchBox(colsX[5], topY + (i + 0.25) * (availH / 4), bw, 56, b16[i + 4]);
+        for (var i = 0; i < 8; i++) drawMatchBox(colsX[6], topY + i * (availH / 8), bw, (availH / 8) - 8, b32[i + 8]);
+      } else {
+        _ssDrawHeader(ctx, W, eventTitle + ' — ПОДИУМ ЭТАПА', 'ПРИЗЁРЫ И ПОБЕДИТЕЛЬ КВАЛИФИКАЦИИ');
+        var b4p = data.battles_top4 || [];
+        var fin = b4p[2] || null;
+        var third = b4p[3] || null;
+        var p1 = fin && fin.winner ? (fin.winner === 'lead' ? fin.lead : fin.chase) : null;
+        var p2 = fin && fin.winner ? (fin.winner === 'lead' ? fin.chase : fin.lead) : null;
+        var p3 = third && third.winner ? (third.winner === 'lead' ? third.lead : third.chase) : null;
+        var qTop = (data.qualification || []).slice().sort(function(a, b) {
+          return (parseFloat(b.best) || 0) - (parseFloat(a.best) || 0);
+        })[0] || null;
+
+        var cards = [
+          { place: '1 МЕСТО', color: '#F59E0B', name: p1 ? p1.name : 'Ожидание финала', car: p1 ? p1.car : '' },
+          { place: '2 МЕСТО', color: '#CBD5E1', name: p2 ? p2.name : 'Ожидание финала', car: p2 ? p2.car : '' },
+          { place: '3 МЕСТО', color: '#D97706', name: p3 ? p3.name : 'Ожидание финала', car: p3 ? p3.car : '' },
+          { place: 'ПОБЕДИТЕЛЬ КВАЛИФИКАЦИИ', color: '#38BDF8', name: (qTop && qTop.name) ? qTop.name : '—', car: (qTop && qTop.best) ? ('Лучший балл: ' + qTop.best) : '' }
+        ];
+        var cardW = W - 120, cardH = Math.floor((H - 220) / 4);
+        cards.forEach(function(cd, idx) {
+          var y = 136 + idx * (cardH + 18);
+          ctx.fillStyle = '#12161E';
+          ctx.fillRect(60, y, cardW, cardH);
+          ctx.strokeStyle = cd.color;
+          ctx.lineWidth = 2;
+          ctx.strokeRect(61, y + 1, cardW - 2, cardH - 2);
+          ctx.fillStyle = cd.color;
+          ctx.font = '800 18px "JetBrains Mono", monospace';
+          ctx.fillText(cd.place, 90, y + 40);
+          ctx.fillStyle = '#F3F5F8';
+          ctx.font = '900 36px Oswald, Arial, sans-serif';
+          ctx.fillText(_ssTrunc(ctx, cd.name, cardW - 60), 90, y + 88);
+          if (cd.car) {
+            ctx.fillStyle = '#94A3B8';
+            ctx.font = '600 18px "IBM Plex Sans", Arial, sans-serif';
+            ctx.fillText(cd.car, 90, y + 120);
+          }
+        });
+      }
+
+      var st = document.getElementById('socialShotStatus');
+      if (st) st.textContent = 'Размер: ' + W + '×' + H + ' px • PNG готов';
+    }
+
+    function downloadSocialShotPng() {
+      var canvas = document.getElementById('socialShotCanvas');
+      if (!canvas) return;
+      var a = document.createElement('a');
+      a.download = 'drift_' + _ssMode + '_' + _ssFormat.replace(':', 'x') + '.png';
+      a.href = canvas.toDataURL('image/png');
+      a.click();
+      var st = document.getElementById('socialShotStatus');
+      if (st) st.textContent = 'PNG скачан: ' + a.download;
+    }
+
+    function copySocialShotToClipboard() {
+      var canvas = document.getElementById('socialShotCanvas');
+      var st = document.getElementById('socialShotStatus');
+      if (!canvas || !navigator.clipboard || !window.ClipboardItem) {
+        if (st) st.textContent = 'Копирование не поддерживается браузером — используйте «Скачать PNG»';
+        return;
+      }
+      canvas.toBlob(function(blob) {
+        if (!blob) return;
+        navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]).then(function() {
+          if (st) st.textContent = 'Скопировано в буфер — можно вставить Ctrl+V в Telegram / VK!';
+        }).catch(function() {
+          if (st) st.textContent = 'Не удалось скопировать — нажмите «Скачать PNG»';
+        });
+      }, 'image/png');
     }
   </script>
 
