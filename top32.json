@@ -9,7 +9,7 @@
   "stage": "top32",
   "active_battle_id": 2,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1iJmZQVZWJNTDS436UR_lrh780GLUlIdWcRUNne0muXc/export?format=csv&gid=0",
-  "last_updated": 1797159538786,
+  "last_updated": 1797159540308,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -1848,21 +1848,21 @@
         "quali_score": 0,
         "is_placeholder": false
       },
-      "winner": null,
-      "status": "upcoming",
+      "winner": "lead",
+      "status": "finished",
       "is_direct_quali": true,
       "judges": [
         {
           "name": "С1",
-          "vote": null
+          "vote": "lead"
         },
         {
           "name": "С2",
-          "vote": null
+          "vote": "lead"
         },
         {
           "name": "С3",
-          "vote": null
+          "vote": "lead"
         }
       ]
     },
@@ -2353,10 +2353,13 @@
       "bracket": "left",
       "pair_title": "ТОП-16 • ХИТ #4",
       "lead": {
-        "seed": "—",
-        "name": "Победитель Хита #7",
-        "car": "Ожидание заезда",
-        "is_placeholder": true
+        "seed": 5,
+        "name": "Arhip Mashurin",
+        "car": "BMW E36 Compact",
+        "number": "5",
+        "quali_score": 91,
+        "is_placeholder": false,
+        "best": 91
       },
       "chase": {
         "seed": "—",
