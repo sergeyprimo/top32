@@ -9,7 +9,7 @@
   "stage": "quali",
   "active_battle_id": 1,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1iJmZQVZWJNTDS436UR_lrh780GLUlIdWcRUNne0muXc/export?format=csv&gid=0",
-  "last_updated": 1797155450438,
+  "last_updated": 1797155451384,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -143,14 +143,14 @@
       "car": "VDC BMW E92",
       "number": "8",
       "run1": 64,
-      "run2": 5,
+      "run2": 54,
       "best": 64,
       "status": "qualified",
       "is_placeholder": false,
-      "total": 69,
+      "total": 118,
       "single_best": 64,
-      "worse": 5,
-      "_local_edit_time": 1797155450438
+      "worse": 54,
+      "_local_edit_time": 1797155451358
     },
     {
       "rank": 9,
@@ -3362,13 +3362,13 @@
     "group": "A",
     "runAttempt": 2,
     "run1": 64,
-    "run2": 5,
+    "run2": 54,
     "r1_cats": null,
     "r2_cats": null,
     "r1_manual": false,
     "r2_manual": false,
     "best": 64,
-    "timestamp": 1797155450438
+    "timestamp": 1797155451358
   },
   "telemetry_url": "https://d8542fc4c59ae8.app.lhr.life",
   "quali_limits": {
