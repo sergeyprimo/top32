@@ -9,7 +9,7 @@
   "stage": "quali",
   "active_battle_id": 1,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1iJmZQVZWJNTDS436UR_lrh780GLUlIdWcRUNne0muXc/export?format=csv&gid=0",
-  "last_updated": 1797155214801,
+  "last_updated": 1797155218948,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -132,7 +132,8 @@
       "is_placeholder": false,
       "total": 0,
       "single_best": 0,
-      "worse": 0
+      "worse": 0,
+      "_local_edit_time": 1797155218945
     },
     {
       "rank": 8,
@@ -3353,20 +3354,20 @@
   "auth_revoked_at": 1797029043809,
   "quali_scores_reset_at": 1795906339109,
   "active_quali_pilot": {
-    "name": "Некрасов Герман",
-    "car": "Corvette C6 Сан Саныч",
-    "number": "6",
-    "seed": 6,
+    "name": "Георгий Истомин",
+    "car": "VDC Skyline R33",
+    "number": "7",
+    "seed": 7,
     "group": "A",
-    "runAttempt": 2,
-    "run1": 47,
-    "run2": 65,
+    "runAttempt": 1,
+    "run1": 0,
+    "run2": 0,
     "r1_cats": null,
     "r2_cats": null,
     "r1_manual": false,
     "r2_manual": false,
-    "best": 65,
-    "timestamp": 1797155214799
+    "best": 0,
+    "timestamp": 1797155218945
   },
   "telemetry_url": "https://d8542fc4c59ae8.app.lhr.life",
   "quali_limits": {
