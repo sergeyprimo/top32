@@ -9,7 +9,7 @@
   "stage": "quali",
   "active_battle_id": 1,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1iJmZQVZWJNTDS436UR_lrh780GLUlIdWcRUNne0muXc/export?format=csv&gid=0",
-  "last_updated": 1797154778156,
+  "last_updated": 1797154833393,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -58,14 +58,14 @@
       "car": "Corvette C6",
       "number": "3",
       "run1": 60,
-      "run2": 0,
+      "run2": 54,
       "best": 60,
       "status": "qualified",
       "is_placeholder": false,
-      "total": 60,
+      "total": 114,
       "single_best": 60,
-      "worse": 0,
-      "_local_edit_time": 1797154777919
+      "worse": 54,
+      "_local_edit_time": 1797154833391
     },
     {
       "rank": 4,
@@ -3355,15 +3355,15 @@
     "number": "3",
     "seed": 3,
     "group": "A",
-    "runAttempt": 1,
+    "runAttempt": 2,
     "run1": 60,
-    "run2": 0,
+    "run2": 54,
     "r1_cats": null,
     "r2_cats": null,
     "r1_manual": false,
     "r2_manual": false,
     "best": 60,
-    "timestamp": 1797154777919
+    "timestamp": 1797154833391
   },
   "telemetry_url": "https://d8542fc4c59ae8.app.lhr.life",
   "quali_limits": {
