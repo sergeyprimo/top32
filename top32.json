@@ -9,7 +9,7 @@
   "stage": "quali",
   "active_battle_id": 1,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1iJmZQVZWJNTDS436UR_lrh780GLUlIdWcRUNne0muXc/export?format=csv&gid=0",
-  "last_updated": 1797154500161,
+  "last_updated": 1797154502793,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -24,14 +24,14 @@
       "car": "BMW E36 Compact",
       "number": "1",
       "run1": 91,
-      "run2": 0,
+      "run2": 87,
       "best": 91,
       "status": "qualified",
       "is_placeholder": false,
-      "total": 91,
+      "total": 178,
       "single_best": 91,
-      "worse": 0,
-      "_local_edit_time": 1797154500158
+      "worse": 87,
+      "_local_edit_time": 1797154502791
     },
     {
       "rank": 2,
@@ -3355,13 +3355,13 @@
     "group": "A",
     "runAttempt": 2,
     "run1": 91,
-    "run2": 0,
+    "run2": 87,
     "r1_cats": null,
     "r2_cats": null,
     "r1_manual": false,
     "r2_manual": false,
     "best": 91,
-    "timestamp": 1797154500158
+    "timestamp": 1797154502791
   },
   "telemetry_url": "https://d8542fc4c59ae8.app.lhr.life",
   "quali_limits": {
