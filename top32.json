@@ -7,9 +7,9 @@
   "public_url": "https://sergeyprimo.github.io/top32/",
   "backup_sheet_webhook": "https://script.google.com/macros/s/AKfycbwiJ6dGQyGtrHhoi5Ri1OOJD5RuPbkQAF8JfgAGZ3RiObIXpbBywmFEJmyGVjpJ6G_6uQ/exec",
   "stage": "top8",
-  "active_battle_id": 108,
+  "active_battle_id": 202,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1iJmZQVZWJNTDS436UR_lrh780GLUlIdWcRUNne0muXc/export?format=csv&gid=0",
-  "last_updated": 1797166870231,
+  "last_updated": 1797167089405,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -2589,20 +2589,20 @@
         "is_placeholder": false,
         "best": 84
       },
-      "winner": null,
-      "status": "upcoming",
+      "winner": "chase",
+      "status": "finished",
       "judges": [
         {
           "name": "С1",
-          "vote": null
+          "vote": "chase"
         },
         {
           "name": "С2",
-          "vote": null
+          "vote": "chase"
         },
         {
           "name": "С3",
-          "vote": null
+          "vote": "chase"
         }
       ]
     },
@@ -2631,7 +2631,7 @@
         "best": 79
       },
       "winner": null,
-      "status": "waiting",
+      "status": "live",
       "judges": [
         {
           "name": "С1",
@@ -2738,10 +2738,13 @@
       "stage": "semifinal",
       "pair_title": "ПОЛУФИНАЛ 1",
       "lead": {
-        "seed": "—",
-        "name": "Победитель ТОП-8 #1",
-        "car": "Ожидание заезда",
-        "is_placeholder": true
+        "seed": 16,
+        "name": "Виталий Кружков",
+        "car": "BMW F87",
+        "number": "16",
+        "quali_score": 84,
+        "is_placeholder": false,
+        "best": 84
       },
       "chase": {
         "seed": "—",
