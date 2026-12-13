@@ -6,10 +6,10 @@
   "badge_logo": "",
   "public_url": "https://sergeyprimo.github.io/top32/",
   "backup_sheet_webhook": "https://script.google.com/macros/s/AKfycbwiJ6dGQyGtrHhoi5Ri1OOJD5RuPbkQAF8JfgAGZ3RiObIXpbBywmFEJmyGVjpJ6G_6uQ/exec",
-  "stage": "quali",
-  "active_battle_id": 1,
+  "stage": "top4",
+  "active_battle_id": 304,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1iJmZQVZWJNTDS436UR_lrh780GLUlIdWcRUNne0muXc/export?format=csv&gid=0",
-  "last_updated": 1797183945785,
+  "last_updated": 1797183963228,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -1604,21 +1604,21 @@
         "quali_score": 0,
         "is_placeholder": false
       },
-      "winner": null,
-      "status": "live",
+      "winner": "lead",
+      "status": "finished",
       "is_direct_quali": true,
       "judges": [
         {
           "name": "С1",
-          "vote": null
+          "vote": "lead"
         },
         {
           "name": "С2",
-          "vote": null
+          "vote": "lead"
         },
         {
           "name": "С3",
-          "vote": null
+          "vote": "lead"
         }
       ]
     },
@@ -1645,21 +1645,21 @@
         "is_placeholder": false,
         "best": 82
       },
-      "winner": null,
-      "status": "upcoming",
+      "winner": "lead",
+      "status": "finished",
       "is_direct_quali": true,
       "judges": [
         {
           "name": "С1",
-          "vote": null
+          "vote": "lead"
         },
         {
           "name": "С2",
-          "vote": null
+          "vote": "lead"
         },
         {
           "name": "С3",
-          "vote": null
+          "vote": "lead"
         }
       ]
     },
@@ -1686,21 +1686,21 @@
         "is_placeholder": false,
         "best": 64
       },
-      "winner": null,
-      "status": "upcoming",
+      "winner": "chase",
+      "status": "finished",
       "is_direct_quali": true,
       "judges": [
         {
           "name": "С1",
-          "vote": null
+          "vote": "omt"
         },
         {
           "name": "С2",
-          "vote": null
+          "vote": "omt"
         },
         {
           "name": "С3",
-          "vote": null
+          "vote": "omt"
         }
       ]
     },
@@ -1727,21 +1727,21 @@
         "is_placeholder": false,
         "best": 65
       },
-      "winner": null,
-      "status": "upcoming",
+      "winner": "lead",
+      "status": "finished",
       "is_direct_quali": true,
       "judges": [
         {
           "name": "С1",
-          "vote": null
+          "vote": "lead"
         },
         {
           "name": "С2",
-          "vote": null
+          "vote": "lead"
         },
         {
           "name": "С3",
-          "vote": null
+          "vote": "lead"
         }
       ]
     },
@@ -1767,21 +1767,21 @@
         "quali_score": 0,
         "is_placeholder": false
       },
-      "winner": null,
-      "status": "upcoming",
+      "winner": "lead",
+      "status": "finished",
       "is_direct_quali": true,
       "judges": [
         {
           "name": "С1",
-          "vote": null
+          "vote": "lead"
         },
         {
           "name": "С2",
-          "vote": null
+          "vote": "lead"
         },
         {
           "name": "С3",
-          "vote": null
+          "vote": "lead"
         }
       ]
     },
@@ -1808,21 +1808,21 @@
         "is_placeholder": false,
         "best": 80
       },
-      "winner": null,
-      "status": "upcoming",
+      "winner": "lead",
+      "status": "finished",
       "is_direct_quali": true,
       "judges": [
         {
           "name": "С1",
-          "vote": null
+          "vote": "lead"
         },
         {
           "name": "С2",
-          "vote": null
+          "vote": "lead"
         },
         {
           "name": "С3",
-          "vote": null
+          "vote": "lead"
         }
       ]
     },
@@ -1848,21 +1848,21 @@
         "quali_score": 0,
         "is_placeholder": false
       },
-      "winner": null,
-      "status": "upcoming",
+      "winner": "lead",
+      "status": "finished",
       "is_direct_quali": true,
       "judges": [
         {
           "name": "С1",
-          "vote": null
+          "vote": "lead"
         },
         {
           "name": "С2",
-          "vote": null
+          "vote": "lead"
         },
         {
           "name": "С3",
-          "vote": null
+          "vote": "lead"
         }
       ]
     },
@@ -1889,21 +1889,21 @@
         "is_placeholder": false,
         "best": 79
       },
-      "winner": null,
-      "status": "upcoming",
+      "winner": "chase",
+      "status": "finished",
       "is_direct_quali": true,
       "judges": [
         {
           "name": "С1",
-          "vote": null
+          "vote": "chase"
         },
         {
           "name": "С2",
-          "vote": null
+          "vote": "chase"
         },
         {
           "name": "С3",
-          "vote": null
+          "vote": "chase"
         }
       ]
     },
@@ -1929,21 +1929,21 @@
         "quali_score": 0,
         "is_placeholder": false
       },
-      "winner": null,
-      "status": "upcoming",
+      "winner": "lead",
+      "status": "finished",
       "is_direct_quali": true,
       "judges": [
         {
           "name": "С1",
-          "vote": null
+          "vote": "lead"
         },
         {
           "name": "С2",
-          "vote": null
+          "vote": "lead"
         },
         {
           "name": "С3",
-          "vote": null
+          "vote": "lead"
         }
       ]
     },
@@ -1970,21 +1970,21 @@
         "is_placeholder": false,
         "best": 80
       },
-      "winner": null,
-      "status": "upcoming",
+      "winner": "lead",
+      "status": "finished",
       "is_direct_quali": true,
       "judges": [
         {
           "name": "С1",
-          "vote": null
+          "vote": "lead"
         },
         {
           "name": "С2",
-          "vote": null
+          "vote": "lead"
         },
         {
           "name": "С3",
-          "vote": null
+          "vote": "lead"
         }
       ]
     },
@@ -2011,21 +2011,21 @@
         "is_placeholder": false,
         "best": 60
       },
-      "winner": null,
-      "status": "upcoming",
+      "winner": "lead",
+      "status": "finished",
       "is_direct_quali": true,
       "judges": [
         {
           "name": "С1",
-          "vote": null
+          "vote": "lead"
         },
         {
           "name": "С2",
-          "vote": null
+          "vote": "lead"
         },
         {
           "name": "С3",
-          "vote": null
+          "vote": "lead"
         }
       ]
     },
@@ -2052,21 +2052,21 @@
         "is_placeholder": false,
         "best": 72
       },
-      "winner": null,
-      "status": "upcoming",
+      "winner": "lead",
+      "status": "finished",
       "is_direct_quali": true,
       "judges": [
         {
           "name": "С1",
-          "vote": null
+          "vote": "lead"
         },
         {
           "name": "С2",
-          "vote": null
+          "vote": "lead"
         },
         {
           "name": "С3",
-          "vote": null
+          "vote": "lead"
         }
       ]
     },
@@ -2092,21 +2092,21 @@
         "quali_score": 0,
         "is_placeholder": false
       },
-      "winner": null,
-      "status": "upcoming",
+      "winner": "lead",
+      "status": "finished",
       "is_direct_quali": true,
       "judges": [
         {
           "name": "С1",
-          "vote": null
+          "vote": "lead"
         },
         {
           "name": "С2",
-          "vote": null
+          "vote": "lead"
         },
         {
           "name": "С3",
-          "vote": null
+          "vote": "lead"
         }
       ]
     },
@@ -2133,21 +2133,21 @@
         "is_placeholder": false,
         "best": 80
       },
-      "winner": null,
-      "status": "upcoming",
+      "winner": "lead",
+      "status": "finished",
       "is_direct_quali": true,
       "judges": [
         {
           "name": "С1",
-          "vote": null
+          "vote": "lead"
         },
         {
           "name": "С2",
-          "vote": null
+          "vote": "lead"
         },
         {
           "name": "С3",
-          "vote": null
+          "vote": "lead"
         }
       ]
     },
@@ -2174,21 +2174,21 @@
         "is_placeholder": false,
         "best": 12
       },
-      "winner": null,
-      "status": "upcoming",
+      "winner": "lead",
+      "status": "finished",
       "is_direct_quali": true,
       "judges": [
         {
           "name": "С1",
-          "vote": null
+          "vote": "lead"
         },
         {
           "name": "С2",
-          "vote": null
+          "vote": "lead"
         },
         {
           "name": "С3",
-          "vote": null
+          "vote": "lead"
         }
       ]
     },
@@ -2215,21 +2215,21 @@
         "is_placeholder": false,
         "best": 73
       },
-      "winner": null,
-      "status": "upcoming",
+      "winner": "chase",
+      "status": "finished",
       "is_direct_quali": true,
       "judges": [
         {
           "name": "С1",
-          "vote": null
+          "vote": "chase"
         },
         {
           "name": "С2",
-          "vote": null
+          "vote": "chase"
         },
         {
           "name": "С3",
-          "vote": null
+          "vote": "chase"
         }
       ]
     }
@@ -2242,31 +2242,37 @@
       "bracket": "left",
       "pair_title": "ТОП-16 • ХИТ #1",
       "lead": {
-        "seed": "—",
-        "name": "Победитель Хита #1",
-        "car": "Ожидание заезда",
-        "is_placeholder": true
+        "seed": 1,
+        "name": "Илья Гештарев",
+        "car": "BMW E92",
+        "number": "1",
+        "quali_score": 97,
+        "is_placeholder": false,
+        "best": 97
       },
       "chase": {
-        "seed": "—",
-        "name": "Победитель Хита #2",
-        "car": "Ожидание заезда",
-        "is_placeholder": true
+        "seed": 16,
+        "name": "Виталий Кружков",
+        "car": "BMW F87",
+        "number": "16",
+        "quali_score": 84,
+        "is_placeholder": false,
+        "best": 84
       },
-      "winner": null,
-      "status": "waiting",
+      "winner": "chase",
+      "status": "finished",
       "judges": [
         {
           "name": "С1",
-          "vote": null
+          "vote": "chase"
         },
         {
           "name": "С2",
-          "vote": null
+          "vote": "chase"
         },
         {
           "name": "С3",
-          "vote": null
+          "vote": "chase"
         }
       ]
     },
@@ -2277,31 +2283,37 @@
       "bracket": "left",
       "pair_title": "ТОП-16 • ХИТ #2",
       "lead": {
-        "seed": "—",
-        "name": "Победитель Хита #3",
-        "car": "Ожидание заезда",
-        "is_placeholder": true
+        "seed": 9,
+        "name": "Kirill Zaiets",
+        "car": "BMW E92 ",
+        "number": "9",
+        "quali_score": 86,
+        "is_placeholder": false,
+        "best": 86
       },
       "chase": {
-        "seed": "—",
-        "name": "Победитель Хита #4",
-        "car": "Ожидание заезда",
-        "is_placeholder": true
+        "seed": 25,
+        "name": "Мокрицкий Владислав",
+        "car": "VDC BMW E92",
+        "number": "25",
+        "quali_score": 64,
+        "is_placeholder": false,
+        "best": 64
       },
-      "winner": null,
-      "status": "waiting",
+      "winner": "lead",
+      "status": "finished",
       "judges": [
         {
           "name": "С1",
-          "vote": null
+          "vote": "lead"
         },
         {
           "name": "С2",
-          "vote": null
+          "vote": "lead"
         },
         {
           "name": "С3",
-          "vote": null
+          "vote": "lead"
         }
       ]
     },
@@ -2312,31 +2324,37 @@
       "bracket": "left",
       "pair_title": "ТОП-16 • ХИТ #3",
       "lead": {
-        "seed": "—",
-        "name": "Победитель Хита #5",
-        "car": "Ожидание заезда",
-        "is_placeholder": true
+        "seed": 4,
+        "name": "Артем Антропов",
+        "car": "BMW M2 G87",
+        "number": "4",
+        "quali_score": 92,
+        "is_placeholder": false,
+        "best": 92
       },
       "chase": {
-        "seed": "—",
-        "name": "Победитель Хита #6",
-        "car": "Ожидание заезда",
-        "is_placeholder": true
+        "seed": 13,
+        "name": "Ильнур Сембаев",
+        "car": "BMW G87 ",
+        "number": "13",
+        "quali_score": 85,
+        "is_placeholder": false,
+        "best": 85
       },
-      "winner": null,
-      "status": "waiting",
+      "winner": "lead",
+      "status": "finished",
       "judges": [
         {
           "name": "С1",
-          "vote": null
+          "vote": "lead"
         },
         {
           "name": "С2",
-          "vote": null
+          "vote": "lead"
         },
         {
           "name": "С3",
-          "vote": null
+          "vote": "lead"
         }
       ]
     },
@@ -2347,31 +2365,37 @@
       "bracket": "left",
       "pair_title": "ТОП-16 • ХИТ #4",
       "lead": {
-        "seed": "—",
-        "name": "Победитель Хита #7",
-        "car": "Ожидание заезда",
-        "is_placeholder": true
+        "seed": 5,
+        "name": "Arhip Mashurin",
+        "car": "BMW E36 Compact",
+        "number": "5",
+        "quali_score": 91,
+        "is_placeholder": false,
+        "best": 91
       },
       "chase": {
-        "seed": "—",
-        "name": "Победитель Хита #8",
-        "car": "Ожидание заезда",
-        "is_placeholder": true
+        "seed": 21,
+        "name": "Вадик Зеленов",
+        "car": "BMW F87 ",
+        "number": "21",
+        "quali_score": 79,
+        "is_placeholder": false,
+        "best": 79
       },
-      "winner": null,
-      "status": "waiting",
+      "winner": "chase",
+      "status": "finished",
       "judges": [
         {
           "name": "С1",
-          "vote": null
+          "vote": "omt"
         },
         {
           "name": "С2",
-          "vote": null
+          "vote": "omt"
         },
         {
           "name": "С3",
-          "vote": null
+          "vote": "omt"
         }
       ]
     },
@@ -2382,31 +2406,37 @@
       "bracket": "right",
       "pair_title": "ТОП-16 • ХИТ #5",
       "lead": {
-        "seed": "—",
-        "name": "Победитель Хита #9",
-        "car": "Ожидание заезда",
-        "is_placeholder": true
+        "seed": 2,
+        "name": "Даниил Мигунов",
+        "car": "BMW G87",
+        "number": "2",
+        "quali_score": 97,
+        "is_placeholder": false,
+        "best": 97
       },
       "chase": {
-        "seed": "—",
-        "name": "Победитель Хита #10",
-        "car": "Ожидание заезда",
-        "is_placeholder": true
+        "seed": 15,
+        "name": "Истратий Дима",
+        "car": "BMW F20",
+        "number": "15",
+        "quali_score": 84,
+        "is_placeholder": false,
+        "best": 84
       },
-      "winner": null,
-      "status": "waiting",
+      "winner": "lead",
+      "status": "finished",
       "judges": [
         {
           "name": "С1",
-          "vote": null
+          "vote": "lead"
         },
         {
           "name": "С2",
-          "vote": null
+          "vote": "lead"
         },
         {
           "name": "С3",
-          "vote": null
+          "vote": "lead"
         }
       ]
     },
@@ -2417,31 +2447,37 @@
       "bracket": "right",
       "pair_title": "ТОП-16 • ХИТ #6",
       "lead": {
-        "seed": "—",
-        "name": "Победитель Хита #11",
-        "car": "Ожидание заезда",
-        "is_placeholder": true
+        "seed": 7,
+        "name": "Артем Чемоданов",
+        "car": "BMW M2 G87 Long",
+        "number": "7",
+        "quali_score": 91,
+        "is_placeholder": false,
+        "best": 91
       },
       "chase": {
-        "seed": "—",
-        "name": "Победитель Хита #12",
-        "car": "Ожидание заезда",
-        "is_placeholder": true
+        "seed": 10,
+        "name": "Максим Двоеглазов",
+        "car": "TOYOTA CHASER ",
+        "number": "10",
+        "quali_score": 86,
+        "is_placeholder": false,
+        "best": 86
       },
-      "winner": null,
-      "status": "waiting",
+      "winner": "lead",
+      "status": "finished",
       "judges": [
         {
           "name": "С1",
-          "vote": null
+          "vote": "lead"
         },
         {
           "name": "С2",
-          "vote": null
+          "vote": "lead"
         },
         {
           "name": "С3",
-          "vote": null
+          "vote": "lead"
         }
       ]
     },
@@ -2452,31 +2488,37 @@
       "bracket": "right",
       "pair_title": "ТОП-16 • ХИТ #7",
       "lead": {
-        "seed": "—",
-        "name": "Победитель Хита #13",
-        "car": "Ожидание заезда",
-        "is_placeholder": true
+        "seed": 3,
+        "name": "Арсений Цареградцев",
+        "car": "VDC BMW G87 ",
+        "number": "3",
+        "quali_score": 95,
+        "is_placeholder": false,
+        "best": 95
       },
       "chase": {
-        "seed": "—",
-        "name": "Победитель Хита #14",
-        "car": "Ожидание заезда",
-        "is_placeholder": true
+        "seed": 14,
+        "name": "Кирилл Мацкевич",
+        "car": "BMW M2 G87",
+        "number": "14",
+        "quali_score": 85,
+        "is_placeholder": false,
+        "best": 85
       },
-      "winner": null,
-      "status": "waiting",
+      "winner": "lead",
+      "status": "finished",
       "judges": [
         {
           "name": "С1",
-          "vote": null
+          "vote": "lead"
         },
         {
           "name": "С2",
-          "vote": null
+          "vote": "lead"
         },
         {
           "name": "С3",
-          "vote": null
+          "vote": "lead"
         }
       ]
     },
@@ -2487,31 +2529,37 @@
       "bracket": "right",
       "pair_title": "ТОП-16 • ХИТ #8",
       "lead": {
-        "seed": "—",
-        "name": "Победитель Хита #15",
-        "car": "Ожидание заезда",
-        "is_placeholder": true
+        "seed": 6,
+        "name": "Владимир Кротов",
+        "car": "MUSTANG ",
+        "number": "6",
+        "quali_score": 91,
+        "is_placeholder": false,
+        "best": 91
       },
       "chase": {
-        "seed": "—",
-        "name": "Победитель Хита #16",
-        "car": "Ожидание заезда",
-        "is_placeholder": true
+        "seed": 22,
+        "name": "Денис Истратий",
+        "car": "LAUREL C35",
+        "number": "22",
+        "quali_score": 73,
+        "is_placeholder": false,
+        "best": 73
       },
-      "winner": null,
-      "status": "waiting",
+      "winner": "lead",
+      "status": "finished",
       "judges": [
         {
           "name": "С1",
-          "vote": null
+          "vote": "lead"
         },
         {
           "name": "С2",
-          "vote": null
+          "vote": "lead"
         },
         {
           "name": "С3",
-          "vote": null
+          "vote": "lead"
         }
       ]
     }
@@ -2524,31 +2572,37 @@
       "bracket": "left",
       "pair_title": "ТОП-8 • ХИТ #1",
       "lead": {
-        "seed": "—",
-        "name": "Победитель ТОП-32 #1",
-        "car": "Ожидание заезда",
-        "is_placeholder": true
+        "seed": 9,
+        "name": "Kirill Zaiets",
+        "car": "BMW E92 ",
+        "number": "9",
+        "quali_score": 86,
+        "is_placeholder": false,
+        "best": 86
       },
       "chase": {
-        "seed": "—",
-        "name": "Победитель ТОП-32 #2",
-        "car": "Ожидание заезда",
-        "is_placeholder": true
+        "seed": 16,
+        "name": "Виталий Кружков",
+        "car": "BMW F87",
+        "number": "16",
+        "quali_score": 84,
+        "is_placeholder": false,
+        "best": 84
       },
-      "winner": null,
-      "status": "waiting",
+      "winner": "chase",
+      "status": "finished",
       "judges": [
         {
           "name": "С1",
-          "vote": null
+          "vote": "chase"
         },
         {
           "name": "С2",
-          "vote": null
+          "vote": "chase"
         },
         {
           "name": "С3",
-          "vote": null
+          "vote": "chase"
         }
       ]
     },
@@ -2559,31 +2613,37 @@
       "bracket": "left",
       "pair_title": "ТОП-8 • ХИТ #2",
       "lead": {
-        "seed": "—",
-        "name": "Победитель ТОП-32 #3",
-        "car": "Ожидание заезда",
-        "is_placeholder": true
+        "seed": 4,
+        "name": "Артем Антропов",
+        "car": "BMW M2 G87",
+        "number": "4",
+        "quali_score": 92,
+        "is_placeholder": false,
+        "best": 92
       },
       "chase": {
-        "seed": "—",
-        "name": "Победитель ТОП-32 #4",
-        "car": "Ожидание заезда",
-        "is_placeholder": true
+        "seed": 21,
+        "name": "Вадик Зеленов",
+        "car": "BMW F87 ",
+        "number": "21",
+        "quali_score": 79,
+        "is_placeholder": false,
+        "best": 79
       },
-      "winner": null,
-      "status": "waiting",
+      "winner": "chase",
+      "status": "finished",
       "judges": [
         {
           "name": "С1",
-          "vote": null
+          "vote": "chase"
         },
         {
           "name": "С2",
-          "vote": null
+          "vote": "chase"
         },
         {
           "name": "С3",
-          "vote": null
+          "vote": "chase"
         }
       ]
     },
@@ -2594,31 +2654,37 @@
       "bracket": "right",
       "pair_title": "ТОП-8 • ХИТ #3",
       "lead": {
-        "seed": "—",
-        "name": "Победитель ТОП-32 #5",
-        "car": "Ожидание заезда",
-        "is_placeholder": true
+        "seed": 2,
+        "name": "Даниил Мигунов",
+        "car": "BMW G87",
+        "number": "2",
+        "quali_score": 97,
+        "is_placeholder": false,
+        "best": 97
       },
       "chase": {
-        "seed": "—",
-        "name": "Победитель ТОП-32 #6",
-        "car": "Ожидание заезда",
-        "is_placeholder": true
+        "seed": 7,
+        "name": "Артем Чемоданов",
+        "car": "BMW M2 G87 Long",
+        "number": "7",
+        "quali_score": 91,
+        "is_placeholder": false,
+        "best": 91
       },
-      "winner": null,
-      "status": "waiting",
+      "winner": "lead",
+      "status": "finished",
       "judges": [
         {
           "name": "С1",
-          "vote": null
+          "vote": "lead"
         },
         {
           "name": "С2",
-          "vote": null
+          "vote": "lead"
         },
         {
           "name": "С3",
-          "vote": null
+          "vote": "lead"
         }
       ]
     },
@@ -2629,31 +2695,37 @@
       "bracket": "right",
       "pair_title": "ТОП-8 • ХИТ #4",
       "lead": {
-        "seed": "—",
-        "name": "Победитель ТОП-32 #7",
-        "car": "Ожидание заезда",
-        "is_placeholder": true
+        "seed": 3,
+        "name": "Арсений Цареградцев",
+        "car": "VDC BMW G87 ",
+        "number": "3",
+        "quali_score": 95,
+        "is_placeholder": false,
+        "best": 95
       },
       "chase": {
-        "seed": "—",
-        "name": "Победитель ТОП-32 #8",
-        "car": "Ожидание заезда",
-        "is_placeholder": true
+        "seed": 6,
+        "name": "Владимир Кротов",
+        "car": "MUSTANG ",
+        "number": "6",
+        "quali_score": 91,
+        "is_placeholder": false,
+        "best": 91
       },
-      "winner": null,
-      "status": "waiting",
+      "winner": "chase",
+      "status": "finished",
       "judges": [
         {
           "name": "С1",
-          "vote": null
+          "vote": "omt"
         },
         {
           "name": "С2",
-          "vote": null
+          "vote": "omt"
         },
         {
           "name": "С3",
-          "vote": null
+          "vote": "omt"
         }
       ]
     }
@@ -2666,31 +2738,37 @@
       "stage": "semifinal",
       "pair_title": "ПОЛУФИНАЛ 1",
       "lead": {
-        "seed": "—",
-        "name": "Победитель ТОП-16 #1",
-        "car": "Ожидание заезда",
-        "is_placeholder": true
+        "seed": 16,
+        "name": "Виталий Кружков",
+        "car": "BMW F87",
+        "number": "16",
+        "quali_score": 84,
+        "is_placeholder": false,
+        "best": 84
       },
       "chase": {
-        "seed": "—",
-        "name": "Победитель ТОП-16 #2",
-        "car": "Ожидание заезда",
-        "is_placeholder": true
+        "seed": 21,
+        "name": "Вадик Зеленов",
+        "car": "BMW F87 ",
+        "number": "21",
+        "quali_score": 79,
+        "is_placeholder": false,
+        "best": 79
       },
-      "winner": null,
-      "status": "waiting",
+      "winner": "chase",
+      "status": "finished",
       "judges": [
         {
           "name": "С1",
-          "vote": null
+          "vote": "chase"
         },
         {
           "name": "С2",
-          "vote": null
+          "vote": "chase"
         },
         {
           "name": "С3",
-          "vote": null
+          "vote": "chase"
         }
       ]
     },
@@ -2701,31 +2779,37 @@
       "stage": "semifinal",
       "pair_title": "ПОЛУФИНАЛ 2",
       "lead": {
-        "seed": "—",
-        "name": "Победитель ТОП-16 #3",
-        "car": "Ожидание заезда",
-        "is_placeholder": true
+        "seed": 2,
+        "name": "Даниил Мигунов",
+        "car": "BMW G87",
+        "number": "2",
+        "quali_score": 97,
+        "is_placeholder": false,
+        "best": 97
       },
       "chase": {
-        "seed": "—",
-        "name": "Победитель ТОП-16 #4",
-        "car": "Ожидание заезда",
-        "is_placeholder": true
+        "seed": 6,
+        "name": "Владимир Кротов",
+        "car": "MUSTANG ",
+        "number": "6",
+        "quali_score": 91,
+        "is_placeholder": false,
+        "best": 91
       },
-      "winner": null,
-      "status": "waiting",
+      "winner": "lead",
+      "status": "finished",
       "judges": [
         {
           "name": "С1",
-          "vote": null
+          "vote": "lead"
         },
         {
           "name": "С2",
-          "vote": null
+          "vote": "lead"
         },
         {
           "name": "С3",
-          "vote": null
+          "vote": "lead"
         }
       ]
     },
@@ -2736,31 +2820,37 @@
       "stage": "bronze",
       "pair_title": "🥉 ЗАЕЗД ЗА 3-Е МЕСТО (БРОНЗА)",
       "lead": {
-        "seed": "—",
-        "name": "Проигравший ПФ 1",
-        "car": "Ожидание заезда",
-        "is_placeholder": true
+        "seed": 6,
+        "name": "Владимир Кротов",
+        "car": "MUSTANG ",
+        "number": "6",
+        "quali_score": 91,
+        "is_placeholder": false,
+        "best": 91
       },
       "chase": {
-        "seed": "—",
-        "name": "Проигравший ПФ 2",
-        "car": "Ожидание заезда",
-        "is_placeholder": true
+        "seed": 16,
+        "name": "Виталий Кружков",
+        "car": "BMW F87",
+        "number": "16",
+        "quali_score": 84,
+        "is_placeholder": false,
+        "best": 84
       },
-      "winner": null,
-      "status": "waiting",
+      "winner": "lead",
+      "status": "finished",
       "judges": [
         {
           "name": "С1",
-          "vote": null
+          "vote": "lead"
         },
         {
           "name": "С2",
-          "vote": null
+          "vote": "lead"
         },
         {
           "name": "С3",
-          "vote": null
+          "vote": "lead"
         }
       ]
     },
@@ -2771,31 +2861,37 @@
       "stage": "final",
       "pair_title": "🥇 ГЛАВНЫЙ ФИНАЛ (1-Е И 2-Е МЕСТО) 🏆",
       "lead": {
-        "seed": "—",
-        "name": "Победитель ПФ 1",
-        "car": "Ожидание заезда",
-        "is_placeholder": true
+        "seed": 2,
+        "name": "Даниил Мигунов",
+        "car": "BMW G87",
+        "number": "2",
+        "quali_score": 97,
+        "is_placeholder": false,
+        "best": 97
       },
       "chase": {
-        "seed": "—",
-        "name": "Победитель ПФ 2",
-        "car": "Ожидание заезда",
-        "is_placeholder": true
+        "seed": 21,
+        "name": "Вадик Зеленов",
+        "car": "BMW F87 ",
+        "number": "21",
+        "quali_score": 79,
+        "is_placeholder": false,
+        "best": 79
       },
-      "winner": null,
-      "status": "waiting",
+      "winner": "lead",
+      "status": "finished",
       "judges": [
         {
           "name": "С1",
-          "vote": null
+          "vote": "lead"
         },
         {
           "name": "С2",
-          "vote": null
+          "vote": "lead"
         },
         {
           "name": "С3",
-          "vote": null
+          "vote": "lead"
         }
       ]
     }
@@ -2855,8 +2951,8 @@
     "featuredChaseName": "",
     "featuredChaseCar": "",
     "layout": "compact",
-    "timerMinutes": 40,
-    "timerSeconds": 1080,
+    "timerMinutes": 20,
+    "timerSeconds": 1200,
     "timerPaused": false,
     "bgTransparent": true,
     "showTimer": true,
@@ -2864,12 +2960,12 @@
     "showPilot": false,
     "showQr": true,
     "showTicker": false,
-    "lastUpdated": 1797160604059,
-    "timerTargetTimestamp": 1797161683838,
+    "lastUpdated": 1797159283838,
+    "timerTargetTimestamp": 1797160483838,
     "timerRemainingOnPause": 1200,
     "qrLayout": "mini-side"
   },
-  "stage_mode": "quali",
+  "stage_mode": "top4",
   "custom_stage_titles": {
     "top32": "СЕТКА ТОП-32",
     "top16": "СЕТКА ТОП-16",
@@ -2879,8 +2975,8 @@
   "custom_stage_title": "СЕТКА ТОП-32",
   "quali_capacity": 100,
   "obs_director": {
-    "mode": "tree",
-    "stage": "quali",
+    "mode": "grid",
+    "stage": "top32",
     "activeBattleIndex": 0,
     "cleanBorder": true,
     "heroPos": "top",
@@ -2889,21 +2985,21 @@
     "accentColor": "gold",
     "omtActive": false,
     "omtDuration": 8,
-    "omtTimestamp": 1795474444519,
-    "overlayTitle": "ИНФОРМАЦИЯ",
-    "overlaySubtitle": "",
-    "overlayTicker": "ТРАССА: РУССКИЕ ГОРКИ • МАШИНЫ: VERDO DRIFT CUP • ГЛАВНЫЙ ПАРТНЕР: ГАЗДЕРЖИМ.РФ • ТГ КАНАЛ: Virtual_Drift_Challenge • ОНЛАЙН СЕТКА: ПИШИ В ЧАТ !top32",
+    "omtTimestamp": 0,
+    "overlayTitle": "DRIFT BANDA CUP",
+    "overlaySubtitle": "ASSETTO CORSA PRO BROADCAST",
+    "overlayTicker": "🌐 ГАЗДЕРЖИМ.РФ • 📺 TWITCH / SERGEYPRIMO • 💬 VK: /DRIFTBANDA",
     "nextBattleCustomText": "",
     "showBattleBar": true,
-    "showTelemetry": false,
-    "showZones": false,
+    "showTelemetry": true,
+    "showZones": true,
     "showTower": true,
-    "showNextBattle": false,
+    "showNextBattle": true,
     "showReplayBug": false,
     "showTicker": true,
-    "headerMode": "battle",
+    "headerMode": "auto",
     "forcedRun": "auto",
-    "lastUpdated": 1796684218528
+    "lastUpdated": 1797150577074
   },
   "qualification_cleared": false,
   "battles_top24": [
@@ -3346,5 +3442,6 @@
     "line": 60,
     "angle": 20,
     "style": 20
-  }
+  },
+  "stage_finished": true
 }
