@@ -9,7 +9,7 @@
   "stage": "top8",
   "active_battle_id": 204,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1iJmZQVZWJNTDS436UR_lrh780GLUlIdWcRUNne0muXc/export?format=csv&gid=0",
-  "last_updated": 1797167567429,
+  "last_updated": 1797167699935,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -2712,8 +2712,8 @@
         "is_placeholder": false,
         "best": 91
       },
-      "winner": null,
-      "status": "omt",
+      "winner": "chase",
+      "status": "finished",
       "judges": [
         {
           "name": "С1",
@@ -2788,10 +2788,13 @@
         "best": 97
       },
       "chase": {
-        "seed": "—",
-        "name": "Победитель ТОП-8 #4",
-        "car": "Ожидание заезда",
-        "is_placeholder": true
+        "seed": 6,
+        "name": "Владимир Кротов",
+        "car": "MUSTANG ",
+        "number": "6",
+        "quali_score": 91,
+        "is_placeholder": false,
+        "best": 91
       },
       "winner": null,
       "status": "waiting",
