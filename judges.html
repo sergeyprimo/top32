@@ -20954,7 +20954,7 @@ async function saveData() {
     <div style="background:#12161E; border:1px solid #232A36; border-radius:8px; width:100%; max-width:980px; max-height:90vh; display:flex; flex-direction:column; overflow:hidden; color:#F3F5F8;">
       <div style="display:flex; align-items:center; justify-content:space-between; padding:14px 18px; border-bottom:1px solid #232A36; background:#0A0C10;">
         <div>
-          <div style="font-size:15px; font-weight:900; letter-spacing:0.04em; text-transform:uppercase; color:#F59E0B;">Чемпионат сезона • Команды и очки RDS GP</div>
+          <div style="font-size:15px; font-weight:900; letter-spacing:0.04em; text-transform:uppercase; color:#F59E0B;">Чемпионат сезона • Команды и очки</div>
           <div style="font-size:12px; color:#94A3B8; margin-top:2px;">Личный и командный зачёт (топ-3 пилота команды) • Синхронизация в season.json и Google Таблицу</div>
         </div>
         <button type="button" onclick="closeSeasonChampModal()" style="background:#1E2430; color:#CBD5E1; border:1px solid #333D4E; border-radius:4px; padding:6px 12px; font-weight:800; cursor:pointer;">✕</button>
@@ -21087,6 +21087,7 @@ async function saveData() {
         pilotMap[key] = {
           name: p.name.trim(),
           team: (p.team || '').trim(),
+          quali_best: best,
           quali_rank: idx + 1,
           quali_pts: qPts,
           battle_pts: 0,
@@ -21094,19 +21095,20 @@ async function saveData() {
         };
       });
 
-      var assignBattlePts = function(name, pts) {
+      var assignBattlePts = function(name, pts, requireQuali) {
         if (!name || !name.trim() || name === 'ОЖИДАНИЕ ПИЛОТА') return;
         var k = name.trim().toLowerCase();
         if (!pilotMap[k]) {
-          pilotMap[k] = { name: name.trim(), team: '', quali_rank: 0, quali_pts: 0, battle_pts: 0, total_pts: 0 };
+          pilotMap[k] = { name: name.trim(), team: '', quali_best: 0, quali_rank: 0, quali_pts: 0, battle_pts: 0, total_pts: 0 };
         }
+        if (requireQuali && !(pilotMap[k].quali_best > 0)) return;
         if (pts > pilotMap[k].battle_pts) pilotMap[k].battle_pts = pts;
       };
 
       (d.battles || []).forEach(function(m) {
         if (!m) return;
-        if (m.lead && m.lead.name) assignBattlePts(m.lead.name, 40);
-        if (m.chase && m.chase.name) assignBattlePts(m.chase.name, 40);
+        if (m.lead && m.lead.name) assignBattlePts(m.lead.name, 40, true);
+        if (m.chase && m.chase.name) assignBattlePts(m.chase.name, 40, true);
       });
       (d.battles_top16 || []).forEach(function(m) {
         if (!m) return;
@@ -21306,7 +21308,12 @@ async function saveData() {
       if (!body) return;
       if (_seasonActiveTab === 'teams') {
         var teams = Array.isArray(seasonData.teams) ? seasonData.teams : [];
-        var html = '<div style="display:flex; gap:8px; margin-bottom:14px; flex-wrap:wrap;">' +
+        var sNameVal = String(seasonData.season_name || 'Сезон 2026').replace(/"/g, '&quot;');
+        var html = '<div style="display:flex; gap:8px; margin-bottom:12px; flex-wrap:wrap; align-items:center; padding:10px 12px; background:#0A0C10; border:1px solid #232A36; border-radius:6px;">' +
+          '<span style="font-size:12px; color:#94A3B8; font-weight:700;">Название чемпионата:</span>' +
+          '<input type="text" id="scSeasonNameInput" value="' + sNameVal + '" placeholder="Название сезона..." style="flex:1; min-width:200px; background:#12161E; color:#F3F5F8; border:1px solid #333D4E; border-radius:4px; padding:6px 10px; font-size:13px; font-weight:700;" onchange="seasonData.season_name=this.value.trim()||\'Сезон 2026\'; seasonData.last_updated=Date.now(); saveSeasonData(true);">' +
+        '</div>' +
+        '<div style="display:flex; gap:8px; margin-bottom:14px; flex-wrap:wrap;">' +
           '<input type="text" id="scNewTeamName" placeholder="Название новой команды..." style="flex:1; min-width:220px; background:#0A0C10; color:#F3F5F8; border:1px solid #333D4E; border-radius:4px; padding:8px 12px; font-size:13px;" onkeydown="if(event.key===\'Enter\') addSeasonTeam()">' +
           '<button type="button" onclick="addSeasonTeam()" style="background:#F59E0B; color:#0A0C10; border:none; border-radius:4px; padding:8px 16px; font-size:12px; font-weight:900; cursor:pointer;">+ Создать команду</button>' +
         '</div>';
@@ -21334,7 +21341,7 @@ async function saveData() {
         var nextNum = (seasonData.stages || []).length + 1;
         var html = '<div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:14px; padding:12px; background:#0A0C10; border:1px solid #232A36; border-radius:6px;">' +
           '<input type="text" id="scStageNameInput" value="Этап ' + nextNum + '" style="background:#12161E; color:#F3F5F8; border:1px solid #333D4E; border-radius:4px; padding:7px 10px; font-size:13px; font-weight:700; width:180px;">' +
-          '<button type="button" onclick="commitCurrentStageToSeason()" style="background:#10B981; color:#0A0C10; border:none; border-radius:4px; padding:8px 16px; font-size:12px; font-weight:900; cursor:pointer;">Засчитать этап в сезон (RDS GP)</button>' +
+          '<button type="button" onclick="commitCurrentStageToSeason()" style="background:#10B981; color:#0A0C10; border:none; border-radius:4px; padding:8px 16px; font-size:12px; font-weight:900; cursor:pointer;">Засчитать этап в сезон</button>' +
           '<span style="font-size:12px; color:#94A3B8;">В командный зачёт идут 3 лучших пилота команды</span>' +
         '</div>';
         html += '<div style="display:grid; grid-template-columns:1.2fr 1fr; gap:14px;">';
