@@ -1,7 +1,9 @@
 {
   "season_name": "Сезон 2026",
   "team_top_n": 3,
-  "teams": [],
+  "teams": [
+    "Газдержим"
+  ],
   "stages": [],
-  "last_updated": 1797184599523
+  "last_updated": 1797184611232
 }
