@@ -9,7 +9,7 @@
   "stage": "quali",
   "active_battle_id": 1,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1iJmZQVZWJNTDS436UR_lrh780GLUlIdWcRUNne0muXc/export?format=csv&gid=0",
-  "last_updated": 1797159160148,
+  "last_updated": 1797159162216,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -524,7 +524,7 @@
       "total": 0,
       "single_best": 0,
       "worse": 0,
-      "_local_edit_time": 1797159159546
+      "_local_edit_time": 1797159161298
     },
     {
       "rank": 31,
@@ -540,7 +540,8 @@
       "is_placeholder": false,
       "total": 0,
       "single_best": 0,
-      "worse": 0
+      "worse": 0,
+      "_local_edit_time": 1797159162214
     },
     {
       "rank": 32,
@@ -3378,12 +3379,12 @@
   "auth_revoked_at": 1797029043809,
   "quali_scores_reset_at": 1795906339109,
   "active_quali_pilot": {
-    "name": "Денежкин Никита",
-    "car": "VDC BMW F22",
-    "number": "13",
-    "seed": 13,
+    "name": "Никита Вольский",
+    "car": "VDC BMW E92",
+    "number": "14",
+    "seed": 14,
     "group": "HEALTH",
-    "runAttempt": 2,
+    "runAttempt": 1,
     "run1": 0,
     "run2": 0,
     "r1_cats": null,
@@ -3391,7 +3392,7 @@
     "r1_manual": false,
     "r2_manual": false,
     "best": 0,
-    "timestamp": 1797159159546
+    "timestamp": 1797159162214
   },
   "telemetry_url": "https://d8542fc4c59ae8.app.lhr.life",
   "quali_limits": {
