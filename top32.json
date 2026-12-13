@@ -9,7 +9,7 @@
   "stage": "quali",
   "active_battle_id": 304,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1iJmZQVZWJNTDS436UR_lrh780GLUlIdWcRUNne0muXc/export?format=csv&gid=0",
-  "last_updated": 1797185531844,
+  "last_updated": 1797185782465,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -136,7 +136,8 @@
       "total": 163,
       "single_best": 91,
       "worse": 72,
-      "_local_edit_time": 1797158290715
+      "_local_edit_time": 1797158290715,
+      "team": "Туда Сюда"
     },
     {
       "rank": 8,
@@ -153,7 +154,8 @@
       "total": 133,
       "single_best": 88,
       "worse": 45,
-      "_local_edit_time": 1797155939743
+      "_local_edit_time": 1797155939743,
+      "team": "Туда Сюда"
     },
     {
       "rank": 9,
@@ -170,7 +172,8 @@
       "total": 172,
       "single_best": 86,
       "worse": 86,
-      "_local_edit_time": 1797159135322
+      "_local_edit_time": 1797159135322,
+      "team": "Туда Сюда"
     },
     {
       "rank": 10,
