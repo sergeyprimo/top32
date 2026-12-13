@@ -9,7 +9,7 @@
   "stage": "quali",
   "active_battle_id": 304,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1iJmZQVZWJNTDS436UR_lrh780GLUlIdWcRUNne0muXc/export?format=csv&gid=0",
-  "last_updated": 1797184377938,
+  "last_updated": 1797185041848,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -31,7 +31,8 @@
       "total": 192,
       "single_best": 97,
       "worse": 95,
-      "_local_edit_time": 1797157381284
+      "_local_edit_time": 1797157381284,
+      "team": "Газдержим"
     },
     {
       "rank": 2,
@@ -48,7 +49,8 @@
       "total": 187,
       "single_best": 97,
       "worse": 90,
-      "_local_edit_time": 1797158806106
+      "_local_edit_time": 1797158806106,
+      "team": "Газдержим"
     },
     {
       "rank": 3,
@@ -65,7 +67,8 @@
       "total": 181,
       "single_best": 95,
       "worse": 86,
-      "_local_edit_time": 1797159008952
+      "_local_edit_time": 1797159008952,
+      "team": "Газдержим"
     },
     {
       "rank": 4,
