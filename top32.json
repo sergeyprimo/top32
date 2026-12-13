@@ -9,7 +9,7 @@
   "stage": "quali",
   "active_battle_id": 1,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1iJmZQVZWJNTDS436UR_lrh780GLUlIdWcRUNne0muXc/export?format=csv&gid=0",
-  "last_updated": 1797157341444,
+  "last_updated": 1797157345981,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -295,15 +295,15 @@
       "group": "C",
       "car": "BMW E92",
       "number": "21",
-      "run1": 96,
+      "run1": 95,
       "run2": 0,
-      "best": 96,
+      "best": 95,
       "status": "qualified",
       "is_placeholder": false,
-      "total": 96,
-      "single_best": 96,
+      "total": 95,
+      "single_best": 95,
       "worse": 0,
-      "_local_edit_time": 1797157341441
+      "_local_edit_time": 1797157345980
     },
     {
       "rank": 18,
@@ -3371,15 +3371,15 @@
     "number": "21",
     "seed": 21,
     "group": "C",
-    "runAttempt": 2,
-    "run1": 96,
+    "runAttempt": 1,
+    "run1": 95,
     "run2": 0,
     "r1_cats": null,
     "r2_cats": null,
     "r1_manual": false,
     "r2_manual": false,
-    "best": 96,
-    "timestamp": 1797157341441
+    "best": 95,
+    "timestamp": 1797157345980
   },
   "telemetry_url": "https://d8542fc4c59ae8.app.lhr.life",
   "quali_limits": {
