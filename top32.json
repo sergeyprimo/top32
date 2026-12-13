@@ -9,7 +9,7 @@
   "stage": "quali",
   "active_battle_id": 1,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1iJmZQVZWJNTDS436UR_lrh780GLUlIdWcRUNne0muXc/export?format=csv&gid=0",
-  "last_updated": 1797156889538,
+  "last_updated": 1797156893247,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -228,14 +228,14 @@
       "car": "BMW M2 G87",
       "number": "17",
       "run1": 89,
-      "run2": 91,
-      "best": 91,
+      "run2": 92,
+      "best": 92,
       "status": "qualified",
       "is_placeholder": false,
-      "total": 180,
-      "single_best": 91,
+      "total": 181,
+      "single_best": 92,
       "worse": 89,
-      "_local_edit_time": 1797156888923
+      "_local_edit_time": 1797156893245
     },
     {
       "rank": 14,
@@ -3369,13 +3369,13 @@
     "group": "C",
     "runAttempt": 2,
     "run1": 89,
-    "run2": 91,
+    "run2": 92,
     "r1_cats": null,
     "r2_cats": null,
     "r1_manual": false,
     "r2_manual": false,
-    "best": 91,
-    "timestamp": 1797156888923
+    "best": 92,
+    "timestamp": 1797156893245
   },
   "telemetry_url": "https://d8542fc4c59ae8.app.lhr.life",
   "quali_limits": {
