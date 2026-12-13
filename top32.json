@@ -7,9 +7,9 @@
   "public_url": "https://sergeyprimo.github.io/top32/",
   "backup_sheet_webhook": "https://script.google.com/macros/s/AKfycbwiJ6dGQyGtrHhoi5Ri1OOJD5RuPbkQAF8JfgAGZ3RiObIXpbBywmFEJmyGVjpJ6G_6uQ/exec",
   "stage": "top4",
-  "active_battle_id": 302,
+  "active_battle_id": 303,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1iJmZQVZWJNTDS436UR_lrh780GLUlIdWcRUNne0muXc/export?format=csv&gid=0",
-  "last_updated": 1797167879603,
+  "last_updated": 1797168005911,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -2796,20 +2796,20 @@
         "is_placeholder": false,
         "best": 91
       },
-      "winner": null,
-      "status": "live",
+      "winner": "lead",
+      "status": "finished",
       "judges": [
         {
           "name": "С1",
-          "vote": null
+          "vote": "lead"
         },
         {
           "name": "С2",
-          "vote": null
+          "vote": "lead"
         },
         {
           "name": "С3",
-          "vote": null
+          "vote": "lead"
         }
       ]
     },
@@ -2820,6 +2820,15 @@
       "stage": "bronze",
       "pair_title": "🥉 ЗАЕЗД ЗА 3-Е МЕСТО (БРОНЗА)",
       "lead": {
+        "seed": 6,
+        "name": "Владимир Кротов",
+        "car": "MUSTANG ",
+        "number": "6",
+        "quali_score": 91,
+        "is_placeholder": false,
+        "best": 91
+      },
+      "chase": {
         "seed": 16,
         "name": "Виталий Кружков",
         "car": "BMW F87",
@@ -2828,14 +2837,8 @@
         "is_placeholder": false,
         "best": 84
       },
-      "chase": {
-        "seed": "—",
-        "name": "Проигравший ПФ 2",
-        "car": "Ожидание заезда",
-        "is_placeholder": true
-      },
       "winner": null,
-      "status": "waiting",
+      "status": "live",
       "judges": [
         {
           "name": "С1",
@@ -2858,6 +2861,15 @@
       "stage": "final",
       "pair_title": "🥇 ГЛАВНЫЙ ФИНАЛ (1-Е И 2-Е МЕСТО) 🏆",
       "lead": {
+        "seed": 2,
+        "name": "Даниил Мигунов",
+        "car": "BMW G87",
+        "number": "2",
+        "quali_score": 97,
+        "is_placeholder": false,
+        "best": 97
+      },
+      "chase": {
         "seed": 21,
         "name": "Вадик Зеленов",
         "car": "BMW F87 ",
@@ -2865,12 +2877,6 @@
         "quali_score": 79,
         "is_placeholder": false,
         "best": 79
-      },
-      "chase": {
-        "seed": "—",
-        "name": "Победитель ПФ 2",
-        "car": "Ожидание заезда",
-        "is_placeholder": true
       },
       "winner": null,
       "status": "waiting",
