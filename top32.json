@@ -9,7 +9,7 @@
   "stage": "quali",
   "active_battle_id": 1,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1iJmZQVZWJNTDS436UR_lrh780GLUlIdWcRUNne0muXc/export?format=csv&gid=0",
-  "last_updated": 1797156071825,
+  "last_updated": 1797156073307,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -177,14 +177,14 @@
       "car": "TOYOTA CHASER ",
       "number": "11",
       "run1": 86,
-      "run2": 8,
+      "run2": 80,
       "best": 86,
       "status": "qualified",
       "is_placeholder": false,
-      "total": 94,
+      "total": 166,
       "single_best": 86,
-      "worse": 8,
-      "_local_edit_time": 1797156071221
+      "worse": 80,
+      "_local_edit_time": 1797156073088
     },
     {
       "rank": 11,
@@ -3365,13 +3365,13 @@
     "group": "B",
     "runAttempt": 2,
     "run1": 86,
-    "run2": 8,
+    "run2": 80,
     "r1_cats": null,
     "r2_cats": null,
     "r1_manual": false,
     "r2_manual": false,
     "best": 86,
-    "timestamp": 1797156071221
+    "timestamp": 1797156073088
   },
   "telemetry_url": "https://d8542fc4c59ae8.app.lhr.life",
   "quali_limits": {
