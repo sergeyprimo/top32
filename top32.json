@@ -9,7 +9,7 @@
   "stage": "quali",
   "active_battle_id": 1,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1iJmZQVZWJNTDS436UR_lrh780GLUlIdWcRUNne0muXc/export?format=csv&gid=0",
-  "last_updated": 1797156944608,
+  "last_updated": 1797156945357,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -244,15 +244,15 @@
       "group": "C",
       "car": "BMW E36 KZ Fighter ",
       "number": "18",
-      "run1": 7,
+      "run1": 70,
       "run2": 0,
-      "best": 7,
+      "best": 70,
       "status": "qualified",
       "is_placeholder": false,
-      "total": 7,
-      "single_best": 7,
+      "total": 70,
+      "single_best": 70,
       "worse": 0,
-      "_local_edit_time": 1797156944004
+      "_local_edit_time": 1797156945133
     },
     {
       "rank": 15,
@@ -3369,14 +3369,14 @@
     "seed": 18,
     "group": "C",
     "runAttempt": 1,
-    "run1": 7,
+    "run1": 70,
     "run2": 0,
     "r1_cats": null,
     "r2_cats": null,
     "r1_manual": false,
     "r2_manual": false,
-    "best": 7,
-    "timestamp": 1797156944004
+    "best": 70,
+    "timestamp": 1797156945133
   },
   "telemetry_url": "https://d8542fc4c59ae8.app.lhr.life",
   "quali_limits": {
