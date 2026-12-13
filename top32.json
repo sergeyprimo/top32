@@ -9,7 +9,7 @@
   "stage": "quali",
   "active_battle_id": 1,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1iJmZQVZWJNTDS436UR_lrh780GLUlIdWcRUNne0muXc/export?format=csv&gid=0",
-  "last_updated": 1797155008233,
+  "last_updated": 1797155091217,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -92,14 +92,14 @@
       "car": "Mark II 100",
       "number": "5",
       "run1": 1,
-      "run2": 0,
-      "best": 1,
+      "run2": 12,
+      "best": 12,
       "status": "qualified",
       "is_placeholder": false,
-      "total": 1,
-      "single_best": 1,
-      "worse": 0,
-      "_local_edit_time": 1797155008231
+      "total": 13,
+      "single_best": 12,
+      "worse": 1,
+      "_local_edit_time": 1797155091215
     },
     {
       "rank": 6,
@@ -3357,15 +3357,15 @@
     "number": "5",
     "seed": 5,
     "group": "A",
-    "runAttempt": 1,
+    "runAttempt": 2,
     "run1": 1,
-    "run2": 0,
+    "run2": 12,
     "r1_cats": null,
     "r2_cats": null,
     "r1_manual": false,
     "r2_manual": false,
-    "best": 1,
-    "timestamp": 1797155008231
+    "best": 12,
+    "timestamp": 1797155091215
   },
   "telemetry_url": "https://d8542fc4c59ae8.app.lhr.life",
   "quali_limits": {
