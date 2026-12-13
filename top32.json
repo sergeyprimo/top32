@@ -9,7 +9,7 @@
   "stage": "quali",
   "active_battle_id": 1,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1iJmZQVZWJNTDS436UR_lrh780GLUlIdWcRUNne0muXc/export?format=csv&gid=0",
-  "last_updated": 1797156226759,
+  "last_updated": 1797156230087,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -194,14 +194,14 @@
       "car": "VDC BMW E36 HGK",
       "number": "15",
       "run1": 40,
-      "run2": 77,
-      "best": 77,
+      "run2": 72,
+      "best": 72,
       "status": "qualified",
       "is_placeholder": false,
-      "total": 117,
-      "single_best": 77,
+      "total": 112,
+      "single_best": 72,
       "worse": 40,
-      "_local_edit_time": 1797156226156
+      "_local_edit_time": 1797156230086
     },
     {
       "rank": 12,
@@ -3367,13 +3367,13 @@
     "group": "B",
     "runAttempt": 2,
     "run1": 40,
-    "run2": 77,
+    "run2": 72,
     "r1_cats": null,
     "r2_cats": null,
     "r1_manual": false,
     "r2_manual": false,
-    "best": 77,
-    "timestamp": 1797156226156
+    "best": 72,
+    "timestamp": 1797156230086
   },
   "telemetry_url": "https://d8542fc4c59ae8.app.lhr.life",
   "quali_limits": {
