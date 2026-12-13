@@ -21499,15 +21499,8 @@ async function saveData() {
       if (typeof requireJudgeAuth === 'function' && !requireJudgeAuth()) return;
       if (typeof tourneyData === 'undefined' || !tourneyData) return;
       var msg = keepPilots
-        ? 'Начать новый этап?
-
-• Пилоты и их команды ОСТАНУТСЯ в таблице
-• Все баллы квалификации и сетка парных заездов будут обнулены
-• Статус «Этап завершён» будет снят'
-        : 'Начать полностью чистый этап?
-
-• Список пилотов, баллы и сетка будут полностью очищены
-• Статус «Этап завершён» будет снят';
+        ? 'Начать новый этап?\n\n• Пилоты и их команды ОСТАНУТСЯ в таблице\n• Все баллы квалификации и сетка парных заездов будут обнулены\n• Статус «Этап завершён» будет снят'
+        : 'Начать полностью чистый этап?\n\n• Список пилотов, баллы и сетка будут полностью очищены\n• Статус «Этап завершён» будет снят';
       if (!confirm(msg)) return;
 
       window._allowFinishedStageWrite = true;
@@ -21583,6 +21576,16 @@ async function saveData() {
       '</div>';
     }
 
+    function setActiveChampQualiLimits(val) {
+      var p = String(val || '40,30,30').split(',');
+      var ac = getActiveChampionship();
+      ac.quali_limits = { line: +p[0] || 40, angle: +p[1] || 30, style: +p[2] || 30 };
+      if (typeof tourneyData !== 'undefined' && tourneyData) {
+        tourneyData.quali_limits = Object.assign({}, ac.quali_limits);
+      }
+      saveSeasonData(true);
+    }
+
     function renderSeasonChampBody() {
       var body = document.getElementById('seasonChampBody');
       if (!body) return;
@@ -21597,7 +21600,7 @@ async function saveData() {
               '<div style="display:flex; flex-direction:column; gap:10px; font-size:12px;">' +
                 '<label style="display:flex; justify-content:space-between; align-items:center;"><span>Пилотов в командный зачёт:</span><select onchange="getActiveChampionship().team_top_n=parseInt(this.value,10); syncActiveChampToRoot(); saveSeasonData(true);" style="background:#12161E; color:#F3F5F8; border:1px solid #333D4E; border-radius:4px; padding:5px 8px;"><option value="2"' + (ac.team_top_n===2?' selected':'') + '>Топ-2 пилота</option><option value="3"' + (ac.team_top_n===3?' selected':'') + '>Топ-3 пилота</option><option value="99"' + (ac.team_top_n>=99?' selected':'') + '>Все пилоты</option></select></label>' +
                 '<label style="display:flex; justify-content:space-between; align-items:center;"><span>Дроп худшего этапа:</span><select onchange="getActiveChampionship().drop_worst=parseInt(this.value,10); syncActiveChampToRoot(); saveSeasonData(true);" style="background:#12161E; color:#F3F5F8; border:1px solid #333D4E; border-radius:4px; padding:5px 8px;"><option value="0"' + (!ac.drop_worst?' selected':'') + '>Нет (все этапы)</option><option value="1"' + (ac.drop_worst===1?' selected':'') + '>Вычесть 1 худший этап</option></select></label>' +
-                '<label style="display:flex; justify-content:space-between; align-items:center;"><span>Лимиты квалификации (Т/У/С):</span><select onchange="var p=this.value.split(','); getActiveChampionship().quali_limits={line:+p[0],angle:+p[1],style:+p[2]}; if(typeof tourneyData!=='undefined'&&tourneyData){tourneyData.quali_limits=Object.assign({},getActiveChampionship().quali_limits);} saveSeasonData(true);" style="background:#12161E; color:#F3F5F8; border:1px solid #333D4E; border-radius:4px; padding:5px 8px;"><option value="40,30,30"' + (lim.line===40?' selected':'') + '>40 / 30 / 30</option><option value="60,20,20"' + (lim.line===60?' selected':'') + '>60 / 20 / 20</option><option value="35,35,30"' + (lim.line===35?' selected':'') + '>35 / 35 / 30</option></select></label>' +
+                '<label style="display:flex; justify-content:space-between; align-items:center;"><span>Лимиты квалификации (Т/У/С):</span><select onchange="setActiveChampQualiLimits(this.value)" style="background:#12161E; color:#F3F5F8; border:1px solid #333D4E; border-radius:4px; padding:5px 8px;"><option value="40,30,30"' + (lim.line===40?' selected':'') + '>40 / 30 / 30</option><option value="60,20,20"' + (lim.line===60?' selected':'') + '>60 / 20 / 20</option><option value="35,35,30"' + (lim.line===35?' selected':'') + '>35 / 35 / 30</option></select></label>' +
               '</div>' +
             '</div>' +
             '<div style="background:#0A0C10; border:1px solid #232A36; border-radius:6px; padding:14px;">' +
