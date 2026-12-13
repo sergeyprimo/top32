@@ -9,7 +9,7 @@
   "stage": "quali",
   "active_battle_id": 1,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1iJmZQVZWJNTDS436UR_lrh780GLUlIdWcRUNne0muXc/export?format=csv&gid=0",
-  "last_updated": 1797155954063,
+  "last_updated": 1797156020511,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -176,14 +176,15 @@
       "group": "B",
       "car": "TOYOTA CHASER ",
       "number": "11",
-      "run1": 0,
+      "run1": 86,
       "run2": 0,
-      "best": 0,
+      "best": 86,
       "status": "qualified",
       "is_placeholder": false,
-      "total": 0,
-      "single_best": 0,
-      "worse": 0
+      "total": 86,
+      "single_best": 86,
+      "worse": 0,
+      "_local_edit_time": 1797156020510
     },
     {
       "rank": 11,
@@ -3357,20 +3358,20 @@
   "auth_revoked_at": 1797029043809,
   "quali_scores_reset_at": 1795906339109,
   "active_quali_pilot": {
-    "name": "Никита Демидов",
-    "car": "VDC BMW E92",
-    "number": "10",
-    "seed": 10,
+    "name": "Максим Двоеглазов",
+    "car": "TOYOTA CHASER ",
+    "number": "11",
+    "seed": 11,
     "group": "B",
     "runAttempt": 1,
-    "run1": 0,
+    "run1": 86,
     "run2": 0,
     "r1_cats": null,
     "r2_cats": null,
     "r1_manual": false,
     "r2_manual": false,
-    "best": 0,
-    "timestamp": 1797155952131
+    "best": 86,
+    "timestamp": 1797156020510
   },
   "telemetry_url": "https://d8542fc4c59ae8.app.lhr.life",
   "quali_limits": {
