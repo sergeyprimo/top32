@@ -9,7 +9,7 @@
   "stage": "top32",
   "active_battle_id": 1,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1iJmZQVZWJNTDS436UR_lrh780GLUlIdWcRUNne0muXc/export?format=csv&gid=0",
-  "last_updated": 1797159377543,
+  "last_updated": 1797159380339,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -19,6 +19,74 @@
     {
       "rank": 1,
       "seed": 1,
+      "name": "Илья Гештарев",
+      "group": "C",
+      "car": "BMW E92",
+      "number": "21",
+      "run1": 95,
+      "run2": 97,
+      "best": 97,
+      "status": "qualified",
+      "is_placeholder": false,
+      "total": 192,
+      "single_best": 97,
+      "worse": 95,
+      "_local_edit_time": 1797157381284
+    },
+    {
+      "rank": 2,
+      "seed": 2,
+      "name": "Даниил Мигунов",
+      "group": "D",
+      "car": "BMW G87",
+      "number": "30",
+      "run1": 90,
+      "run2": 97,
+      "best": 97,
+      "status": "qualified",
+      "is_placeholder": false,
+      "total": 187,
+      "single_best": 97,
+      "worse": 90,
+      "_local_edit_time": 1797158806106
+    },
+    {
+      "rank": 3,
+      "seed": 3,
+      "name": "Арсений Цареградцев",
+      "group": "D",
+      "car": "VDC BMW G87 ",
+      "number": "31",
+      "run1": 95,
+      "run2": 86,
+      "best": 95,
+      "status": "qualified",
+      "is_placeholder": false,
+      "total": 181,
+      "single_best": 95,
+      "worse": 86,
+      "_local_edit_time": 1797159008952
+    },
+    {
+      "rank": 4,
+      "seed": 4,
+      "name": "Артем Антропов",
+      "group": "C",
+      "car": "BMW M2 G87",
+      "number": "17",
+      "run1": 89,
+      "run2": 92,
+      "best": 92,
+      "status": "qualified",
+      "is_placeholder": false,
+      "total": 181,
+      "single_best": 92,
+      "worse": 89,
+      "_local_edit_time": 1797156893245
+    },
+    {
+      "rank": 5,
+      "seed": 5,
       "name": "Arhip Mashurin",
       "group": "A",
       "car": "BMW E36 Compact",
@@ -34,127 +102,42 @@
       "_local_edit_time": 1797154502791
     },
     {
-      "rank": 2,
-      "seed": 2,
-      "name": "Никита Троценко",
-      "group": "A",
-      "car": "BMW M2 G87",
-      "number": "2",
-      "run1": 80,
-      "run2": 60,
-      "best": 80,
-      "status": "qualified",
-      "is_placeholder": false,
-      "total": 140,
-      "single_best": 80,
-      "worse": 60,
-      "_local_edit_time": 1797154681567
-    },
-    {
-      "rank": 3,
-      "seed": 3,
-      "name": "Царегородцев Юрий",
-      "group": "A",
-      "car": "Corvette C6",
-      "number": "3",
-      "run1": 60,
-      "run2": 54,
-      "best": 60,
-      "status": "qualified",
-      "is_placeholder": false,
-      "total": 114,
-      "single_best": 60,
-      "worse": 54,
-      "_local_edit_time": 1797154833391
-    },
-    {
-      "rank": 4,
-      "seed": 4,
-      "name": "Иван Самарин",
-      "group": "A",
-      "car": "Mustang RTR",
-      "number": "4",
-      "run1": 85,
-      "run2": 85,
-      "best": 85,
-      "status": "qualified",
-      "is_placeholder": false,
-      "total": 170,
-      "single_best": 85,
-      "worse": 85,
-      "_local_edit_time": 1797154964071
-    },
-    {
-      "rank": 5,
-      "seed": 5,
-      "name": "Загуменников Андрей",
-      "group": "A",
-      "car": "Mark II 100",
-      "number": "5",
-      "run1": 1,
-      "run2": 12,
-      "best": 12,
-      "status": "qualified",
-      "is_placeholder": false,
-      "total": 13,
-      "single_best": 12,
-      "worse": 1,
-      "_local_edit_time": 1797155091215
-    },
-    {
       "rank": 6,
       "seed": 6,
-      "name": "Некрасов Герман",
-      "group": "A",
-      "car": "Corvette C6 Сан Саныч",
-      "number": "6",
-      "run1": 47,
-      "run2": 65,
-      "best": 65,
+      "name": "Владимир Кротов",
+      "group": "B",
+      "car": "MUSTANG ",
+      "number": "16",
+      "run1": 91,
+      "run2": 86,
+      "best": 91,
       "status": "qualified",
       "is_placeholder": false,
-      "total": 112,
-      "single_best": 65,
-      "worse": 47,
-      "_local_edit_time": 1797155214799
+      "total": 177,
+      "single_best": 91,
+      "worse": 86,
+      "_local_edit_time": 1797156382974
     },
     {
       "rank": 7,
       "seed": 7,
-      "name": "Георгий Истомин",
-      "group": "A",
-      "car": "VDC Skyline R33",
-      "number": "7",
-      "run1": 80,
-      "run2": 79,
-      "best": 80,
+      "name": "Артем Чемоданов",
+      "group": "D",
+      "car": "BMW M2 G87 Long",
+      "number": "26",
+      "run1": 91,
+      "run2": 72,
+      "best": 91,
       "status": "qualified",
       "is_placeholder": false,
-      "total": 159,
-      "single_best": 80,
-      "worse": 79,
-      "_local_edit_time": 1797155333609
+      "total": 163,
+      "single_best": 91,
+      "worse": 72,
+      "_local_edit_time": 1797158290715
     },
     {
       "rank": 8,
       "seed": 8,
-      "name": "Мокрицкий Владислав",
-      "group": "A",
-      "car": "VDC BMW E92",
-      "number": "8",
-      "run1": 64,
-      "run2": 54,
-      "best": 64,
-      "status": "qualified",
-      "is_placeholder": false,
-      "total": 118,
-      "single_best": 64,
-      "worse": 54,
-      "_local_edit_time": 1797155451358
-    },
-    {
-      "rank": 9,
-      "seed": 9,
       "name": "Платон Власевский",
       "group": "B",
       "car": "VDC Silvia PS13",
@@ -170,8 +153,25 @@
       "_local_edit_time": 1797155939743
     },
     {
+      "rank": 9,
+      "seed": 9,
+      "name": "Kirill Zaiets",
+      "group": "D",
+      "car": "BMW E92 ",
+      "number": "32",
+      "run1": 86,
+      "run2": 86,
+      "best": 86,
+      "status": "qualified",
+      "is_placeholder": false,
+      "total": 172,
+      "single_best": 86,
+      "worse": 86,
+      "_local_edit_time": 1797159135322
+    },
+    {
       "rank": 10,
-      "seed": 11,
+      "seed": 10,
       "name": "Максим Двоеглазов",
       "group": "B",
       "car": "TOYOTA CHASER ",
@@ -188,126 +188,24 @@
     },
     {
       "rank": 11,
-      "seed": 15,
-      "name": "Дмитрий Беляков",
-      "group": "B",
-      "car": "VDC BMW E36 HGK",
-      "number": "15",
-      "run1": 40,
-      "run2": 72,
-      "best": 72,
-      "status": "qualified",
-      "is_placeholder": false,
-      "total": 112,
-      "single_best": 72,
-      "worse": 40,
-      "_local_edit_time": 1797156230086
-    },
-    {
-      "rank": 12,
-      "seed": 16,
-      "name": "Владимир Кротов",
-      "group": "B",
-      "car": "MUSTANG ",
-      "number": "16",
-      "run1": 91,
-      "run2": 86,
-      "best": 91,
-      "status": "qualified",
-      "is_placeholder": false,
-      "total": 177,
-      "single_best": 91,
-      "worse": 86,
-      "_local_edit_time": 1797156382974
-    },
-    {
-      "rank": 13,
-      "seed": 17,
-      "name": "Артем Антропов",
-      "group": "C",
-      "car": "BMW M2 G87",
-      "number": "17",
-      "run1": 89,
-      "run2": 92,
-      "best": 92,
-      "status": "qualified",
-      "is_placeholder": false,
-      "total": 181,
-      "single_best": 92,
-      "worse": 89,
-      "_local_edit_time": 1797156893245
-    },
-    {
-      "rank": 14,
-      "seed": 18,
-      "name": "Майгарин Азамат",
-      "group": "C",
-      "car": "BMW E36 KZ Fighter ",
-      "number": "18",
-      "run1": 80,
-      "run2": 50,
-      "best": 80,
-      "status": "qualified",
-      "is_placeholder": false,
-      "total": 130,
-      "single_best": 80,
-      "worse": 50,
-      "_local_edit_time": 1797156998092
-    },
-    {
-      "rank": 15,
-      "seed": 19,
-      "name": "Кирилл Мацкевич",
-      "group": "C",
-      "car": "BMW M2 G87",
-      "number": "19",
-      "run1": 82,
+      "seed": 11,
+      "name": "Иван Самарин",
+      "group": "A",
+      "car": "Mustang RTR",
+      "number": "4",
+      "run1": 85,
       "run2": 85,
       "best": 85,
       "status": "qualified",
       "is_placeholder": false,
-      "total": 167,
+      "total": 170,
       "single_best": 85,
-      "worse": 82,
-      "_local_edit_time": 1797157135684
+      "worse": 85,
+      "_local_edit_time": 1797154964071
     },
     {
-      "rank": 16,
-      "seed": 20,
-      "name": "Истратий Дима",
-      "group": "C",
-      "car": "BMW F20",
-      "number": "20",
-      "run1": 84,
-      "run2": 84,
-      "best": 84,
-      "status": "qualified",
-      "is_placeholder": false,
-      "total": 168,
-      "single_best": 84,
-      "worse": 84,
-      "_local_edit_time": 1797157269885
-    },
-    {
-      "rank": 17,
-      "seed": 21,
-      "name": "Илья Гештарев",
-      "group": "C",
-      "car": "BMW E92",
-      "number": "21",
-      "run1": 95,
-      "run2": 97,
-      "best": 97,
-      "status": "qualified",
-      "is_placeholder": false,
-      "total": 192,
-      "single_best": 97,
-      "worse": 95,
-      "_local_edit_time": 1797157381284
-    },
-    {
-      "rank": 18,
-      "seed": 22,
+      "rank": 12,
+      "seed": 12,
       "name": "Сергей Карпоев",
       "group": "C",
       "car": "BMW E36",
@@ -323,25 +221,59 @@
       "_local_edit_time": 1797157494749
     },
     {
-      "rank": 19,
-      "seed": 23,
-      "name": "Вадик Зеленов",
-      "group": "C",
-      "car": "BMW F87 ",
-      "number": "23",
-      "run1": 75,
-      "run2": 79,
-      "best": 79,
+      "rank": 13,
+      "seed": 13,
+      "name": "Ильнур Сембаев",
+      "group": "D",
+      "car": "BMW G87 ",
+      "number": "29",
+      "run1": 85,
+      "run2": 85,
+      "best": 85,
       "status": "qualified",
       "is_placeholder": false,
-      "total": 154,
-      "single_best": 79,
-      "worse": 75,
-      "_local_edit_time": 1797157622865
+      "total": 170,
+      "single_best": 85,
+      "worse": 85,
+      "_local_edit_time": 1797158674802
     },
     {
-      "rank": 20,
-      "seed": 24,
+      "rank": 14,
+      "seed": 14,
+      "name": "Кирилл Мацкевич",
+      "group": "C",
+      "car": "BMW M2 G87",
+      "number": "19",
+      "run1": 82,
+      "run2": 85,
+      "best": 85,
+      "status": "qualified",
+      "is_placeholder": false,
+      "total": 167,
+      "single_best": 85,
+      "worse": 82,
+      "_local_edit_time": 1797157135684
+    },
+    {
+      "rank": 15,
+      "seed": 15,
+      "name": "Истратий Дима",
+      "group": "C",
+      "car": "BMW F20",
+      "number": "20",
+      "run1": 84,
+      "run2": 84,
+      "best": 84,
+      "status": "qualified",
+      "is_placeholder": false,
+      "total": 168,
+      "single_best": 84,
+      "worse": 84,
+      "_local_edit_time": 1797157269885
+    },
+    {
+      "rank": 16,
+      "seed": 16,
       "name": "Виталий Кружков",
       "group": "C",
       "car": "BMW F87",
@@ -357,25 +289,93 @@
       "_local_edit_time": 1797157728596
     },
     {
-      "rank": 21,
-      "seed": 26,
-      "name": "Артем Чемоданов",
+      "rank": 17,
+      "seed": 17,
+      "name": "Михаил Унгефухт",
       "group": "D",
-      "car": "BMW M2 G87 Long",
-      "number": "26",
-      "run1": 91,
-      "run2": 72,
-      "best": 91,
+      "car": "MUSTANG S197",
+      "number": "28",
+      "run1": 77,
+      "run2": 82,
+      "best": 82,
       "status": "qualified",
       "is_placeholder": false,
-      "total": 163,
-      "single_best": 91,
-      "worse": 72,
-      "_local_edit_time": 1797158290715
+      "total": 159,
+      "single_best": 82,
+      "worse": 77,
+      "_local_edit_time": 1797158551371
+    },
+    {
+      "rank": 18,
+      "seed": 18,
+      "name": "Георгий Истомин",
+      "group": "A",
+      "car": "VDC Skyline R33",
+      "number": "7",
+      "run1": 80,
+      "run2": 79,
+      "best": 80,
+      "status": "qualified",
+      "is_placeholder": false,
+      "total": 159,
+      "single_best": 80,
+      "worse": 79,
+      "_local_edit_time": 1797155333609
+    },
+    {
+      "rank": 19,
+      "seed": 19,
+      "name": "Никита Троценко",
+      "group": "A",
+      "car": "BMW M2 G87",
+      "number": "2",
+      "run1": 80,
+      "run2": 60,
+      "best": 80,
+      "status": "qualified",
+      "is_placeholder": false,
+      "total": 140,
+      "single_best": 80,
+      "worse": 60,
+      "_local_edit_time": 1797154681567
+    },
+    {
+      "rank": 20,
+      "seed": 20,
+      "name": "Майгарин Азамат",
+      "group": "C",
+      "car": "BMW E36 KZ Fighter ",
+      "number": "18",
+      "run1": 80,
+      "run2": 50,
+      "best": 80,
+      "status": "qualified",
+      "is_placeholder": false,
+      "total": 130,
+      "single_best": 80,
+      "worse": 50,
+      "_local_edit_time": 1797156998092
+    },
+    {
+      "rank": 21,
+      "seed": 21,
+      "name": "Вадик Зеленов",
+      "group": "C",
+      "car": "BMW F87 ",
+      "number": "23",
+      "run1": 75,
+      "run2": 79,
+      "best": 79,
+      "status": "qualified",
+      "is_placeholder": false,
+      "total": 154,
+      "single_best": 79,
+      "worse": 75,
+      "_local_edit_time": 1797157622865
     },
     {
       "rank": 22,
-      "seed": 27,
+      "seed": 22,
       "name": "Денис Истратий",
       "group": "D",
       "car": "LAUREL C35",
@@ -392,92 +392,92 @@
     },
     {
       "rank": 23,
-      "seed": 28,
-      "name": "Михаил Унгефухт",
-      "group": "D",
-      "car": "MUSTANG S197",
-      "number": "28",
-      "run1": 77,
-      "run2": 82,
-      "best": 82,
+      "seed": 23,
+      "name": "Дмитрий Беляков",
+      "group": "B",
+      "car": "VDC BMW E36 HGK",
+      "number": "15",
+      "run1": 40,
+      "run2": 72,
+      "best": 72,
       "status": "qualified",
       "is_placeholder": false,
-      "total": 159,
-      "single_best": 82,
-      "worse": 77,
-      "_local_edit_time": 1797158551371
+      "total": 112,
+      "single_best": 72,
+      "worse": 40,
+      "_local_edit_time": 1797156230086
     },
     {
       "rank": 24,
-      "seed": 29,
-      "name": "Ильнур Сембаев",
-      "group": "D",
-      "car": "BMW G87 ",
-      "number": "29",
-      "run1": 85,
-      "run2": 85,
-      "best": 85,
+      "seed": 24,
+      "name": "Некрасов Герман",
+      "group": "A",
+      "car": "Corvette C6 Сан Саныч",
+      "number": "6",
+      "run1": 47,
+      "run2": 65,
+      "best": 65,
       "status": "qualified",
       "is_placeholder": false,
-      "total": 170,
-      "single_best": 85,
-      "worse": 85,
-      "_local_edit_time": 1797158674802
+      "total": 112,
+      "single_best": 65,
+      "worse": 47,
+      "_local_edit_time": 1797155214799
     },
     {
       "rank": 25,
-      "seed": 30,
-      "name": "Даниил Мигунов",
-      "group": "D",
-      "car": "BMW G87",
-      "number": "30",
-      "run1": 90,
-      "run2": 97,
-      "best": 97,
+      "seed": 25,
+      "name": "Мокрицкий Владислав",
+      "group": "A",
+      "car": "VDC BMW E92",
+      "number": "8",
+      "run1": 64,
+      "run2": 54,
+      "best": 64,
       "status": "qualified",
       "is_placeholder": false,
-      "total": 187,
-      "single_best": 97,
-      "worse": 90,
-      "_local_edit_time": 1797158806106
+      "total": 118,
+      "single_best": 64,
+      "worse": 54,
+      "_local_edit_time": 1797155451358
     },
     {
       "rank": 26,
-      "seed": 31,
-      "name": "Арсений Цареградцев",
-      "group": "D",
-      "car": "VDC BMW G87 ",
-      "number": "31",
-      "run1": 95,
-      "run2": 86,
-      "best": 95,
+      "seed": 26,
+      "name": "Царегородцев Юрий",
+      "group": "A",
+      "car": "Corvette C6",
+      "number": "3",
+      "run1": 60,
+      "run2": 54,
+      "best": 60,
       "status": "qualified",
       "is_placeholder": false,
-      "total": 181,
-      "single_best": 95,
-      "worse": 86,
-      "_local_edit_time": 1797159008952
+      "total": 114,
+      "single_best": 60,
+      "worse": 54,
+      "_local_edit_time": 1797154833391
     },
     {
       "rank": 27,
-      "seed": 32,
-      "name": "Kirill Zaiets",
-      "group": "D",
-      "car": "BMW E92 ",
-      "number": "32",
-      "run1": 86,
-      "run2": 86,
-      "best": 86,
+      "seed": 27,
+      "name": "Загуменников Андрей",
+      "group": "A",
+      "car": "Mark II 100",
+      "number": "5",
+      "run1": 1,
+      "run2": 12,
+      "best": 12,
       "status": "qualified",
       "is_placeholder": false,
-      "total": 172,
-      "single_best": 86,
-      "worse": 86,
-      "_local_edit_time": 1797159135322
+      "total": 13,
+      "single_best": 12,
+      "worse": 1,
+      "_local_edit_time": 1797155091215
     },
     {
       "rank": 28,
-      "seed": 10,
+      "seed": 28,
       "name": "Никита Демидов",
       "group": "HEALTH",
       "car": "VDC BMW E92",
@@ -494,7 +494,7 @@
     },
     {
       "rank": 29,
-      "seed": 12,
+      "seed": 29,
       "name": "Николай Краевский",
       "group": "HEALTH",
       "car": "MARK II JZX 90",
@@ -511,7 +511,7 @@
     },
     {
       "rank": 30,
-      "seed": 13,
+      "seed": 30,
       "name": "Денежкин Никита",
       "group": "HEALTH",
       "car": "VDC BMW F22",
@@ -528,7 +528,7 @@
     },
     {
       "rank": 31,
-      "seed": 14,
+      "seed": 31,
       "name": "Никита Вольский",
       "group": "HEALTH",
       "car": "VDC BMW E92",
@@ -545,7 +545,7 @@
     },
     {
       "rank": 32,
-      "seed": 25,
+      "seed": 32,
       "name": "Александр Свидлов",
       "group": "HEALTH",
       "car": "VDC MUSTANG ",
@@ -1589,23 +1589,24 @@
       "stage": "top32",
       "lead": {
         "seed": 1,
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
+        "name": "Илья Гештарев",
+        "car": "BMW E92",
         "number": "1",
-        "country": "RU",
-        "is_placeholder": true
+        "quali_score": 97,
+        "is_placeholder": false,
+        "best": 97
       },
       "chase": {
         "seed": 32,
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
+        "name": "Александр Свидлов",
+        "car": "VDC MUSTANG ",
         "number": "32",
-        "country": "RU",
-        "is_placeholder": true
+        "quali_score": 0,
+        "is_placeholder": false
       },
       "winner": null,
       "status": "live",
-      "is_direct_quali": false,
+      "is_direct_quali": true,
       "judges": [
         {
           "name": "С1",
@@ -1628,23 +1629,25 @@
       "stage": "top32",
       "lead": {
         "seed": 16,
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
+        "name": "Виталий Кружков",
+        "car": "BMW F87",
         "number": "16",
-        "country": "RU",
-        "is_placeholder": true
+        "quali_score": 84,
+        "is_placeholder": false,
+        "best": 84
       },
       "chase": {
         "seed": 17,
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
+        "name": "Михаил Унгефухт",
+        "car": "MUSTANG S197",
         "number": "17",
-        "country": "RU",
-        "is_placeholder": true
+        "quali_score": 82,
+        "is_placeholder": false,
+        "best": 82
       },
       "winner": null,
       "status": "upcoming",
-      "is_direct_quali": false,
+      "is_direct_quali": true,
       "judges": [
         {
           "name": "С1",
@@ -1667,23 +1670,25 @@
       "stage": "top32",
       "lead": {
         "seed": 8,
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
+        "name": "Платон Власевский",
+        "car": "VDC Silvia PS13",
         "number": "8",
-        "country": "RU",
-        "is_placeholder": true
+        "quali_score": 88,
+        "is_placeholder": false,
+        "best": 88
       },
       "chase": {
         "seed": 25,
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
+        "name": "Мокрицкий Владислав",
+        "car": "VDC BMW E92",
         "number": "25",
-        "country": "RU",
-        "is_placeholder": true
+        "quali_score": 64,
+        "is_placeholder": false,
+        "best": 64
       },
       "winner": null,
       "status": "upcoming",
-      "is_direct_quali": false,
+      "is_direct_quali": true,
       "judges": [
         {
           "name": "С1",
@@ -1706,23 +1711,25 @@
       "stage": "top32",
       "lead": {
         "seed": 9,
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
+        "name": "Kirill Zaiets",
+        "car": "BMW E92 ",
         "number": "9",
-        "country": "RU",
-        "is_placeholder": true
+        "quali_score": 86,
+        "is_placeholder": false,
+        "best": 86
       },
       "chase": {
         "seed": 24,
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
+        "name": "Некрасов Герман",
+        "car": "Corvette C6 Сан Саныч",
         "number": "24",
-        "country": "RU",
-        "is_placeholder": true
+        "quali_score": 65,
+        "is_placeholder": false,
+        "best": 65
       },
       "winner": null,
       "status": "upcoming",
-      "is_direct_quali": false,
+      "is_direct_quali": true,
       "judges": [
         {
           "name": "С1",
@@ -1745,23 +1752,24 @@
       "stage": "top32",
       "lead": {
         "seed": 4,
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
+        "name": "Артем Антропов",
+        "car": "BMW M2 G87",
         "number": "4",
-        "country": "RU",
-        "is_placeholder": true
+        "quali_score": 92,
+        "is_placeholder": false,
+        "best": 92
       },
       "chase": {
         "seed": 29,
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
+        "name": "Николай Краевский",
+        "car": "MARK II JZX 90",
         "number": "29",
-        "country": "RU",
-        "is_placeholder": true
+        "quali_score": 0,
+        "is_placeholder": false
       },
       "winner": null,
       "status": "upcoming",
-      "is_direct_quali": false,
+      "is_direct_quali": true,
       "judges": [
         {
           "name": "С1",
@@ -1784,23 +1792,25 @@
       "stage": "top32",
       "lead": {
         "seed": 13,
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
+        "name": "Ильнур Сембаев",
+        "car": "BMW G87 ",
         "number": "13",
-        "country": "RU",
-        "is_placeholder": true
+        "quali_score": 85,
+        "is_placeholder": false,
+        "best": 85
       },
       "chase": {
         "seed": 20,
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
+        "name": "Майгарин Азамат",
+        "car": "BMW E36 KZ Fighter ",
         "number": "20",
-        "country": "RU",
-        "is_placeholder": true
+        "quali_score": 80,
+        "is_placeholder": false,
+        "best": 80
       },
       "winner": null,
       "status": "upcoming",
-      "is_direct_quali": false,
+      "is_direct_quali": true,
       "judges": [
         {
           "name": "С1",
@@ -1823,23 +1833,24 @@
       "stage": "top32",
       "lead": {
         "seed": 5,
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
+        "name": "Arhip Mashurin",
+        "car": "BMW E36 Compact",
         "number": "5",
-        "country": "RU",
-        "is_placeholder": true
+        "quali_score": 91,
+        "is_placeholder": false,
+        "best": 91
       },
       "chase": {
         "seed": 28,
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
+        "name": "Никита Демидов",
+        "car": "VDC BMW E92",
         "number": "28",
-        "country": "RU",
-        "is_placeholder": true
+        "quali_score": 0,
+        "is_placeholder": false
       },
       "winner": null,
       "status": "upcoming",
-      "is_direct_quali": false,
+      "is_direct_quali": true,
       "judges": [
         {
           "name": "С1",
@@ -1862,23 +1873,25 @@
       "stage": "top32",
       "lead": {
         "seed": 12,
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
+        "name": "Сергей Карпоев",
+        "car": "BMW E36",
         "number": "12",
-        "country": "RU",
-        "is_placeholder": true
+        "quali_score": 85,
+        "is_placeholder": false,
+        "best": 85
       },
       "chase": {
         "seed": 21,
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
+        "name": "Вадик Зеленов",
+        "car": "BMW F87 ",
         "number": "21",
-        "country": "RU",
-        "is_placeholder": true
+        "quali_score": 79,
+        "is_placeholder": false,
+        "best": 79
       },
       "winner": null,
       "status": "upcoming",
-      "is_direct_quali": false,
+      "is_direct_quali": true,
       "judges": [
         {
           "name": "С1",
@@ -1901,23 +1914,24 @@
       "stage": "top32",
       "lead": {
         "seed": 2,
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
+        "name": "Даниил Мигунов",
+        "car": "BMW G87",
         "number": "2",
-        "country": "RU",
-        "is_placeholder": true
+        "quali_score": 97,
+        "is_placeholder": false,
+        "best": 97
       },
       "chase": {
         "seed": 31,
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
+        "name": "Никита Вольский",
+        "car": "VDC BMW E92",
         "number": "31",
-        "country": "RU",
-        "is_placeholder": true
+        "quali_score": 0,
+        "is_placeholder": false
       },
       "winner": null,
       "status": "upcoming",
-      "is_direct_quali": false,
+      "is_direct_quali": true,
       "judges": [
         {
           "name": "С1",
@@ -1940,23 +1954,25 @@
       "stage": "top32",
       "lead": {
         "seed": 15,
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
+        "name": "Истратий Дима",
+        "car": "BMW F20",
         "number": "15",
-        "country": "RU",
-        "is_placeholder": true
+        "quali_score": 84,
+        "is_placeholder": false,
+        "best": 84
       },
       "chase": {
         "seed": 18,
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
+        "name": "Георгий Истомин",
+        "car": "VDC Skyline R33",
         "number": "18",
-        "country": "RU",
-        "is_placeholder": true
+        "quali_score": 80,
+        "is_placeholder": false,
+        "best": 80
       },
       "winner": null,
       "status": "upcoming",
-      "is_direct_quali": false,
+      "is_direct_quali": true,
       "judges": [
         {
           "name": "С1",
@@ -1979,23 +1995,25 @@
       "stage": "top32",
       "lead": {
         "seed": 7,
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
+        "name": "Артем Чемоданов",
+        "car": "BMW M2 G87 Long",
         "number": "7",
-        "country": "RU",
-        "is_placeholder": true
+        "quali_score": 91,
+        "is_placeholder": false,
+        "best": 91
       },
       "chase": {
         "seed": 26,
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
+        "name": "Царегородцев Юрий",
+        "car": "Corvette C6",
         "number": "26",
-        "country": "RU",
-        "is_placeholder": true
+        "quali_score": 60,
+        "is_placeholder": false,
+        "best": 60
       },
       "winner": null,
       "status": "upcoming",
-      "is_direct_quali": false,
+      "is_direct_quali": true,
       "judges": [
         {
           "name": "С1",
@@ -2018,23 +2036,25 @@
       "stage": "top32",
       "lead": {
         "seed": 10,
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
+        "name": "Максим Двоеглазов",
+        "car": "TOYOTA CHASER ",
         "number": "10",
-        "country": "RU",
-        "is_placeholder": true
+        "quali_score": 86,
+        "is_placeholder": false,
+        "best": 86
       },
       "chase": {
         "seed": 23,
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
+        "name": "Дмитрий Беляков",
+        "car": "VDC BMW E36 HGK",
         "number": "23",
-        "country": "RU",
-        "is_placeholder": true
+        "quali_score": 72,
+        "is_placeholder": false,
+        "best": 72
       },
       "winner": null,
       "status": "upcoming",
-      "is_direct_quali": false,
+      "is_direct_quali": true,
       "judges": [
         {
           "name": "С1",
@@ -2057,23 +2077,24 @@
       "stage": "top32",
       "lead": {
         "seed": 3,
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
+        "name": "Арсений Цареградцев",
+        "car": "VDC BMW G87 ",
         "number": "3",
-        "country": "RU",
-        "is_placeholder": true
+        "quali_score": 95,
+        "is_placeholder": false,
+        "best": 95
       },
       "chase": {
         "seed": 30,
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
+        "name": "Денежкин Никита",
+        "car": "VDC BMW F22",
         "number": "30",
-        "country": "RU",
-        "is_placeholder": true
+        "quali_score": 0,
+        "is_placeholder": false
       },
       "winner": null,
       "status": "upcoming",
-      "is_direct_quali": false,
+      "is_direct_quali": true,
       "judges": [
         {
           "name": "С1",
@@ -2096,23 +2117,25 @@
       "stage": "top32",
       "lead": {
         "seed": 14,
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
+        "name": "Кирилл Мацкевич",
+        "car": "BMW M2 G87",
         "number": "14",
-        "country": "RU",
-        "is_placeholder": true
+        "quali_score": 85,
+        "is_placeholder": false,
+        "best": 85
       },
       "chase": {
         "seed": 19,
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
+        "name": "Никита Троценко",
+        "car": "BMW M2 G87",
         "number": "19",
-        "country": "RU",
-        "is_placeholder": true
+        "quali_score": 80,
+        "is_placeholder": false,
+        "best": 80
       },
       "winner": null,
       "status": "upcoming",
-      "is_direct_quali": false,
+      "is_direct_quali": true,
       "judges": [
         {
           "name": "С1",
@@ -2135,23 +2158,25 @@
       "stage": "top32",
       "lead": {
         "seed": 6,
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
+        "name": "Владимир Кротов",
+        "car": "MUSTANG ",
         "number": "6",
-        "country": "RU",
-        "is_placeholder": true
+        "quali_score": 91,
+        "is_placeholder": false,
+        "best": 91
       },
       "chase": {
         "seed": 27,
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
+        "name": "Загуменников Андрей",
+        "car": "Mark II 100",
         "number": "27",
-        "country": "RU",
-        "is_placeholder": true
+        "quali_score": 12,
+        "is_placeholder": false,
+        "best": 12
       },
       "winner": null,
       "status": "upcoming",
-      "is_direct_quali": false,
+      "is_direct_quali": true,
       "judges": [
         {
           "name": "С1",
@@ -2174,23 +2199,25 @@
       "stage": "top32",
       "lead": {
         "seed": 11,
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
+        "name": "Иван Самарин",
+        "car": "Mustang RTR",
         "number": "11",
-        "country": "RU",
-        "is_placeholder": true
+        "quali_score": 85,
+        "is_placeholder": false,
+        "best": 85
       },
       "chase": {
         "seed": 22,
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
+        "name": "Денис Истратий",
+        "car": "LAUREL C35",
         "number": "22",
-        "country": "RU",
-        "is_placeholder": true
+        "quali_score": 73,
+        "is_placeholder": false,
+        "best": 73
       },
       "winner": null,
       "status": "upcoming",
-      "is_direct_quali": false,
+      "is_direct_quali": true,
       "judges": [
         {
           "name": "С1",
@@ -2216,23 +2243,18 @@
       "pair_title": "ТОП-16 • ХИТ #1",
       "lead": {
         "seed": "—",
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
-        "number": "—",
-        "country": "RU",
+        "name": "Победитель Хита #1",
+        "car": "Ожидание заезда",
         "is_placeholder": true
       },
       "chase": {
         "seed": "—",
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
-        "number": "—",
-        "country": "RU",
+        "name": "Победитель Хита #2",
+        "car": "Ожидание заезда",
         "is_placeholder": true
       },
       "winner": null,
       "status": "waiting",
-      "is_direct_quali": false,
       "judges": [
         {
           "name": "С1",
@@ -2256,23 +2278,18 @@
       "pair_title": "ТОП-16 • ХИТ #2",
       "lead": {
         "seed": "—",
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
-        "number": "—",
-        "country": "RU",
+        "name": "Победитель Хита #3",
+        "car": "Ожидание заезда",
         "is_placeholder": true
       },
       "chase": {
         "seed": "—",
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
-        "number": "—",
-        "country": "RU",
+        "name": "Победитель Хита #4",
+        "car": "Ожидание заезда",
         "is_placeholder": true
       },
       "winner": null,
       "status": "waiting",
-      "is_direct_quali": false,
       "judges": [
         {
           "name": "С1",
@@ -2296,23 +2313,18 @@
       "pair_title": "ТОП-16 • ХИТ #3",
       "lead": {
         "seed": "—",
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
-        "number": "—",
-        "country": "RU",
+        "name": "Победитель Хита #5",
+        "car": "Ожидание заезда",
         "is_placeholder": true
       },
       "chase": {
         "seed": "—",
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
-        "number": "—",
-        "country": "RU",
+        "name": "Победитель Хита #6",
+        "car": "Ожидание заезда",
         "is_placeholder": true
       },
       "winner": null,
       "status": "waiting",
-      "is_direct_quali": false,
       "judges": [
         {
           "name": "С1",
@@ -2336,23 +2348,18 @@
       "pair_title": "ТОП-16 • ХИТ #4",
       "lead": {
         "seed": "—",
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
-        "number": "—",
-        "country": "RU",
+        "name": "Победитель Хита #7",
+        "car": "Ожидание заезда",
         "is_placeholder": true
       },
       "chase": {
         "seed": "—",
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
-        "number": "—",
-        "country": "RU",
+        "name": "Победитель Хита #8",
+        "car": "Ожидание заезда",
         "is_placeholder": true
       },
       "winner": null,
       "status": "waiting",
-      "is_direct_quali": false,
       "judges": [
         {
           "name": "С1",
@@ -2376,23 +2383,18 @@
       "pair_title": "ТОП-16 • ХИТ #5",
       "lead": {
         "seed": "—",
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
-        "number": "—",
-        "country": "RU",
+        "name": "Победитель Хита #9",
+        "car": "Ожидание заезда",
         "is_placeholder": true
       },
       "chase": {
         "seed": "—",
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
-        "number": "—",
-        "country": "RU",
+        "name": "Победитель Хита #10",
+        "car": "Ожидание заезда",
         "is_placeholder": true
       },
       "winner": null,
       "status": "waiting",
-      "is_direct_quali": false,
       "judges": [
         {
           "name": "С1",
@@ -2416,23 +2418,18 @@
       "pair_title": "ТОП-16 • ХИТ #6",
       "lead": {
         "seed": "—",
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
-        "number": "—",
-        "country": "RU",
+        "name": "Победитель Хита #11",
+        "car": "Ожидание заезда",
         "is_placeholder": true
       },
       "chase": {
         "seed": "—",
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
-        "number": "—",
-        "country": "RU",
+        "name": "Победитель Хита #12",
+        "car": "Ожидание заезда",
         "is_placeholder": true
       },
       "winner": null,
       "status": "waiting",
-      "is_direct_quali": false,
       "judges": [
         {
           "name": "С1",
@@ -2456,23 +2453,18 @@
       "pair_title": "ТОП-16 • ХИТ #7",
       "lead": {
         "seed": "—",
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
-        "number": "—",
-        "country": "RU",
+        "name": "Победитель Хита #13",
+        "car": "Ожидание заезда",
         "is_placeholder": true
       },
       "chase": {
         "seed": "—",
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
-        "number": "—",
-        "country": "RU",
+        "name": "Победитель Хита #14",
+        "car": "Ожидание заезда",
         "is_placeholder": true
       },
       "winner": null,
       "status": "waiting",
-      "is_direct_quali": false,
       "judges": [
         {
           "name": "С1",
@@ -2496,23 +2488,18 @@
       "pair_title": "ТОП-16 • ХИТ #8",
       "lead": {
         "seed": "—",
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
-        "number": "—",
-        "country": "RU",
+        "name": "Победитель Хита #15",
+        "car": "Ожидание заезда",
         "is_placeholder": true
       },
       "chase": {
         "seed": "—",
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
-        "number": "—",
-        "country": "RU",
+        "name": "Победитель Хита #16",
+        "car": "Ожидание заезда",
         "is_placeholder": true
       },
       "winner": null,
       "status": "waiting",
-      "is_direct_quali": false,
       "judges": [
         {
           "name": "С1",
@@ -2538,23 +2525,18 @@
       "pair_title": "ТОП-8 • ХИТ #1",
       "lead": {
         "seed": "—",
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
-        "number": "—",
-        "country": "RU",
+        "name": "Победитель ТОП-32 #1",
+        "car": "Ожидание заезда",
         "is_placeholder": true
       },
       "chase": {
         "seed": "—",
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
-        "number": "—",
-        "country": "RU",
+        "name": "Победитель ТОП-32 #2",
+        "car": "Ожидание заезда",
         "is_placeholder": true
       },
       "winner": null,
       "status": "waiting",
-      "is_direct_quali": false,
       "judges": [
         {
           "name": "С1",
@@ -2578,23 +2560,18 @@
       "pair_title": "ТОП-8 • ХИТ #2",
       "lead": {
         "seed": "—",
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
-        "number": "—",
-        "country": "RU",
+        "name": "Победитель ТОП-32 #3",
+        "car": "Ожидание заезда",
         "is_placeholder": true
       },
       "chase": {
         "seed": "—",
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
-        "number": "—",
-        "country": "RU",
+        "name": "Победитель ТОП-32 #4",
+        "car": "Ожидание заезда",
         "is_placeholder": true
       },
       "winner": null,
       "status": "waiting",
-      "is_direct_quali": false,
       "judges": [
         {
           "name": "С1",
@@ -2618,23 +2595,18 @@
       "pair_title": "ТОП-8 • ХИТ #3",
       "lead": {
         "seed": "—",
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
-        "number": "—",
-        "country": "RU",
+        "name": "Победитель ТОП-32 #5",
+        "car": "Ожидание заезда",
         "is_placeholder": true
       },
       "chase": {
         "seed": "—",
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
-        "number": "—",
-        "country": "RU",
+        "name": "Победитель ТОП-32 #6",
+        "car": "Ожидание заезда",
         "is_placeholder": true
       },
       "winner": null,
       "status": "waiting",
-      "is_direct_quali": false,
       "judges": [
         {
           "name": "С1",
@@ -2658,23 +2630,18 @@
       "pair_title": "ТОП-8 • ХИТ #4",
       "lead": {
         "seed": "—",
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
-        "number": "—",
-        "country": "RU",
+        "name": "Победитель ТОП-32 #7",
+        "car": "Ожидание заезда",
         "is_placeholder": true
       },
       "chase": {
         "seed": "—",
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
-        "number": "—",
-        "country": "RU",
+        "name": "Победитель ТОП-32 #8",
+        "car": "Ожидание заезда",
         "is_placeholder": true
       },
       "winner": null,
       "status": "waiting",
-      "is_direct_quali": false,
       "judges": [
         {
           "name": "С1",
@@ -2700,23 +2667,18 @@
       "pair_title": "ПОЛУФИНАЛ 1",
       "lead": {
         "seed": "—",
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
-        "number": "—",
-        "country": "RU",
+        "name": "Победитель ТОП-16 #1",
+        "car": "Ожидание заезда",
         "is_placeholder": true
       },
       "chase": {
         "seed": "—",
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
-        "number": "—",
-        "country": "RU",
+        "name": "Победитель ТОП-16 #2",
+        "car": "Ожидание заезда",
         "is_placeholder": true
       },
       "winner": null,
       "status": "waiting",
-      "is_direct_quali": false,
       "judges": [
         {
           "name": "С1",
@@ -2740,23 +2702,18 @@
       "pair_title": "ПОЛУФИНАЛ 2",
       "lead": {
         "seed": "—",
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
-        "number": "—",
-        "country": "RU",
+        "name": "Победитель ТОП-16 #3",
+        "car": "Ожидание заезда",
         "is_placeholder": true
       },
       "chase": {
         "seed": "—",
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
-        "number": "—",
-        "country": "RU",
+        "name": "Победитель ТОП-16 #4",
+        "car": "Ожидание заезда",
         "is_placeholder": true
       },
       "winner": null,
       "status": "waiting",
-      "is_direct_quali": false,
       "judges": [
         {
           "name": "С1",
@@ -2780,23 +2737,18 @@
       "pair_title": "🥉 ЗАЕЗД ЗА 3-Е МЕСТО (БРОНЗА)",
       "lead": {
         "seed": "—",
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
-        "number": "—",
-        "country": "RU",
+        "name": "Проигравший ПФ 1",
+        "car": "Ожидание заезда",
         "is_placeholder": true
       },
       "chase": {
         "seed": "—",
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
-        "number": "—",
-        "country": "RU",
+        "name": "Проигравший ПФ 2",
+        "car": "Ожидание заезда",
         "is_placeholder": true
       },
       "winner": null,
       "status": "waiting",
-      "is_direct_quali": false,
       "judges": [
         {
           "name": "С1",
@@ -2820,23 +2772,18 @@
       "pair_title": "🥇 ГЛАВНЫЙ ФИНАЛ (1-Е И 2-Е МЕСТО) 🏆",
       "lead": {
         "seed": "—",
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
-        "number": "—",
-        "country": "RU",
+        "name": "Победитель ПФ 1",
+        "car": "Ожидание заезда",
         "is_placeholder": true
       },
       "chase": {
         "seed": "—",
-        "name": "ОЖИДАНИЕ ПИЛОТА",
-        "car": "---",
-        "number": "—",
-        "country": "RU",
+        "name": "Победитель ПФ 2",
+        "car": "Ожидание заезда",
         "is_placeholder": true
       },
       "winner": null,
       "status": "waiting",
-      "is_direct_quali": false,
       "judges": [
         {
           "name": "С1",
@@ -3358,7 +3305,7 @@
       }
     }
   ],
-  "brackets_cleared": true,
+  "brackets_cleared": false,
   "force_sync_token": 1796845188726,
   "has_demo_scores": true,
   "ticker": {
