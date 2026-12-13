@@ -3718,6 +3718,7 @@
       <button class="btn" id="btnSocialShotHeader" onclick="openSocialShotModal()" style="background:#1e293b; color:#34d399; border:1px solid rgba(52,211,153,0.45); font-weight:800; font-size:12px; padding:7px 12px;" title="Сделать PNG-скриншот квалификации, сетки ТОП-32 или подиума для соцсетей">Скриншот</button>
       <button class="btn" id="btnSavePresetHeader" onclick="openSavePresetModal()" style="background:#1e293b; color:#c084fc; border:1px solid rgba(192,132,252,0.45); font-weight:800; font-size:12px; padding:7px 12px;" title="Сохранить текущую сетку и квалификацию в шаблон (пресет)">Сохранить в шаблон</button>
       <button class="btn" id="btnSeasonChampHeader" onclick="openSeasonChampModal()" style="background:#1e293b; color:#fbbf24; border:1px solid rgba(251,191,36,0.45); font-weight:800; font-size:12px; padding:7px 12px;" title="Управление командами, начисление очков RDS и итоги сезона">Сезон / Команды</button>
+      <button class="btn" id="btnToggleStageFinished" onclick="toggleStageFinished()" style="background:#1e293b; color:#f87171; border:1px solid rgba(248,113,113,0.45); font-weight:800; font-size:12px; padding:7px 12px;" title="Завершить заезды и показать зрителям статус «Этап завершён»">Завершить этап</button>
 
       <!-- Force Pull From Admin Server (Judges Only) -->
       <button class="btn judge-only" id="btnJudgeForceRefresh" style="background:#1e293b; color:#38bdf8; border:1px solid #38bdf8; font-weight:800; font-size:12px; padding:7px 14px;" onclick="forceJudgePullFromServer()" title="Загрузить актуальную сетку и квалификацию от Администратора">🔄 Обновить сетку</button>
@@ -21386,6 +21387,47 @@ async function saveData() {
         body.innerHTML = html;
       }
     }
+  </script>
+
+  <script>
+    function updateStageFinishedBtnUI() {
+      var btn = document.getElementById('btnToggleStageFinished');
+      if (!btn) return;
+      var finished = !!(typeof tourneyData !== 'undefined' && tourneyData && tourneyData.stage_finished);
+      if (finished) {
+        btn.textContent = 'Этап завершён (Возобновить)';
+        btn.style.background = '#10B981';
+        btn.style.color = '#0A0C10';
+        btn.style.borderColor = '#10B981';
+      } else {
+        btn.textContent = 'Завершить этап';
+        btn.style.background = '#1e293b';
+        btn.style.color = '#f87171';
+        btn.style.borderColor = 'rgba(248,113,113,0.45)';
+      }
+    }
+
+    function toggleStageFinished() {
+      if (typeof requireJudgeAuth === 'function' && !requireJudgeAuth()) return;
+      if (typeof tourneyData === 'undefined' || !tourneyData) return;
+      var nextState = !tourneyData.stage_finished;
+      if (nextState && !confirm('Завершить заезды этого этапа?\n\nВ зрительской сетке вместо «Сейчас на трассе» появится плашка «ЭТАП ЗАВЕРШЁН».')) return;
+      tourneyData.stage_finished = nextState;
+      tourneyData.last_updated = Date.now();
+      updateStageFinishedBtnUI();
+      try { localStorage.setItem('AC_TOP32_DATA', JSON.stringify(tourneyData)); } catch(e) {}
+      if (typeof top32Bus !== 'undefined' && top32Bus) {
+        try { top32Bus.postMessage(tourneyData); } catch(e) {}
+      }
+      if (typeof saveData === 'function') saveData();
+      else if (typeof autoSave === 'function') autoSave(true);
+      if (typeof showSyncToast === 'function') {
+        showSyncToast(nextState ? 'Этап отмечен как ЗАВЕРШЁН для зрителей' : 'Этап снова активен (LIVE)');
+      }
+    }
+
+    setInterval(updateStageFinishedBtnUI, 2000);
+    setTimeout(updateStageFinishedBtnUI, 500);
   </script>
 
 </body>

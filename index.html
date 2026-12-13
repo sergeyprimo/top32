@@ -338,6 +338,7 @@ if (!window.AC_TOP32_DATA) {
       if (data.theme_config) s += '_' + (data.theme_config.id || '') + (data.theme_config.leadColor || '') + (data.theme_config.chaseColor || '');
       if (data.obs_director) s += '_dir:' + (data.obs_director.mode || '') + ':' + (data.obs_director.stage || '') + ':' + (data.obs_director.heroPos || '');
       if (data.last_updated) s += '_upd:' + data.last_updated;
+      s += '_fin:' + (data.stage_finished ? '1' : '0');
       if (data.active_quali_pilot) {
         var ap = data.active_quali_pilot;
         s += '_aqp:' + (ap.name || '') + ':' + (ap.runAttempt || '') + ':' + (ap.run1 || '') + ':' + (ap.run2 || '') + ':' + (ap.best || '') + ':' + (ap.timestamp || '');
@@ -1570,6 +1571,37 @@ if (!window.AC_TOP32_DATA) {
       if (!banner) return;
       var isObs = typeof checkIsObsMode === 'function' ? checkIsObsMode() : ((window.obsStudio !== undefined) || (params.get('obs') === '1'));
 
+      // Stage Finished state (set by judges/admin via "Завершить этап")
+      var finBanner = document.getElementById('stageFinishedBanner');
+      if (currentData && currentData.stage_finished) {
+        banner.style.setProperty('display', 'none', 'important');
+        if (!finBanner) {
+          finBanner = document.createElement('div');
+          finBanner.id = 'stageFinishedBanner';
+          finBanner.style.cssText = 'display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; width:100%; max-width:1680px; margin:0 auto 12px; padding:12px 18px; box-sizing:border-box; background:#12161E; border:1px solid #F59E0B; border-radius:6px; color:#F3F5F8;';
+          if (banner.parentNode) banner.parentNode.insertBefore(finBanner, banner);
+        }
+        var b4 = currentData.battles_top4 || [];
+        var fin = b4[2], third = b4[3];
+        var p1 = fin && fin.winner ? (fin.winner === 'lead' ? fin.lead : fin.chase) : null;
+        var p2 = fin && fin.winner ? (fin.winner === 'lead' ? fin.chase : fin.lead) : null;
+        var p3 = third && third.winner ? (third.winner === 'lead' ? third.lead : third.chase) : null;
+        var podiumParts = [];
+        if (p1 && p1.name) podiumParts.push('<span style="color:#F59E0B; font-weight:800;">1. ' + p1.name.replace(/</g, '&lt;') + '</span>');
+        if (p2 && p2.name) podiumParts.push('<span style="color:#CBD5E1; font-weight:700;">2. ' + p2.name.replace(/</g, '&lt;') + '</span>');
+        if (p3 && p3.name) podiumParts.push('<span style="color:#D97706; font-weight:700;">3. ' + p3.name.replace(/</g, '&lt;') + '</span>');
+        finBanner.innerHTML =
+          '<div style="display:flex; align-items:center; gap:10px;">' +
+            '<span style="background:#F59E0B; color:#0A0C10; font-family:\'JetBrains Mono\',monospace; font-size:12px; font-weight:900; padding:4px 10px; border-radius:4px; letter-spacing:0.06em;">ЭТАП ЗАВЕРШЁН</span>' +
+            '<span style="font-size:13px; color:#94A3B8;">Заезды этапа окончены</span>' +
+          '</div>' +
+          (podiumParts.length ? ('<div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap; font-size:13px;">' + podiumParts.join(' <span style="color:#334155;">•</span> ') + '</div>') : '');
+        finBanner.style.display = 'flex';
+        return;
+      } else if (finBanner) {
+        finBanner.style.display = 'none';
+      }
+
       // In standard tournament interface (quali, tree), keep it hidden
       if (currentStage === 'quali' || isTreeView) {
         banner.style.setProperty('display', 'none', 'important');
@@ -2469,7 +2501,12 @@ if (!window.AC_TOP32_DATA) {
         }
       }
 
-      if (activePilot) {
+      if (data && data.stage_finished) {
+        var qFinCard = document.createElement('div');
+        qFinCard.style.cssText = 'display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; padding:12px 18px; margin-bottom:12px; background:#12161E; border:1px solid #F59E0B; border-radius:6px; color:#F3F5F8;';
+        qFinCard.innerHTML = '<div style="display:flex; align-items:center; gap:10px;"><span style="background:#F59E0B; color:#0A0C10; font-family:\'JetBrains Mono\',monospace; font-size:12px; font-weight:900; padding:4px 10px; border-radius:4px; letter-spacing:0.06em;">ЭТАП ЗАВЕРШЁН</span><span style="font-size:13px; color:#94A3B8;">Заезды квалификации и сетки окончены</span></div>';
+        frag.appendChild(qFinCard);
+      } else if (activePilot) {
         var actR1 = parseFloat(activePilot.run1) || 0;
         var actR2 = parseFloat(activePilot.run2) || 0;
         var activeAttempt = activeAttemptOverride || ((actR1 > 0 && actR2 === 0) ? 2 : (actR2 > 0 ? 2 : 1));
