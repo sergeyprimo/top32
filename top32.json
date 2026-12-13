@@ -7,9 +7,9 @@
   "public_url": "https://sergeyprimo.github.io/top32/",
   "backup_sheet_webhook": "https://script.google.com/macros/s/AKfycbwiJ6dGQyGtrHhoi5Ri1OOJD5RuPbkQAF8JfgAGZ3RiObIXpbBywmFEJmyGVjpJ6G_6uQ/exec",
   "stage": "top32",
-  "active_battle_id": 3,
+  "active_battle_id": 4,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1iJmZQVZWJNTDS436UR_lrh780GLUlIdWcRUNne0muXc/export?format=csv&gid=0",
-  "last_updated": 1797162312247,
+  "last_updated": 1797162434138,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -1686,8 +1686,8 @@
         "is_placeholder": false,
         "best": 64
       },
-      "winner": null,
-      "status": "omt",
+      "winner": "chase",
+      "status": "finished",
       "is_direct_quali": true,
       "judges": [
         {
@@ -1728,7 +1728,7 @@
         "best": 65
       },
       "winner": null,
-      "status": "upcoming",
+      "status": "live",
       "is_direct_quali": true,
       "judges": [
         {
@@ -2283,10 +2283,13 @@
       "bracket": "left",
       "pair_title": "ТОП-16 • ХИТ #2",
       "lead": {
-        "seed": "—",
-        "name": "Победитель Хита #3",
-        "car": "Ожидание заезда",
-        "is_placeholder": true
+        "seed": 25,
+        "name": "Мокрицкий Владислав",
+        "car": "VDC BMW E92",
+        "number": "25",
+        "quali_score": 64,
+        "is_placeholder": false,
+        "best": 64
       },
       "chase": {
         "seed": "—",
