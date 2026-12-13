@@ -4,6 +4,312 @@
   "teams": [
     "Газдержим"
   ],
-  "stages": [],
-  "last_updated": 1797184611232
+  "stages": [
+    {
+      "name": "Этап 1",
+      "date": "13.12.2026",
+      "pilots": [
+        {
+          "name": "Владимир Кротов",
+          "team": "",
+          "quali_best": 91,
+          "quali_rank": 6,
+          "quali_pts": 14,
+          "battle_pts": 210,
+          "total_pts": 224
+        },
+        {
+          "name": "Виталий Кружков",
+          "team": "",
+          "quali_best": 84,
+          "quali_rank": 16,
+          "quali_pts": 7,
+          "battle_pts": 185,
+          "total_pts": 192
+        },
+        {
+          "name": "Даниил Мигунов",
+          "team": "Газдержим",
+          "quali_best": 97,
+          "quali_rank": 2,
+          "quali_pts": 21,
+          "battle_pts": 160,
+          "total_pts": 181
+        },
+        {
+          "name": "Вадик Зеленов",
+          "team": "",
+          "quali_best": 79,
+          "quali_rank": 21,
+          "quali_pts": 4,
+          "battle_pts": 140,
+          "total_pts": 144
+        },
+        {
+          "name": "Арсений Цареградцев",
+          "team": "Газдержим",
+          "quali_best": 95,
+          "quali_rank": 3,
+          "quali_pts": 19,
+          "battle_pts": 110,
+          "total_pts": 129
+        },
+        {
+          "name": "Артем Антропов",
+          "team": "",
+          "quali_best": 92,
+          "quali_rank": 4,
+          "quali_pts": 17,
+          "battle_pts": 110,
+          "total_pts": 127
+        },
+        {
+          "name": "Артем Чемоданов",
+          "team": "",
+          "quali_best": 91,
+          "quali_rank": 7,
+          "quali_pts": 12,
+          "battle_pts": 110,
+          "total_pts": 122
+        },
+        {
+          "name": "Kirill Zaiets",
+          "team": "",
+          "quali_best": 86,
+          "quali_rank": 9,
+          "quali_pts": 9,
+          "battle_pts": 110,
+          "total_pts": 119
+        },
+        {
+          "name": "Илья Гештарев",
+          "team": "Газдержим",
+          "quali_best": 97,
+          "quali_rank": 1,
+          "quali_pts": 25,
+          "battle_pts": 80,
+          "total_pts": 105
+        },
+        {
+          "name": "Arhip Mashurin",
+          "team": "",
+          "quali_best": 91,
+          "quali_rank": 5,
+          "quali_pts": 14,
+          "battle_pts": 80,
+          "total_pts": 94
+        },
+        {
+          "name": "Максим Двоеглазов",
+          "team": "",
+          "quali_best": 86,
+          "quali_rank": 10,
+          "quali_pts": 9,
+          "battle_pts": 80,
+          "total_pts": 89
+        },
+        {
+          "name": "Ильнур Сембаев",
+          "team": "",
+          "quali_best": 85,
+          "quali_rank": 13,
+          "quali_pts": 7,
+          "battle_pts": 80,
+          "total_pts": 87
+        },
+        {
+          "name": "Кирилл Мацкевич",
+          "team": "",
+          "quali_best": 85,
+          "quali_rank": 14,
+          "quali_pts": 7,
+          "battle_pts": 80,
+          "total_pts": 87
+        },
+        {
+          "name": "Истратий Дима",
+          "team": "",
+          "quali_best": 84,
+          "quali_rank": 15,
+          "quali_pts": 7,
+          "battle_pts": 80,
+          "total_pts": 87
+        },
+        {
+          "name": "Денис Истратий",
+          "team": "",
+          "quali_best": 73,
+          "quali_rank": 22,
+          "quali_pts": 4,
+          "battle_pts": 80,
+          "total_pts": 84
+        },
+        {
+          "name": "Мокрицкий Владислав",
+          "team": "",
+          "quali_best": 64,
+          "quali_rank": 25,
+          "quali_pts": 2,
+          "battle_pts": 80,
+          "total_pts": 82
+        },
+        {
+          "name": "Платон Власевский",
+          "team": "",
+          "quali_best": 88,
+          "quali_rank": 8,
+          "quali_pts": 12,
+          "battle_pts": 40,
+          "total_pts": 52
+        },
+        {
+          "name": "Иван Самарин",
+          "team": "",
+          "quali_best": 85,
+          "quali_rank": 11,
+          "quali_pts": 9,
+          "battle_pts": 40,
+          "total_pts": 49
+        },
+        {
+          "name": "Сергей Карпоев",
+          "team": "",
+          "quali_best": 85,
+          "quali_rank": 12,
+          "quali_pts": 9,
+          "battle_pts": 40,
+          "total_pts": 49
+        },
+        {
+          "name": "Михаил Унгефухт",
+          "team": "",
+          "quali_best": 82,
+          "quali_rank": 17,
+          "quali_pts": 4,
+          "battle_pts": 40,
+          "total_pts": 44
+        },
+        {
+          "name": "Георгий Истомин",
+          "team": "",
+          "quali_best": 80,
+          "quali_rank": 18,
+          "quali_pts": 4,
+          "battle_pts": 40,
+          "total_pts": 44
+        },
+        {
+          "name": "Никита Троценко",
+          "team": "",
+          "quali_best": 80,
+          "quali_rank": 19,
+          "quali_pts": 4,
+          "battle_pts": 40,
+          "total_pts": 44
+        },
+        {
+          "name": "Майгарин Азамат",
+          "team": "",
+          "quali_best": 80,
+          "quali_rank": 20,
+          "quali_pts": 4,
+          "battle_pts": 40,
+          "total_pts": 44
+        },
+        {
+          "name": "Дмитрий Беляков",
+          "team": "",
+          "quali_best": 72,
+          "quali_rank": 23,
+          "quali_pts": 4,
+          "battle_pts": 40,
+          "total_pts": 44
+        },
+        {
+          "name": "Некрасов Герман",
+          "team": "",
+          "quali_best": 65,
+          "quali_rank": 24,
+          "quali_pts": 4,
+          "battle_pts": 40,
+          "total_pts": 44
+        },
+        {
+          "name": "Царегородцев Юрий",
+          "team": "",
+          "quali_best": 60,
+          "quali_rank": 26,
+          "quali_pts": 2,
+          "battle_pts": 40,
+          "total_pts": 42
+        },
+        {
+          "name": "Загуменников Андрей",
+          "team": "",
+          "quali_best": 12,
+          "quali_rank": 27,
+          "quali_pts": 2,
+          "battle_pts": 40,
+          "total_pts": 42
+        },
+        {
+          "name": "Никита Демидов",
+          "team": "",
+          "quali_best": 0,
+          "quali_rank": 28,
+          "quali_pts": 0,
+          "battle_pts": 0,
+          "total_pts": 0
+        },
+        {
+          "name": "Николай Краевский",
+          "team": "",
+          "quali_best": 0,
+          "quali_rank": 29,
+          "quali_pts": 0,
+          "battle_pts": 0,
+          "total_pts": 0
+        },
+        {
+          "name": "Денежкин Никита",
+          "team": "",
+          "quali_best": 0,
+          "quali_rank": 30,
+          "quali_pts": 0,
+          "battle_pts": 0,
+          "total_pts": 0
+        },
+        {
+          "name": "Никита Вольский",
+          "team": "",
+          "quali_best": 0,
+          "quali_rank": 31,
+          "quali_pts": 0,
+          "battle_pts": 0,
+          "total_pts": 0
+        },
+        {
+          "name": "Александр Свидлов",
+          "team": "",
+          "quali_best": 0,
+          "quali_rank": 32,
+          "quali_pts": 0,
+          "battle_pts": 0,
+          "total_pts": 0
+        }
+      ],
+      "teams": [
+        {
+          "team": "Газдержим",
+          "pts": 415,
+          "pilots": [
+            "Даниил Мигунов (181)",
+            "Арсений Цареградцев (129)",
+            "Илья Гештарев (105)"
+          ]
+        }
+      ]
+    }
+  ],
+  "last_updated": 1797185199110
 }
