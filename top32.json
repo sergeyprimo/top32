@@ -9,7 +9,7 @@
   "stage": "top16",
   "active_battle_id": 105,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1iJmZQVZWJNTDS436UR_lrh780GLUlIdWcRUNne0muXc/export?format=csv&gid=0",
-  "last_updated": 1797165293771,
+  "last_updated": 1797165311251,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -2382,8 +2382,8 @@
         "is_placeholder": false,
         "best": 79
       },
-      "winner": "chase",
-      "status": "finished",
+      "winner": null,
+      "status": "live",
       "judges": [
         {
           "name": "С1",
@@ -2631,7 +2631,7 @@
         "best": 79
       },
       "winner": null,
-      "status": "upcoming",
+      "status": "waiting",
       "judges": [
         {
           "name": "С1",
