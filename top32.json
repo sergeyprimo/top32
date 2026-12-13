@@ -9,7 +9,7 @@
   "stage": "top32",
   "active_battle_id": 2,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1iJmZQVZWJNTDS436UR_lrh780GLUlIdWcRUNne0muXc/export?format=csv&gid=0",
-  "last_updated": 1797159540308,
+  "last_updated": 1797159543066,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -2092,21 +2092,21 @@
         "quali_score": 0,
         "is_placeholder": false
       },
-      "winner": null,
-      "status": "upcoming",
+      "winner": "lead",
+      "status": "finished",
       "is_direct_quali": true,
       "judges": [
         {
           "name": "С1",
-          "vote": null
+          "vote": "lead"
         },
         {
           "name": "С2",
-          "vote": null
+          "vote": "lead"
         },
         {
           "name": "С3",
-          "vote": null
+          "vote": "lead"
         }
       ]
     },
@@ -2464,10 +2464,13 @@
       "bracket": "right",
       "pair_title": "ТОП-16 • ХИТ #7",
       "lead": {
-        "seed": "—",
-        "name": "Победитель Хита #13",
-        "car": "Ожидание заезда",
-        "is_placeholder": true
+        "seed": 3,
+        "name": "Арсений Цареградцев",
+        "car": "VDC BMW G87 ",
+        "number": "3",
+        "quali_score": 95,
+        "is_placeholder": false,
+        "best": 95
       },
       "chase": {
         "seed": "—",
