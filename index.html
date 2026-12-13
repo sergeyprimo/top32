@@ -4101,6 +4101,7 @@ if (!window.AC_TOP32_DATA) {
 
     async function openSeasonStandingsView() {
       isTreeView = false;
+      currentStage = 'season';
       document.querySelectorAll('.nav-tab').forEach(function(b) { b.classList.remove('active'); });
       var tabBtn = document.getElementById('tab_season');
       if (tabBtn) tabBtn.classList.add('active');
