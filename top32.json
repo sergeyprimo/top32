@@ -9,7 +9,7 @@
   "stage": "top8",
   "active_battle_id": 204,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1iJmZQVZWJNTDS436UR_lrh780GLUlIdWcRUNne0muXc/export?format=csv&gid=0",
-  "last_updated": 1797167377363,
+  "last_updated": 1797167567429,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -2713,19 +2713,19 @@
         "best": 91
       },
       "winner": null,
-      "status": "live",
+      "status": "omt",
       "judges": [
         {
           "name": "С1",
-          "vote": null
+          "vote": "omt"
         },
         {
           "name": "С2",
-          "vote": null
+          "vote": "omt"
         },
         {
           "name": "С3",
-          "vote": null
+          "vote": "omt"
         }
       ]
     }
