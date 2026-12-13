@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>OBS — Итоги чемпионата (Сезон)</title>
+  <link rel="stylesheet" href="telemetry-tokens.css">
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background: rgba(10, 12, 16, 0.94);
+      color: #F3F5F8;
+      font-family: 'IBM Plex Sans', -apple-system, sans-serif;
+    }
+    .obs-season-shell {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      padding: 28px 40px;
+      box-sizing: border-box;
+      gap: 20px;
+    }
+    .obs-season-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 16px;
+      border-bottom: 2px solid #F59E0B;
+    }
+    .obs-brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .obs-badge {
+      background: #F59E0B;
+      color: #0A0C10;
+      font-family: 'Oswald', sans-serif;
+      font-size: 28px;
+      font-weight: 900;
+      padding: 6px 14px;
+      border-radius: 4px;
+    }
+    .obs-title {
+      font-family: 'Oswald', sans-serif;
+      font-size: 34px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .obs-sub {
+      font-size: 14px;
+      color: #94A3B8;
+      margin-top: 2px;
+    }
+    .obs-meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 15px;
+      color: #94A3B8;
+      text-align: right;
+    }
+    .obs-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 28px;
+      flex: 1;
+      min-height: 0;
+    }
+    .obs-panel {
+      background: #12161E;
+      border: 1px solid #232A36;
+      border-radius: 6px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .obs-panel-head {
+      padding: 14px 20px;
+      background: #0A0C10;
+      border-bottom: 1px solid #232A36;
+      font-family: 'Oswald', sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .obs-panel-head.personal { color: #38BDF8; }
+    .obs-panel-head.teams { color: #F59E0B; }
+    .obs-rows {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .obs-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      flex: 1;
+      border-bottom: 1px solid #1C222E;
+      font-variant-numeric: tabular-nums;
+    }
+    .obs-row:last-child { border-bottom: none; }
+    .obs-row.top1 { background: rgba(245, 158, 11, 0.08); }
+    .obs-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+    .obs-rank {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 18px;
+      font-weight: 800;
+      color: #64748B;
+      width: 42px;
+    }
+    .obs-row.top1 .obs-rank { color: #F59E0B; }
+    .obs-name {
+      font-size: 20px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .obs-team-tag {
+      font-size: 13px;
+      color: #94A3B8;
+      margin-left: 8px;
+    }
+    .obs-pts {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 24px;
+      font-weight: 900;
+      color: #38BDF8;
+    }
+    .obs-panel.teams-panel .obs-pts { color: #F59E0B; }
+  </style>
+</head>
+<body>
+  <div class="obs-season-shell">
+    <div class="obs-season-header">
+      <div class="obs-brand">
+        <div class="obs-badge">RC</div>
+        <div>
+          <div class="obs-title" id="obsSeasonTitle">ЧЕМПИОНАТ СЕЗОНА</div>
+          <div class="obs-sub" id="obsSeasonSub">ЛИЧНЫЙ И КОМАНДНЫЙ ЗАЧЁТ</div>
+        </div>
+      </div>
+      <div class="obs-meta" id="obsSeasonMeta">LIVE ОБНОВЛЕНИЕ</div>
+    </div>
+    <div class="obs-grid">
+      <div class="obs-panel">
+        <div class="obs-panel-head personal"><span>ЛИЧНЫЙ ЗАЧЁТ (ТОП-10)</span><span id="obsStagesBadge" style="font-size:13px; color:#94A3B8;"></span></div>
+        <div class="obs-rows" id="obsPersonalRows"></div>
+      </div>
+      <div class="obs-panel teams-panel">
+        <div class="obs-panel-head teams"><span>КОМАНДНЫЙ ЗАЧЁТ</span><span style="font-size:13px; color:#94A3B8;">ОЧКИ</span></div>
+        <div class="obs-rows" id="obsTeamRows"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    async function loadObsSeason() {
+      var sData = null;
+      try {
+        var r = await fetch('https://raw.githubusercontent.com/sergeyprimo/top32/main/season.json?_t=' + Date.now(), { cache: 'no-store' });
+        if (r.ok) sData = await r.json();
+      } catch(e) {}
+      if (!sData) {
+        try {
+          var r2 = await fetch('season.json?_t=' + Date.now(), { cache: 'no-store' });
+          if (r2.ok) sData = await r2.json();
+        } catch(e) {}
+      }
+      if (!sData) return;
+
+      var champs = (Array.isArray(sData.championships) && sData.championships.length)
+        ? sData.championships
+        : [{ id: 'c1', name: sData.season_name || 'СЕЗОН 2026', drop_worst: sData.drop_worst || 0, stages: sData.stages || [] }];
+      var cur = champs.find(function(c) { return c.id === sData.active_championship_id; }) || champs[0];
+      var stages = Array.isArray(cur.stages) ? cur.stages : [];
+
+      document.getElementById('obsSeasonTitle').textContent = (cur.name || 'ЧЕМПИОНАТ СЕЗОНА').toUpperCase();
+      document.getElementById('obsStagesBadge').textContent = 'ЭТАПОВ: ' + stages.length;
+
+      var pTot = {}, tTot = {};
+      stages.forEach(function(st, sIdx) {
+        (st.pilots || []).forEach(function(p) {
+          var k = p.name.trim().toLowerCase();
+          if (!pTot[k]) pTot[k] = { name: p.name, team: p.team || '', stages: {}, total: 0 };
+          if (p.team) pTot[k].team = p.team;
+          pTot[k].stages[sIdx] = p.total_pts;
+          pTot[k].total += p.total_pts;
+        });
+        (st.teams || []).forEach(function(t) {
+          var k = t.team.trim().toLowerCase();
+          if (!tTot[k]) tTot[k] = { team: t.team, stages: {}, total: 0 };
+          tTot[k].stages[sIdx] = t.pts;
+          tTot[k].total += t.pts;
+        });
+      });
+
+      var dropN = parseInt(cur.drop_worst, 10) || 0;
+      var applyDrop = function(o) {
+        if (dropN > 0 && stages.length > dropN) {
+          var vals = stages.map(function(_, i) { return o.stages[i] || 0; }).sort(function(a, b) { return a - b; });
+          o.total = vals.slice(dropN).reduce(function(a, b) { return a + b; }, 0);
+        }
+        return o;
+      };
+
+      var pilots = Object.keys(pTot).map(function(k) { return applyDrop(pTot[k]); }).sort(function(a, b) { return b.total - a.total; }).slice(0, 10);
+      var teams = Object.keys(tTot).map(function(k) { return applyDrop(tTot[k]); }).sort(function(a, b) { return b.total - a.total; }).slice(0, 8);
+
+      document.getElementById('obsPersonalRows').innerHTML = pilots.map(function(p, i) {
+        return '<div class="obs-row' + (i === 0 ? ' top1' : '') + '"><div class="obs-left"><span class="obs-rank">#' + (i + 1) + '</span><span class="obs-name">' + p.name.replace(/</g, '&lt;') + '</span>' + (p.team ? '<span class="obs-team-tag">' + p.team.replace(/</g, '&lt;') + '</span>' : '') + '</div><span class="obs-pts">' + p.total + '</span></div>';
+      }).join('') || '<div class="obs-row"><span style="color:#64748B;">Ожидание результатов этапа...</span></div>';
+
+      document.getElementById('obsTeamRows').innerHTML = teams.map(function(t, i) {
+        return '<div class="obs-row' + (i === 0 ? ' top1' : '') + '"><div class="obs-left"><span class="obs-rank">#' + (i + 1) + '</span><span class="obs-name">' + t.team.replace(/</g, '&lt;') + '</span></div><span class="obs-pts">' + t.total + '</span></div>';
+      }).join('') || '<div class="obs-row"><span style="color:#64748B;">Команды ещё не начислены</span></div>';
+    }
+
+    loadObsSeason();
+    setInterval(loadObsSeason, 15000);
+  </script>
+</body>
+</html>
