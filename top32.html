@@ -67,6 +67,9 @@
           <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h6v12H3"/><path d="M9 12h6"/><path d="M15 6h6"/><path d="M15 18h6"/><path d="M15 6v12"/></svg>
           <span>Древо</span>
         </button>
+        <button type="button" class="nav-tab" id="tab_season" onclick="openSeasonStandingsView()">
+          <span>Чемпионат</span>
+        </button>
       </nav>
       <div class="stage-nav-controls">
         <button type="button" class="carousel-btn" id="btnFilterFavorites" onclick="toggleFavoritesFilter()" title="Показать только пары с избранными пилотами">
@@ -4026,5 +4029,113 @@ if (!window.AC_TOP32_DATA) {
 
   <!-- Toast notification banner -->
   <div class="top32-toast" id="top32Toast" role="status" aria-live="polite" style="display:none;"></div>
+  <!-- Season Standings View (Personal & Team RDS Championship) -->
+  <section id="seasonStandingsSection" style="display:none; width:100%; max-width:1680px; margin:16px auto; padding:0 16px 32px; box-sizing:border-box;">
+    <div id="seasonStandingsContent" style="display:flex; flex-direction:column; gap:18px;"></div>
+  </section>
+
+  <script>
+    function hideSeasonStandingsView() {
+      var sec = document.getElementById('seasonStandingsSection');
+      if (sec) sec.style.display = 'none';
+      var t = document.getElementById('tab_season');
+      if (t) t.classList.remove('active');
+    }
+
+    (function hookSeasonTabHide() {
+      var origSetStage = window.setStage;
+      if (typeof origSetStage === 'function') {
+        window.setStage = function() {
+          hideSeasonStandingsView();
+          return origSetStage.apply(this, arguments);
+        };
+      }
+      var origTree = window.toggleTreeView;
+      if (typeof origTree === 'function') {
+        window.toggleTreeView = function() {
+          hideSeasonStandingsView();
+          return origTree.apply(this, arguments);
+        };
+      }
+    })();
+
+    async function openSeasonStandingsView() {
+      document.querySelectorAll('.nav-tab').forEach(function(b) { b.classList.remove('active'); });
+      var tabBtn = document.getElementById('tab_season');
+      if (tabBtn) tabBtn.classList.add('active');
+
+      ['bracketGrid', 'qualiBoard', 'treeOverlay', 'heroBattleCard'].forEach(function(id) {
+        var el = document.getElementById(id);
+        if (el) el.style.display = 'none';
+      });
+      var sec = document.getElementById('seasonStandingsSection');
+      var box = document.getElementById('seasonStandingsContent');
+      if (!sec || !box) return;
+      sec.style.display = 'block';
+      box.innerHTML = '<div style="padding:24px; text-align:center; color:#94A3B8; background:#12161E; border:1px solid #232A36; border-radius:6px;">Загрузка итогов чемпионата...</div>';
+
+      var sData = null;
+      try {
+        var res = await fetch('season.json?_t=' + Date.now(), { cache: 'no-store' });
+        if (res.ok) sData = await res.json();
+      } catch(e) {}
+      if (!sData) {
+        try {
+          var raw = localStorage.getItem('AC_SEASON_DATA');
+          if (raw) sData = JSON.parse(raw);
+        } catch(e) {}
+      }
+
+      if (!sData || !Array.isArray(sData.stages) || !sData.stages.length) {
+        box.innerHTML = '<div style="padding:28px; text-align:center; color:#94A3B8; background:#12161E; border:1px solid #232A36; border-radius:6px; font-size:14px;">Итоги сезона появятся после завершения и фиксации 1-го этапа.</div>';
+        return;
+      }
+
+      var stages = sData.stages;
+      var pTot = {}, tTot = {};
+      stages.forEach(function(st, sIdx) {
+        (st.pilots || []).forEach(function(p) {
+          var k = p.name.trim().toLowerCase();
+          if (!pTot[k]) pTot[k] = { name: p.name, team: p.team || '', stages: {}, total: 0 };
+          if (p.team) pTot[k].team = p.team;
+          pTot[k].stages[sIdx] = p.total_pts;
+          pTot[k].total += p.total_pts;
+        });
+        (st.teams || []).forEach(function(t) {
+          var k = t.team.trim().toLowerCase();
+          if (!tTot[k]) tTot[k] = { team: t.team, stages: {}, total: 0 };
+          tTot[k].stages[sIdx] = t.pts;
+          tTot[k].total += t.pts;
+        });
+      });
+
+      var pilots = Object.keys(pTot).map(function(k) { return pTot[k]; }).sort(function(a, b) { return b.total - a.total; });
+      var teams = Object.keys(tTot).map(function(k) { return tTot[k]; }).sort(function(a, b) { return b.total - a.total; });
+      var stHead = stages.map(function(s, i) { return '<th style="padding:10px 8px; text-align:center;">' + (s.name || ('Э' + (i + 1))) + '</th>'; }).join('');
+
+      var html = '';
+      if (teams.length) {
+        html += '<div style="background:#12161E; border:1px solid #232A36; border-radius:6px; overflow:hidden;">' +
+          '<div style="padding:12px 16px; background:#0A0C10; border-bottom:1px solid #232A36; display:flex; justify-content:space-between; align-items:center;"><strong style="color:#F59E0B; font-size:15px; letter-spacing:0.05em;">КОМАНДНЫЙ ЗАЧЁТ СЕЗОНА</strong><span style="font-size:12px; color:#94A3B8;">Топ-3 пилота команды на этапе • RDS GP</span></div>' +
+          '<div style="overflow-x:auto;"><table style="width:100%; border-collapse:collapse; font-size:13px;"><thead><tr style="color:#94A3B8; border-bottom:1px solid #232A36; background:#0E1219;"><th style="padding:10px 12px; text-align:left; width:56px;">#</th><th style="padding:10px 12px; text-align:left;">Команда</th>' + stHead + '<th style="padding:10px 14px; text-align:right;">ИТОГО</th></tr></thead><tbody>';
+        teams.forEach(function(t, i) {
+          var cells = stages.map(function(_, si) { return '<td style="padding:9px 8px; text-align:center; font-family:\'JetBrains Mono\',monospace; color:#CBD5E1;">' + (t.stages[si] || 0) + '</td>'; }).join('');
+          html += '<tr style="border-bottom:1px solid #1C222E;"><td style="padding:9px 12px; font-family:\'JetBrains Mono\',monospace; font-weight:800; color:' + (i === 0 ? '#F59E0B' : '#94A3B8') + ';">#' + (i + 1) + '</td><td style="padding:9px 12px; font-weight:700; color:#F3F5F8;">' + t.team.replace(/</g, '&lt;') + '</td>' + cells + '<td style="padding:9px 14px; text-align:right; font-family:\'JetBrains Mono\',monospace; font-weight:900; color:#F59E0B; font-size:15px;">' + t.total + '</td></tr>';
+        });
+        html += '</tbody></table></div></div>';
+      }
+
+      html += '<div style="background:#12161E; border:1px solid #232A36; border-radius:6px; overflow:hidden;">' +
+        '<div style="padding:12px 16px; background:#0A0C10; border-bottom:1px solid #232A36; display:flex; justify-content:space-between; align-items:center;"><strong style="color:#38BDF8; font-size:15px; letter-spacing:0.05em;">ЛИЧНЫЙ ЗАЧЁТ СЕЗОНА</strong><span style="font-size:12px; color:#94A3B8;">Этапов: ' + stages.length + ' • Очки RDS GP</span></div>' +
+        '<div style="overflow-x:auto;"><table style="width:100%; border-collapse:collapse; font-size:13px;"><thead><tr style="color:#94A3B8; border-bottom:1px solid #232A36; background:#0E1219;"><th style="padding:10px 12px; text-align:left; width:56px;">#</th><th style="padding:10px 12px; text-align:left;">Пилот</th><th style="padding:10px 12px; text-align:left;">Команда</th>' + stHead + '<th style="padding:10px 14px; text-align:right;">ИТОГО</th></tr></thead><tbody>';
+      pilots.forEach(function(p, i) {
+        var cells = stages.map(function(_, si) { return '<td style="padding:9px 8px; text-align:center; font-family:\'JetBrains Mono\',monospace; color:#CBD5E1;">' + (p.stages[si] || 0) + '</td>'; }).join('');
+        html += '<tr style="border-bottom:1px solid #1C222E;"><td style="padding:9px 12px; font-family:\'JetBrains Mono\',monospace; font-weight:800; color:' + (i === 0 ? '#F59E0B' : '#94A3B8') + ';">#' + (i + 1) + '</td><td style="padding:9px 12px; font-weight:700; color:#F3F5F8;">' + p.name.replace(/</g, '&lt;') + '</td><td style="padding:9px 12px; color:#94A3B8;">' + (p.team ? p.team.replace(/</g, '&lt;') : 'Личный') + '</td>' + cells + '<td style="padding:9px 14px; text-align:right; font-family:\'JetBrains Mono\',monospace; font-weight:900; color:#38BDF8; font-size:15px;">' + p.total + '</td></tr>';
+      });
+      html += '</tbody></table></div></div>';
+      box.innerHTML = html;
+    }
+  </script>
+
 </body>
 </html>
