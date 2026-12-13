@@ -21419,12 +21419,42 @@ async function saveData() {
       if (typeof top32Bus !== 'undefined' && top32Bus) {
         try { top32Bus.postMessage(tourneyData); } catch(e) {}
       }
-      if (typeof saveData === 'function') saveData();
-      else if (typeof autoSave === 'function') autoSave(true);
+      window._allowFinishedStageWrite = true;
+      try {
+        if (typeof saveData === 'function') saveData();
+        else if (typeof autoSave === 'function') autoSave(true);
+      } finally {
+        setTimeout(function() { window._allowFinishedStageWrite = false; }, 1500);
+      }
       if (typeof showSyncToast === 'function') {
-        showSyncToast(nextState ? 'Этап отмечен как ЗАВЕРШЁН для зрителей' : 'Этап снова активен (LIVE)');
+        showSyncToast(nextState ? 'Этап ЗАВЕРШЁН и защищён от случайного сброса' : 'Этап снова активен (LIVE)');
       }
     }
+
+    // Anti-wipe guard: block automatic saves while stage_finished === true
+    (function installStageFinishedAntiWipeGuard() {
+      var origAutoSave = window.autoSave;
+      if (typeof origAutoSave === 'function') {
+        window.autoSave = function() {
+          if (typeof tourneyData !== 'undefined' && tourneyData && tourneyData.stage_finished && !window._allowFinishedStageWrite) {
+            return;
+          }
+          return origAutoSave.apply(this, arguments);
+        };
+      }
+      var origSaveData = window.saveData;
+      if (typeof origSaveData === 'function') {
+        window.saveData = function() {
+          if (typeof tourneyData !== 'undefined' && tourneyData && tourneyData.stage_finished && !window._allowFinishedStageWrite) {
+            if (typeof showSyncToast === 'function') {
+              showSyncToast('Этап завершён и защищён от перезаписи. Нажмите «Возобновить» для редактирования.');
+            }
+            return Promise.resolve();
+          }
+          return origSaveData.apply(this, arguments);
+        };
+      }
+    })();
 
     setInterval(updateStageFinishedBtnUI, 2000);
     setTimeout(updateStageFinishedBtnUI, 500);
