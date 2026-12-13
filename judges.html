@@ -21283,9 +21283,10 @@ async function saveData() {
     }
 
     async function syncSeasonToGoogleSheet() {
-      var url = '';
-      try { url = localStorage.getItem('AC_GSHEET_WEBHOOK_URL') || ''; } catch(e) {}
-      if (!url && typeof tourneyData !== 'undefined' && tourneyData && tourneyData.gsheet_webhook_url) url = tourneyData.gsheet_webhook_url;
+      var url = (typeof getBackupSheetWebhookUrl === 'function') ? getBackupSheetWebhookUrl() : '';
+      if (!url) {
+        try { url = localStorage.getItem('AC_BACKUP_SHEET_WEBHOOK') || localStorage.getItem('AC_GSHEET_WEBHOOK_URL') || ''; } catch(e) {}
+      }
       var stEl = document.getElementById('seasonChampStatus');
       if (!url) {
         if (stEl) stEl.textContent = 'Google Таблица не подключена (укажите URL в настройках)';
