@@ -9,7 +9,7 @@
   "stage": "quali",
   "active_battle_id": 1,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1iJmZQVZWJNTDS436UR_lrh780GLUlIdWcRUNne0muXc/export?format=csv&gid=0",
-  "last_updated": 1797154909130,
+  "last_updated": 1797154910682,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -74,15 +74,15 @@
       "group": "A",
       "car": "Mustang RTR",
       "number": "4",
-      "run1": 86,
+      "run1": 85,
       "run2": 0,
-      "best": 86,
+      "best": 85,
       "status": "qualified",
       "is_placeholder": false,
-      "total": 86,
-      "single_best": 86,
+      "total": 85,
+      "single_best": 85,
       "worse": 0,
-      "_local_edit_time": 1797154908526
+      "_local_edit_time": 1797154910295
     },
     {
       "rank": 5,
@@ -3357,14 +3357,14 @@
     "seed": 4,
     "group": "A",
     "runAttempt": 1,
-    "run1": 86,
+    "run1": 85,
     "run2": 0,
     "r1_cats": null,
     "r2_cats": null,
     "r1_manual": false,
     "r2_manual": false,
-    "best": 86,
-    "timestamp": 1797154908526
+    "best": 85,
+    "timestamp": 1797154910295
   },
   "telemetry_url": "https://d8542fc4c59ae8.app.lhr.life",
   "quali_limits": {
