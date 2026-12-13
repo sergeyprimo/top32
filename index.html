@@ -181,6 +181,10 @@
       <button type="button" class="tree-switch-btn" id="btnTreeTop32" onclick="switchTreeFormat('top32')">Древо ТОП-32</button>
     </div>
     <div class="bracket-tree-view" id="bracketTreeView" style="display:none;"></div>
+    <!-- Season Standings View (Personal & Team RDS Championship) -->
+    <section id="seasonStandingsSection" style="display:none; width:100%; margin:8px 0 24px; box-sizing:border-box;">
+      <div id="seasonStandingsContent" style="display:flex; flex-direction:column; gap:16px;"></div>
+    </section>
 
     <!-- Qualification Leaderboard -->
     <div class="top32-quali-container" id="qualiContent" style="display:none;"></div>
@@ -4066,11 +4070,6 @@ if (!window.AC_TOP32_DATA) {
 
   <!-- Toast notification banner -->
   <div class="top32-toast" id="top32Toast" role="status" aria-live="polite" style="display:none;"></div>
-  <!-- Season Standings View (Personal & Team RDS Championship) -->
-  <section id="seasonStandingsSection" style="display:none; width:100%; max-width:1680px; margin:16px auto; padding:0 16px 32px; box-sizing:border-box;">
-    <div id="seasonStandingsContent" style="display:flex; flex-direction:column; gap:18px;"></div>
-  </section>
-
   <script>
     function hideSeasonStandingsView() {
       var sec = document.getElementById('seasonStandingsSection');
