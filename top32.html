@@ -4078,6 +4078,8 @@ if (!window.AC_TOP32_DATA) {
       if (t) t.classList.remove('active');
       var bc = document.getElementById('bracketContent');
       if (bc) bc.style.removeProperty('display');
+      var qc = document.getElementById('qualiContent');
+      if (qc) qc.style.removeProperty('display');
     }
 
     (function hookSeasonTabHide() {
@@ -4103,7 +4105,7 @@ if (!window.AC_TOP32_DATA) {
       var tabBtn = document.getElementById('tab_season');
       if (tabBtn) tabBtn.classList.add('active');
 
-      ['bracketContent', 'bracketTreeView', 'liveHeroBanner', 'stageFinishedBanner', 'qualiBoard', 'qualiLeaderboard', 'bracketGrid', 'treeOverlay', 'heroBattleCard'].forEach(function(id) {
+      ['bracketContent', 'bracketTreeView', 'qualiContent', 'liveHeroBanner', 'stageFinishedBanner', 'qualiBoard', 'qualiLeaderboard', 'bracketGrid', 'treeOverlay', 'heroBattleCard'].forEach(function(id) {
         var el = document.getElementById(id);
         if (el) el.style.setProperty('display', 'none', 'important');
       });
@@ -4115,9 +4117,15 @@ if (!window.AC_TOP32_DATA) {
 
       var sData = null;
       try {
-        var res = await fetch('season.json?_t=' + Date.now(), { cache: 'no-store' });
-        if (res.ok) sData = await res.json();
+        var rawRes = await fetch('https://raw.githubusercontent.com/sergeyprimo/top32/main/season.json?_t=' + Date.now(), { cache: 'no-store' });
+        if (rawRes.ok) sData = await rawRes.json();
       } catch(e) {}
+      if (!sData) {
+        try {
+          var res = await fetch('season.json?_t=' + Date.now(), { cache: 'no-store' });
+          if (res.ok) sData = await res.json();
+        } catch(e) {}
+      }
       if (!sData) {
         try {
           var raw = localStorage.getItem('AC_SEASON_DATA');
