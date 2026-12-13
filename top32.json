@@ -9,7 +9,7 @@
   "stage": "quali",
   "active_battle_id": 1,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1iJmZQVZWJNTDS436UR_lrh780GLUlIdWcRUNne0muXc/export?format=csv&gid=0",
-  "last_updated": 1797156078462,
+  "last_updated": 1797156080624,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -188,23 +188,6 @@
     },
     {
       "rank": 11,
-      "seed": 12,
-      "name": "Николай Краевский",
-      "group": "B",
-      "car": "MARK II JZX 90",
-      "number": "12",
-      "run1": 0,
-      "run2": 0,
-      "best": 0,
-      "status": "qualified",
-      "is_placeholder": false,
-      "total": 0,
-      "single_best": 0,
-      "worse": 0,
-      "_local_edit_time": 1797156078459
-    },
-    {
-      "rank": 12,
       "seed": 13,
       "name": "Денежкин Никита",
       "group": "B",
@@ -220,7 +203,7 @@
       "worse": 0
     },
     {
-      "rank": 13,
+      "rank": 12,
       "seed": 14,
       "name": "Никита Вольский",
       "group": "B",
@@ -236,7 +219,7 @@
       "worse": 0
     },
     {
-      "rank": 14,
+      "rank": 13,
       "seed": 15,
       "name": "Дмитрий Беляков",
       "group": "B",
@@ -252,7 +235,7 @@
       "worse": 0
     },
     {
-      "rank": 15,
+      "rank": 14,
       "seed": 16,
       "name": "Владимир Кротов",
       "group": "B",
@@ -268,7 +251,7 @@
       "worse": 0
     },
     {
-      "rank": 16,
+      "rank": 15,
       "seed": 17,
       "name": "Артем Антропов",
       "group": "C",
@@ -284,7 +267,7 @@
       "worse": 0
     },
     {
-      "rank": 17,
+      "rank": 16,
       "seed": 18,
       "name": "Майгарин Азамат",
       "group": "C",
@@ -300,7 +283,7 @@
       "worse": 0
     },
     {
-      "rank": 18,
+      "rank": 17,
       "seed": 19,
       "name": "Кирилл Мацкевич",
       "group": "C",
@@ -316,7 +299,7 @@
       "worse": 0
     },
     {
-      "rank": 19,
+      "rank": 18,
       "seed": 20,
       "name": "Истратий Дима",
       "group": "C",
@@ -332,7 +315,7 @@
       "worse": 0
     },
     {
-      "rank": 20,
+      "rank": 19,
       "seed": 21,
       "name": "Илья Гештарев",
       "group": "C",
@@ -348,7 +331,7 @@
       "worse": 0
     },
     {
-      "rank": 21,
+      "rank": 20,
       "seed": 22,
       "name": "Сергей Карпоев",
       "group": "C",
@@ -364,7 +347,7 @@
       "worse": 0
     },
     {
-      "rank": 22,
+      "rank": 21,
       "seed": 23,
       "name": "Вадик Зеленов",
       "group": "C",
@@ -380,7 +363,7 @@
       "worse": 0
     },
     {
-      "rank": 23,
+      "rank": 22,
       "seed": 24,
       "name": "Виталий Кружков",
       "group": "C",
@@ -396,7 +379,7 @@
       "worse": 0
     },
     {
-      "rank": 24,
+      "rank": 23,
       "seed": 25,
       "name": "Александр Свидлов",
       "group": "D",
@@ -412,7 +395,7 @@
       "worse": 0
     },
     {
-      "rank": 25,
+      "rank": 24,
       "seed": 26,
       "name": "Артем Чемоданов",
       "group": "D",
@@ -428,7 +411,7 @@
       "worse": 0
     },
     {
-      "rank": 26,
+      "rank": 25,
       "seed": 27,
       "name": "Денис Истратий",
       "group": "D",
@@ -444,7 +427,7 @@
       "worse": 0
     },
     {
-      "rank": 27,
+      "rank": 26,
       "seed": 28,
       "name": "Михаил Унгефухт",
       "group": "D",
@@ -460,7 +443,7 @@
       "worse": 0
     },
     {
-      "rank": 28,
+      "rank": 27,
       "seed": 29,
       "name": "Ильнур Сембаев",
       "group": "D",
@@ -476,7 +459,7 @@
       "worse": 0
     },
     {
-      "rank": 29,
+      "rank": 28,
       "seed": 30,
       "name": "Даниил Мигунов",
       "group": "D",
@@ -492,7 +475,7 @@
       "worse": 0
     },
     {
-      "rank": 30,
+      "rank": 29,
       "seed": 31,
       "name": "Арсений Цареградцев",
       "group": "D",
@@ -508,7 +491,7 @@
       "worse": 0
     },
     {
-      "rank": 31,
+      "rank": 30,
       "seed": 32,
       "name": "Kirill Zaiets",
       "group": "D",
@@ -524,7 +507,7 @@
       "worse": 0
     },
     {
-      "rank": 32,
+      "rank": 31,
       "seed": 10,
       "name": "Никита Демидов",
       "group": "HEALTH",
@@ -539,6 +522,23 @@
       "single_best": 0,
       "worse": 0,
       "_local_edit_time": 1797155952131
+    },
+    {
+      "rank": 32,
+      "seed": 12,
+      "name": "Николай Краевский",
+      "group": "HEALTH",
+      "car": "MARK II JZX 90",
+      "number": "12",
+      "run1": 0,
+      "run2": 0,
+      "best": 0,
+      "status": "qualified",
+      "is_placeholder": false,
+      "total": 0,
+      "single_best": 0,
+      "worse": 0,
+      "_local_edit_time": 1797156078459
     },
     {
       "rank": 33,
