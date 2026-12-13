@@ -9,7 +9,7 @@
   "stage": "quali",
   "active_battle_id": 1,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1iJmZQVZWJNTDS436UR_lrh780GLUlIdWcRUNne0muXc/export?format=csv&gid=0",
-  "last_updated": 1797158296439,
+  "last_updated": 1797158365180,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -380,15 +380,15 @@
       "group": "D",
       "car": "LAUREL C35",
       "number": "27",
-      "run1": 0,
+      "run1": 72,
       "run2": 0,
-      "best": 0,
+      "best": 72,
       "status": "qualified",
       "is_placeholder": false,
-      "total": 0,
-      "single_best": 0,
+      "total": 72,
+      "single_best": 72,
       "worse": 0,
-      "_local_edit_time": 1797158296436
+      "_local_edit_time": 1797158364570
     },
     {
       "rank": 23,
@@ -3378,14 +3378,14 @@
     "seed": 27,
     "group": "D",
     "runAttempt": 1,
-    "run1": 0,
+    "run1": 72,
     "run2": 0,
     "r1_cats": null,
     "r2_cats": null,
     "r1_manual": false,
     "r2_manual": false,
-    "best": 0,
-    "timestamp": 1797158296436
+    "best": 72,
+    "timestamp": 1797158364570
   },
   "telemetry_url": "https://d8542fc4c59ae8.app.lhr.life",
   "quali_limits": {
