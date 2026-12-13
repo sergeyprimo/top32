@@ -9,7 +9,7 @@
   "stage": "quali",
   "active_battle_id": 1,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1iJmZQVZWJNTDS436UR_lrh780GLUlIdWcRUNne0muXc/export?format=csv&gid=0",
-  "last_updated": 1797157269886,
+  "last_updated": 1797157274939,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -302,7 +302,8 @@
       "is_placeholder": false,
       "total": 0,
       "single_best": 0,
-      "worse": 0
+      "worse": 0,
+      "_local_edit_time": 1797157274936
     },
     {
       "rank": 18,
@@ -3365,20 +3366,20 @@
   "auth_revoked_at": 1797029043809,
   "quali_scores_reset_at": 1795906339109,
   "active_quali_pilot": {
-    "name": "Истратий Дима",
-    "car": "BMW F20",
-    "number": "20",
-    "seed": 20,
+    "name": "Илья Гештарев",
+    "car": "BMW E92",
+    "number": "21",
+    "seed": 21,
     "group": "C",
-    "runAttempt": 2,
-    "run1": 84,
-    "run2": 84,
+    "runAttempt": 1,
+    "run1": 0,
+    "run2": 0,
     "r1_cats": null,
     "r2_cats": null,
     "r1_manual": false,
     "r2_manual": false,
-    "best": 84,
-    "timestamp": 1797157269885
+    "best": 0,
+    "timestamp": 1797157274936
   },
   "telemetry_url": "https://d8542fc4c59ae8.app.lhr.life",
   "quali_limits": {
