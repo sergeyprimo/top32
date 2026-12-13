@@ -7,9 +7,9 @@
   "public_url": "https://sergeyprimo.github.io/top32/",
   "backup_sheet_webhook": "https://script.google.com/macros/s/AKfycbwiJ6dGQyGtrHhoi5Ri1OOJD5RuPbkQAF8JfgAGZ3RiObIXpbBywmFEJmyGVjpJ6G_6uQ/exec",
   "stage": "top32",
-  "active_battle_id": 14,
+  "active_battle_id": 15,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1iJmZQVZWJNTDS436UR_lrh780GLUlIdWcRUNne0muXc/export?format=csv&gid=0",
-  "last_updated": 1797163560657,
+  "last_updated": 1797163710406,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -2133,21 +2133,21 @@
         "is_placeholder": false,
         "best": 80
       },
-      "winner": null,
-      "status": "live",
+      "winner": "lead",
+      "status": "finished",
       "is_direct_quali": true,
       "judges": [
         {
           "name": "С1",
-          "vote": null
+          "vote": "lead"
         },
         {
           "name": "С2",
-          "vote": null
+          "vote": "lead"
         },
         {
           "name": "С3",
-          "vote": null
+          "vote": "lead"
         }
       ]
     },
@@ -2175,7 +2175,7 @@
         "best": 12
       },
       "winner": null,
-      "status": "upcoming",
+      "status": "live",
       "is_direct_quali": true,
       "judges": [
         {
@@ -2497,13 +2497,16 @@
         "best": 95
       },
       "chase": {
-        "seed": "—",
-        "name": "Победитель Хита #14",
-        "car": "Ожидание заезда",
-        "is_placeholder": true
+        "seed": 14,
+        "name": "Кирилл Мацкевич",
+        "car": "BMW M2 G87",
+        "number": "14",
+        "quali_score": 85,
+        "is_placeholder": false,
+        "best": 85
       },
       "winner": null,
-      "status": "waiting",
+      "status": "upcoming",
       "judges": [
         {
           "name": "С1",
