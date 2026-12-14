@@ -7,9 +7,9 @@
   "public_url": "https://sergeyprimo.github.io/top32/",
   "backup_sheet_webhook": "https://script.google.com/macros/s/AKfycbwiJ6dGQyGtrHhoi5Ri1OOJD5RuPbkQAF8JfgAGZ3RiObIXpbBywmFEJmyGVjpJ6G_6uQ/exec",
   "stage": "top32",
-  "active_battle_id": 6,
+  "active_battle_id": 8,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1iJmZQVZWJNTDS436UR_lrh780GLUlIdWcRUNne0muXc/export?format=csv&gid=0",
-  "last_updated": 1797284394026,
+  "last_updated": 1797284396719,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -1079,21 +1079,21 @@
         "is_placeholder": false,
         "best": 81
       },
-      "winner": null,
-      "status": "live",
+      "winner": "lead",
+      "status": "finished",
       "is_direct_quali": true,
       "judges": [
         {
           "name": "С1",
-          "vote": null
+          "vote": "lead"
         },
         {
           "name": "С2",
-          "vote": null
+          "vote": "lead"
         },
         {
           "name": "С3",
-          "vote": null
+          "vote": "lead"
         }
       ]
     },
@@ -1120,21 +1120,21 @@
         "is_placeholder": false,
         "best": 73.5
       },
-      "winner": null,
-      "status": "upcoming",
+      "winner": "chase",
+      "status": "finished",
       "is_direct_quali": true,
       "judges": [
         {
           "name": "С1",
-          "vote": null
+          "vote": "chase"
         },
         {
           "name": "С2",
-          "vote": null
+          "vote": "chase"
         },
         {
           "name": "С3",
-          "vote": null
+          "vote": "chase"
         }
       ]
     },
@@ -1162,7 +1162,7 @@
         "best": 80.5
       },
       "winner": null,
-      "status": "upcoming",
+      "status": "live",
       "is_direct_quali": true,
       "judges": [
         {
@@ -1607,13 +1607,16 @@
         "best": 96
       },
       "chase": {
-        "seed": "—",
-        "name": "Победитель Хита #6",
-        "car": "Ожидание заезда",
-        "is_placeholder": true
+        "seed": 13,
+        "name": "Дмитрий Родин",
+        "car": "DRIFT CAR",
+        "number": "13",
+        "quali_score": 88,
+        "is_placeholder": false,
+        "best": 88
       },
       "winner": null,
-      "status": "waiting",
+      "status": "upcoming",
       "judges": [
         {
           "name": "С1",
@@ -1636,10 +1639,13 @@
       "bracket": "left",
       "pair_title": "ТОП-16 • ХИТ #4",
       "lead": {
-        "seed": "—",
-        "name": "Победитель Хита #7",
-        "car": "Ожидание заезда",
-        "is_placeholder": true
+        "seed": 28,
+        "name": "Артем Евдокимов",
+        "car": "DRIFT CAR",
+        "number": "28",
+        "quali_score": 73.5,
+        "is_placeholder": false,
+        "best": 73.5
       },
       "chase": {
         "seed": "—",
