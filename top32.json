@@ -2846,10 +2846,6 @@
       {
         "name": "VSXXRPS",
         "logo": ""
-      },
-      {
-        "name": "RACECREW",
-        "logo": ""
       }
     ],
     "featuredStage": "quali",
@@ -2871,7 +2867,7 @@
     "showPilot": false,
     "showQr": true,
     "showTicker": false,
-    "lastUpdated": 1797160604059,
+    "lastUpdated": 1797283951657,
     "timerTargetTimestamp": 1797161683838,
     "timerRemainingOnPause": 1200,
     "qrLayout": "mini-side"
