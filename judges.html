@@ -4774,9 +4774,6 @@
         <button class="btn" style="background:#1e293b; color:#cbd5e1; border:1px solid rgba(255,255,255,0.2);" onclick="exportAllPresetsJson()" title="Экспортировать все шаблоны в один файл">
           📥 Экспорт всех
         </button>
-        <button class="btn small" style="background:rgba(239,68,68,0.15); color:#fca5a5; border:1px solid rgba(239,68,68,0.3);" onclick="resetBuiltInPresets()" title="Восстановить заводские шаблоны по умолчанию">
-          🔄 Заводские шаблоны
-        </button>
       </div>
     </div>
 
@@ -4789,7 +4786,6 @@
         <span style="font-size:12px; font-weight:800; color:#c084fc;">ФИЛЬТР:</span>
         <button class="btn small active" id="btnFilterPresetAll" style="background:#8b5cf6; color:#fff;" onclick="filterPresets('all')">Все (<span id="countPresetsAll">0</span>)</button>
         <button class="btn small" id="btnFilterPresetCustom" style="background:#1e293b; color:#cbd5e1;" onclick="filterPresets('custom')">💾 Мои сохраненные (<span id="countPresetsCustom">0</span>)</button>
-        <button class="btn small" id="btnFilterPresetBuiltin" style="background:#1e293b; color:#cbd5e1;" onclick="filterPresets('builtin')">⭐ Заводские (<span id="countPresetsBuiltin">0</span>)</button>
       </div>
       <div style="display:flex; gap:8px; align-items:center;">
         <span style="font-size:12px; color:#94a3b8;">🔍</span>
@@ -8129,21 +8125,18 @@ function applyQualiPreset(type) {
         if (raw) presets = JSON.parse(raw);
       } catch(e) {}
       if (!Array.isArray(presets)) presets = [];
-
-      // Merge built-in presets if not already present
-      var idMap = {};
-      presets.forEach(function(p) { if (p && p.id) idMap[p.id] = true; });
-      DEFAULT_BUILTIN_PRESETS.forEach(function(bp) {
-        if (!idMap[bp.id]) {
-          presets.push(JSON.parse(JSON.stringify(bp)));
-          idMap[bp.id] = true;
-        }
+      // Remove all built-in/factory presets, keep only user-saved presets
+      presets = presets.filter(function(p) {
+        return p && !p.isBuiltIn && !p.is_builtin && !(p.id && String(p.id).indexOf('builtin_') === 0);
       });
 
-      // Merge presets from tourneyData.saved_presets if available
+      var idMap = {};
+      presets.forEach(function(p) { if (p && p.id) idMap[p.id] = true; });
+
+      // Merge presets from tourneyData.saved_presets if available (excluding factory presets)
       if (tourneyData && Array.isArray(tourneyData.saved_presets)) {
         tourneyData.saved_presets.forEach(function(tp) {
-          if (tp && tp.id && !idMap[tp.id]) {
+          if (tp && tp.id && !tp.isBuiltIn && !tp.is_builtin && String(tp.id).indexOf('builtin_') !== 0 && !idMap[tp.id]) {
             presets.unshift(JSON.parse(JSON.stringify(tp)));
             idMap[tp.id] = true;
           }
