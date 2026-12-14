@@ -9,7 +9,7 @@
   "stage": "top32",
   "active_battle_id": 2,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1iJmZQVZWJNTDS436UR_lrh780GLUlIdWcRUNne0muXc/export?format=csv&gid=0",
-  "last_updated": 1797284377395,
+  "last_updated": 1797284382045,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -874,7 +874,7 @@
         "is_placeholder": false,
         "best": 65
       },
-      "winner": "chase",
+      "winner": "lead",
       "status": "finished",
       "is_direct_quali": true,
       "judges": [
@@ -1516,13 +1516,13 @@
       "bracket": "left",
       "pair_title": "ТОП-16 • ХИТ #1",
       "lead": {
-        "seed": 32,
-        "name": "Алексей Ушкалов",
+        "seed": 1,
+        "name": "Вячеслав Леонтьев",
         "car": "DRIFT CAR",
-        "number": "32",
-        "quali_score": 65,
+        "number": "1",
+        "quali_score": 99,
         "is_placeholder": false,
-        "best": 65
+        "best": 99
       },
       "chase": {
         "seed": "—",
