@@ -9,7 +9,7 @@
   "stage": "quali",
   "active_battle_id": 304,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1iJmZQVZWJNTDS436UR_lrh780GLUlIdWcRUNne0muXc/export?format=csv&gid=0",
-  "last_updated": 1797283037776,
+  "last_updated": 1797283165324,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -20,551 +20,449 @@
       "rank": 1,
       "seed": 1,
       "name": "Илья Гештарев",
-      "group": "C",
       "car": "BMW E92",
-      "number": "21",
-      "run1": 95,
-      "run2": 97,
+      "run1": 97,
+      "run2": 0,
+      "total": 97,
+      "single_best": 97,
+      "worse": 0,
       "best": 97,
       "status": "qualified",
-      "is_placeholder": false,
-      "total": 192,
-      "single_best": 97,
-      "worse": 95,
-      "_local_edit_time": 1797157381284,
-      "team": "Газдержим"
+      "is_placeholder": false
     },
     {
       "rank": 2,
-      "seed": 2,
-      "name": "Даниил Мигунов",
-      "group": "D",
-      "car": "BMW G87",
-      "number": "30",
-      "run1": 90,
-      "run2": 97,
-      "best": 97,
+      "seed": 32,
+      "name": "Александр Свидлов",
+      "car": "VDC MUSTANG ",
+      "run1": 0,
+      "run2": 0,
+      "total": 0,
+      "single_best": 0,
+      "worse": 0,
+      "best": 0,
       "status": "qualified",
-      "is_placeholder": false,
-      "total": 187,
-      "single_best": 97,
-      "worse": 90,
-      "_local_edit_time": 1797158806106,
-      "team": "Газдержим"
+      "is_placeholder": false
     },
     {
       "rank": 3,
-      "seed": 3,
-      "name": "Арсений Цареградцев",
-      "group": "D",
-      "car": "VDC BMW G87 ",
-      "number": "31",
-      "run1": 95,
-      "run2": 86,
-      "best": 95,
+      "seed": 16,
+      "name": "Виталий Кружков",
+      "car": "BMW F87",
+      "run1": 84,
+      "run2": 0,
+      "total": 84,
+      "single_best": 84,
+      "worse": 0,
+      "best": 84,
       "status": "qualified",
-      "is_placeholder": false,
-      "total": 181,
-      "single_best": 95,
-      "worse": 86,
-      "_local_edit_time": 1797159008952,
-      "team": "Газдержим"
+      "is_placeholder": false
     },
     {
       "rank": 4,
-      "seed": 4,
-      "name": "Артем Антропов",
-      "group": "C",
-      "car": "BMW M2 G87",
-      "number": "17",
-      "run1": 89,
-      "run2": 92,
-      "best": 92,
+      "seed": 17,
+      "name": "Михаил Унгефухт",
+      "car": "MUSTANG S197",
+      "run1": 82,
+      "run2": 0,
+      "total": 82,
+      "single_best": 82,
+      "worse": 0,
+      "best": 82,
       "status": "qualified",
-      "is_placeholder": false,
-      "total": 181,
-      "single_best": 92,
-      "worse": 89,
-      "_local_edit_time": 1797156893245
+      "is_placeholder": false
     },
     {
       "rank": 5,
-      "seed": 5,
-      "name": "Arhip Mashurin",
-      "group": "A",
-      "car": "BMW E36 Compact",
-      "number": "1",
-      "run1": 91,
-      "run2": 87,
-      "best": 91,
+      "seed": 8,
+      "name": "Платон Власевский",
+      "car": "VDC Silvia PS13",
+      "run1": 88,
+      "run2": 0,
+      "total": 88,
+      "single_best": 88,
+      "worse": 0,
+      "best": 88,
       "status": "qualified",
-      "is_placeholder": false,
-      "total": 178,
-      "single_best": 91,
-      "worse": 87,
-      "_local_edit_time": 1797154502791
+      "is_placeholder": false
     },
     {
       "rank": 6,
-      "seed": 6,
-      "name": "Владимир Кротов",
-      "group": "B",
-      "car": "MUSTANG ",
-      "number": "16",
-      "run1": 91,
-      "run2": 86,
-      "best": 91,
+      "seed": 25,
+      "name": "Мокрицкий Владислав",
+      "car": "VDC BMW E92",
+      "run1": 64,
+      "run2": 0,
+      "total": 64,
+      "single_best": 64,
+      "worse": 0,
+      "best": 64,
       "status": "qualified",
-      "is_placeholder": false,
-      "total": 177,
-      "single_best": 91,
-      "worse": 86,
-      "_local_edit_time": 1797156382974
+      "is_placeholder": false
     },
     {
       "rank": 7,
-      "seed": 7,
-      "name": "Артем Чемоданов",
-      "group": "D",
-      "car": "BMW M2 G87 Long",
-      "number": "26",
-      "run1": 91,
-      "run2": 72,
-      "best": 91,
+      "seed": 9,
+      "name": "Kirill Zaiets",
+      "car": "BMW E92 ",
+      "run1": 86,
+      "run2": 0,
+      "total": 86,
+      "single_best": 86,
+      "worse": 0,
+      "best": 86,
       "status": "qualified",
-      "is_placeholder": false,
-      "total": 163,
-      "single_best": 91,
-      "worse": 72,
-      "_local_edit_time": 1797158290715,
-      "team": "Туда Сюда"
+      "is_placeholder": false
     },
     {
       "rank": 8,
-      "seed": 8,
-      "name": "Платон Власевский",
-      "group": "B",
-      "car": "VDC Silvia PS13",
-      "number": "9",
-      "run1": 88,
-      "run2": 45,
-      "best": 88,
+      "seed": 24,
+      "name": "Некрасов Герман",
+      "car": "Corvette C6 Сан Саныч",
+      "run1": 65,
+      "run2": 0,
+      "total": 65,
+      "single_best": 65,
+      "worse": 0,
+      "best": 65,
       "status": "qualified",
-      "is_placeholder": false,
-      "total": 133,
-      "single_best": 88,
-      "worse": 45,
-      "_local_edit_time": 1797155939743,
-      "team": "Туда Сюда"
+      "is_placeholder": false
     },
     {
       "rank": 9,
-      "seed": 9,
-      "name": "Kirill Zaiets",
-      "group": "D",
-      "car": "BMW E92 ",
-      "number": "32",
-      "run1": 86,
-      "run2": 86,
-      "best": 86,
+      "seed": 4,
+      "name": "Артем Антропов",
+      "car": "BMW M2 G87",
+      "run1": 92,
+      "run2": 0,
+      "total": 92,
+      "single_best": 92,
+      "worse": 0,
+      "best": 92,
       "status": "qualified",
-      "is_placeholder": false,
-      "total": 172,
-      "single_best": 86,
-      "worse": 86,
-      "_local_edit_time": 1797159135322,
-      "team": "Туда Сюда"
+      "is_placeholder": false
     },
     {
       "rank": 10,
-      "seed": 10,
-      "name": "Максим Двоеглазов",
-      "group": "B",
-      "car": "TOYOTA CHASER ",
-      "number": "11",
-      "run1": 86,
-      "run2": 80,
-      "best": 86,
+      "seed": 29,
+      "name": "Николай Краевский",
+      "car": "MARK II JZX 90",
+      "run1": 0,
+      "run2": 0,
+      "total": 0,
+      "single_best": 0,
+      "worse": 0,
+      "best": 0,
       "status": "qualified",
-      "is_placeholder": false,
-      "total": 166,
-      "single_best": 86,
-      "worse": 80,
-      "_local_edit_time": 1797156073088
+      "is_placeholder": false
     },
     {
       "rank": 11,
-      "seed": 11,
-      "name": "Иван Самарин",
-      "group": "A",
-      "car": "Mustang RTR",
-      "number": "4",
+      "seed": 13,
+      "name": "Ильнур Сембаев",
+      "car": "BMW G87 ",
       "run1": 85,
-      "run2": 85,
+      "run2": 0,
+      "total": 85,
+      "single_best": 85,
+      "worse": 0,
       "best": 85,
       "status": "qualified",
-      "is_placeholder": false,
-      "total": 170,
-      "single_best": 85,
-      "worse": 85,
-      "_local_edit_time": 1797154964071
+      "is_placeholder": false
     },
     {
       "rank": 12,
-      "seed": 12,
-      "name": "Сергей Карпоев",
-      "group": "C",
-      "car": "BMW E36",
-      "number": "22",
-      "run1": 85,
-      "run2": 85,
-      "best": 85,
+      "seed": 20,
+      "name": "Майгарин Азамат",
+      "car": "BMW E36 KZ Fighter ",
+      "run1": 80,
+      "run2": 0,
+      "total": 80,
+      "single_best": 80,
+      "worse": 0,
+      "best": 80,
       "status": "qualified",
-      "is_placeholder": false,
-      "total": 170,
-      "single_best": 85,
-      "worse": 85,
-      "_local_edit_time": 1797157494749
+      "is_placeholder": false
     },
     {
       "rank": 13,
-      "seed": 13,
-      "name": "Ильнур Сембаев",
-      "group": "D",
-      "car": "BMW G87 ",
-      "number": "29",
-      "run1": 85,
-      "run2": 85,
-      "best": 85,
+      "seed": 5,
+      "name": "Arhip Mashurin",
+      "car": "BMW E36 Compact",
+      "run1": 91,
+      "run2": 0,
+      "total": 91,
+      "single_best": 91,
+      "worse": 0,
+      "best": 91,
       "status": "qualified",
-      "is_placeholder": false,
-      "total": 170,
-      "single_best": 85,
-      "worse": 85,
-      "_local_edit_time": 1797158674802
+      "is_placeholder": false
     },
     {
       "rank": 14,
-      "seed": 14,
-      "name": "Кирилл Мацкевич",
-      "group": "C",
-      "car": "BMW M2 G87",
-      "number": "19",
-      "run1": 82,
-      "run2": 85,
-      "best": 85,
+      "seed": 28,
+      "name": "Никита Демидов",
+      "car": "VDC BMW E92",
+      "run1": 0,
+      "run2": 0,
+      "total": 0,
+      "single_best": 0,
+      "worse": 0,
+      "best": 0,
       "status": "qualified",
-      "is_placeholder": false,
-      "total": 167,
-      "single_best": 85,
-      "worse": 82,
-      "_local_edit_time": 1797157135684
+      "is_placeholder": false
     },
     {
       "rank": 15,
-      "seed": 15,
-      "name": "Истратий Дима",
-      "group": "C",
-      "car": "BMW F20",
-      "number": "20",
-      "run1": 84,
-      "run2": 84,
-      "best": 84,
+      "seed": 12,
+      "name": "Сергей Карпоев",
+      "car": "BMW E36",
+      "run1": 85,
+      "run2": 0,
+      "total": 85,
+      "single_best": 85,
+      "worse": 0,
+      "best": 85,
       "status": "qualified",
-      "is_placeholder": false,
-      "total": 168,
-      "single_best": 84,
-      "worse": 84,
-      "_local_edit_time": 1797157269885
+      "is_placeholder": false
     },
     {
       "rank": 16,
-      "seed": 16,
-      "name": "Виталий Кружков",
-      "group": "C",
-      "car": "BMW F87",
-      "number": "24",
-      "run1": 83,
-      "run2": 84,
-      "best": 84,
+      "seed": 21,
+      "name": "Вадик Зеленов",
+      "car": "BMW F87 ",
+      "run1": 79,
+      "run2": 0,
+      "total": 79,
+      "single_best": 79,
+      "worse": 0,
+      "best": 79,
       "status": "qualified",
-      "is_placeholder": false,
-      "total": 167,
-      "single_best": 84,
-      "worse": 83,
-      "_local_edit_time": 1797157728596
+      "is_placeholder": false
     },
     {
       "rank": 17,
-      "seed": 17,
-      "name": "Михаил Унгефухт",
-      "group": "D",
-      "car": "MUSTANG S197",
-      "number": "28",
-      "run1": 77,
-      "run2": 82,
-      "best": 82,
+      "seed": 2,
+      "name": "Даниил Мигунов",
+      "car": "BMW G87",
+      "run1": 97,
+      "run2": 0,
+      "total": 97,
+      "single_best": 97,
+      "worse": 0,
+      "best": 97,
       "status": "qualified",
-      "is_placeholder": false,
-      "total": 159,
-      "single_best": 82,
-      "worse": 77,
-      "_local_edit_time": 1797158551371
+      "is_placeholder": false
     },
     {
       "rank": 18,
-      "seed": 18,
-      "name": "Георгий Истомин",
-      "group": "A",
-      "car": "VDC Skyline R33",
-      "number": "7",
-      "run1": 80,
-      "run2": 79,
-      "best": 80,
+      "seed": 31,
+      "name": "Никита Вольский",
+      "car": "VDC BMW E92",
+      "run1": 92,
+      "run2": 0,
+      "total": 92,
+      "single_best": 92,
+      "worse": 0,
+      "best": 92,
       "status": "qualified",
-      "is_placeholder": false,
-      "total": 159,
-      "single_best": 80,
-      "worse": 79,
-      "_local_edit_time": 1797155333609
+      "is_placeholder": false
     },
     {
       "rank": 19,
-      "seed": 19,
-      "name": "Никита Троценко",
-      "group": "A",
-      "car": "BMW M2 G87",
-      "number": "2",
-      "run1": 80,
-      "run2": 60,
-      "best": 80,
+      "seed": 15,
+      "name": "Истратий Дима",
+      "car": "BMW F20",
+      "run1": 84,
+      "run2": 0,
+      "total": 84,
+      "single_best": 84,
+      "worse": 0,
+      "best": 84,
       "status": "qualified",
-      "is_placeholder": false,
-      "total": 140,
-      "single_best": 80,
-      "worse": 60,
-      "_local_edit_time": 1797154681567
+      "is_placeholder": false
     },
     {
       "rank": 20,
-      "seed": 20,
-      "name": "Майгарин Азамат",
-      "group": "C",
-      "car": "BMW E36 KZ Fighter ",
-      "number": "18",
+      "seed": 18,
+      "name": "Георгий Истомин",
+      "car": "VDC Skyline R33",
       "run1": 80,
-      "run2": 50,
+      "run2": 0,
+      "total": 80,
+      "single_best": 80,
+      "worse": 0,
       "best": 80,
       "status": "qualified",
-      "is_placeholder": false,
-      "total": 130,
-      "single_best": 80,
-      "worse": 50,
-      "_local_edit_time": 1797156998092
+      "is_placeholder": false
     },
     {
       "rank": 21,
-      "seed": 21,
-      "name": "Вадик Зеленов",
-      "group": "C",
-      "car": "BMW F87 ",
-      "number": "23",
-      "run1": 75,
-      "run2": 79,
-      "best": 79,
+      "seed": 7,
+      "name": "Артем Чемоданов",
+      "car": "BMW M2 G87 Long",
+      "run1": 91,
+      "run2": 0,
+      "total": 91,
+      "single_best": 91,
+      "worse": 0,
+      "best": 91,
       "status": "qualified",
-      "is_placeholder": false,
-      "total": 154,
-      "single_best": 79,
-      "worse": 75,
-      "_local_edit_time": 1797157622865
+      "is_placeholder": false
     },
     {
       "rank": 22,
-      "seed": 22,
-      "name": "Денис Истратий",
-      "group": "D",
-      "car": "LAUREL C35",
-      "number": "27",
-      "run1": 72,
-      "run2": 73,
-      "best": 73,
+      "seed": 26,
+      "name": "Царегородцев Юрий",
+      "car": "Corvette C6",
+      "run1": 60,
+      "run2": 0,
+      "total": 60,
+      "single_best": 60,
+      "worse": 0,
+      "best": 60,
       "status": "qualified",
-      "is_placeholder": false,
-      "total": 145,
-      "single_best": 73,
-      "worse": 72,
-      "_local_edit_time": 1797158432147
+      "is_placeholder": false
     },
     {
       "rank": 23,
-      "seed": 23,
-      "name": "Дмитрий Беляков",
-      "group": "B",
-      "car": "VDC BMW E36 HGK",
-      "number": "15",
-      "run1": 40,
-      "run2": 72,
-      "best": 72,
+      "seed": 10,
+      "name": "Максим Двоеглазов",
+      "car": "TOYOTA CHASER ",
+      "run1": 86,
+      "run2": 0,
+      "total": 86,
+      "single_best": 86,
+      "worse": 0,
+      "best": 86,
       "status": "qualified",
-      "is_placeholder": false,
-      "total": 112,
-      "single_best": 72,
-      "worse": 40,
-      "_local_edit_time": 1797156230086
+      "is_placeholder": false
     },
     {
       "rank": 24,
-      "seed": 24,
-      "name": "Некрасов Герман",
-      "group": "A",
-      "car": "Corvette C6 Сан Саныч",
-      "number": "6",
-      "run1": 47,
-      "run2": 65,
-      "best": 65,
+      "seed": 23,
+      "name": "Дмитрий Беляков",
+      "car": "VDC BMW E36 HGK",
+      "run1": 72,
+      "run2": 0,
+      "total": 72,
+      "single_best": 72,
+      "worse": 0,
+      "best": 72,
       "status": "qualified",
-      "is_placeholder": false,
-      "total": 112,
-      "single_best": 65,
-      "worse": 47,
-      "_local_edit_time": 1797155214799
+      "is_placeholder": false
     },
     {
       "rank": 25,
-      "seed": 25,
-      "name": "Мокрицкий Владислав",
-      "group": "A",
-      "car": "VDC BMW E92",
-      "number": "8",
-      "run1": 64,
-      "run2": 54,
-      "best": 64,
+      "seed": 3,
+      "name": "Арсений Цареградцев",
+      "car": "VDC BMW G87 ",
+      "run1": 95,
+      "run2": 0,
+      "total": 95,
+      "single_best": 95,
+      "worse": 0,
+      "best": 95,
       "status": "qualified",
-      "is_placeholder": false,
-      "total": 118,
-      "single_best": 64,
-      "worse": 54,
-      "_local_edit_time": 1797155451358
+      "is_placeholder": false
     },
     {
       "rank": 26,
-      "seed": 26,
-      "name": "Царегородцев Юрий",
-      "group": "A",
-      "car": "Corvette C6",
-      "number": "3",
-      "run1": 60,
-      "run2": 54,
-      "best": 60,
+      "seed": 30,
+      "name": "Денежкин Никита",
+      "car": "VDC BMW F22",
+      "run1": 0,
+      "run2": 0,
+      "total": 0,
+      "single_best": 0,
+      "worse": 0,
+      "best": 0,
       "status": "qualified",
-      "is_placeholder": false,
-      "total": 114,
-      "single_best": 60,
-      "worse": 54,
-      "_local_edit_time": 1797154833391
+      "is_placeholder": false
     },
     {
       "rank": 27,
-      "seed": 27,
-      "name": "Загуменников Андрей",
-      "group": "A",
-      "car": "Mark II 100",
-      "number": "5",
-      "run1": 1,
-      "run2": 12,
-      "best": 12,
+      "seed": 14,
+      "name": "Кирилл Мацкевич",
+      "car": "BMW M2 G87",
+      "run1": 85,
+      "run2": 0,
+      "total": 85,
+      "single_best": 85,
+      "worse": 0,
+      "best": 85,
       "status": "qualified",
-      "is_placeholder": false,
-      "total": 13,
-      "single_best": 12,
-      "worse": 1,
-      "_local_edit_time": 1797155091215
+      "is_placeholder": false
     },
     {
       "rank": 28,
-      "seed": 28,
-      "name": "Никита Демидов",
-      "group": "HEALTH",
-      "car": "VDC BMW E92",
-      "number": "10",
-      "run1": 0,
+      "seed": 19,
+      "name": "Никита Троценко",
+      "car": "BMW M2 G87",
+      "run1": 80,
       "run2": 0,
-      "best": 0,
-      "status": "qualified",
-      "is_placeholder": false,
-      "total": 0,
-      "single_best": 0,
+      "total": 80,
+      "single_best": 80,
       "worse": 0,
-      "_local_edit_time": 1797159156656
+      "best": 80,
+      "status": "qualified",
+      "is_placeholder": false
     },
     {
       "rank": 29,
-      "seed": 29,
-      "name": "Николай Краевский",
-      "group": "HEALTH",
-      "car": "MARK II JZX 90",
-      "number": "12",
-      "run1": 0,
+      "seed": 6,
+      "name": "Владимир Кротов",
+      "car": "MUSTANG ",
+      "run1": 91,
       "run2": 0,
-      "best": 0,
-      "status": "qualified",
-      "is_placeholder": false,
-      "total": 0,
-      "single_best": 0,
+      "total": 91,
+      "single_best": 91,
       "worse": 0,
-      "_local_edit_time": 1797159158685
+      "best": 91,
+      "status": "qualified",
+      "is_placeholder": false
     },
     {
       "rank": 30,
-      "seed": 30,
-      "name": "Денежкин Никита",
-      "group": "HEALTH",
-      "car": "VDC BMW F22",
-      "number": "13",
-      "run1": 0,
+      "seed": 27,
+      "name": "Загуменников Андрей",
+      "car": "Mark II 100",
+      "run1": 12,
       "run2": 0,
-      "best": 0,
-      "status": "qualified",
-      "is_placeholder": false,
-      "total": 0,
-      "single_best": 0,
+      "total": 12,
+      "single_best": 12,
       "worse": 0,
-      "_local_edit_time": 1797159161298
+      "best": 12,
+      "status": "qualified",
+      "is_placeholder": false
     },
     {
       "rank": 31,
-      "seed": 31,
-      "name": "Никита Вольский",
-      "group": "HEALTH",
-      "car": "VDC BMW E92",
-      "number": "14",
-      "run1": 0,
+      "seed": 11,
+      "name": "Иван Самарин",
+      "car": "Mustang RTR",
+      "run1": 85,
       "run2": 0,
-      "best": 0,
-      "status": "qualified",
-      "is_placeholder": false,
-      "total": 0,
-      "single_best": 0,
+      "total": 85,
+      "single_best": 85,
       "worse": 0,
-      "_local_edit_time": 1797159180979
+      "best": 85,
+      "status": "qualified",
+      "is_placeholder": false
     },
     {
       "rank": 32,
-      "seed": 32,
-      "name": "Александр Свидлов",
-      "group": "HEALTH",
-      "car": "VDC MUSTANG ",
-      "number": "25",
-      "run1": 0,
+      "seed": 22,
+      "name": "Денис Истратий",
+      "car": "LAUREL C35",
+      "run1": 73,
       "run2": 0,
-      "best": 0,
-      "status": "qualified",
-      "is_placeholder": false,
-      "total": 0,
-      "single_best": 0,
+      "total": 73,
+      "single_best": 73,
       "worse": 0,
-      "_local_edit_time": 1797159184546
+      "best": 73,
+      "status": "qualified",
+      "is_placeholder": false
     },
     {
       "rank": 33,
@@ -1610,8 +1508,8 @@
         "quali_score": 0,
         "is_placeholder": false
       },
-      "winner": "lead",
-      "status": "finished",
+      "winner": "",
+      "status": "pending",
       "is_direct_quali": true,
       "judges": [
         {
@@ -1651,8 +1549,8 @@
         "is_placeholder": false,
         "best": 82
       },
-      "winner": "lead",
-      "status": "finished",
+      "winner": "",
+      "status": "pending",
       "is_direct_quali": true,
       "judges": [
         {
@@ -1692,8 +1590,8 @@
         "is_placeholder": false,
         "best": 64
       },
-      "winner": "chase",
-      "status": "finished",
+      "winner": "",
+      "status": "pending",
       "is_direct_quali": true,
       "judges": [
         {
@@ -1733,8 +1631,8 @@
         "is_placeholder": false,
         "best": 65
       },
-      "winner": "lead",
-      "status": "finished",
+      "winner": "",
+      "status": "pending",
       "is_direct_quali": true,
       "judges": [
         {
@@ -1773,8 +1671,8 @@
         "quali_score": 0,
         "is_placeholder": false
       },
-      "winner": "lead",
-      "status": "finished",
+      "winner": "",
+      "status": "pending",
       "is_direct_quali": true,
       "judges": [
         {
@@ -1814,8 +1712,8 @@
         "is_placeholder": false,
         "best": 80
       },
-      "winner": "lead",
-      "status": "finished",
+      "winner": "",
+      "status": "pending",
       "is_direct_quali": true,
       "judges": [
         {
@@ -1854,8 +1752,8 @@
         "quali_score": 0,
         "is_placeholder": false
       },
-      "winner": "lead",
-      "status": "finished",
+      "winner": "",
+      "status": "pending",
       "is_direct_quali": true,
       "judges": [
         {
@@ -1895,8 +1793,8 @@
         "is_placeholder": false,
         "best": 79
       },
-      "winner": "chase",
-      "status": "finished",
+      "winner": "",
+      "status": "pending",
       "is_direct_quali": true,
       "judges": [
         {
@@ -1932,11 +1830,12 @@
         "name": "Никита Вольский",
         "car": "VDC BMW E92",
         "number": "31",
-        "quali_score": 0,
-        "is_placeholder": false
+        "quali_score": 92,
+        "is_placeholder": false,
+        "best": 92
       },
-      "winner": "lead",
-      "status": "finished",
+      "winner": "",
+      "status": "pending",
       "is_direct_quali": true,
       "judges": [
         {
@@ -1976,8 +1875,8 @@
         "is_placeholder": false,
         "best": 80
       },
-      "winner": "lead",
-      "status": "finished",
+      "winner": "",
+      "status": "pending",
       "is_direct_quali": true,
       "judges": [
         {
@@ -2017,8 +1916,8 @@
         "is_placeholder": false,
         "best": 60
       },
-      "winner": "lead",
-      "status": "finished",
+      "winner": "",
+      "status": "pending",
       "is_direct_quali": true,
       "judges": [
         {
@@ -2058,8 +1957,8 @@
         "is_placeholder": false,
         "best": 72
       },
-      "winner": "lead",
-      "status": "finished",
+      "winner": "",
+      "status": "pending",
       "is_direct_quali": true,
       "judges": [
         {
@@ -2098,8 +1997,8 @@
         "quali_score": 0,
         "is_placeholder": false
       },
-      "winner": "lead",
-      "status": "finished",
+      "winner": "",
+      "status": "pending",
       "is_direct_quali": true,
       "judges": [
         {
@@ -2139,8 +2038,8 @@
         "is_placeholder": false,
         "best": 80
       },
-      "winner": "lead",
-      "status": "finished",
+      "winner": "",
+      "status": "pending",
       "is_direct_quali": true,
       "judges": [
         {
@@ -2180,8 +2079,8 @@
         "is_placeholder": false,
         "best": 12
       },
-      "winner": "lead",
-      "status": "finished",
+      "winner": "",
+      "status": "pending",
       "is_direct_quali": true,
       "judges": [
         {
@@ -2221,8 +2120,8 @@
         "is_placeholder": false,
         "best": 73
       },
-      "winner": "chase",
-      "status": "finished",
+      "winner": "",
+      "status": "pending",
       "is_direct_quali": true,
       "judges": [
         {
@@ -2265,8 +2164,8 @@
         "is_placeholder": false,
         "best": 84
       },
-      "winner": "chase",
-      "status": "finished",
+      "winner": "",
+      "status": "pending",
       "judges": [
         {
           "name": "С1",
@@ -2306,8 +2205,8 @@
         "is_placeholder": false,
         "best": 64
       },
-      "winner": "lead",
-      "status": "finished",
+      "winner": "",
+      "status": "pending",
       "judges": [
         {
           "name": "С1",
@@ -2347,8 +2246,8 @@
         "is_placeholder": false,
         "best": 85
       },
-      "winner": "lead",
-      "status": "finished",
+      "winner": "",
+      "status": "pending",
       "judges": [
         {
           "name": "С1",
@@ -2388,8 +2287,8 @@
         "is_placeholder": false,
         "best": 79
       },
-      "winner": "chase",
-      "status": "finished",
+      "winner": "",
+      "status": "pending",
       "judges": [
         {
           "name": "С1",
@@ -2429,8 +2328,8 @@
         "is_placeholder": false,
         "best": 84
       },
-      "winner": "lead",
-      "status": "finished",
+      "winner": "",
+      "status": "pending",
       "judges": [
         {
           "name": "С1",
@@ -2470,8 +2369,8 @@
         "is_placeholder": false,
         "best": 86
       },
-      "winner": "lead",
-      "status": "finished",
+      "winner": "",
+      "status": "pending",
       "judges": [
         {
           "name": "С1",
@@ -2511,8 +2410,8 @@
         "is_placeholder": false,
         "best": 85
       },
-      "winner": "lead",
-      "status": "finished",
+      "winner": "",
+      "status": "pending",
       "judges": [
         {
           "name": "С1",
@@ -2552,8 +2451,8 @@
         "is_placeholder": false,
         "best": 73
       },
-      "winner": "lead",
-      "status": "finished",
+      "winner": "",
+      "status": "pending",
       "judges": [
         {
           "name": "С1",
@@ -2595,8 +2494,8 @@
         "is_placeholder": false,
         "best": 84
       },
-      "winner": "chase",
-      "status": "finished",
+      "winner": "",
+      "status": "pending",
       "judges": [
         {
           "name": "С1",
@@ -2636,8 +2535,8 @@
         "is_placeholder": false,
         "best": 79
       },
-      "winner": "chase",
-      "status": "finished",
+      "winner": "",
+      "status": "pending",
       "judges": [
         {
           "name": "С1",
@@ -2677,8 +2576,8 @@
         "is_placeholder": false,
         "best": 91
       },
-      "winner": "lead",
-      "status": "finished",
+      "winner": "",
+      "status": "pending",
       "judges": [
         {
           "name": "С1",
@@ -2718,8 +2617,8 @@
         "is_placeholder": false,
         "best": 91
       },
-      "winner": "chase",
-      "status": "finished",
+      "winner": "",
+      "status": "pending",
       "judges": [
         {
           "name": "С1",
@@ -2761,8 +2660,8 @@
         "is_placeholder": false,
         "best": 79
       },
-      "winner": "chase",
-      "status": "finished",
+      "winner": "",
+      "status": "pending",
       "judges": [
         {
           "name": "С1",
@@ -2802,8 +2701,8 @@
         "is_placeholder": false,
         "best": 91
       },
-      "winner": "lead",
-      "status": "finished",
+      "winner": "",
+      "status": "pending",
       "judges": [
         {
           "name": "С1",
@@ -2843,8 +2742,8 @@
         "is_placeholder": false,
         "best": 84
       },
-      "winner": "lead",
-      "status": "finished",
+      "winner": "",
+      "status": "pending",
       "judges": [
         {
           "name": "С1",
@@ -2884,8 +2783,8 @@
         "is_placeholder": false,
         "best": 79
       },
-      "winner": "lead",
-      "status": "finished",
+      "winner": "",
+      "status": "pending",
       "judges": [
         {
           "name": "С1",
@@ -3031,8 +2930,8 @@
         "country": "RU",
         "is_placeholder": true
       },
-      "winner": null,
-      "status": "waiting",
+      "winner": "",
+      "status": "pending",
       "is_direct_quali": false,
       "judges": [
         {
@@ -3071,8 +2970,8 @@
         "country": "RU",
         "is_placeholder": true
       },
-      "winner": null,
-      "status": "waiting",
+      "winner": "",
+      "status": "pending",
       "is_direct_quali": false,
       "judges": [
         {
@@ -3111,8 +3010,8 @@
         "country": "RU",
         "is_placeholder": true
       },
-      "winner": null,
-      "status": "waiting",
+      "winner": "",
+      "status": "pending",
       "is_direct_quali": false,
       "judges": [
         {
@@ -3151,8 +3050,8 @@
         "country": "RU",
         "is_placeholder": true
       },
-      "winner": null,
-      "status": "waiting",
+      "winner": "",
+      "status": "pending",
       "is_direct_quali": false,
       "judges": [
         {
@@ -3191,8 +3090,8 @@
         "country": "RU",
         "is_placeholder": true
       },
-      "winner": null,
-      "status": "waiting",
+      "winner": "",
+      "status": "pending",
       "is_direct_quali": false,
       "judges": [
         {
@@ -3231,8 +3130,8 @@
         "country": "RU",
         "is_placeholder": true
       },
-      "winner": null,
-      "status": "waiting",
+      "winner": "",
+      "status": "pending",
       "is_direct_quali": false,
       "judges": [
         {
@@ -3271,8 +3170,8 @@
         "country": "RU",
         "is_placeholder": true
       },
-      "winner": null,
-      "status": "waiting",
+      "winner": "",
+      "status": "pending",
       "is_direct_quali": false,
       "judges": [
         {
@@ -3311,8 +3210,8 @@
         "country": "RU",
         "is_placeholder": true
       },
-      "winner": null,
-      "status": "waiting",
+      "winner": "",
+      "status": "pending",
       "is_direct_quali": false,
       "judges": [
         {
@@ -3427,27 +3326,12 @@
   "stage_status": "in_progress",
   "auth_revoked_at": 1797029043809,
   "quali_scores_reset_at": 1795906339109,
-  "active_quali_pilot": {
-    "name": "Александр Свидлов",
-    "car": "VDC MUSTANG ",
-    "number": "25",
-    "seed": 25,
-    "group": "HEALTH",
-    "runAttempt": 2,
-    "run1": 0,
-    "run2": 0,
-    "r1_cats": null,
-    "r2_cats": null,
-    "r1_manual": false,
-    "r2_manual": false,
-    "best": 0,
-    "timestamp": 1797159184546
-  },
+  "active_quali_pilot": null,
   "telemetry_url": "https://d8542fc4c59ae8.app.lhr.life",
   "quali_limits": {
     "line": 60,
     "angle": 20,
     "style": 20
   },
-  "stage_finished": true
+  "stage_finished": false
 }
