@@ -7,9 +7,9 @@
   "public_url": "https://sergeyprimo.github.io/top32/",
   "backup_sheet_webhook": "https://script.google.com/macros/s/AKfycbwiJ6dGQyGtrHhoi5Ri1OOJD5RuPbkQAF8JfgAGZ3RiObIXpbBywmFEJmyGVjpJ6G_6uQ/exec",
   "stage": "top4",
-  "active_battle_id": 302,
+  "active_battle_id": 303,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1iJmZQVZWJNTDS436UR_lrh780GLUlIdWcRUNne0muXc/export?format=csv&gid=0",
-  "last_updated": 1797284461206,
+  "last_updated": 1797284462348,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -2070,20 +2070,20 @@
         "is_placeholder": false,
         "best": 82.5
       },
-      "winner": null,
-      "status": "live",
+      "winner": "chase",
+      "status": "finished",
       "judges": [
         {
           "name": "С1",
-          "vote": null
+          "vote": "chase"
         },
         {
           "name": "С2",
-          "vote": null
+          "vote": "chase"
         },
         {
           "name": "С3",
-          "vote": null
+          "vote": "chase"
         }
       ]
     },
@@ -2094,6 +2094,15 @@
       "stage": "bronze",
       "pair_title": "🥉 ЗАЕЗД ЗА 3-Е МЕСТО (БРОНЗА)",
       "lead": {
+        "seed": 7,
+        "name": "Герман Некрасов",
+        "car": "DRIFT CAR",
+        "number": "7",
+        "quali_score": 93.5,
+        "is_placeholder": false,
+        "best": 93.5
+      },
+      "chase": {
         "seed": 13,
         "name": "Дмитрий Родин",
         "car": "DRIFT CAR",
@@ -2102,14 +2111,8 @@
         "is_placeholder": false,
         "best": 88
       },
-      "chase": {
-        "seed": "—",
-        "name": "Проигравший ПФ 2",
-        "car": "Ожидание заезда",
-        "is_placeholder": true
-      },
       "winner": null,
-      "status": "waiting",
+      "status": "live",
       "judges": [
         {
           "name": "С1",
@@ -2141,10 +2144,13 @@
         "best": 91.5
       },
       "chase": {
-        "seed": "—",
-        "name": "Победитель ПФ 2",
-        "car": "Ожидание заезда",
-        "is_placeholder": true
+        "seed": 19,
+        "name": "Георгий Истомин",
+        "car": "DRIFT CAR",
+        "number": "19",
+        "quali_score": 82.5,
+        "is_placeholder": false,
+        "best": 82.5
       },
       "winner": null,
       "status": "waiting",
