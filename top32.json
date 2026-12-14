@@ -7,9 +7,9 @@
   "public_url": "https://sergeyprimo.github.io/top32/",
   "backup_sheet_webhook": "https://script.google.com/macros/s/AKfycbwiJ6dGQyGtrHhoi5Ri1OOJD5RuPbkQAF8JfgAGZ3RiObIXpbBywmFEJmyGVjpJ6G_6uQ/exec",
   "stage": "top16",
-  "active_battle_id": 16,
+  "active_battle_id": 102,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1iJmZQVZWJNTDS436UR_lrh780GLUlIdWcRUNne0muXc/export?format=csv&gid=0",
-  "last_updated": 1797284419778,
+  "last_updated": 1797284422968,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -1533,20 +1533,20 @@
         "is_placeholder": false,
         "best": 84.5
       },
-      "winner": null,
-      "status": "upcoming",
+      "winner": "chase",
+      "status": "finished",
       "judges": [
         {
           "name": "С1",
-          "vote": null
+          "vote": "chase"
         },
         {
           "name": "С2",
-          "vote": null
+          "vote": "chase"
         },
         {
           "name": "С3",
-          "vote": null
+          "vote": "chase"
         }
       ]
     },
@@ -1575,7 +1575,7 @@
         "best": 76.5
       },
       "winner": null,
-      "status": "upcoming",
+      "status": "live",
       "judges": [
         {
           "name": "С1",
@@ -1846,10 +1846,13 @@
       "bracket": "left",
       "pair_title": "ТОП-8 • ХИТ #1",
       "lead": {
-        "seed": "—",
-        "name": "Победитель ТОП-16 #1",
-        "car": "Ожидание заезда",
-        "is_placeholder": true
+        "seed": 17,
+        "name": "Никита Демидов",
+        "car": "DRIFT CAR",
+        "number": "17",
+        "quali_score": 84.5,
+        "is_placeholder": false,
+        "best": 84.5
       },
       "chase": {
         "seed": "—",
@@ -1989,13 +1992,13 @@
       "pair_title": "ПОЛУФИНАЛ 1",
       "lead": {
         "seed": "—",
-        "name": "Победитель ТОП-16 #1",
+        "name": "Победитель ТОП-8 #1",
         "car": "Ожидание заезда",
         "is_placeholder": true
       },
       "chase": {
         "seed": "—",
-        "name": "Победитель ТОП-16 #2",
+        "name": "Победитель ТОП-8 #2",
         "car": "Ожидание заезда",
         "is_placeholder": true
       },
@@ -2024,13 +2027,13 @@
       "pair_title": "ПОЛУФИНАЛ 2",
       "lead": {
         "seed": "—",
-        "name": "Победитель ТОП-16 #3",
+        "name": "Победитель ТОП-8 #3",
         "car": "Ожидание заезда",
         "is_placeholder": true
       },
       "chase": {
         "seed": "—",
-        "name": "Победитель ТОП-16 #4",
+        "name": "Победитель ТОП-8 #4",
         "car": "Ожидание заезда",
         "is_placeholder": true
       },
