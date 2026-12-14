@@ -9,7 +9,7 @@
   "stage": "top32",
   "active_battle_id": 16,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1iJmZQVZWJNTDS436UR_lrh780GLUlIdWcRUNne0muXc/export?format=csv&gid=0",
-  "last_updated": 1797284409916,
+  "last_updated": 1797284411148,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -1489,21 +1489,21 @@
         "is_placeholder": false,
         "best": 79
       },
-      "winner": null,
-      "status": "live",
+      "winner": "chase",
+      "status": "finished",
       "is_direct_quali": true,
       "judges": [
         {
           "name": "С1",
-          "vote": null
+          "vote": "chase"
         },
         {
           "name": "С2",
-          "vote": null
+          "vote": "chase"
         },
         {
           "name": "С3",
-          "vote": null
+          "vote": "chase"
         }
       ]
     }
@@ -1812,13 +1812,16 @@
         "best": 94
       },
       "chase": {
-        "seed": "—",
-        "name": "Победитель Хита #16",
-        "car": "Ожидание заезда",
-        "is_placeholder": true
+        "seed": 22,
+        "name": "Иван Алешко",
+        "car": "DRIFT CAR",
+        "number": "22",
+        "quali_score": 79,
+        "is_placeholder": false,
+        "best": 79
       },
       "winner": null,
-      "status": "waiting",
+      "status": "upcoming",
       "judges": [
         {
           "name": "С1",
