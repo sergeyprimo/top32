@@ -21292,8 +21292,14 @@ async function saveData() {
     }
 
     function deleteSeasonStage(idx) {
+      if (typeof currentJudgeRole === 'undefined' || currentJudgeRole !== 'admin') {
+        alert('Удалять этапы может только Администратор.');
+        return;
+      }
       if (!confirm('Удалить этот этап из итогов сезона?')) return;
-      seasonData.stages.splice(idx, 1);
+      var ac = getActiveChampionship();
+      if (Array.isArray(ac.stages)) ac.stages.splice(idx, 1);
+      syncActiveChampToRoot();
       seasonData.last_updated = Date.now();
       saveSeasonData(true);
       renderSeasonChampBody();
@@ -21695,7 +21701,10 @@ async function saveData() {
         var html = '<div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:12px;">' +
           '<div style="display:flex; gap:6px; flex-wrap:wrap;">' +
             tot.stages.map(function(s, i) {
-              return '<span style="background:#0A0C10; border:1px solid #232A36; border-radius:4px; padding:4px 8px; font-size:11px;">' + s.name + ' <button type="button" onclick="deleteSeasonStage(' + i + ')" style="background:none; border:none; color:#F87171; cursor:pointer; font-weight:800;">✕</button></span>';
+              var delBtn = (typeof currentJudgeRole !== 'undefined' && currentJudgeRole === 'admin')
+                ? ' <button type="button" onclick="deleteSeasonStage(' + i + ')" style="background:none; border:none; color:#F87171; cursor:pointer; font-weight:800;">✕</button>'
+                : '';
+              return '<span style="background:#0A0C10; border:1px solid #232A36; border-radius:4px; padding:4px 8px; font-size:11px;">' + s.name + delBtn + '</span>';
             }).join('') +
           '</div>' +
           '<div style="display:flex; gap:8px; flex-wrap:wrap;">' +
