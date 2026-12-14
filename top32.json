@@ -9,7 +9,7 @@
   "stage": "top16",
   "active_battle_id": 105,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1iJmZQVZWJNTDS436UR_lrh780GLUlIdWcRUNne0muXc/export?format=csv&gid=0",
-  "last_updated": 1797284426594,
+  "last_updated": 1797284445424,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -1656,7 +1656,7 @@
         "is_placeholder": false,
         "best": 73.5
       },
-      "winner": "lead",
+      "winner": "chase",
       "status": "finished",
       "judges": [
         {
@@ -1887,15 +1887,6 @@
       "bracket": "left",
       "pair_title": "ТОП-8 • ХИТ #2",
       "lead": {
-        "seed": 12,
-        "name": "Царегородцев Юрий",
-        "car": "DRIFT CAR",
-        "number": "12",
-        "quali_score": 89.5,
-        "is_placeholder": false,
-        "best": 89.5
-      },
-      "chase": {
         "seed": 13,
         "name": "Дмитрий Родин",
         "car": "DRIFT CAR",
@@ -1903,6 +1894,15 @@
         "quali_score": 88,
         "is_placeholder": false,
         "best": 88
+      },
+      "chase": {
+        "seed": 28,
+        "name": "Артем Евдокимов",
+        "car": "DRIFT CAR",
+        "number": "28",
+        "quali_score": 73.5,
+        "is_placeholder": false,
+        "best": 73.5
       },
       "winner": null,
       "status": "upcoming",
