@@ -9,7 +9,7 @@
   "stage": "top8",
   "active_battle_id": 108,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1iJmZQVZWJNTDS436UR_lrh780GLUlIdWcRUNne0muXc/export?format=csv&gid=0",
-  "last_updated": 1797284455545,
+  "last_updated": 1797284457153,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -1904,20 +1904,20 @@
         "is_placeholder": false,
         "best": 73.5
       },
-      "winner": null,
-      "status": "upcoming",
+      "winner": "lead",
+      "status": "finished",
       "judges": [
         {
           "name": "С1",
-          "vote": null
+          "vote": "lead"
         },
         {
           "name": "С2",
-          "vote": null
+          "vote": "lead"
         },
         {
           "name": "С3",
-          "vote": null
+          "vote": "lead"
         }
       ]
     },
@@ -2012,14 +2012,17 @@
       "stage": "semifinal",
       "pair_title": "ПОЛУФИНАЛ 1",
       "lead": {
-        "seed": "—",
-        "name": "Победитель ТОП-8 #1",
-        "car": "Ожидание заезда",
-        "is_placeholder": true
+        "seed": 13,
+        "name": "Дмитрий Родин",
+        "car": "DRIFT CAR",
+        "number": "13",
+        "quali_score": 88,
+        "is_placeholder": false,
+        "best": 88
       },
       "chase": {
         "seed": "—",
-        "name": "Победитель ТОП-8 #2",
+        "name": "Победитель ТОП-8 #1",
         "car": "Ожидание заезда",
         "is_placeholder": true
       },
