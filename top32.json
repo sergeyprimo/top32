@@ -9,7 +9,7 @@
   "stage": "quali",
   "active_battle_id": 304,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1iJmZQVZWJNTDS436UR_lrh780GLUlIdWcRUNne0muXc/export?format=csv&gid=0",
-  "last_updated": 1797283165324,
+  "last_updated": 1797283199994,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -2164,7 +2164,7 @@
         "is_placeholder": false,
         "best": 84
       },
-      "winner": "",
+      "winner": null,
       "status": "pending",
       "judges": [
         {
@@ -2205,7 +2205,7 @@
         "is_placeholder": false,
         "best": 64
       },
-      "winner": "",
+      "winner": null,
       "status": "pending",
       "judges": [
         {
@@ -2246,7 +2246,7 @@
         "is_placeholder": false,
         "best": 85
       },
-      "winner": "",
+      "winner": null,
       "status": "pending",
       "judges": [
         {
@@ -2287,7 +2287,7 @@
         "is_placeholder": false,
         "best": 79
       },
-      "winner": "",
+      "winner": null,
       "status": "pending",
       "judges": [
         {
@@ -2328,7 +2328,7 @@
         "is_placeholder": false,
         "best": 84
       },
-      "winner": "",
+      "winner": null,
       "status": "pending",
       "judges": [
         {
@@ -2369,7 +2369,7 @@
         "is_placeholder": false,
         "best": 86
       },
-      "winner": "",
+      "winner": null,
       "status": "pending",
       "judges": [
         {
@@ -2410,7 +2410,7 @@
         "is_placeholder": false,
         "best": 85
       },
-      "winner": "",
+      "winner": null,
       "status": "pending",
       "judges": [
         {
@@ -2451,7 +2451,7 @@
         "is_placeholder": false,
         "best": 73
       },
-      "winner": "",
+      "winner": null,
       "status": "pending",
       "judges": [
         {
@@ -2494,7 +2494,7 @@
         "is_placeholder": false,
         "best": 84
       },
-      "winner": "",
+      "winner": null,
       "status": "pending",
       "judges": [
         {
@@ -2535,7 +2535,7 @@
         "is_placeholder": false,
         "best": 79
       },
-      "winner": "",
+      "winner": null,
       "status": "pending",
       "judges": [
         {
@@ -2576,7 +2576,7 @@
         "is_placeholder": false,
         "best": 91
       },
-      "winner": "",
+      "winner": null,
       "status": "pending",
       "judges": [
         {
@@ -2617,7 +2617,7 @@
         "is_placeholder": false,
         "best": 91
       },
-      "winner": "",
+      "winner": null,
       "status": "pending",
       "judges": [
         {
