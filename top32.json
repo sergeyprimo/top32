@@ -9,7 +9,7 @@
   "stage": "quali",
   "active_battle_id": 304,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1iJmZQVZWJNTDS436UR_lrh780GLUlIdWcRUNne0muXc/export?format=csv&gid=0",
-  "last_updated": 1797283936035,
+  "last_updated": 1797283960095,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -2842,10 +2842,6 @@
       {
         "name": "ГАЗДЕРЖИМ.РФ",
         "logo": ""
-      },
-      {
-        "name": "VSXXRPS",
-        "logo": ""
       }
     ],
     "featuredStage": "quali",
@@ -2867,7 +2863,7 @@
     "showPilot": false,
     "showQr": true,
     "showTicker": false,
-    "lastUpdated": 1797283951657,
+    "lastUpdated": 1797283960095,
     "timerTargetTimestamp": 1797161683838,
     "timerRemainingOnPause": 1200,
     "qrLayout": "mini-side"
