@@ -2,7 +2,6 @@
   "season_name": "Сезон 2026",
   "team_top_n": 2,
   "teams": [
-    "Туда Сюда",
     "СОРОКОПУДИКИ"
   ],
   "stages": [
@@ -641,7 +640,7 @@
       ]
     }
   ],
-  "last_updated": 1797281537162,
+  "last_updated": 1797281538761,
   "championships": [
     {
       "id": "champ_1",
@@ -655,7 +654,6 @@
         "style": 30
       },
       "teams": [
-        "Туда Сюда",
         "СОРОКОПУДИКИ"
       ],
       "pilot_registry": {
