@@ -21341,6 +21341,7 @@ async function saveData() {
 
     async function saveSeasonData(pushToGitHub) {
       try { localStorage.setItem('AC_SEASON_DATA', JSON.stringify(seasonData)); } catch(e) {}
+      try { new BroadcastChannel('AC_SEASON_SYNC').postMessage(seasonData); } catch(e) {}
       var stEl = document.getElementById('seasonChampStatus');
       if (!pushToGitHub) return;
       var tok = '';

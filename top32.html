@@ -4071,7 +4071,19 @@ if (!window.AC_TOP32_DATA) {
   <!-- Toast notification banner -->
   <div class="top32-toast" id="top32Toast" role="status" aria-live="polite" style="display:none;"></div>
   <script>
+    var _seasonPollTimer = null;
+    try {
+      var _seasonBc = new BroadcastChannel('AC_SEASON_SYNC');
+      _seasonBc.onmessage = function(ev) {
+        if (ev && ev.data) {
+          window._viewerSeasonData = ev.data;
+          if (currentStage === 'season') renderViewerSeasonTables(window._viewerSelectedChampId || null);
+        }
+      };
+    } catch(e) {}
+
     function hideSeasonStandingsView() {
+      if (_seasonPollTimer) { clearInterval(_seasonPollTimer); _seasonPollTimer = null; }
       var sec = document.getElementById('seasonStandingsSection');
       if (sec) sec.style.display = 'none';
       var t = document.getElementById('tab_season');
@@ -4136,6 +4148,18 @@ if (!window.AC_TOP32_DATA) {
 
       window._viewerSeasonData = sData;
       renderViewerSeasonTables(window._viewerSelectedChampId || null);
+
+      if (_seasonPollTimer) clearInterval(_seasonPollTimer);
+      _seasonPollTimer = setInterval(async function() {
+        if (currentStage !== 'season') { clearInterval(_seasonPollTimer); _seasonPollTimer = null; return; }
+        try {
+          var r = await fetch('https://raw.githubusercontent.com/sergeyprimo/top32/main/season.json?_t=' + Date.now(), { cache: 'no-store' });
+          if (r.ok) {
+            window._viewerSeasonData = await r.json();
+            renderViewerSeasonTables(window._viewerSelectedChampId || null);
+          }
+        } catch(e) {}
+      }, 10000);
     }
 
     function selectViewerChampionship(cid) {
