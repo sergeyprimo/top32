@@ -2586,3 +2586,54 @@ body.clean-style {
 .quali-cat-bar-fill.fill-line { background: #38BDF8; }
 .quali-cat-bar-fill.fill-angle { background: #F59E0B; }
 .quali-cat-bar-fill.fill-style { background: #A78BFA; }
+
+/* ==========================================================================
+   QUALIFICATION GROUP COLOR MARKERS (VARIANT 1 — TELEMETRY DOTS & TINTED BADGES)
+   ========================================================================== */
+.spectator-group-chip[class*="chip-"]::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 6px;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+
+.spectator-group-chip.chip-a::before { background: #38BDF8; }
+.spectator-group-chip.chip-b::before { background: #34D399; }
+.spectator-group-chip.chip-c::before { background: #A78BFA; }
+.spectator-group-chip.chip-d::before { background: #FB7185; }
+.spectator-group-chip.chip-e::before { background: #2DD4BF; }
+.spectator-group-chip.chip-f::before { background: #FBBF24; }
+.spectator-group-chip.chip-g::before { background: #60A5FA; }
+.spectator-group-chip.chip-h::before { background: #C084FC; }
+.spectator-group-chip.chip-health::before,
+.spectator-group-chip.chip-з::before,
+.spectator-group-chip.chip-здоровье::before { background: #F59E0B; }
+
+.spectator-group-chip.chip-a.active { background: #38BDF8; color: #0A0C10; border-color: #38BDF8; }
+.spectator-group-chip.chip-b.active { background: #34D399; color: #0A0C10; border-color: #34D399; }
+.spectator-group-chip.chip-c.active { background: #A78BFA; color: #0A0C10; border-color: #A78BFA; }
+.spectator-group-chip.chip-d.active { background: #FB7185; color: #0A0C10; border-color: #FB7185; }
+.spectator-group-chip.chip-e.active { background: #2DD4BF; color: #0A0C10; border-color: #2DD4BF; }
+.spectator-group-chip.chip-f.active { background: #FBBF24; color: #0A0C10; border-color: #FBBF24; }
+.spectator-group-chip.chip-g.active { background: #60A5FA; color: #0A0C10; border-color: #60A5FA; }
+.spectator-group-chip.chip-h.active { background: #C084FC; color: #0A0C10; border-color: #C084FC; }
+.spectator-group-chip.chip-health.active,
+.spectator-group-chip.chip-з.active,
+.spectator-group-chip.chip-здоровье.active { background: #F59E0B; color: #0A0C10; border-color: #F59E0B; }
+.spectator-group-chip[class*="chip-"].active::before { background: #0A0C10; }
+
+.quali-group-tag.group-a { color: #38BDF8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.38); }
+.quali-group-tag.group-b { color: #34D399; background: rgba(52, 211, 153, 0.12); border: 1px solid rgba(52, 211, 153, 0.38); }
+.quali-group-tag.group-c { color: #A78BFA; background: rgba(167, 139, 250, 0.12); border: 1px solid rgba(167, 139, 250, 0.38); }
+.quali-group-tag.group-d { color: #FB7185; background: rgba(251, 113, 133, 0.12); border: 1px solid rgba(251, 113, 133, 0.38); }
+.quali-group-tag.group-e { color: #2DD4BF; background: rgba(45, 212, 191, 0.12); border: 1px solid rgba(45, 212, 191, 0.38); }
+.quali-group-tag.group-f { color: #FBBF24; background: rgba(251, 191, 36, 0.12); border: 1px solid rgba(251, 191, 36, 0.38); }
+.quali-group-tag.group-g { color: #60A5FA; background: rgba(96, 165, 250, 0.12); border: 1px solid rgba(96, 165, 250, 0.38); }
+.quali-group-tag.group-h { color: #C084FC; background: rgba(192, 132, 252, 0.12); border: 1px solid rgba(192, 132, 252, 0.38); }
+.quali-group-tag.group-health,
+.quali-group-tag.group-з,
+.quali-group-tag.group-здоровье { color: #F59E0B; background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.38); }

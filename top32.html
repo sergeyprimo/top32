@@ -4153,7 +4153,7 @@ if (!window.AC_TOP32_DATA) {
         : (sData && Array.isArray(sData.stages) ? [{
             id: 'champ_1',
             name: sData.season_name || 'Сезон 2026',
-            team_top_n: sData.team_top_n || 3,
+            team_top_n: sData.team_top_n || 2,
             drop_worst: sData.drop_worst || 0,
             stages: sData.stages
           }] : []);
@@ -4212,7 +4212,7 @@ if (!window.AC_TOP32_DATA) {
       var stHead = stages.map(function(s, i) { return '<th style="padding:10px 8px; text-align:center;">' + (s.name || ('Э' + (i + 1))) + '</th>'; }).join('');
 
       var seasonTitle = (curChamp.name || 'Сезон 2026').replace(/</g, '&lt;');
-      var topNLabel = (curChamp.team_top_n >= 99) ? 'Все пилоты команды' : ('Топ-' + (curChamp.team_top_n || 3) + ' пилота команды на этапе');
+      var topNLabel = (curChamp.team_top_n >= 99) ? 'Все пилоты команды' : ('Топ-' + (curChamp.team_top_n || 2) + ' пилота команды на этапе');
       var dropLabel = dropN > 0 ? (' • Вычет ' + dropN + ' худшего этапа') : '';
       var html = switcherHtml;
       if (teams.length) {
