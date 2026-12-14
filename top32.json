@@ -7,9 +7,9 @@
   "public_url": "https://sergeyprimo.github.io/top32/",
   "backup_sheet_webhook": "https://script.google.com/macros/s/AKfycbwiJ6dGQyGtrHhoi5Ri1OOJD5RuPbkQAF8JfgAGZ3RiObIXpbBywmFEJmyGVjpJ6G_6uQ/exec",
   "stage": "top32",
-  "active_battle_id": 9,
+  "active_battle_id": 11,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1iJmZQVZWJNTDS436UR_lrh780GLUlIdWcRUNne0muXc/export?format=csv&gid=0",
-  "last_updated": 1797284397819,
+  "last_updated": 1797284399782,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -1202,21 +1202,21 @@
         "is_placeholder": false,
         "best": 68
       },
-      "winner": null,
-      "status": "live",
+      "winner": "chase",
+      "status": "finished",
       "is_direct_quali": true,
       "judges": [
         {
           "name": "С1",
-          "vote": null
+          "vote": "chase"
         },
         {
           "name": "С2",
-          "vote": null
+          "vote": "chase"
         },
         {
           "name": "С3",
-          "vote": null
+          "vote": "chase"
         }
       ]
     },
@@ -1243,21 +1243,21 @@
         "is_placeholder": false,
         "best": 83
       },
-      "winner": null,
-      "status": "upcoming",
+      "winner": "lead",
+      "status": "finished",
       "is_direct_quali": true,
       "judges": [
         {
           "name": "С1",
-          "vote": null
+          "vote": "lead"
         },
         {
           "name": "С2",
-          "vote": null
+          "vote": "lead"
         },
         {
           "name": "С3",
-          "vote": null
+          "vote": "lead"
         }
       ]
     },
@@ -1285,7 +1285,7 @@
         "best": 75
       },
       "winner": null,
-      "status": "upcoming",
+      "status": "live",
       "is_direct_quali": true,
       "judges": [
         {
@@ -1680,19 +1680,25 @@
       "bracket": "right",
       "pair_title": "ТОП-16 • ХИТ #5",
       "lead": {
-        "seed": "—",
-        "name": "Победитель Хита #9",
-        "car": "Ожидание заезда",
-        "is_placeholder": true
+        "seed": 15,
+        "name": "Ильнур Сембаев",
+        "car": "DRIFT CAR",
+        "number": "15",
+        "quali_score": 86,
+        "is_placeholder": false,
+        "best": 86
       },
       "chase": {
-        "seed": "—",
-        "name": "Победитель Хита #10",
-        "car": "Ожидание заезда",
-        "is_placeholder": true
+        "seed": 31,
+        "name": "Руслан Ржевский",
+        "car": "DRIFT CAR",
+        "number": "31",
+        "quali_score": 68,
+        "is_placeholder": false,
+        "best": 68
       },
       "winner": null,
-      "status": "waiting",
+      "status": "upcoming",
       "judges": [
         {
           "name": "С1",
