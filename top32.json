@@ -1,5 +1,5 @@
 {
-  "tournament_name": "VEDRO",
+  "tournament_name": "VEDRO DRIFT CUP",
   "badge_text": "ГАЗДЕРЖИМ.РФ",
   "badge_brand": "ГАЗДЕРЖИМ",
   "badge_domain": "РФ",
@@ -9,7 +9,7 @@
   "stage": "quali",
   "active_battle_id": 304,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1iJmZQVZWJNTDS436UR_lrh780GLUlIdWcRUNne0muXc/export?format=csv&gid=0",
-  "last_updated": 1797283934145,
+  "last_updated": 1797283936035,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -2808,10 +2808,10 @@
     }
   ],
   "quali_calc_mode": "best",
-  "tournament_title": "VEDRO",
+  "tournament_title": "VEDRO DRIFT CUP",
   "intro_settings": {
     "headerLogo": "RCDC",
-    "tournamentTitle": "VEDRO",
+    "tournamentTitle": "VEDRO DRIFT CUP",
     "tournamentSub": "ГАЗДЕРЖИМ",
     "statusText": "Скоро квалификация",
     "metaServer": "RACECREW",
