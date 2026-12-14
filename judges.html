@@ -21270,6 +21270,27 @@ async function saveData() {
       switchSeasonTab('standings');
     }
 
+    function clearActiveChampionshipStandings() {
+      var isAdmin = (typeof currentJudgeRole !== 'undefined' && currentJudgeRole === 'admin');
+      if (!isAdmin) {
+        alert('Очищать итоги сезона может только Администратор.');
+        return;
+      }
+      var ac = getActiveChampionship();
+      var cnt = Array.isArray(ac.stages) ? ac.stages.length : 0;
+      if (!cnt) {
+        alert('Итоги чемпионата «' + ac.name + '» уже пусты.');
+        return;
+      }
+      if (!confirm('Очистить ВСЕ итоги сезона для чемпионата «' + ac.name + '»?\n\nБудут удалены все засчитанные этапы (' + cnt + ' шт.). Список команд сохранится.')) return;
+      ac.stages = [];
+      syncActiveChampToRoot();
+      seasonData.last_updated = Date.now();
+      saveSeasonData(true);
+      renderSeasonChampBody();
+      if (typeof showSyncToast === 'function') showSyncToast('Итоги сезона «' + ac.name + '» очищены');
+    }
+
     function deleteSeasonStage(idx) {
       if (!confirm('Удалить этот этап из итогов сезона?')) return;
       seasonData.stages.splice(idx, 1);
@@ -21677,7 +21698,10 @@ async function saveData() {
               return '<span style="background:#0A0C10; border:1px solid #232A36; border-radius:4px; padding:4px 8px; font-size:11px;">' + s.name + ' <button type="button" onclick="deleteSeasonStage(' + i + ')" style="background:none; border:none; color:#F87171; cursor:pointer; font-weight:800;">✕</button></span>';
             }).join('') +
           '</div>' +
-          '<button type="button" onclick="syncSeasonToGoogleSheet()" style="background:#1E2430; color:#34D399; border:1px solid rgba(52,211,153,0.45); border-radius:4px; padding:6px 12px; font-size:12px; font-weight:800; cursor:pointer;">Отправить в Google Таблицу</button>' +
+          '<div style="display:flex; gap:8px; flex-wrap:wrap;">' +
+            '<button type="button" onclick="syncSeasonToGoogleSheet()" style="background:#1E2430; color:#34D399; border:1px solid rgba(52,211,153,0.45); border-radius:4px; padding:6px 12px; font-size:12px; font-weight:800; cursor:pointer;">Отправить в Google Таблицу</button>' +
+            ((typeof currentJudgeRole !== 'undefined' && currentJudgeRole === 'admin') ? '<button type="button" onclick="clearActiveChampionshipStandings()" style="background:rgba(239,68,68,0.14); color:#F87171; border:1px solid rgba(239,68,68,0.45); border-radius:4px; padding:6px 12px; font-size:12px; font-weight:800; cursor:pointer;">Очистить итоги сезона</button>' : '') +
+          '</div>' +
         '</div>';
         if (!tot.stages.length) {
           html += '<div style="padding:20px; background:#0A0C10; border:1px solid #232A36; border-radius:6px; color:#94A3B8; font-size:13px;">Этапы ещё не засчитаны. Перейдите во вкладку «Засчитать этап».</div>';
