@@ -9,7 +9,7 @@
   "stage": "quali",
   "active_battle_id": 304,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1iJmZQVZWJNTDS436UR_lrh780GLUlIdWcRUNne0muXc/export?format=csv&gid=0",
-  "last_updated": 1797283199994,
+  "last_updated": 1797283200568,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -28,7 +28,8 @@
       "worse": 0,
       "best": 97,
       "status": "qualified",
-      "is_placeholder": false
+      "is_placeholder": false,
+      "team": "Газдержим"
     },
     {
       "rank": 2,
@@ -84,7 +85,8 @@
       "worse": 0,
       "best": 88,
       "status": "qualified",
-      "is_placeholder": false
+      "is_placeholder": false,
+      "team": "Туда Сюда"
     },
     {
       "rank": 6,
@@ -112,7 +114,8 @@
       "worse": 0,
       "best": 86,
       "status": "qualified",
-      "is_placeholder": false
+      "is_placeholder": false,
+      "team": "Туда Сюда"
     },
     {
       "rank": 8,
@@ -252,7 +255,8 @@
       "worse": 0,
       "best": 97,
       "status": "qualified",
-      "is_placeholder": false
+      "is_placeholder": false,
+      "team": "Газдержим"
     },
     {
       "rank": 18,
@@ -308,7 +312,8 @@
       "worse": 0,
       "best": 91,
       "status": "qualified",
-      "is_placeholder": false
+      "is_placeholder": false,
+      "team": "Туда Сюда"
     },
     {
       "rank": 22,
@@ -364,7 +369,8 @@
       "worse": 0,
       "best": 95,
       "status": "qualified",
-      "is_placeholder": false
+      "is_placeholder": false,
+      "team": "Газдержим"
     },
     {
       "rank": 26,
