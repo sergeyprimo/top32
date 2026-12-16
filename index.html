@@ -2866,6 +2866,11 @@ if (!window.AC_TOP32_DATA) {
 
     // Renders the bracket pairs into left and right columns
     function renderBracket(data) {
+      if (currentStage === 'season') {
+        var bcGuard = document.getElementById('bracketContent');
+        if (bcGuard) bcGuard.style.setProperty('display', 'none', 'important');
+        return;
+      }
       if (!data || (!data.battles && !data.qualification)) return;
 
       var tourneyTitle = document.getElementById('tourneyTitle');
