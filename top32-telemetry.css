@@ -2637,3 +2637,18 @@ body.clean-style {
 .quali-group-tag.group-health,
 .quali-group-tag.group-з,
 .quali-group-tag.group-здоровье { color: #F59E0B; background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.38); }
+
+/* ==========================================================================
+   EMBED MODE (?embed=1 for Wfolio / iframe integration)
+   ========================================================================== */
+body.embed-mode .top32-header,
+body.embed-mode .top32-footer,
+body.embed-mode .spectator-partners-bar {
+  display: none !important;
+}
+
+body.embed-mode .page-shell {
+  padding-top: 8px !important;
+  padding-bottom: 12px !important;
+  min-height: auto !important;
+}

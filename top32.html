@@ -72,6 +72,10 @@
         </button>
       </nav>
       <div class="stage-nav-controls">
+        <button type="button" class="carousel-btn" id="btnFullscreenViewer" onclick="toggleViewerFullscreen()" title="Открыть сетку на весь экран" style="background:rgba(245,158,11,0.14); border-color:#F59E0B; color:#F59E0B; font-weight:800;">
+          <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+          <span id="btnFullscreenLabel">На весь экран</span>
+        </button>
         <button type="button" class="carousel-btn" id="btnFilterFavorites" onclick="toggleFavoritesFilter()" title="Показать только пары с избранными пилотами">
           <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
           <span>Избранное</span>
@@ -2389,6 +2393,11 @@ if (!window.AC_TOP32_DATA) {
 
     // Renders the Qualification Leaderboard Grid (Таблица Квалификации)
     function renderQualificationLeaderboard(data) {
+      if (currentStage === 'season') {
+        var qcGuard = document.getElementById('qualiContent');
+        if (qcGuard) qcGuard.style.setProperty('display', 'none', 'important');
+        return;
+      }
       var qualiEl = document.getElementById('qualiContent');
       if (!qualiEl) return;
       if (!data) data = currentData || window.AC_TOP32_DATA;
@@ -4071,6 +4080,28 @@ if (!window.AC_TOP32_DATA) {
   <!-- Toast notification banner -->
   <div class="top32-toast" id="top32Toast" role="status" aria-live="polite" style="display:none;"></div>
   <script>
+    function toggleViewerFullscreen() {
+      var lbl = document.getElementById('btnFullscreenLabel');
+      if (!document.fullscreenElement) {
+        var el = document.documentElement;
+        if (el.requestFullscreen) el.requestFullscreen().catch(function() {});
+        else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+        if (lbl) lbl.textContent = 'Свернуть';
+      } else {
+        if (document.exitFullscreen) document.exitFullscreen().catch(function() {});
+        else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+        if (lbl) lbl.textContent = 'На весь экран';
+      }
+    }
+    document.addEventListener('fullscreenchange', function() {
+      var lbl = document.getElementById('btnFullscreenLabel');
+      if (lbl) lbl.textContent = document.fullscreenElement ? 'Свернуть' : 'На весь экран';
+    });
+
+    if (window.location.search.indexOf('embed=1') !== -1) {
+      document.documentElement.classList.add('embed-mode');
+      if (document.body) document.body.classList.add('embed-mode');
+    }
     var _seasonPollTimer = null;
     try {
       var _seasonBc = new BroadcastChannel('AC_SEASON_SYNC');
