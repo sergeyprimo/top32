@@ -2787,26 +2787,9 @@ if (!window.AC_TOP32_DATA) {
             scoresDiv.appendChild(inlineCats);
           }
 
-          var passPill = document.createElement('span');
-          passPill.className = 'pass-pill';
-          if (r <= 4) {
-            passPill.textContent = 'ТОП-4';
-            passPill.classList.add('pass-top4');
-          } else if (r <= 8) {
-            passPill.textContent = 'ТОП-8';
-            passPill.classList.add('pass-top8');
-          } else if (r <= 16) {
-            passPill.textContent = 'ТОП-16';
-            passPill.classList.add('pass-top16');
-          } else if (r <= 32) {
-            passPill.textContent = 'ТОП-32';
-            passPill.classList.add('pass-top32');
-          } else {
-            passPill.textContent = 'ВЫБЫЛ';
-            passPill.classList.add('pass-eliminated');
+          if (r > 32) {
             card.classList.add('quali-eliminated');
           }
-          scoresDiv.appendChild(passPill);
 
           inner.appendChild(scoresDiv);
           card.appendChild(inner);
