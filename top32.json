@@ -2074,6 +2074,10 @@
       {
         "name": "ГАЗДЕРЖИМ.РФ",
         "logo": ""
+      },
+      {
+        "name": "DXNKOR",
+        "logo": ""
       }
     ],
     "featuredStage": "quali",
@@ -2095,7 +2099,7 @@
     "showPilot": false,
     "showQr": true,
     "showTicker": false,
-    "lastUpdated": 1797536690081,
+    "lastUpdated": 1797536702572,
     "timerTargetTimestamp": 1797161683838,
     "timerRemainingOnPause": 1200,
     "qrLayout": "mini-side"
