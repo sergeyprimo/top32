@@ -103,6 +103,9 @@ body {
 /* Center Countdown Timer Card */
 .hero-timer-card {
   border-top: 3px solid var(--accent-brand) !important;
+  align-self: flex-start !important;
+  margin-top: 18px !important;
+  margin-bottom: auto !important;
 }
 
 .timer-label {
