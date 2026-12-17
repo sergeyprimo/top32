@@ -2046,7 +2046,7 @@
     "tournamentTitle": "VEDRO DRIFT CUP",
     "tournamentSub": "ГАЗДЕРЖИМ",
     "statusText": "Скоро квалификация",
-    "metaServer": "V",
+    "metaServer": "VEDRO D",
     "metaTrack": "Nring Reverse",
     "headerFontSize": 24,
     "tickerLead": "📢 ИНФОРМАЦИЯ",
@@ -2095,7 +2095,7 @@
     "showPilot": false,
     "showQr": true,
     "showTicker": false,
-    "lastUpdated": 1797536684030,
+    "lastUpdated": 1797536686024,
     "timerTargetTimestamp": 1797161683838,
     "timerRemainingOnPause": 1200,
     "qrLayout": "mini-side"
