@@ -2086,6 +2086,10 @@
       {
         "name": "Ваш Юрист",
         "logo": ""
+      },
+      {
+        "name": "Ultimate Drift School",
+        "logo": ""
       }
     ],
     "featuredStage": "quali",
@@ -2107,7 +2111,7 @@
     "showPilot": false,
     "showQr": true,
     "showTicker": false,
-    "lastUpdated": 1797536751056,
+    "lastUpdated": 1797536770619,
     "timerTargetTimestamp": 1797161683838,
     "timerRemainingOnPause": 1200,
     "qrLayout": "mini-side"
