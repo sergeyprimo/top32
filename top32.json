@@ -2094,6 +2094,10 @@
       {
         "name": "Dehuze",
         "logo": ""
+      },
+      {
+        "name": "Yoklmn",
+        "logo": ""
       }
     ],
     "featuredStage": "quali",
@@ -2115,7 +2119,7 @@
     "showPilot": false,
     "showQr": true,
     "showTicker": false,
-    "lastUpdated": 1797536781918,
+    "lastUpdated": 1797536789047,
     "timerTargetTimestamp": 1797161683838,
     "timerRemainingOnPause": 1200,
     "qrLayout": "mini-side"
