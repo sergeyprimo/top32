@@ -2042,7 +2042,7 @@
   "quali_calc_mode": "best",
   "tournament_title": "VEDRO DRIFT CUP",
   "intro_settings": {
-    "headerLogo": "RCDC",
+    "headerLogo": "V",
     "tournamentTitle": "VEDRO DRIFT CUP",
     "tournamentSub": "ГАЗДЕРЖИМ",
     "statusText": "Скоро квалификация",
@@ -2095,7 +2095,7 @@
     "showPilot": false,
     "showQr": true,
     "showTicker": false,
-    "lastUpdated": 1797536660163,
+    "lastUpdated": 1797536670095,
     "timerTargetTimestamp": 1797161683838,
     "timerRemainingOnPause": 1200,
     "qrLayout": "mini-side"
