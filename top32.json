@@ -2082,6 +2082,10 @@
       {
         "name": "Oofkos.ru",
         "logo": ""
+      },
+      {
+        "name": "Ваш Юрист",
+        "logo": ""
       }
     ],
     "featuredStage": "quali",
@@ -2103,7 +2107,7 @@
     "showPilot": false,
     "showQr": true,
     "showTicker": false,
-    "lastUpdated": 1797536740546,
+    "lastUpdated": 1797536751056,
     "timerTargetTimestamp": 1797161683838,
     "timerRemainingOnPause": 1200,
     "qrLayout": "mini-side"
