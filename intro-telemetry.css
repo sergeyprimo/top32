@@ -263,3 +263,137 @@ body {
   color: var(--accent-brand) !important;
   font-weight: 700 !important;
 }
+
+
+/* ==========================================================================
+   PARTNERS BAR — VARIANT 1: SEAMLESS BROADCAST MARQUEE
+   ========================================================================== */
+.intro-partners-bar {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+}
+
+.partners-bar-inner {
+  display: flex !important;
+  align-items: stretch !important;
+  width: 100% !important;
+  height: 52px !important;
+  background: rgba(10, 12, 16, 0.95) !important;
+  border: 1px solid #232A36 !important;
+  border-radius: 6px !important;
+  padding: 0 !important;
+  gap: 0 !important;
+  overflow: hidden !important;
+  box-shadow: none !important;
+}
+
+.partners-badge-pill {
+  background: #F59E0B !important;
+  border: none !important;
+  border-radius: 0 !important;
+  padding: 10px 18px !important;
+  display: flex !important;
+  align-items: center !important;
+  flex-shrink: 0 !important;
+  z-index: 2 !important;
+  box-shadow: none !important;
+}
+
+.partners-beacon-dot {
+  display: none !important;
+}
+
+.partners-title-text {
+  color: #0A0C10 !important;
+  font-family: var(--font-display, 'Oswald', sans-serif) !important;
+  font-size: 14px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.07em !important;
+  white-space: nowrap !important;
+  text-shadow: none !important;
+}
+
+.partners-logos-track {
+  flex: 1 !important;
+  overflow: hidden !important;
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.partners-logos-track::before,
+.partners-logos-track::after {
+  content: "" !important;
+  position: absolute !important;
+  top: 0 !important;
+  bottom: 0 !important;
+  width: 44px !important;
+  z-index: 2 !important;
+  pointer-events: none !important;
+}
+
+.partners-logos-track::before {
+  left: 0 !important;
+  background: linear-gradient(90deg, rgba(10, 12, 16, 0.96), transparent) !important;
+}
+
+.partners-logos-track::after {
+  right: 0 !important;
+  background: linear-gradient(270deg, rgba(10, 12, 16, 0.96), transparent) !important;
+}
+
+.partners-marquee-inner {
+  display: flex !important;
+  align-items: center !important;
+  gap: 28px !important;
+  white-space: nowrap !important;
+  padding-left: 28px !important;
+  animation: introPartnersMarquee 26s linear infinite !important;
+}
+
+@keyframes introPartnersMarquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.partner-item {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  box-shadow: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+}
+
+.partner-item::after {
+  content: "" !important;
+  display: inline-block !important;
+  width: 5px !important;
+  height: 5px !important;
+  border-radius: 50% !important;
+  background: #F59E0B !important;
+  opacity: 0.7 !important;
+  margin-left: 18px !important;
+}
+
+.partner-name-text {
+  font-family: var(--font-display, 'Oswald', sans-serif) !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.06em !important;
+  color: #E2E8F0 !important;
+  text-shadow: none !important;
+}
+
+.partner-logo-img {
+  max-height: 28px !important;
+  width: auto !important;
+  object-fit: contain !important;
+}
