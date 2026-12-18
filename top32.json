@@ -9,7 +9,7 @@
   "stage": "quali",
   "active_battle_id": 1,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1iJmZQVZWJNTDS436UR_lrh780GLUlIdWcRUNne0muXc/export?format=csv&gid=0",
-  "last_updated": 1797549405373,
+  "last_updated": 1797555781040,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -2147,7 +2147,7 @@
     "omtTimestamp": 1795474444519,
     "overlayTitle": "ИНФОРМАЦИЯ",
     "overlaySubtitle": "",
-    "overlayTicker": "НАШИ ПАРТНЕРЫ: ГАЗДЕРЖИМ.РФ | Oofkos.ru | Ваш Юрист | DxnKor | Dehuze | Ultimate Drift School | Yoklmn",
+    "overlayTicker": "ТРАССА: РУССКИЕ ГОРКИ • МАШИНЫ: VERDO DRIFT CUP • ГЛАВНЫЙ ПАРТНЕР: ГАЗДЕРЖИМ.РФ • ТГ КАНАЛ: Virtual_Drift_Challenge • ОНЛАЙН СЕТКА: ПИШИ В ЧАТ !top32",
     "nextBattleCustomText": "",
     "showBattleBar": true,
     "showTelemetry": false,
