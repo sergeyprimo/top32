@@ -5935,21 +5935,11 @@ function updateAuthUI() {
   if (badge) {
     badge.style.cursor = 'pointer';
     if (isJudgeAuthorized) {
-      if (currentJudgeRole === 'judge1') {
-        badge.innerHTML = '⚖️ <span style="color:#38bdf8; font-weight:800;">СУДЬЯ #1 (ТРАЕКТОРИЯ)</span>';
+      if (currentJudgeRole === 'judge1' || currentJudgeRole === 'judge2' || currentJudgeRole === 'judge3') {
+        badge.innerHTML = '⚖️ <span style="color:#38bdf8; font-weight:800;">СУДЬЯ (ПОЛНЫЙ ДОСТУП К БАЛЛАМ)</span>';
         badge.style.background = 'rgba(14, 165, 233, 0.18)';
         badge.style.border = '1px solid #38bdf8';
-        badge.title = 'Судья #1. Нажмите для смены роли или входа как Администратор.';
-      } else if (currentJudgeRole === 'judge2') {
-        badge.innerHTML = '⚖️ <span style="color:#a78bfa; font-weight:800;">СУДЬЯ #2 (УГОЛ)</span>';
-        badge.style.background = 'rgba(139, 92, 246, 0.18)';
-        badge.style.border = '1px solid #a78bfa';
-        badge.title = 'Судья #2. Нажмите для смены роли или входа как Администратор.';
-      } else if (currentJudgeRole === 'judge3') {
-        badge.innerHTML = '⚖️ <span style="color:#f59e0b; font-weight:800;">СУДЬЯ #3 (СТИЛЬ)</span>';
-        badge.style.background = 'rgba(245, 158, 11, 0.18)';
-        badge.style.border = '1px solid #f59e0b';
-        badge.title = 'Судья #3. Нажмите для смены роли или входа как Администратор.';
+        badge.title = 'Режим судьи. Нажмите для смены роли или входа как Администратор.';
       } else {
         badge.innerHTML = '👑 <span style="color:#34d399; font-weight:900;">АДМИНИСТРАТОР (ПОЛНЫЙ ДОСТУП)</span>';
         badge.style.background = 'rgba(16, 185, 129, 0.2)';
@@ -10444,9 +10434,7 @@ function applyQualiPreset(type) {
       var roleLbl = document.getElementById('qsdRoleLabel');
       if (roleLbl) {
         if (isAdminRole) roleLbl.textContent = 'АДМИН · ВСЕ КАТЕГОРИИ';
-        else if (isJ1) roleLbl.textContent = 'СУДЬЯ #1 · ТРАЕКТОРИЯ';
-        else if (isJ2) roleLbl.textContent = 'СУДЬЯ #2 · УГОЛ';
-        else if (isJ3) roleLbl.textContent = 'СУДЬЯ #3 · СТИЛЬ';
+        else if (isJ1 || isJ2 || isJ3) roleLbl.textContent = 'СУДЬЯ · ВСЕ КАТЕГОРИИ';
         else roleLbl.textContent = 'ТОЛЬКО ПРОСМОТР';
       }
       var canScoreCats = (isAdminRole || isJ1 || isJ2 || isJ3);

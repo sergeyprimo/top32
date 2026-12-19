@@ -2652,3 +2652,13 @@ body.embed-mode .page-shell {
   padding-bottom: 12px !important;
   min-height: auto !important;
 }
+
+
+/* ==========================================================================
+   SINGLE-JUDGE MODE — HIDE REDUNDANT C1 / C2 / C3 WAITING BADGES
+   ========================================================================== */
+.judge-chip,
+.battle-judges,
+.hero-judges-pills {
+  display: none !important;
+}
