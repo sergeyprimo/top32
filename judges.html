@@ -21894,19 +21894,40 @@ async function saveData() {
     }
 
     (function wireSupabaseAndPinSanitizer() {
+      var _lastSbWriteTs = 0;
+
+      function getActivePinHash() {
+        var role = (typeof currentJudgeRole !== 'undefined') ? currentJudgeRole : 'viewer';
+        if (role === 'admin') {
+          return (tourneyData && tourneyData.admin_pin_hash) || (typeof DEFAULT_ADMIN_PIN_HASH !== 'undefined' ? DEFAULT_ADMIN_PIN_HASH : '');
+        }
+        if (role === 'judge1' || role === 'judge2' || role === 'judge3') {
+          return (tourneyData && tourneyData.judge_pin_hash) || (typeof DEFAULT_JUDGE_PIN_HASH !== 'undefined' ? DEFAULT_JUDGE_PIN_HASH : '');
+        }
+        return '';
+      }
+
       function stripPlainPins() {
         if (typeof tourneyData !== 'undefined' && tourneyData) {
           delete tourneyData.admin_pin;
           delete tourneyData.judge_pin;
         }
       }
+
+      function pushTop32ToSupabase() {
+        if (window.DriftSupabase && window.DriftSupabase.isConfigured() && typeof tourneyData !== 'undefined' && tourneyData) {
+          var h = getActivePinHash();
+          if (!h) return;
+          _lastSbWriteTs = Date.now();
+          window.DriftSupabase.set('top32', tourneyData, h);
+        }
+      }
+
       var origSave = window.saveData;
       if (typeof origSave === 'function') {
         window.saveData = function() {
           stripPlainPins();
-          if (window.DriftSupabase && window.DriftSupabase.isConfigured() && typeof tourneyData !== 'undefined' && tourneyData) {
-            window.DriftSupabase.set('top32', tourneyData);
-          }
+          pushTop32ToSupabase();
           return origSave.apply(this, arguments);
         };
       }
@@ -21914,9 +21935,7 @@ async function saveData() {
       if (typeof origAuto === 'function') {
         window.autoSave = function() {
           stripPlainPins();
-          if (window.DriftSupabase && window.DriftSupabase.isConfigured() && typeof tourneyData !== 'undefined' && tourneyData) {
-            window.DriftSupabase.set('top32', tourneyData);
-          }
+          pushTop32ToSupabase();
           return origAuto.apply(this, arguments);
         };
       }
@@ -21924,10 +21943,32 @@ async function saveData() {
       if (typeof origSaveSeason === 'function') {
         window.saveSeasonData = function() {
           if (window.DriftSupabase && window.DriftSupabase.isConfigured() && typeof seasonData !== 'undefined' && seasonData) {
-            window.DriftSupabase.set('season', seasonData);
+            var h = getActivePinHash();
+            if (h) window.DriftSupabase.set('season', seasonData, h);
           }
           return origSaveSeason.apply(this, arguments);
         };
+      }
+
+      // Realtime judge-to-judge & admin subscription (< 0.3s)
+      if (window.DriftSupabase && window.DriftSupabase.isConfigured()) {
+        window.DriftSupabase.subscribe('top32', function(remote) {
+          if (!remote || typeof remote !== 'object') return;
+          if (Date.now() - _lastSbWriteTs < 1200) return;
+          var localTs = (typeof tourneyData !== 'undefined' && tourneyData && tourneyData.last_updated) ? tourneyData.last_updated : 0;
+          if ((remote.last_updated || 0) <= localTs) return;
+          if (document.activeElement && (document.activeElement.tagName === 'INPUT' || document.activeElement.tagName === 'TEXTAREA')) return;
+          tourneyData = remote;
+          try { localStorage.setItem('AC_TOP32_DATA', JSON.stringify(tourneyData)); } catch(e) {}
+          if (typeof renderQualiTable === 'function') renderQualiTable();
+          if (typeof renderBattles === 'function') renderBattles();
+          if (typeof updateStageFinishedBtnUI === 'function') updateStageFinishedBtnUI();
+        });
+        window.DriftSupabase.subscribe('season', function(remoteSeason) {
+          if (!remoteSeason || typeof remoteSeason !== 'object') return;
+          seasonData = (typeof _normalizeSeasonData === 'function') ? _normalizeSeasonData(remoteSeason) : remoteSeason;
+          try { localStorage.setItem('AC_SEASON_DATA', JSON.stringify(seasonData)); } catch(e) {}
+        });
       }
     })();
   </script>

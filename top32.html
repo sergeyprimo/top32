@@ -4407,6 +4407,19 @@ if (!window.AC_TOP32_DATA) {
         }
       });
     })();
+    (function applyDirectTabParam() {
+      try {
+        var sp = new URLSearchParams(window.location.search);
+        var tab = (sp.get('tab') || '').toLowerCase().trim();
+        if (!tab) return;
+        setTimeout(function() {
+          if (tab === 'season' && typeof openSeasonStandingsView === 'function') openSeasonStandingsView();
+          else if (tab === 'archive' && typeof openArchiveListView === 'function') openArchiveListView();
+          else if (tab === 'tree' && typeof toggleTreeView === 'function') toggleTreeView();
+          else if (['quali', 'top32', 'top24', 'top16', 'top8', 'top4'].indexOf(tab) !== -1 && typeof setStage === 'function') setStage(tab);
+        }, 250);
+      } catch(e) {}
+    })();
   </script>
 
 </body>

@@ -68,11 +68,28 @@
     return null;
   }
 
-  async function set(key, dataObj) {
+  async function set(key, dataObj, pinHash) {
     var c = getConfig();
     if (!c.url || !c.key) return false;
     var clean = sanitizePayload(dataObj);
     var nowMs = Date.now();
+    // 1. Prefer server-side PIN-verified RPC
+    if (pinHash) {
+      try {
+        var rpcRes = await fetch(c.url + '/rest/v1/rpc/save_drift_state', {
+          method: 'POST',
+          headers: makeHeaders(c.key, { 'Content-Type': 'application/json' }),
+          body: JSON.stringify({
+            p_key: key,
+            p_data: clean,
+            p_pin_hash: String(pinHash)
+          })
+        });
+        if (rpcRes.ok) return true;
+        if (rpcRes.status === 401 || rpcRes.status === 403 || rpcRes.status === 400) return false;
+      } catch (e) {}
+    }
+    // 2. Fallback direct upsert (if RPC not yet installed)
     try {
       var res = await fetch(c.url + '/rest/v1/drift_state', {
         method: 'POST',
