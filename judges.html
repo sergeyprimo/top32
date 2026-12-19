@@ -3719,6 +3719,7 @@
       <button class="btn" id="btnSavePresetHeader" onclick="openSavePresetModal()" style="background:#1e293b; color:#c084fc; border:1px solid rgba(192,132,252,0.45); font-weight:800; font-size:12px; padding:7px 12px;" title="Сохранить текущую сетку и квалификацию в шаблон (пресет)">Сохранить в шаблон</button>
       <button class="btn" id="btnSeasonChampHeader" onclick="openSeasonChampModal()" style="background:#1e293b; color:#fbbf24; border:1px solid rgba(251,191,36,0.45); font-weight:800; font-size:12px; padding:7px 12px;" title="Управление командами, начисление очков RDS и итоги сезона">Сезон / Команды</button>
       <button class="btn" id="btnToggleStageFinished" onclick="toggleStageFinished()" style="background:#1e293b; color:#f87171; border:1px solid rgba(248,113,113,0.45); font-weight:800; font-size:12px; padding:7px 12px;" title="Завершить заезды и показать зрителям статус «Этап завершён»">Завершить этап</button>
+      <button class="btn admin-only" id="btnSaveToArchiveHeader" onclick="saveCurrentStageToGitHubArchive()" style="background:#1e293b; color:#38bdf8; border:1px solid rgba(56,189,248,0.45); font-weight:800; font-size:12px; padding:7px 12px;" title="Сохранить полный снимок текущего этапа (квалификация + вся сетка до финала) в постоянный архив на сайте">В архив</button>
 
       <!-- Force Pull From Admin Server (Judges Only) -->
       <button class="btn judge-only" id="btnJudgeForceRefresh" style="background:#1e293b; color:#38bdf8; border:1px solid #38bdf8; font-weight:800; font-size:12px; padding:7px 14px;" onclick="forceJudgePullFromServer()" title="Загрузить актуальную сетку и квалификацию от Администратора">🔄 Обновить сетку</button>
@@ -21800,6 +21801,74 @@ async function saveData() {
 
     setInterval(updateStageFinishedBtnUI, 2000);
     setTimeout(updateStageFinishedBtnUI, 500);
+  </script>
+
+  <script>
+    async function saveCurrentStageToGitHubArchive() {
+      if (typeof requireJudgeAuth === 'function' && !requireJudgeAuth()) return;
+      if (typeof tourneyData === 'undefined' || !tourneyData) return;
+      var defTitle = (tourneyData.tournament_name || tourneyData.tournament_title || 'Этап') + ' — ' + new Date().toLocaleDateString('ru-RU');
+      var title = prompt('Название этапа для постоянного архива на сайте:', defTitle);
+      if (!title || !title.trim()) return;
+      title = title.trim();
+
+      var tok = '';
+      try { tok = localStorage.getItem('AC_GITHUB_TOKEN') || ''; } catch(e) {}
+      if (!tok && typeof GITHUB_API_TOKEN !== 'undefined') tok = GITHUB_API_TOKEN;
+      if (!tok) { alert('Нет GitHub токена для сохранения архива.'); return; }
+
+      var now = new Date();
+      var ymd = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+      var slug = 'stage_' + Date.now();
+      var fname = ymd + '_' + slug + '.json';
+      var owner = 'sergeyprimo', repo = 'top32';
+      var headers = { 'Authorization': 'Bearer ' + tok, 'Content-Type': 'application/json', 'Accept': 'application/vnd.github.v3+json' };
+
+      if (typeof showSyncToast === 'function') showSyncToast('Сохранение этапа в архив GitHub...');
+      try {
+        // 1. Save stage file archive/<fname>
+        var stageB64 = btoa(unescape(encodeURIComponent(JSON.stringify(tourneyData, null, 2))));
+        var putStage = await fetch('https://api.github.com/repos/' + owner + '/' + repo + '/contents/archive/' + fname, {
+          method: 'PUT', headers: headers,
+          body: JSON.stringify({ message: 'archive(stage): ' + title, content: stageB64 })
+        });
+        if (!putStage.ok) throw new Error('Stage PUT HTTP ' + putStage.status);
+
+        // 2. Fetch & update archive/index.json
+        var idxUrl = 'https://api.github.com/repos/' + owner + '/' + repo + '/contents/archive/index.json';
+        var idxList = [], idxSha = null;
+        var getIdx = await fetch(idxUrl + '?_t=' + Date.now(), { headers: headers, cache: 'no-store' });
+        if (getIdx.ok) {
+          var meta = await getIdx.json();
+          idxSha = meta.sha || null;
+          try { idxList = JSON.parse(decodeURIComponent(escape(atob(meta.content.replace(/\n/g, ''))))); } catch(e) { idxList = []; }
+        }
+        var q = tourneyData.qualification || [];
+        var qSc = q.filter(function(p) { return p && ((parseFloat(p.run1) || 0) > 0 || (parseFloat(p.run2) || 0) > 0); }).length;
+        var b4 = tourneyData.battles_top4 || [];
+        var getP = function(m, win) {
+          if (!m || !m.winner) return '';
+          var role = win ? m.winner : (m.winner === 'lead' ? 'chase' : 'lead');
+          return (m[role] && m[role].name) ? m[role].name : '';
+        };
+        idxList.unshift({
+          id: ymd + '_' + slug,
+          file: fname,
+          date: now.toLocaleDateString('ru-RU'),
+          title: title,
+          pilots_scored: qSc,
+          podium: [getP(b4[2], true), getP(b4[2], false), getP(b4[3], true)]
+        });
+        var idxBody = { message: 'archive(index): add ' + title, content: btoa(unescape(encodeURIComponent(JSON.stringify(idxList, null, 2)))) };
+        if (idxSha) idxBody.sha = idxSha;
+        var putIdx = await fetch(idxUrl, { method: 'PUT', headers: headers, body: JSON.stringify(idxBody) });
+        if (!putIdx.ok) throw new Error('Index PUT HTTP ' + putIdx.status);
+
+        if (typeof showSyncToast === 'function') showSyncToast('Этап «' + title + '» сохранён в постоянный архив!');
+      } catch(err) {
+        alert('Ошибка сохранения в архив: ' + (err.message || err));
+      }
+    }
   </script>
 
 </body>

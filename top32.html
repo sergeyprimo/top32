@@ -70,6 +70,9 @@
         <button type="button" class="nav-tab" id="tab_season" onclick="openSeasonStandingsView()">
           <span>Чемпионат</span>
         </button>
+        <button type="button" class="nav-tab" id="tab_archive" onclick="openArchiveListView()">
+          <span>Архив</span>
+        </button>
       </nav>
       <div class="stage-nav-controls">
         <button type="button" class="carousel-btn" id="btnFullscreenViewer" onclick="toggleViewerFullscreen()" title="Открыть сетку на весь экран" style="background:rgba(245,158,11,0.14); border-color:#F59E0B; color:#F59E0B; font-weight:800;">
@@ -188,6 +191,14 @@
     <!-- Season Standings View (Personal & Team RDS Championship) -->
     <section id="seasonStandingsSection" style="display:none; width:100%; margin:8px 0 24px; box-sizing:border-box;">
       <div id="seasonStandingsContent" style="display:flex; flex-direction:column; gap:16px;"></div>
+    </section>
+    <!-- Archive Mode Banner + Stage Archive List -->
+    <div id="archiveActiveBanner" style="display:none; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; width:100%; margin:0 0 12px; padding:10px 16px; box-sizing:border-box; background:rgba(245,158,11,0.12); border:1px solid #F59E0B; border-radius:6px; color:#F3F5F8;">
+      <span id="archiveActiveTitle" style="font-weight:800; font-size:13px; color:#F59E0B;">ПРОСМОТР АРХИВА</span>
+      <button type="button" onclick="exitArchiveStageView()" style="background:#F59E0B; color:#0A0C10; border:none; border-radius:4px; padding:6px 12px; font-size:12px; font-weight:900; cursor:pointer;">← Вернуться к LIVE</button>
+    </div>
+    <section id="archiveListSection" style="display:none; width:100%; margin:8px 0 24px; box-sizing:border-box;">
+      <div id="archiveListContent" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(340px, 1fr)); gap:14px;"></div>
     </section>
 
     <!-- Qualification Leaderboard -->
@@ -3161,6 +3172,7 @@ if (!window.AC_TOP32_DATA) {
 
     // Live poller for Google Sheets CSV or top32.json
     function pollTop32() {
+      if (window._isViewingArchive) return;
       if (isPolling) return;
       if (!isObsMode && document.visibilityState === 'hidden') return;
       isPolling = true;
@@ -4105,8 +4117,12 @@ if (!window.AC_TOP32_DATA) {
       if (_seasonPollTimer) { clearInterval(_seasonPollTimer); _seasonPollTimer = null; }
       var sec = document.getElementById('seasonStandingsSection');
       if (sec) sec.style.display = 'none';
+      var arc = document.getElementById('archiveListSection');
+      if (arc) arc.style.display = 'none';
       var t = document.getElementById('tab_season');
       if (t) t.classList.remove('active');
+      var ta = document.getElementById('tab_archive');
+      if (ta) ta.classList.remove('active');
       var bc = document.getElementById('bracketContent');
       if (bc) bc.style.removeProperty('display');
       var qc = document.getElementById('qualiContent');
@@ -4278,6 +4294,93 @@ if (!window.AC_TOP32_DATA) {
       });
       html += '</tbody></table></div></div>';
       box.innerHTML = html;
+    }
+  </script>
+
+  <script>
+    async function openArchiveListView() {
+      isTreeView = false;
+      currentStage = 'season';
+      if (_seasonPollTimer) { clearInterval(_seasonPollTimer); _seasonPollTimer = null; }
+      document.querySelectorAll('.nav-tab').forEach(function(b) { b.classList.remove('active'); });
+      var tabBtn = document.getElementById('tab_archive');
+      if (tabBtn) tabBtn.classList.add('active');
+
+      ['bracketContent', 'bracketTreeView', 'qualiContent', 'liveHeroBanner', 'stageFinishedBanner', 'seasonStandingsSection'].forEach(function(id) {
+        var el = document.getElementById(id);
+        if (el) el.style.setProperty('display', 'none', 'important');
+      });
+      var sec = document.getElementById('archiveListSection');
+      var box = document.getElementById('archiveListContent');
+      if (!sec || !box) return;
+      sec.style.display = 'block';
+      box.innerHTML = '<div style="grid-column:1/-1; padding:24px; text-align:center; color:#94A3B8; background:#12161E; border:1px solid #232A36; border-radius:6px;">Загрузка архива этапов...</div>';
+
+      var list = null;
+      try {
+        var r1 = await fetch('https://raw.githubusercontent.com/sergeyprimo/top32/main/archive/index.json?_t=' + Date.now(), { cache: 'no-store' });
+        if (r1.ok) list = await r1.json();
+      } catch(e) {}
+      if (!list) {
+        try {
+          var r2 = await fetch('archive/index.json?_t=' + Date.now(), { cache: 'no-store' });
+          if (r2.ok) list = await r2.json();
+        } catch(e) {}
+      }
+
+      if (!Array.isArray(list) || !list.length) {
+        box.innerHTML = '<div style="grid-column:1/-1; padding:28px; text-align:center; color:#94A3B8; background:#12161E; border:1px solid #232A36; border-radius:6px;">Архив этапов пока пуст.</div>';
+        return;
+      }
+
+      box.innerHTML = list.map(function(item) {
+        var pod = Array.isArray(item.podium) ? item.podium : [];
+        var podHtml = '';
+        if (pod[0]) podHtml += '<div style="color:#F59E0B; font-weight:700;">1. ' + String(pod[0]).replace(/</g, '&lt;') + '</div>';
+        if (pod[1]) podHtml += '<div style="color:#CBD5E1;">2. ' + String(pod[1]).replace(/</g, '&lt;') + '</div>';
+        if (pod[2]) podHtml += '<div style="color:#D97706;">3. ' + String(pod[2]).replace(/</g, '&lt;') + '</div>';
+        return '<div style="background:#12161E; border:1px solid #232A36; border-top:2px solid #F59E0B; border-radius:6px; padding:16px; display:flex; flex-direction:column; gap:10px;">' +
+          '<div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">' +
+            '<span style="font-family:\'JetBrains Mono\',monospace; font-size:12px; color:#F59E0B; font-weight:800;">' + (item.date || '') + '</span>' +
+            '<span style="font-family:\'JetBrains Mono\',monospace; font-size:11px; color:#94A3B8;">Пилотов: ' + (item.pilots_scored || 0) + '</span>' +
+          '</div>' +
+          '<div style="font-family:\'Oswald\',sans-serif; font-size:19px; font-weight:800; color:#F3F5F8; letter-spacing:0.03em;">' + String(item.title || 'Этап').replace(/</g, '&lt;') + '</div>' +
+          '<div style="font-size:13px; display:flex; flex-direction:column; gap:3px; padding:8px 10px; background:#0A0C10; border:1px solid #1E2430; border-radius:4px;">' + (podHtml || '<span style="color:#64748B;">Результаты сохранены</span>') + '</div>' +
+          '<button type="button" onclick="loadArchivedStage(\'' + item.file + '\', \'' + String(item.title || '').replace(/'/g, '') + '\')" style="margin-top:auto; background:#F59E0B; color:#0A0C10; border:none; border-radius:4px; padding:9px 14px; font-size:12px; font-weight:900; cursor:pointer;">Открыть квалификацию и сетку</button>' +
+        '</div>';
+      }).join('');
+    }
+
+    async function loadArchivedStage(file, title) {
+      var data = null;
+      try {
+        var r1 = await fetch('https://raw.githubusercontent.com/sergeyprimo/top32/main/archive/' + file + '?_t=' + Date.now(), { cache: 'no-store' });
+        if (r1.ok) data = await r1.json();
+      } catch(e) {}
+      if (!data) {
+        try {
+          var r2 = await fetch('archive/' + file + '?_t=' + Date.now(), { cache: 'no-store' });
+          if (r2.ok) data = await r2.json();
+        } catch(e) {}
+      }
+      if (!data) { alert('Не удалось загрузить файл архива.'); return; }
+      window._isViewingArchive = true;
+      var ban = document.getElementById('archiveActiveBanner');
+      var banT = document.getElementById('archiveActiveTitle');
+      if (ban) ban.style.display = 'flex';
+      if (banT) banT.textContent = 'АРХИВ ЭТАПА: ' + title;
+      hideSeasonStandingsView();
+      currentData = data;
+      if (typeof applyNewData === 'function') applyNewData(data, 'АРХИВ');
+      if (typeof setStage === 'function') setStage('top32');
+    }
+
+    function exitArchiveStageView() {
+      window._isViewingArchive = false;
+      var ban = document.getElementById('archiveActiveBanner');
+      if (ban) ban.style.display = 'none';
+      if (typeof pollTop32 === 'function') pollTop32();
+      if (typeof setStage === 'function') setStage('quali');
     }
   </script>
 

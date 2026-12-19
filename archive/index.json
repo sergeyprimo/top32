@@ -1,0 +1,26 @@
+[
+  {
+    "id": "2026-12-13_race-crew-drift-cup",
+    "file": "2026-12-13_race-crew-drift-cup.json",
+    "date": "13.12.2026",
+    "title": "RACE CREW DRIFT CUP — Этап 1",
+    "pilots_scored": 27,
+    "podium": [
+      "Владимир Кротов",
+      "Виталий Кружков",
+      "Даниил Мигунов"
+    ]
+  },
+  {
+    "id": "2026-12-12_vedro-drift-cup",
+    "file": "2026-12-12_vedro-drift-cup.json",
+    "date": "12.12.2026",
+    "title": "VEDRO DRIFT CUP — Этап 1",
+    "pilots_scored": 59,
+    "podium": [
+      "Arseniy Tsaregradtsev (ТУРБОДЕТКИ)",
+      "Stepan Bezuglov (СОРОКОПУДИКИ)",
+      "Vadim Abramov (Assetto Drift School)"
+    ]
+  }
+]
