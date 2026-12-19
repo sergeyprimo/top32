@@ -9,7 +9,7 @@
   "stage": "quali",
   "active_battle_id": 1,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1iJmZQVZWJNTDS436UR_lrh780GLUlIdWcRUNne0muXc/export?format=csv&gid=0",
-  "last_updated": 1797650655476,
+  "last_updated": 1797650656774,
   "judges_names": [
     "Судья 1 (Траектория)",
     "Судья 2 (Угол)",
@@ -19,7 +19,7 @@
     {
       "rank": 1,
       "seed": 1,
-      "name": "Примо",
+      "name": "",
       "car": "",
       "number": "—",
       "run1": 0,
@@ -29,8 +29,7 @@
       "worse": 0,
       "best": 0,
       "status": "pending",
-      "is_placeholder": false,
-      "_local_edit_time": 1797650655474
+      "is_placeholder": true
     },
     {
       "rank": 2,
