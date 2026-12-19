@@ -4384,5 +4384,30 @@ if (!window.AC_TOP32_DATA) {
     }
   </script>
 
+  <script src="supabase-sync.js"></script>
+  <script>
+    (function initViewerSupabaseRealtime() {
+      if (!window.DriftSupabase || !window.DriftSupabase.isConfigured()) return;
+      window.DriftSupabase.get('top32').then(function(d) {
+        if (d && !window._isViewingArchive && typeof applyNewData === 'function') {
+          applyNewData(d, 'Supabase LIVE');
+        }
+      });
+      window.DriftSupabase.subscribe('top32', function(d) {
+        if (d && !window._isViewingArchive && typeof applyNewData === 'function') {
+          applyNewData(d, 'Supabase Realtime');
+        }
+      });
+      window.DriftSupabase.subscribe('season', function(s) {
+        if (s) {
+          window._viewerSeasonData = s;
+          if (currentStage === 'season' && typeof renderViewerSeasonTables === 'function') {
+            renderViewerSeasonTables(window._viewerSelectedChampId || null);
+          }
+        }
+      });
+    })();
+  </script>
+
 </body>
 </html>

@@ -3720,6 +3720,7 @@
       <button class="btn" id="btnSeasonChampHeader" onclick="openSeasonChampModal()" style="background:#1e293b; color:#fbbf24; border:1px solid rgba(251,191,36,0.45); font-weight:800; font-size:12px; padding:7px 12px;" title="Управление командами, начисление очков RDS и итоги сезона">Сезон / Команды</button>
       <button class="btn" id="btnToggleStageFinished" onclick="toggleStageFinished()" style="background:#1e293b; color:#f87171; border:1px solid rgba(248,113,113,0.45); font-weight:800; font-size:12px; padding:7px 12px;" title="Завершить заезды и показать зрителям статус «Этап завершён»">Завершить этап</button>
       <button class="btn admin-only" id="btnSaveToArchiveHeader" onclick="saveCurrentStageToGitHubArchive()" style="background:#1e293b; color:#38bdf8; border:1px solid rgba(56,189,248,0.45); font-weight:800; font-size:12px; padding:7px 12px;" title="Сохранить полный снимок текущего этапа (квалификация + вся сетка до финала) в постоянный архив на сайте">В архив</button>
+      <button class="btn admin-only" id="btnSupabaseConfigHeader" onclick="openSupabaseConfigPrompt()" style="background:#1e293b; color:#34d399; border:1px solid rgba(52,211,153,0.45); font-weight:800; font-size:12px; padding:7px 12px;" title="Подключить Supabase Realtime (< 0.3 сек синхронизация)">Supabase LIVE</button>
 
       <!-- Force Pull From Admin Server (Judges Only) -->
       <button class="btn judge-only" id="btnJudgeForceRefresh" style="background:#1e293b; color:#38bdf8; border:1px solid #38bdf8; font-weight:800; font-size:12px; padding:7px 14px;" onclick="forceJudgePullFromServer()" title="Загрузить актуальную сетку и квалификацию от Администратора">🔄 Обновить сетку</button>
@@ -5135,8 +5136,8 @@
     }
 
     var DEFAULT_AUTH_SALT = 'drift_banda_salt_2026';
-    var DEFAULT_ADMIN_PIN_HASH = '68b9fed8c8b9fe1a80d7505028882d43cb96982c2eb2ba320282ca51d8f3c83a'; // 3667
-    var DEFAULT_JUDGE_PIN_HASH = '60d80e72b32a4959f74c729a77da97052b02c65bfaed5a0e69a221e8f2239b54'; // 2468
+    var DEFAULT_ADMIN_PIN_HASH = '68b9fed8c8b9fe1a80d7505028882d43cb96982c2eb2ba320282ca51d8f3c83a';
+    var DEFAULT_JUDGE_PIN_HASH = '60d80e72b32a4959f74c729a77da97052b02c65bfaed5a0e69a221e8f2239b54';
     var CURRENT_AUTH_SESSION_KEY = 'AC_AUTH_SESSION_V2';
     // Judges stay in sessionStorage (survives page refresh F5, resets on tab/browser close, no timer)
 
@@ -21869,6 +21870,66 @@ async function saveData() {
         alert('Ошибка сохранения в архив: ' + (err.message || err));
       }
     }
+  </script>
+
+  <script src="supabase-sync.js"></script>
+  <script>
+    function openSupabaseConfigPrompt() {
+      if (typeof requireJudgeAuth === 'function' && !requireJudgeAuth()) return;
+      var cur = (window.DriftSupabase && window.DriftSupabase.getConfig()) || { url: '', key: '' };
+      var url = prompt('Вставьте Supabase Project URL (например, https://xxxx.supabase.co):', cur.url || '');
+      if (url === null) return;
+      var key = prompt('Вставьте Supabase Anon Public Key:', cur.key || '');
+      if (key === null) return;
+      if (window.DriftSupabase) {
+        window.DriftSupabase.setConfig(url, key);
+        if (window.DriftSupabase.isConfigured() && typeof tourneyData !== 'undefined' && tourneyData) {
+          window.DriftSupabase.set('top32', tourneyData).then(function(ok) {
+            if (typeof showSyncToast === 'function') {
+              showSyncToast(ok ? 'Supabase Realtime подключён и синхронизирован!' : 'Supabase сохранён, проверьте SQL-таблицу drift_state');
+            }
+          });
+        }
+      }
+    }
+
+    (function wireSupabaseAndPinSanitizer() {
+      function stripPlainPins() {
+        if (typeof tourneyData !== 'undefined' && tourneyData) {
+          delete tourneyData.admin_pin;
+          delete tourneyData.judge_pin;
+        }
+      }
+      var origSave = window.saveData;
+      if (typeof origSave === 'function') {
+        window.saveData = function() {
+          stripPlainPins();
+          if (window.DriftSupabase && window.DriftSupabase.isConfigured() && typeof tourneyData !== 'undefined' && tourneyData) {
+            window.DriftSupabase.set('top32', tourneyData);
+          }
+          return origSave.apply(this, arguments);
+        };
+      }
+      var origAuto = window.autoSave;
+      if (typeof origAuto === 'function') {
+        window.autoSave = function() {
+          stripPlainPins();
+          if (window.DriftSupabase && window.DriftSupabase.isConfigured() && typeof tourneyData !== 'undefined' && tourneyData) {
+            window.DriftSupabase.set('top32', tourneyData);
+          }
+          return origAuto.apply(this, arguments);
+        };
+      }
+      var origSaveSeason = window.saveSeasonData;
+      if (typeof origSaveSeason === 'function') {
+        window.saveSeasonData = function() {
+          if (window.DriftSupabase && window.DriftSupabase.isConfigured() && typeof seasonData !== 'undefined' && seasonData) {
+            window.DriftSupabase.set('season', seasonData);
+          }
+          return origSaveSeason.apply(this, arguments);
+        };
+      }
+    })();
   </script>
 
 </body>
