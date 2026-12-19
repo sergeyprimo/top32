@@ -6278,27 +6278,11 @@ function submitJudgePin() {
         },
         {
           id: 'judge1',
-          badge: '⚖️ СУДЬЯ 1',
+          badge: '⚖️ СУДЬЯ',
           badgeColor: '#38bdf8',
-          title: 'Судья #1 — Траектория (Line)',
-          desc: 'Судейство заездов и квалификации с авто-подсветкой колонки Судьи 1',
+          title: 'Судья — Квалификация (Т / У / С) и парные заезды',
+          desc: 'Полный доступ к выставлению баллов квалификации и выбору победителя в парных заездах',
           url: base + '?judge=1' + (judgePin ? ('&pin=' + encodeURIComponent(judgePin)) : '') + tokHash
-        },
-        {
-          id: 'judge2',
-          badge: '⚖️ СУДЬЯ 2',
-          badgeColor: '#a78bfa',
-          title: 'Судья #2 — Угол (Angle)',
-          desc: 'Судейство заездов и квалификации с авто-подсветкой колонки Судьи 2',
-          url: base + '?judge=2' + (judgePin ? ('&pin=' + encodeURIComponent(judgePin)) : '') + tokHash
-        },
-        {
-          id: 'judge3',
-          badge: '⚖️ СУДЬЯ 3',
-          badgeColor: '#f59e0b',
-          title: 'Судья #3 — Стиль / Агрессия (Style)',
-          desc: 'Судейство заездов и квалификации с авто-подсветкой колонки Судьи 3',
-          url: base + '?judge=3' + (judgePin ? ('&pin=' + encodeURIComponent(judgePin)) : '') + tokHash
         },
         {
           id: 'viewer',
