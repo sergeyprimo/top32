@@ -4,7 +4,7 @@
   "drop_worst": 0,
   "team_top_n": 2,
   "season_name": "Race Crew Drift Cup Winter 2027",
-  "last_updated": 1798142895833,
+  "last_updated": 1798143529994,
   "points_scale": "standard",
   "championships": [
     {
@@ -12,6 +12,7 @@
       "name": "Сезон 2026",
       "teams": [],
       "stages": [],
+      "organizer": "ГАЗДЕРЖИМ.РФ",
       "drop_worst": 0,
       "team_top_n": 2,
       "points_scale": "standard",
@@ -34,6 +35,7 @@
       "name": "Race Crew Drift Cup Winter 2027",
       "teams": [],
       "stages": [],
+      "organizer": "ГАЗДЕРЖИМ.РФ",
       "drop_worst": 0,
       "team_top_n": 2,
       "points_scale": "standard",
