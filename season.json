@@ -1,34 +1,34 @@
 {
-  "season_name": "Сезон 2026",
-  "team_top_n": 2,
   "teams": [],
   "stages": [],
-  "last_updated": 1797283523166,
+  "drop_worst": 0,
+  "team_top_n": 2,
+  "season_name": "Сезон 2026",
+  "last_updated": 1798142814974,
+  "points_scale": "standard",
   "championships": [
     {
       "id": "champ_1",
       "name": "Сезон 2026",
-      "team_top_n": 2,
+      "teams": [],
+      "stages": [],
       "drop_worst": 0,
+      "team_top_n": 2,
       "points_scale": "standard",
       "quali_limits": {
         "line": 40,
         "angle": 30,
         "style": 30
       },
-      "teams": [],
       "pilot_registry": {
+        "kirill zaiets": "Туда Сюда",
         "илья гештарев": "Газдержим",
         "даниил мигунов": "Газдержим",
-        "арсений цареградцев": "Газдержим",
         "артем чемоданов": "Туда Сюда",
         "платон власевский": "Туда Сюда",
-        "kirill zaiets": "Туда Сюда"
-      },
-      "stages": []
+        "арсений цареградцев": "Газдержим"
+      }
     }
   ],
-  "active_championship_id": "champ_1",
-  "drop_worst": 0,
-  "points_scale": "standard"
+  "active_championship_id": "champ_1"
 }
