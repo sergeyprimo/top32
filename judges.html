@@ -21375,6 +21375,7 @@ async function saveData() {
         var firstId = 'champ_1';
         obj.championships = [{
           id: firstId,
+          organizer: obj.organizer || 'ГАЗДЕРЖИМ.РФ',
           name: obj.season_name || 'Сезон 2026',
           team_top_n: parseInt(obj.team_top_n, 10) || 2,
           drop_worst: parseInt(obj.drop_worst, 10) || 0,
@@ -21390,6 +21391,7 @@ async function saveData() {
         obj.active_championship_id = obj.championships[0].id;
       }
       var ac = obj.championships.find(function(c) { return c.id === obj.active_championship_id; }) || obj.championships[0];
+      obj.championships.forEach(function(c) { if (!c.organizer) c.organizer = 'ГАЗДЕРЖИМ.РФ'; });
       if (!ac.pilot_registry) ac.pilot_registry = {};
       if (!Array.isArray(ac.teams)) ac.teams = [];
       if (!Array.isArray(ac.stages)) ac.stages = [];
@@ -21435,12 +21437,16 @@ async function saveData() {
     }
 
     function createNewChampionship() {
+      var curAc = getActiveChampionship();
+      var org = prompt('Организатор чемпионата (например, ГАЗДЕРЖИМ.РФ, VEDRO DRIFT CUP):', (curAc && curAc.organizer) || 'ГАЗДЕРЖИМ.РФ');
+      if (org === null) return;
       var name = prompt('Название нового чемпионата (например, Vedro Drift Cup — Зима 2026):');
       if (!name || !name.trim()) return;
       seasonData = _normalizeSeasonData(seasonData);
       var newId = 'champ_' + Date.now();
       seasonData.championships.push({
         id: newId,
+        organizer: (org.trim() || 'ГАЗДЕРЖИМ.РФ'),
         name: name.trim(),
         team_top_n: 2,
         drop_worst: 0,
@@ -21610,11 +21616,15 @@ async function saveData() {
         return;
       }
       if (_seasonActiveTab === 'teams') {
+        var acT = getActiveChampionship();
         var teams = Array.isArray(seasonData.teams) ? seasonData.teams : [];
-        var sNameVal = String(seasonData.season_name || 'Сезон 2026').replace(/"/g, '&quot;');
+        var sNameVal = String(acT.name || seasonData.season_name || 'Сезон 2026').replace(/"/g, '&quot;');
+        var sOrgVal = String(acT.organizer || 'ГАЗДЕРЖИМ.РФ').replace(/"/g, '&quot;');
         var html = '<div style="display:flex; gap:8px; margin-bottom:12px; flex-wrap:wrap; align-items:center; padding:10px 12px; background:#0A0C10; border:1px solid #232A36; border-radius:6px;">' +
-          '<span style="font-size:12px; color:#94A3B8; font-weight:700;">Название чемпионата:</span>' +
-          '<input type="text" id="scSeasonNameInput" value="' + sNameVal + '" placeholder="Название сезона..." style="flex:1; min-width:200px; background:#12161E; color:#F3F5F8; border:1px solid #333D4E; border-radius:4px; padding:6px 10px; font-size:13px; font-weight:700;" onchange="seasonData.season_name=this.value.trim()||\'Сезон 2026\'; seasonData.last_updated=Date.now(); saveSeasonData(true);">' +
+          '<span style="font-size:12px; color:#94A3B8; font-weight:700;">Организатор:</span>' +
+          '<input type="text" id="scSeasonOrgInput" value="' + sOrgVal + '" placeholder="Организатор..." style="width:180px; background:#12161E; color:#F59E0B; border:1px solid #333D4E; border-radius:4px; padding:6px 10px; font-size:13px; font-weight:700;" onchange="var ac=getActiveChampionship(); ac.organizer=this.value.trim()||\'ГАЗДЕРЖИМ.РФ\'; seasonData.last_updated=Date.now(); saveSeasonData(true); renderSeasonChampBody();">' +
+          '<span style="font-size:12px; color:#94A3B8; font-weight:700;">Чемпионат:</span>' +
+          '<input type="text" id="scSeasonNameInput" value="' + sNameVal + '" placeholder="Название сезона..." style="flex:1; min-width:180px; background:#12161E; color:#F3F5F8; border:1px solid #333D4E; border-radius:4px; padding:6px 10px; font-size:13px; font-weight:700;" onchange="var ac=getActiveChampionship(); ac.name=this.value.trim()||\'Сезон 2026\'; syncActiveChampToRoot(); seasonData.last_updated=Date.now(); saveSeasonData(true); renderSeasonChampBody();">' +
         '</div>' +
         '<div style="display:flex; gap:8px; margin-bottom:14px; flex-wrap:wrap;">' +
           '<input type="text" id="scNewTeamName" placeholder="Название новой команды..." style="flex:1; min-width:220px; background:#0A0C10; color:#F3F5F8; border:1px solid #333D4E; border-radius:4px; padding:8px 12px; font-size:13px;" onkeydown="if(event.key===\'Enter\') addSeasonTeam()">' +

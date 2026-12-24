@@ -4197,9 +4197,20 @@ if (!window.AC_TOP32_DATA) {
       }, 10000);
     }
 
+    function selectViewerOrganizer(orgName) {
+      window._viewerSelectedOrg = orgName;
+      window._viewerSelectedChampId = null;
+      renderViewerSeasonTables(null);
+    }
+
     function selectViewerChampionship(cid) {
       window._viewerSelectedChampId = cid;
       renderViewerSeasonTables(cid);
+    }
+
+    function onViewerSeasonSearch(val) {
+      window._viewerSeasonSearch = String(val || '');
+      renderViewerSeasonTables(window._viewerSelectedChampId || null);
     }
 
     function renderViewerSeasonTables(selectedCid) {
@@ -4208,9 +4219,12 @@ if (!window.AC_TOP32_DATA) {
       if (!box) return;
 
       var champs = (sData && Array.isArray(sData.championships) && sData.championships.length)
-        ? sData.championships
+        ? sData.championships.map(function(c) {
+            return Object.assign({ organizer: 'ГАЗДЕРЖИМ.РФ' }, c);
+          })
         : (sData && Array.isArray(sData.stages) ? [{
             id: 'champ_1',
+            organizer: sData.organizer || 'ГАЗДЕРЖИМ.РФ',
             name: sData.season_name || 'Сезон 2026',
             team_top_n: sData.team_top_n || 2,
             drop_worst: sData.drop_worst || 0,
@@ -4222,17 +4236,58 @@ if (!window.AC_TOP32_DATA) {
         return;
       }
 
-      var activeId = selectedCid || (sData && sData.active_championship_id) || champs[0].id;
-      var curChamp = champs.find(function(c) { return c.id === activeId; }) || champs[0];
-      var switcherHtml = '';
-      if (champs.length > 1) {
-        switcherHtml = '<div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">' +
-          champs.map(function(c) {
-            var isAct = (c.id === curChamp.id);
-            return '<button type="button" onclick="selectViewerChampionship(\'' + c.id + '\')" style="background:' + (isAct ? '#F59E0B' : '#12161E') + '; color:' + (isAct ? '#0A0C10' : '#CBD5E1') + '; border:1px solid ' + (isAct ? '#F59E0B' : '#232A36') + '; border-radius:4px; padding:7px 14px; font-size:12px; font-weight:800; cursor:pointer;">' + String(c.name).replace(/</g, '&lt;') + '</button>';
-          }).join('') +
-        '</div>';
+      // Group championships by Organizer
+      var orgOrder = [];
+      var orgMap = {};
+      champs.forEach(function(c) {
+        var oName = String(c.organizer || 'ГАЗДЕРЖИМ.РФ').trim() || 'ГАЗДЕРЖИМ.РФ';
+        if (!orgMap[oName]) {
+          orgMap[oName] = [];
+          orgOrder.push(oName);
+        }
+        orgMap[oName].push(c);
+      });
+
+      var orgPalette = ['#F59E0B', '#38BDF8', '#A78BFA', '#34D399', '#FB7185'];
+      var curOrg = window._viewerSelectedOrg;
+      if (!curOrg || !orgMap[curOrg]) {
+        var defChamp = champs.find(function(c) { return c.id === (selectedCid || (sData && sData.active_championship_id)); }) || champs[0];
+        curOrg = String(defChamp.organizer || orgOrder[0]).trim() || orgOrder[0];
+        window._viewerSelectedOrg = curOrg;
       }
+
+      var orgChamps = orgMap[curOrg] || champs;
+      var activeId = selectedCid || (sData && sData.active_championship_id) || orgChamps[0].id;
+      var curChamp = orgChamps.find(function(c) { return c.id === activeId; }) || orgChamps[0];
+      window._viewerSelectedChampId = curChamp.id;
+
+      // Level 1: Organizer Cards
+      var orgBarHtml = '<div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(220px, 1fr)); gap:10px;">' +
+        orgOrder.map(function(oName, oi) {
+          var isAct = (oName === curOrg);
+          var col = orgPalette[oi % orgPalette.length];
+          var tag = oName.replace(/[^A-Za-zА-Яа-я0-9]/g, '').slice(0, 2).toUpperCase() || 'RC';
+          var escO = oName.replace(/</g, '&lt;');
+          var escAttr = oName.replace(/'/g, "\\'").replace(/"/g, '&quot;');
+          return '<div onclick="selectViewerOrganizer(\'' + escAttr + '\')" style="background:' + (isAct ? 'rgba(245,158,11,0.1)' : '#12161E') + '; border:1px solid ' + (isAct ? '#F59E0B' : '#232A36') + '; border-radius:6px; padding:11px 14px; cursor:pointer; display:flex; align-items:center; gap:12px;">' +
+            '<div style="width:38px; height:38px; border-radius:5px; background:' + col + '; color:#0A0C10; font-family:\'Oswald\',sans-serif; font-size:15px; font-weight:800; display:flex; align-items:center; justify-content:center; flex-shrink:0;">' + tag + '</div>' +
+            '<div><div style="font-family:\'Oswald\',sans-serif; font-size:15px; font-weight:700; color:#F3F5F8; letter-spacing:0.03em;">' + escO + '</div><div style="font-size:11px; color:#94A3B8;">Чемпионатов: ' + orgMap[oName].length + '</div></div>' +
+          '</div>';
+        }).join('') +
+      '</div>';
+
+      // Level 2: Championships of Selected Organizer + Search
+      var searchVal = String(window._viewerSeasonSearch || '');
+      var switcherHtml = orgBarHtml +
+        '<div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; padding:10px 14px; background:#0E1219; border:1px solid #232A36; border-radius:6px;">' +
+          '<div style="display:flex; gap:8px; flex-wrap:wrap;">' +
+            orgChamps.map(function(c) {
+              var isAct = (c.id === curChamp.id);
+              return '<button type="button" onclick="selectViewerChampionship(\'' + c.id + '\')" style="background:' + (isAct ? '#F59E0B' : '#12161E') + '; color:' + (isAct ? '#0A0C10' : '#CBD5E1') + '; border:1px solid ' + (isAct ? '#F59E0B' : '#232A36') + '; border-radius:4px; padding:7px 14px; font-size:12px; font-weight:800; cursor:pointer;">' + String(c.name).replace(/</g, '&lt;') + ' (' + ((c.stages && c.stages.length) || 0) + ' эт.)</button>';
+            }).join('') +
+          '</div>' +
+          '<input type="text" value="' + searchVal.replace(/"/g, '&quot;') + '" placeholder="Поиск пилота или команды..." oninput="onViewerSeasonSearch(this.value)" style="background:#0A0C10; color:#F3F5F8; border:1px solid #333D4E; border-radius:4px; padding:7px 12px; font-size:12px; min-width:200px;">' +
+        '</div>';
 
       var stages = Array.isArray(curChamp.stages) ? curChamp.stages : [];
       if (!stages.length) {
@@ -4266,8 +4321,13 @@ if (!window.AC_TOP32_DATA) {
         return obj;
       };
 
-      var pilots = Object.keys(pTot).map(function(k) { return applyDrop(pTot[k]); }).sort(function(a, b) { return b.total - a.total; });
-      var teams = Object.keys(tTot).map(function(k) { return applyDrop(tTot[k]); }).sort(function(a, b) { return b.total - a.total; });
+      var qFilter = searchVal.trim().toLowerCase();
+      var pilots = Object.keys(pTot).map(function(k) { return applyDrop(pTot[k]); })
+        .filter(function(p) { return !qFilter || p.name.toLowerCase().indexOf(qFilter) !== -1 || (p.team && p.team.toLowerCase().indexOf(qFilter) !== -1); })
+        .sort(function(a, b) { return b.total - a.total; });
+      var teams = Object.keys(tTot).map(function(k) { return applyDrop(tTot[k]); })
+        .filter(function(t) { return !qFilter || t.team.toLowerCase().indexOf(qFilter) !== -1; })
+        .sort(function(a, b) { return b.total - a.total; });
       var stHead = stages.map(function(s, i) { return '<th style="padding:10px 8px; text-align:center;">' + (s.name || ('Э' + (i + 1))) + '</th>'; }).join('');
 
       var seasonTitle = (curChamp.name || 'Сезон 2026').replace(/</g, '&lt;');
