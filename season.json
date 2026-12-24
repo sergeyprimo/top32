@@ -4,25 +4,9 @@
   "drop_worst": 0,
   "team_top_n": 2,
   "season_name": "Race Crew Drift Cup Winter 2027",
-  "last_updated": 1798143739543,
+  "last_updated": 1798143744451,
   "points_scale": "standard",
   "championships": [
-    {
-      "id": "champ_1798142895833",
-      "name": "Race Crew Drift Cup Winter 2027",
-      "teams": [],
-      "stages": [],
-      "organizer": "Race Crew Drift Cup",
-      "drop_worst": 0,
-      "team_top_n": 2,
-      "points_scale": "standard",
-      "quali_limits": {
-        "line": 40,
-        "angle": 30,
-        "style": 30
-      },
-      "pilot_registry": {}
-    },
     {
       "id": "champ_1798143737670",
       "name": "Race Crew Drift Cup Winter 2027",
@@ -40,5 +24,5 @@
       "pilot_registry": {}
     }
   ],
-  "active_championship_id": "champ_1798142895833"
+  "active_championship_id": "champ_1798143737670"
 }
