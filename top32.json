@@ -2047,7 +2047,7 @@
     "tournamentSub": "ГАЗДЕРЖИМ",
     "statusText": "Скоро квалификация",
     "metaServer": "VEDRO DRIFT",
-    "metaTrack": "К",
+    "metaTrack": "Камская",
     "headerFontSize": 24,
     "tickerLead": "📢 ИНФОРМАЦИЯ",
     "tickerText": "📱 ОНЛАЙН СЕТКА: Наведите камеру смартфона на QR-код на экране | 🏆 ТУРНИРНАЯ ТАБЛИЦА: Результаты заездов и судейские баллы в реальном времени | 📊 СТАТИСТИКА: Следите за каждым хитом с мобильного",
@@ -2119,7 +2119,7 @@
     "showPilot": false,
     "showQr": false,
     "showTicker": false,
-    "lastUpdated": 1798204216832,
+    "lastUpdated": 1798204218947,
     "timerTargetTimestamp": 1798205081154,
     "timerRemainingOnPause": 887,
     "qrLayout": "mini-side"
