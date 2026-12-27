@@ -1369,7 +1369,7 @@
 
             <div class="pt-2 border-t border-[#18233b]">
               <label class="block text-xs font-bold text-amber-400 uppercase mb-1">
-                Автоматическое закрытие регистрации (дата и время для этого турнира):
+                Автоматическое закрытие регистрации (дата и время по МСК для этого турнира):
               </label>
               <div class="flex flex-wrap items-center gap-2">
                 <input
@@ -2619,11 +2619,12 @@
             }
           }
         } catch (e) {}
-        // 8. Auto-check registration deadline every 15 seconds
+        // 8. Auto-check registration deadline (MSK UTC+3) every 15 seconds
       setInterval(function() {
         const s = getAdminSettings();
         if (s && s.registrationDeadline) {
-          const ts = new Date(s.registrationDeadline).getTime();
+          const raw = String(s.registrationDeadline).trim();
+          const ts = new Date(/[zZ]|[+\-]\d{2}:\d{2}$/.test(raw) ? raw : (raw + '+03:00')).getTime();
           if (!isNaN(ts) && Date.now() >= ts) applyAdminSettingsToInterface();
         }
       }, 15000);
@@ -2888,17 +2889,22 @@
         if (defBadge) defBadge.style.display = 'inline-flex';
       }
 
-      // Registration Open / Closed toggle state (manual OR automatic deadline)
-      const _dlTs = (s && s.registrationDeadline) ? new Date(s.registrationDeadline).getTime() : NaN;
+      // Registration Open / Closed toggle state (manual OR automatic MSK UTC+3 deadline)
+      const _dlRaw = (s && s.registrationDeadline) ? String(s.registrationDeadline).trim() : '';
+      const _dlIso = _dlRaw ? (/[zZ]|[+\-]\d{2}:\d{2}$/.test(_dlRaw) ? _dlRaw : (_dlRaw + '+03:00')) : '';
+      const _dlTs = _dlIso ? new Date(_dlIso).getTime() : NaN;
       const deadlinePassed = !isNaN(_dlTs) && Date.now() >= _dlTs;
       const isClosed = (s.registrationClosed === true || s.isRegistrationClosed === true || deadlinePassed);
       const dlBanner = document.getElementById('registrationDeadlineBanner');
       const dlText = document.getElementById('registrationDeadlineText');
       if (dlBanner && dlText) {
-        if (s.registrationDeadline && !isClosed && !isNaN(_dlTs)) {
-          const d = new Date(_dlTs);
-          const pad = (n) => String(n).padStart(2, '0');
-          dlText.textContent = 'Приём заявок до ' + pad(d.getDate()) + '.' + pad(d.getMonth() + 1) + '.' + d.getFullYear() + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+        if (_dlRaw && !isClosed && !isNaN(_dlTs)) {
+          const m = _dlRaw.match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/);
+          if (m) {
+            dlText.textContent = 'Приём заявок до ' + m[3] + '.' + m[2] + '.' + m[1] + ' ' + m[4] + ':' + m[5] + ' МСК';
+          } else {
+            dlText.textContent = 'Приём заявок до ' + _dlRaw + ' МСК';
+          }
           dlBanner.classList.remove('hidden');
         } else {
           dlBanner.classList.add('hidden');
@@ -4514,7 +4520,7 @@
       }
 
       const s = getAdminSettings();
-      if (s.registrationClosed === true || s.isRegistrationClosed === true || (s.registrationDeadline && !isNaN(new Date(s.registrationDeadline).getTime()) && Date.now() >= new Date(s.registrationDeadline).getTime())) {
+      if (s.registrationClosed === true || s.isRegistrationClosed === true || (s.registrationDeadline && !isNaN(new Date(String(s.registrationDeadline).trim() + '+03:00').getTime()) && Date.now() >= new Date(String(s.registrationDeadline).trim() + '+03:00').getTime())) {
         alert('Приём заявок на данный этап чемпионата официально окончен!');
         applyAdminSettingsToInterface();
         return;
@@ -4696,11 +4702,12 @@
           });
         } catch (e) {}
       }
-      // 8. Auto-check registration deadline every 15 seconds
+      // 8. Auto-check registration deadline (MSK UTC+3) every 15 seconds
       setInterval(function() {
         const s = getAdminSettings();
         if (s && s.registrationDeadline) {
-          const ts = new Date(s.registrationDeadline).getTime();
+          const raw = String(s.registrationDeadline).trim();
+          const ts = new Date(/[zZ]|[+\-]\d{2}:\d{2}$/.test(raw) ? raw : (raw + '+03:00')).getTime();
           if (!isNaN(ts) && Date.now() >= ts) applyAdminSettingsToInterface();
         }
       }, 15000);
@@ -4858,11 +4865,12 @@
           });
         } catch (e) {}
       }
-      // 8. Auto-check registration deadline every 15 seconds
+      // 8. Auto-check registration deadline (MSK UTC+3) every 15 seconds
       setInterval(function() {
         const s = getAdminSettings();
         if (s && s.registrationDeadline) {
-          const ts = new Date(s.registrationDeadline).getTime();
+          const raw = String(s.registrationDeadline).trim();
+          const ts = new Date(/[zZ]|[+\-]\d{2}:\d{2}$/.test(raw) ? raw : (raw + '+03:00')).getTime();
           if (!isNaN(ts) && Date.now() >= ts) applyAdminSettingsToInterface();
         }
       }, 15000);
