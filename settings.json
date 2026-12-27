@@ -24,10 +24,10 @@
   "donationAlertsUrl": "https://www.donationalerts.com/r/sergey_primo",
   "allowDonationAlerts": false,
   "requireConsent": true,
-  "gsheetWebhook": "https://script.google.com/macros/s/AKfycbw59buttRaWAbh6Vr86ecP0rse3Eg3UVA2WbzxwjFeDgS7Q7SGp6raSYWPVKIUkLI1V/exec",
-  "gsheetViewUrl": "https://docs.google.com/spreadsheets/d/18MzACup3xJOxFxOrceMZekuFm2nAISroVrrO2-UYfCE/edit?usp=sharing",
-  "adminPin": "7777",
-  "judgePin": "5555",
+  "gsheetWebhook": "https://script.google.com/macros/s/AKfycby-gBjr9EER-4fgJj0KYsqv1ABYfu_0cOA-d4VmtJr6EB__GsNlq4T3s364VW95kIHp/exec",
+  "gsheetViewUrl": "",
+  "adminPin": "",
+  "judgePin": "",
   "regulationsText": "1. ОБЩИЕ ПОЛОЖЕНИЯ\nУчастие в соревнованиях является добровольным.\n\n2. ТЕХНИЧЕСКИЕ ТРЕБОВАНИЯ\nПилоты выступают на автомобилях VDC Public 5.0 или личных авто.\n\n3. СУДЕЙСТВО\nСудейство по системе RDS GP (2 попытки).\n\n4. ВЗНОС\nВзнос не подлежит возврату после утверждения сетки.",
   "updatedAt": 1798371080446
 }
