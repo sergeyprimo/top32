@@ -974,7 +974,7 @@
     "Судья 2 (Угол)",
     "Судья 3 (Стиль/Темп)"
   ],
-  "last_updated": 1798398599504,
+  "last_updated": 1798398600179,
   "obs_director": {
     "mode": "tree",
     "stage": "quali",
@@ -2483,7 +2483,7 @@
   "admin_pin_hash": "b0c351e31ee73024808401ae8a8860b2601631dfef3cd8eb68e1907b427f83d5",
   "intro_settings": {
     "headerLogo": "VD",
-    "tournamentTitle": "С",
+    "tournamentTitle": "Скоро",
     "tournamentSub": "ГАЗДЕРЖИМ",
     "statusText": "Скоро квалификация",
     "metaServer": "VEDRO DRIFT",
@@ -2570,12 +2570,12 @@
   "auth_revoked_at": 1797029043809,
   "has_demo_scores": true,
   "quali_calc_mode": "best",
-  "tournament_name": "С",
+  "tournament_name": "Скоро",
   "active_battle_id": 1,
   "brackets_cleared": true,
   "force_sync_token": 1797284303677,
   "google_sheet_url": "https://docs.google.com/spreadsheets/d/1iJmZQVZWJNTDS436UR_lrh780GLUlIdWcRUNne0muXc/export?format=csv&gid=0",
-  "tournament_title": "С",
+  "tournament_title": "Скоро",
   "active_quali_pilot": {
     "car": "",
     "best": 40,
