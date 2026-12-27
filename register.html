@@ -1790,22 +1790,19 @@
   </div>
 
   <!-- Official Telegram Channel Support Bar -->
-  <div class="border-t border-[#1c2642] bg-[#0c1222]/90 backdrop-blur-md py-3.5 px-4 text-center">
+  <div class="border-t border-[#232A36] bg-[#0D1016] py-3 px-4 text-center">
     <div class="max-w-3xl mx-auto flex flex-col sm:flex-row items-center justify-center gap-2 text-xs">
-      <span class="text-slate-300 font-medium">По всем вопросам обращайтесь в наш официальный канал:</span>
-      <a id="footerTelegramChannelLink" href="https://t.me/driftbandakdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 font-black text-sky-400 hover:text-sky-300 bg-sky-950/60 hover:bg-sky-900/60 border border-sky-500/40 px-3.5 py-1.5 rounded-xl shadow-sm transition">
-        <span>✈️</span> <span id="footerTelegramChannelText">@driftbandakdf</span> <span>↗</span>
+      <span class="text-slate-400">По всем вопросам обращайтесь в официальный канал:</span>
+      <a id="footerTelegramChannelLink" href="https://t.me/driftbandakdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 font-mono font-semibold text-amber-400 hover:text-amber-300 bg-[#12161E] border border-[#232A36] hover:border-amber-500/50 px-3 py-1 rounded transition">
+        <span id="footerTelegramChannelText">@driftbandakdf</span> <span>↗</span>
       </a>
     </div>
   </div>
 
   <!-- Footer -->
-  <footer class="border-t border-[#161f36] py-3.5 text-xs text-slate-400">
-    <div class="max-w-3xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
-      <p id="footerCopyrightText">© 2026 DRIFT BANDA • Assetto Corsa Drift Server</p>
-      <button type="button" onclick="openJudgeAuthModal()" class="text-xs text-slate-400 hover:text-slate-400 flex items-center gap-1 transition opacity-40 hover:opacity-100 cursor-pointer">
-        <span>🔐</span> <span>Судейский доступ</span>
-      </button>
+  <footer class="border-t border-[#232A36] py-3.5 text-xs text-slate-500">
+    <div class="max-w-3xl mx-auto px-4 flex items-center justify-center text-center">
+      <p id="footerCopyrightText">© 2026 DRIFT BANDA</p>
     </div>
   </footer>
 
@@ -2513,7 +2510,7 @@
       document.title = 'Регистрация пилотов — ' + (s.tournamentTitle || 'DRIFT BANDA');
 
       const copyEl = document.getElementById('footerCopyrightText');
-      if (copyEl) copyEl.textContent = `© 2026 ${s.tournamentTitle || 'DRIFT BANDA'} • Assetto Corsa Drift Server`;
+      if (copyEl) copyEl.textContent = `© 2026 ${s.tournamentTitle || 'DRIFT BANDA'}`;
 
       // Official Telegram Channel in footer
       const tgLink = document.getElementById('footerTelegramChannelLink');

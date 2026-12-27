@@ -189,10 +189,43 @@ input:focus, select:focus, textarea:focus {
 }
 
 
-/* Form card & telemetry stepper hardening (Variant 1: Telemetry Wizard) */
+/* Form card & telemetry stepper hardening (Variant A: Broadcast Editorial) */
 #pilotRegistrationFormCard {
   border-top: 2px solid #F59E0B !important;
   padding: 0 !important;
+}
+
+.reg-wizard-stepper > div:last-child {
+  display: grid !important;
+  grid-template-columns: repeat(3, 1fr) !important;
+}
+
+.reg-step-tab {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  min-height: 54px !important;
+  padding: 12px 18px !important;
+  border-right: 1px solid #232A36 !important;
+  background: transparent !important;
+}
+
+.reg-step-tab:last-child {
+  border-right: none !important;
+}
+
+.reg-step-tab:hover {
+  background: rgba(255, 255, 255, 0.025) !important;
+}
+
+@media (max-width: 600px) {
+  .reg-step-tab {
+    padding: 10px 10px !important;
+    gap: 6px !important;
+  }
+  .reg-step-tab span {
+    font-size: 11px !important;
+  }
 }
 
 #stepBadge1, #stepBadge2, #stepBadge3 {
@@ -202,10 +235,7 @@ input:focus, select:focus, textarea:focus {
   width: 24px !important;
   height: 24px !important;
   font-size: 12px !important;
-}
-
-.reg-step-tab:hover {
-  background: rgba(255, 255, 255, 0.02);
+  flex-shrink: 0 !important;
 }
 
 #stepProgressTrack {
@@ -213,6 +243,62 @@ input:focus, select:focus, textarea:focus {
   background-image: none !important;
 }
 
+/* Full-width Team field so it never hangs alone in a 2-col row */
+#fieldWrapperTeam {
+  grid-column: 1 / -1 !important;
+}
+
+/* Generous, crisp button padding (independent of static tailwind.css) */
+#pilotRegistrationForm .theme-btn-primary {
+  padding: 11px 24px !important;
+  min-height: 42px !important;
+  white-space: nowrap !important;
+}
+
+#pilotRegistrationForm button[onclick^="prevRegStep"] {
+  padding: 10px 18px !important;
+  min-height: 42px !important;
+  white-space: nowrap !important;
+}
+
+/* Step 2: Unified car-source cards & pixel-aligned 16:10 car gallery */
+#carChoiceCardVdc,
+#carChoiceCardFd,
+#carChoiceCardCustom {
+  background: #0D1016 !important;
+  border-width: 1px !important;
+  border-radius: 4px !important;
+}
+
+#fdCarsVisualGrid {
+  display: grid !important;
+  grid-template-columns: repeat(2, 1fr) !important;
+  gap: 14px !important;
+}
+
+@media (max-width: 560px) {
+  #fdCarsVisualGrid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+#fdCarsVisualGrid > * {
+  background: #0A0C10 !important;
+  border-radius: 4px !important;
+  overflow: hidden !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+#fdCarsVisualGrid img {
+  width: 100% !important;
+  aspect-ratio: 16 / 10 !important;
+  object-fit: cover !important;
+  background: #0D1016 !important;
+  display: block !important;
+}
+
+/* Step 3: High-contrast fee summary strip */
 #step3FeeSummaryBanner {
   background: #0D1016 !important;
   background-image: none !important;
