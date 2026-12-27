@@ -119,6 +119,9 @@
       <p class="text-xs sm:text-sm text-slate-400 mt-1">
         Заполните данные, выберите автомобиль и подтвердите участие в этапе.
       </p>
+      <div id="registrationDeadlineBanner" class="hidden mt-2 inline-flex items-center gap-2 font-mono text-xs text-amber-400 bg-[#12161E] border border-[#232A36] px-3 py-1 rounded">
+        <span id="registrationDeadlineText"></span>
+      </div>
     </div>
 
     <!-- Multi-Step Registration Form Card (Variant 1: Telemetry Wizard) -->
@@ -1357,6 +1360,25 @@
             </div>
 
             <div class="pt-2 border-t border-[#18233b]">
+              <label class="block text-xs font-bold text-amber-400 uppercase mb-1">
+                Автоматическое закрытие регистрации (дата и время для этого турнира):
+              </label>
+              <div class="flex flex-wrap items-center gap-2">
+                <input
+                  type="datetime-local"
+                  id="adminRegistrationDeadline"
+                  class="bg-[#080d19] border border-[#212f4d] focus:border-amber-400 rounded-xl px-3.5 py-2 text-xs text-white font-mono outline-none"
+                >
+                <button type="button" onclick="document.getElementById('adminRegistrationDeadline').value=''" class="text-xs px-3 py-2 rounded-xl bg-[#171C26] hover:bg-rose-600 text-slate-300 hover:text-white border border-[#323C4E] cursor-pointer">
+                  Сбросить таймер
+                </button>
+              </div>
+              <p class="text-xs text-slate-400 mt-1">
+                Если указано — в это время форма для этого турнира автоматически закроется сама. Оставьте пустым для ручного управления.
+              </p>
+            </div>
+
+            <div class="pt-2 border-t border-[#18233b]">
               <label class="block text-xs font-bold text-slate-300 uppercase mb-1">
                 Текст сообщения на табличке «Регистрация окончена»:
               </label>
@@ -2425,6 +2447,7 @@
       }
       setVal('adminRegulationsText', curReg);
       setVal('adminRegistrationClosedMessage', s.registrationClosedMessage || DEFAULT_ADMIN_SETTINGS.registrationClosedMessage);
+      setVal('adminRegistrationDeadline', s.registrationDeadline || '');
       setVal('adminJudgePinInput', getJudgePin());
       updateRegistrationToggleButtons(s.registrationClosed === true || s.isRegistrationClosed === true);
     }
@@ -2576,7 +2599,15 @@
             }
           }
         } catch (e) {}
-      })();
+        // 8. Auto-check registration deadline every 15 seconds
+      setInterval(function() {
+        const s = getAdminSettings();
+        if (s && s.registrationDeadline) {
+          const ts = new Date(s.registrationDeadline).getTime();
+          if (!isNaN(ts) && Date.now() >= ts) applyAdminSettingsToInterface();
+        }
+      }, 15000);
+    })();
 
       await Promise.all([loadFromSb, loadFromGh]);
 
@@ -2713,6 +2744,7 @@
           return !!cur.registrationClosed;
         })(),
         registrationClosedMessage: getVal('adminRegistrationClosedMessage', DEFAULT_ADMIN_SETTINGS.registrationClosedMessage),
+        registrationDeadline: getVal('adminRegistrationDeadline', ''),
         regulationsText: document.getElementById('adminRegulationsText')?.value || DEFAULT_ADMIN_SETTINGS.regulationsText,
         targetSpreadsheetId: getVal('adminTargetSpreadsheetId', ''),
         targetSheetName: getVal('adminTargetSheetName', ''),
@@ -2835,8 +2867,22 @@
         if (defBadge) defBadge.style.display = 'inline-flex';
       }
 
-      // Registration Open / Closed toggle state
-      const isClosed = (s.registrationClosed === true || s.isRegistrationClosed === true);
+      // Registration Open / Closed toggle state (manual OR automatic deadline)
+      const _dlTs = (s && s.registrationDeadline) ? new Date(s.registrationDeadline).getTime() : NaN;
+      const deadlinePassed = !isNaN(_dlTs) && Date.now() >= _dlTs;
+      const isClosed = (s.registrationClosed === true || s.isRegistrationClosed === true || deadlinePassed);
+      const dlBanner = document.getElementById('registrationDeadlineBanner');
+      const dlText = document.getElementById('registrationDeadlineText');
+      if (dlBanner && dlText) {
+        if (s.registrationDeadline && !isClosed && !isNaN(_dlTs)) {
+          const d = new Date(_dlTs);
+          const pad = (n) => String(n).padStart(2, '0');
+          dlText.textContent = 'Приём заявок до ' + pad(d.getDate()) + '.' + pad(d.getMonth() + 1) + '.' + d.getFullYear() + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+          dlBanner.classList.remove('hidden');
+        } else {
+          dlBanner.classList.add('hidden');
+        }
+      }
       const titleCard = document.getElementById('registrationTitleCard');
       const formCard = document.getElementById('pilotRegistrationFormCard');
       const closedPlate = document.getElementById('registrationClosedPlate');
@@ -4425,7 +4471,7 @@
       }
 
       const s = getAdminSettings();
-      if (s.registrationClosed === true || s.isRegistrationClosed === true) {
+      if (s.registrationClosed === true || s.isRegistrationClosed === true || (s.registrationDeadline && !isNaN(new Date(s.registrationDeadline).getTime()) && Date.now() >= new Date(s.registrationDeadline).getTime())) {
         alert('Приём заявок на данный этап чемпионата официально окончен!');
         applyAdminSettingsToInterface();
         return;
@@ -4607,6 +4653,14 @@
           });
         } catch (e) {}
       }
+      // 8. Auto-check registration deadline every 15 seconds
+      setInterval(function() {
+        const s = getAdminSettings();
+        if (s && s.registrationDeadline) {
+          const ts = new Date(s.registrationDeadline).getTime();
+          if (!isNaN(ts) && Date.now() >= ts) applyAdminSettingsToInterface();
+        }
+      }, 15000);
     })();
 
     try {
@@ -4761,6 +4815,14 @@
           });
         } catch (e) {}
       }
+      // 8. Auto-check registration deadline every 15 seconds
+      setInterval(function() {
+        const s = getAdminSettings();
+        if (s && s.registrationDeadline) {
+          const ts = new Date(s.registrationDeadline).getTime();
+          if (!isNaN(ts) && Date.now() >= ts) applyAdminSettingsToInterface();
+        }
+      }, 15000);
     })();
 
     // ===== MULTI-TOURNAMENT PROFILE MANAGER =====
