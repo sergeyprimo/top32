@@ -107,14 +107,16 @@ footer button:hover {
   color: var(--text-primary) !important;
 }
 
-/* Keep primary amber CTA crisp */
-[class*="from-amber-"] {
+/* Keep primary amber CTA crisp (buttons/links only, never container banners) */
+button[class*="from-amber-"],
+a[class*="from-amber-"] {
   background-image: none !important;
   background-color: var(--accent-brand) !important;
   color: var(--accent-brand-ink) !important;
 }
 
-[class*="from-amber-"]:hover {
+button[class*="from-amber-"]:hover,
+a[class*="from-amber-"]:hover {
   background-color: var(--accent-brand-hover) !important;
 }
 
@@ -187,21 +189,39 @@ input:focus, select:focus, textarea:focus {
 }
 
 
-/* Form card & telemetry stepper hardening */
+/* Form card & telemetry stepper hardening (Variant 1: Telemetry Wizard) */
 #pilotRegistrationFormCard {
   border-top: 2px solid #F59E0B !important;
-  padding: 24px !important;
+  padding: 0 !important;
 }
 
 #stepBadge1, #stepBadge2, #stepBadge3 {
-  border-radius: 4px !important;
+  border-radius: 3px !important;
   font-family: var(--font-mono, 'JetBrains Mono', monospace) !important;
   box-shadow: none !important;
+  width: 24px !important;
+  height: 24px !important;
+  font-size: 12px !important;
+}
+
+.reg-step-tab:hover {
+  background: rgba(255, 255, 255, 0.02);
 }
 
 #stepProgressTrack {
   background: #F59E0B !important;
   background-image: none !important;
+}
+
+#step3FeeSummaryBanner {
+  background: #0D1016 !important;
+  background-image: none !important;
+  border: 1px solid #232A36 !important;
+  border-left: 3px solid #F59E0B !important;
+}
+
+#displayTotalFeeCalculated {
+  color: #F59E0B !important;
 }
 
 #adminPreviewModeBanner button {

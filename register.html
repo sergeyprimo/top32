@@ -119,91 +119,92 @@
       </p>
     </div>
 
-    <!-- Multi-Step Registration Form Card -->
-    <div id="pilotRegistrationFormCard" class="rds-card rounded-2xl p-6 sm:p-8 shadow-2xl border border-[#1e2a47]" style="display: none;">
-      <form id="pilotRegistrationForm" onsubmit="handleRegistrationSubmit(event)" class="space-y-6">
+    <!-- Multi-Step Registration Form Card (Variant 1: Telemetry Wizard) -->
+    <div id="pilotRegistrationFormCard" class="rds-card rounded-md p-0 border border-[#232A36] overflow-hidden" style="display: none;">
+      <form id="pilotRegistrationForm" onsubmit="handleRegistrationSubmit(event)">
 
-        <!-- Stepper Indicator -->
-        <div class="mb-6 pb-4 border-b border-[#1c2642]">
-          <div class="flex items-center justify-between relative">
-            <div class="absolute left-0 top-1/2 -translate-y-1/2 w-full h-1 bg-[#1a233b] z-0">
-              <div id="stepProgressTrack" class="h-full bg-gradient-to-r from-amber-500 to-yellow-400 transition-all duration-300" style="width: 0%;"></div>
-            </div>
+        <!-- Stepper Indicator (Flat Telemetry Bar) -->
+        <div class="reg-wizard-stepper relative border-b border-[#232A36] bg-[#0F131A]">
+          <div class="absolute left-0 bottom-0 w-full h-0.5 bg-[#232A36] z-0">
+            <div id="stepProgressTrack" class="h-full bg-amber-500 transition-all duration-300" style="width: 0%;"></div>
+          </div>
 
-            <button type="button" onclick="goToRegStep(1)" id="stepTabBtn1" class="relative z-10 flex flex-col items-center gap-1.5 focus:outline-none cursor-pointer">
-              <div id="stepBadge1" class="w-10 h-10 rounded-full flex items-center justify-center font-black text-sm border-2 border-amber-400 bg-amber-500 text-slate-950 shadow-lg ">
+          <div class="grid grid-cols-3 relative z-10">
+            <button type="button" onclick="goToRegStep(1)" id="stepTabBtn1" class="reg-step-tab flex items-center gap-2.5 px-4 py-3.5 text-left border-r border-[#232A36] focus:outline-none cursor-pointer transition">
+              <div id="stepBadge1" class="w-6 h-6 rounded flex items-center justify-center font-mono font-bold text-xs border border-amber-400 bg-amber-500 text-[#0A0C10] shrink-0">
                 1
               </div>
-              <span id="stepLabel1" class="text-xs font-bold text-amber-300">Данные пилота</span>
+              <span id="stepLabel1" class="text-xs sm:text-sm font-bold uppercase tracking-wide text-amber-400">Данные пилота</span>
             </button>
 
-            <button type="button" onclick="goToRegStep(2)" id="stepTabBtn2" class="relative z-10 flex flex-col items-center gap-1.5 focus:outline-none cursor-pointer">
-              <div id="stepBadge2" class="w-10 h-10 rounded-full flex items-center justify-center font-black text-sm border-2 border-[#2b395b] bg-[#161e34] text-slate-400">
+            <button type="button" onclick="goToRegStep(2)" id="stepTabBtn2" class="reg-step-tab flex items-center gap-2.5 px-4 py-3.5 text-left border-r border-[#232A36] focus:outline-none cursor-pointer transition">
+              <div id="stepBadge2" class="w-6 h-6 rounded flex items-center justify-center font-mono font-bold text-xs border border-[#323C4E] bg-[#171C26] text-slate-400 shrink-0">
                 2
               </div>
-              <span id="stepLabel2" class="text-xs font-bold text-slate-400">Выбор авто</span>
+              <span id="stepLabel2" class="text-xs sm:text-sm font-bold uppercase tracking-wide text-slate-400">Автомобиль</span>
             </button>
 
-            <button type="button" onclick="goToRegStep(3)" id="stepTabBtn3" class="relative z-10 flex flex-col items-center gap-1.5 focus:outline-none cursor-pointer">
-              <div id="stepBadge3" class="w-10 h-10 rounded-full flex items-center justify-center font-black text-sm border-2 border-[#2b395b] bg-[#161e34] text-slate-400">
+            <button type="button" onclick="goToRegStep(3)" id="stepTabBtn3" class="reg-step-tab flex items-center gap-2.5 px-4 py-3.5 text-left focus:outline-none cursor-pointer transition">
+              <div id="stepBadge3" class="w-6 h-6 rounded flex items-center justify-center font-mono font-bold text-xs border border-[#323C4E] bg-[#171C26] text-slate-400 shrink-0">
                 3
               </div>
-              <span id="stepLabel3" class="text-xs font-bold text-slate-400">Оплата и регламент</span>
+              <span id="stepLabel3" class="text-xs sm:text-sm font-bold uppercase tracking-wide text-slate-400">Оплата и регламент</span>
             </button>
           </div>
         </div>
 
+        <div class="p-6 sm:p-7">
         <!-- ================= PAGE 1 ================= -->
         <div id="regStepPage1" class="space-y-5">
-          <div class="flex items-center justify-between pb-2 border-b border-[#232A36]">
-            <h3 class="text-xs sm:text-sm font-black uppercase text-amber-400 tracking-wider">
+          <div class="flex items-center justify-between pb-3 border-b border-[#232A36]">
+            <h3 class="text-sm font-bold uppercase text-amber-400 tracking-wider">
               01 · ДАННЫЕ ПИЛОТА
             </h3>
-            <span class="text-xs text-slate-400 font-mono bg-[#0A0C10] px-2.5 py-0.5 rounded border border-[#232A36]">ШАГ 1 / 3</span>
+            <span class="text-xs text-slate-400 font-mono bg-[#0A0C10] px-2.5 py-0.5 rounded border border-[#232A36]">ШАГ 01 / 03</span>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <!-- Full Name -->
             <div class="md:col-span-2">
-              <label class="block text-xs font-bold uppercase text-slate-300 mb-1.5">
-                Имя и Фамилия / Никнейм <span class="text-rose-400">*</span>
+              <label class="block text-xs font-mono font-semibold uppercase tracking-wider text-slate-400 mb-1.5">
+                Имя и Фамилия / Никнейм <span class="text-amber-400">*</span>
               </label>
               <input 
                 type="text" 
                 id="regFullName" 
                 required 
                 placeholder="Например: Иван Иванов"
-                class="w-full bg-[#161e34] border border-[#232f50] focus:border-amber-400 rounded-lg px-3.5 py-2.5 text-xs text-white outline-none transition"
+                class="w-full bg-[#0D1016] border border-[#232A36] focus:border-amber-400 rounded px-3.5 py-2.5 text-sm text-white outline-none transition"
               >
-              <p class="text-xs text-amber-300 font-semibold mt-1.5 flex items-center gap-1.5">
-                <span>⚠️</span> <span>ФИО должны быть в точности как в игре (в вашем профиле Content Manager)!</span>
+              <p class="text-xs text-amber-400/90 mt-1.5">
+                Укажите точно так же, как в вашем профиле Content Manager.
               </p>
             </div>
 
             <!-- Telegram -->
             <div>
-              <label class="block text-xs font-bold uppercase text-slate-300 mb-1.5">
-                Telegram для связи <span class="text-rose-400">*</span>
+              <label class="block text-xs font-mono font-semibold uppercase tracking-wider text-slate-400 mb-1.5">
+                Telegram для связи <span class="text-amber-400">*</span>
               </label>
               <input 
                 type="text" 
                 id="regDiscord" 
                 required
                 placeholder="@pilot_drift или https://t.me/..."
-                class="w-full bg-[#161e34] border border-[#232f50] focus:border-cyan-400 rounded-lg px-3.5 py-2.5 text-xs text-white outline-none transition"
+                class="w-full bg-[#0D1016] border border-[#232A36] focus:border-amber-400 rounded px-3.5 py-2.5 text-sm text-white outline-none transition"
               >
-              <p class="text-xs text-slate-400 mt-1">
-                Для связи организаторов и добавления в чат турнира
+              <p class="text-xs text-slate-500 mt-1">
+                Для добавления в чат этапа и связи с судьями.
               </p>
             </div>
 
             <!-- Steam ID -->
             <div>
               <div class="flex items-center justify-between mb-1.5">
-                <label class="text-xs font-bold uppercase text-slate-300">
-                  Steam ID / SteamID64 <span class="text-rose-400">*</span>
+                <label class="text-xs font-mono font-semibold uppercase tracking-wider text-slate-400">
+                  SteamID64 <span class="text-amber-400">*</span>
                 </label>
-                <a href="https://steamid.io" target="_blank" class="text-xs text-cyan-400 hover:underline">
+                <a href="https://steamid.io" target="_blank" class="text-xs text-amber-400 hover:underline">
                   Где найти? (steamid.io)
                 </a>
               </div>
@@ -213,77 +214,78 @@
                 required 
                 maxlength="17" 
                 placeholder="76561198000000000 (17 цифр)"
-                class="w-full bg-[#161e34] border border-[#232f50] focus:border-amber-400 rounded-lg px-3.5 py-2.5 text-xs text-white font-mono-tech outline-none transition"
+                class="w-full bg-[#0D1016] border border-[#232A36] focus:border-amber-400 rounded px-3.5 py-2.5 text-sm text-white font-mono-tech outline-none transition"
               >
-              <p class="text-xs text-slate-400 mt-1">Должен состоять ровно из 17 цифр и начинаться с 7656119...</p>
+              <p class="text-xs text-slate-500 mt-1">Ровно 17 цифр, начинается с 7656119...</p>
             </div>
 
             <!-- Car Number -->
             <div id="fieldWrapperCarNumber" style="display: none;">
-              <label class="block text-xs font-bold uppercase text-slate-300 mb-1.5">
-                Стартовый номер машины <span class="text-rose-400">*</span>
+              <label class="block text-xs font-mono font-semibold uppercase tracking-wider text-slate-400 mb-1.5">
+                Стартовый номер машины <span class="text-amber-400">*</span>
               </label>
               <input 
                 type="text" 
                 id="regCarNumber" 
                 required 
                 placeholder="Например: 77"
-                class="w-full bg-[#161e34] border border-[#232f50] focus:border-amber-400 rounded-lg px-3.5 py-2.5 text-xs text-white font-bold outline-none transition"
+                class="w-full bg-[#0D1016] border border-[#232A36] focus:border-amber-400 rounded px-3.5 py-2.5 text-sm text-white font-mono font-bold outline-none transition"
               >
             </div>
 
             <!-- Team -->
             <div id="fieldWrapperTeam" style="display: none;">
-              <label class="block text-xs font-bold uppercase text-slate-300 mb-1.5">
+              <label class="block text-xs font-mono font-semibold uppercase tracking-wider text-slate-400 mb-1.5">
                 Команда пилота
               </label>
               <input 
                 type="text" 
                 id="regTeam" 
-                placeholder="Например: FailCrew (или Личный зачет)"
-                class="w-full bg-[#161e34] border border-[#232f50] focus:border-cyan-400 rounded-lg px-3.5 py-2.5 text-xs text-white outline-none transition"
+                placeholder="Например: FailCrew (или Личный зачёт)"
+                class="w-full bg-[#0D1016] border border-[#232A36] focus:border-amber-400 rounded px-3.5 py-2.5 text-sm text-white outline-none transition"
               >
             </div>
           </div>
 
-          <div class="pt-4 flex items-center justify-end border-t border-[#1d2740]">
+          <div class="pt-4 flex items-center justify-between border-t border-[#232A36]">
+            <span class="font-mono text-xs text-slate-500">ШАГ 01 / 03</span>
             <button 
               type="button" 
               onclick="nextRegStep(1)"
-              class="theme-btn-primary font-black text-xs sm:text-sm px-8 py-3 rounded-lg shadow-xl uppercase tracking-wide flex items-center gap-2 transition cursor-pointer"
+              class="theme-btn-primary font-bold text-xs sm:text-sm px-7 py-2.5 rounded uppercase tracking-wider flex items-center gap-2 transition cursor-pointer"
             >
-              <span>Далее: Выбор автомобиля</span> <span>➔</span>
+              <span>Далее: Выбор автомобиля</span> <span>→</span>
             </button>
           </div>
         </div>
 
         <!-- ================= PAGE 2 ================= -->
         <div id="regStepPage2" class="space-y-5 hidden">
-          <div class="flex items-center justify-between pb-2 border-b border-[#1b253e]">
-            <h3 class="text-xs sm:text-sm font-black uppercase text-cyan-400 tracking-wider flex items-center gap-2">
-              <span>🏎️</span> СТРАНИЦА 2: ВЫБОР АВТОМОБИЛЯ
+          <div class="flex items-center justify-between pb-3 border-b border-[#232A36]">
+            <h3 class="text-sm font-bold uppercase text-amber-400 tracking-wider">
+              02 · ВЫБОР АВТОМОБИЛЯ
             </h3>
-            <span class="text-xs text-slate-400 font-semibold bg-[#162035] px-2.5 py-0.5 rounded border border-[#233152]">Шаг 2 из 3</span>
+            <span class="text-xs text-slate-400 font-mono bg-[#0A0C10] px-2.5 py-0.5 rounded border border-[#232A36]">ШАГ 02 / 03</span>
           </div>
 
           <div>
-            <label class="block text-xs font-black uppercase text-slate-300 mb-2.5">
-              Выберите вариант автомобиля для заездов:
+            <label class="block text-xs font-mono font-semibold uppercase tracking-wider text-slate-400 mb-2.5">
+              Тип автомобиля для заездов
             </label>
 
-            <div id="carSourceCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div id="carSourceCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <!-- Option 1: VDC -->
               <div 
                 id="carChoiceCardVdc" 
                 onclick="selectCarSource('vdc')"
-                class="cursor-pointer p-4 rounded-xl border-2 border-cyan-400 bg-[#16213b] transition duration-200 flex items-start gap-3.5 select-none"
+                class="cursor-pointer p-3.5 rounded border border-amber-400 bg-[#0D1016] transition duration-150 flex items-start gap-3 select-none"
               >
-                <input type="radio" name="carSourceType" id="radioCarVdc" value="vdc" checked class="mt-1 w-4 h-4 text-cyan-500 cursor-pointer">
+                <input type="radio" name="carSourceType" id="radioCarVdc" value="vdc" checked class="mt-1 w-4 h-4 accent-amber-500 cursor-pointer">
                 <div>
-                  <div class="font-extrabold text-xs text-white uppercase flex items-center gap-1.5">
-                    <span>🏎️</span> <span>Машина из пака VDC Public 5.0</span>
+                  <div class="font-bold text-xs sm:text-sm text-white uppercase tracking-wide">
+                    Машина из пака VDC Public 5.0
                   </div>
-                  <p class="text-xs text-slate-300 mt-1 leading-relaxed">
+                  <p class="text-xs text-slate-400 mt-1 leading-relaxed">
                     Выбор из готового списка пака VDC. Ссылка на скачивание не требуется.
                   </p>
                 </div>
@@ -294,15 +296,15 @@
                 id="carChoiceCardFd" 
                 onclick="selectCarSource('fd')"
                 style="display:none;"
-                class="cursor-pointer p-4 rounded-xl border border-[#233152] bg-[#121829] transition duration-200 flex items-start gap-3.5 select-none"
+                class="cursor-pointer p-3.5 rounded border border-[#232A36] bg-[#0D1016] transition duration-150 flex items-start gap-3 select-none"
               >
-                <input type="radio" name="carSourceType" id="radioCarFd" value="fd" class="mt-1 w-4 h-4 text-rose-500 cursor-pointer">
+                <input type="radio" name="carSourceType" id="radioCarFd" value="fd" class="mt-1 w-4 h-4 accent-amber-500 cursor-pointer">
                 <div>
-                  <div class="font-extrabold text-xs text-white uppercase flex items-center gap-1.5">
-                    <span>🏁</span> <span>Машина из пака Formula Drift</span>
+                  <div class="font-bold text-xs sm:text-sm text-white uppercase tracking-wide">
+                    Машина из пака Formula Drift
                   </div>
-                  <p class="text-xs text-slate-300 mt-1 leading-relaxed">
-                    Выбор автомобиля из списка пака Formula Drift, заданного организатором.
+                  <p class="text-xs text-slate-400 mt-1 leading-relaxed">
+                    Выбор готового авто из официального пака этапа.
                   </p>
                 </div>
               </div>
@@ -311,15 +313,15 @@
               <div 
                 id="carChoiceCardCustom" 
                 onclick="selectCarSource('custom')"
-                class="cursor-pointer p-4 rounded-xl border border-[#233152] bg-[#121829] transition duration-200 flex items-start gap-3.5 select-none"
+                class="cursor-pointer p-3.5 rounded border border-[#232A36] bg-[#0D1016] transition duration-150 flex items-start gap-3 select-none"
               >
-                <input type="radio" name="carSourceType" id="radioCarCustom" value="custom" class="mt-1 w-4 h-4 text-amber-500 cursor-pointer">
+                <input type="radio" name="carSourceType" id="radioCarCustom" value="custom" class="mt-1 w-4 h-4 accent-amber-500 cursor-pointer">
                 <div>
-                  <div class="font-extrabold text-xs text-white uppercase flex items-center gap-1.5">
-                    <span>🔗</span> <span>Своя личная машина (по ссылке)</span>
+                  <div class="font-bold text-xs sm:text-sm text-white uppercase tracking-wide">
+                    Своя личная машина (по ссылке)
                   </div>
                   <p class="text-xs text-slate-400 mt-1 leading-relaxed">
-                    Выступление на личном авто. Ссылка на архив на Google Диске, Яндекс.Диске или Mega.
+                    Ссылка на архив (Google Диск, Яндекс.Диск или Mega).
                   </p>
                 </div>
               </div>
@@ -327,22 +329,22 @@
           </div>
 
           <!-- VDC Selector -->
-          <div id="sectionVdcSelection" class="space-y-3 p-4 rounded-xl border border-[#1e2a47] bg-[#141b30]">
+          <div id="sectionVdcSelection" class="space-y-3 p-4 rounded border border-[#232A36] bg-[#0D1016]">
             <div class="flex items-center justify-between">
-              <label class="block text-xs font-bold uppercase text-slate-300">
-                Выберите модель из пака VDC Public 5.0 <span class="text-rose-400">*</span>
+              <label class="block text-xs font-mono font-semibold uppercase tracking-wider text-slate-300">
+                Выберите модель из пака VDC Public 5.0 <span class="text-amber-400">*</span>
               </label>
-              <span class="text-xs bg-cyan-950/70 text-cyan-300 border border-cyan-500/40 px-2 py-0.5 rounded font-mono font-bold">
-                27 автомобилей
+              <span class="text-xs bg-[#171C26] text-slate-300 border border-[#323C4E] px-2 py-0.5 rounded font-mono font-semibold">
+                27 авто
               </span>
             </div>
 
             <select 
               id="regCarSelect" 
-              class="w-full bg-[#161e34] border border-[#232f50] focus:border-cyan-400 rounded-lg px-3.5 py-3 text-xs text-white outline-none transition cursor-pointer"
+              class="w-full bg-[#0A0C10] border border-[#232A36] focus:border-amber-400 rounded px-3.5 py-2.5 text-sm text-white outline-none transition cursor-pointer"
             >
               <option value="">-- Выберите автомобиль из пака VDC Public 5.0 --</option>
-              <optgroup label="🇩🇪 BMW">
+              <optgroup label="BMW">
                 <option value="VDC BMW E36 HGK Public 5.0">VDC BMW E36 HGK Public 5.0</option>
                 <option value="VDC BMW E46 HGK Public 5.0">VDC BMW E46 HGK Public 5.0</option>
                 <option value="VDC BMW E82 1M Public 5.0">VDC BMW E82 1M Public 5.0</option>
@@ -350,19 +352,19 @@
                 <option value="VDC BMW F22 M2 Eurofighter Public 5.0">VDC BMW F22 M2 Eurofighter Public 5.0</option>
                 <option value="VDC BMW M2 G87 Public 5.0">VDC BMW M2 G87 Public 5.0</option>
               </optgroup>
-              <optgroup label="🇺🇸 Chevrolet & Shelby">
+              <optgroup label="Chevrolet &amp; Shelby">
                 <option value="VDC Chevrolet Corvette C6 Public 5.0">VDC Chevrolet Corvette C6 Public 5.0</option>
                 <option value="VDC Shelby Mustang Super Snake Public 5.0">VDC Shelby Mustang Super Snake Public 5.0</option>
               </optgroup>
-              <optgroup label="🇯🇵 Mazda">
+              <optgroup label="Mazda">
                 <option value="VDC Mazda RX-7 FD3S 20B Public 5.0">VDC Mazda RX-7 FD3S 20B Public 5.0</option>
                 <option value="VDC Mazda RX-7 FD3S 26B Public 5.0">VDC Mazda RX-7 FD3S 26B Public 5.0</option>
                 <option value="VDC Mazda RX-8 Public 5.0">VDC Mazda RX-8 Public 5.0</option>
               </optgroup>
-              <optgroup label="🇯🇵 Mitsubishi">
+              <optgroup label="Mitsubishi">
                 <option value="VDC Mitsubishi Evo X Public 5.0">VDC Mitsubishi Evo X Public 5.0</option>
               </optgroup>
-              <optgroup label="🇯🇵 Nissan">
+              <optgroup label="Nissan">
                 <option value="VDC Nissan GT-R R35 DAMD Public 5.0">VDC Nissan GT-R R35 DAMD Public 5.0</option>
                 <option value="VDC Nissan Silvia PS13 Public 5.0">VDC Nissan Silvia PS13 Public 5.0</option>
                 <option value="VDC Nissan Silvia RPS13 Public 5.0">VDC Nissan Silvia RPS13 Public 5.0</option>
@@ -373,7 +375,7 @@
                 <option value="VDC Nissan Skyline R33 Public 5.0">VDC Nissan Skyline R33 Public 5.0</option>
                 <option value="VDC Nissan Z Public 5.0">VDC Nissan Z Public 5.0</option>
               </optgroup>
-              <optgroup label="🇯🇵 Toyota">
+              <optgroup label="Toyota">
                 <option value="VDC Toyota GR Supra A90 Public 5.0">VDC Toyota GR Supra A90 Public 5.0</option>
                 <option value="VDC Toyota GR86 Public 5.0">VDC Toyota GR86 Public 5.0</option>
                 <option value="VDC Toyota GT86 Public 5.0">VDC Toyota GT86 Public 5.0</option>
@@ -385,20 +387,20 @@
           </div>
 
           <!-- Formula Drift Selector -->
-          <div id="sectionFdSelection" class="space-y-3 p-4 rounded-xl border border-rose-500/35 bg-[#1a1221] hidden">
+          <div id="sectionFdSelection" class="space-y-3 p-4 rounded border border-[#232A36] bg-[#0D1016] hidden">
             <div class="flex items-center justify-between">
-              <label class="block text-xs font-bold uppercase text-rose-300">
-                Выберите модель из пака Formula Drift <span class="text-rose-400">*</span>
+              <label class="block text-xs font-mono font-semibold uppercase tracking-wider text-slate-300">
+                Выберите модель из пака Formula Drift <span class="text-amber-400">*</span>
               </label>
-              <span id="fdCarsCountBadge" class="text-xs bg-rose-950/70 text-rose-300 border border-rose-500/40 px-2 py-0.5 rounded font-mono font-bold">
-                0 автомобилей
+              <span id="fdCarsCountBadge" class="text-xs bg-[#171C26] text-slate-300 border border-[#323C4E] px-2 py-0.5 rounded font-mono font-semibold">
+                0 авто
               </span>
             </div>
 
             <select 
               id="regFdCarSelect" 
               onchange="onFdCarSelectChange(this.value)"
-              class="w-full bg-[#161e34] border border-rose-500/35 focus:border-rose-400 rounded-lg px-3.5 py-3 text-xs text-white outline-none transition cursor-pointer"
+              class="w-full bg-[#0A0C10] border border-[#232A36] focus:border-amber-400 rounded px-3.5 py-2.5 text-sm text-white outline-none transition cursor-pointer"
             >
               <option value="">-- Выберите автомобиль из пака Formula Drift --</option>
             </select>
@@ -408,12 +410,12 @@
           </div>
 
           <!-- Custom Car Link -->
-          <div id="sectionCustomCarSelection" class="space-y-3.5 p-4 rounded-xl border border-amber-500/40 bg-[#181512] hidden">
+          <div id="sectionCustomCarSelection" class="space-y-3.5 p-4 rounded border border-[#232A36] bg-[#0D1016] hidden">
             <div class="flex items-center justify-between">
-              <label class="block text-xs font-black uppercase text-amber-400 flex items-center gap-1.5">
-                <span>🚗</span> ССЫЛКА НА АРХИВ ВАШЕГО АВТОМОБИЛЯ <span class="text-rose-400">*</span>
+              <label class="block text-xs font-mono font-semibold uppercase tracking-wider text-amber-400">
+                Ссылка на архив автомобиля <span class="text-amber-400">*</span>
               </label>
-              <span class="text-xs bg-amber-950/70 border border-amber-600/40 text-amber-300 px-2 py-0.5 rounded font-bold">
+              <span class="text-xs bg-[#171C26] border border-[#323C4E] text-slate-300 px-2 py-0.5 rounded font-mono">
                 Google / Яндекс / Mega
               </span>
             </div>
@@ -422,284 +424,263 @@
               type="url" 
               id="regCarLink" 
               placeholder="https://drive.google.com/... или https://disk.yandex.ru/..."
-              class="w-full bg-[#0d1222] border border-[#26375c] focus:border-amber-400 rounded-lg px-3.5 py-3 text-xs text-white outline-none transition font-mono"
+              class="w-full bg-[#0A0C10] border border-[#232A36] focus:border-amber-400 rounded px-3.5 py-2.5 text-sm text-white outline-none transition font-mono"
             >
             <!-- Reminder about regulation car folder naming -->
-            <div class="p-3 rounded-xl bg-amber-950/60 border border-amber-500/40 text-xs text-amber-200 space-y-2 leading-relaxed">
-              <div class="flex items-center gap-1.5 font-black text-amber-300 text-xs uppercase tracking-wide">
-                <span>⚠️</span> <span>НАПОМИНАНИЕ: ПАПКА АВТОМОБИЛЯ ДОЛЖНА БЫТЬ НАЗВАНА СТРОГО ПО РЕГЛАМЕНТУ!</span>
+            <div class="p-3 rounded bg-[#12161E] border border-[#232A36] border-l-2 border-l-amber-500 text-xs text-slate-300 space-y-2 leading-relaxed">
+              <div class="font-bold text-amber-400 uppercase tracking-wide">
+                Требование к названию папки автомобиля
               </div>
-              <p class="text-xs text-slate-300">
-                Архив должен содержать папку машины для папки игры <code class="text-amber-300 font-mono">content/cars/...</code>. Название папки обязательно в формате:
+              <p class="text-slate-400">
+                Архив должен содержать папку для <code class="text-amber-300 font-mono">content/cars/...</code> строго в формате:
               </p>
-              <div class="p-2 rounded-lg bg-black/70 border border-amber-500/30 text-xs font-mono text-cyan-300 select-all font-bold">
+              <div class="p-2 rounded bg-[#0A0C10] border border-[#232A36] text-xs font-mono text-amber-300 select-all font-bold">
                 db_марка_модель_имя_фамилия
               </div>
-              <div class="text-xs text-amber-200 font-semibold bg-emerald-950/40 border border-emerald-500/30 p-2 rounded-lg">
-                👉 Пример папки по регламенту: <code class="text-emerald-400 font-mono font-bold select-all">db_toyota_supra_a80_ivan_ivanov</code>
+              <div class="text-xs text-slate-300">
+                Пример: <code class="text-emerald-400 font-mono font-bold select-all">db_toyota_supra_a80_ivan_ivanov</code> · Доступ по ссылке должен быть открыт.
               </div>
-              <p class="text-xs text-slate-400">
-                * Убедитесь, что открыт общий доступ к ссылке («Все, у кого есть ссылка»).
-              </p>
             </div>
 
             <div>
-              <label class="block text-xs font-semibold text-slate-300 mb-1">
-                Название папки автомобиля в игре (по регламенту):
+              <label class="block text-xs font-mono font-semibold uppercase tracking-wider text-slate-400 mb-1.5">
+                Название папки автомобиля в игре
               </label>
               <input 
                 type="text" 
                 id="regCustomCarName" 
                 placeholder="Пример: db_toyota_supra_a80_ivan_ivanov"
-                class="w-full bg-[#0d1222] border border-[#232f50] focus:border-amber-400 rounded-lg px-3 py-2 text-xs text-white font-mono-tech outline-none transition"
+                class="w-full bg-[#0A0C10] border border-[#232A36] focus:border-amber-400 rounded px-3.5 py-2.5 text-sm text-white font-mono-tech outline-none transition"
               >
             </div>
           </div>
 
           <!-- Livery Link -->
-          <div id="liveryLinkCard" style="display: none;" class="p-4 rounded-xl border border-[#233152] bg-[#141b30] space-y-2.5">
+          <div id="liveryLinkCard" style="display: none;" class="p-4 rounded border border-[#232A36] bg-[#0D1016] space-y-2.5">
             <div class="flex items-center justify-between">
-              <label class="text-xs font-black text-purple-400 flex items-center gap-1.5 uppercase">
-                <span>🎨</span> ССЫЛКА НА ЛИВРЕЮ / СКИН (НЕОБЯЗАТЕЛЬНО)
+              <label class="text-xs font-mono font-semibold text-slate-200 uppercase tracking-wider">
+                Ссылка на ливрею / скин (необязательно)
               </label>
-              <span class="text-xs bg-purple-950/70 border border-purple-600/40 text-purple-300 px-2 py-0.5 rounded font-bold">
-                +100 ₽ к взносу
+              <span class="text-xs bg-[#171C26] border border-amber-500/40 text-amber-400 px-2 py-0.5 rounded font-mono font-bold">
+                +100 ₽
               </span>
             </div>
             <p class="text-xs text-slate-400 leading-relaxed">
-              Если у вас кастомная раскраска машины — укажите ссылку на архив со скином из папки <code class="text-purple-300 font-mono">skins/название/...</code>
+              Если у вас кастомная раскраска — укажите ссылку на архив со скином из <code class="text-amber-300 font-mono">skins/название/...</code>
             </p>
             <input 
               type="url" 
               id="regLiveryLink" 
               placeholder="https://drive.google.com/... или https://disk.yandex.ru/..."
-              class="w-full bg-[#0d1222] border border-[#26375c] focus:border-purple-400 rounded-lg px-3.5 py-2.5 text-xs text-white outline-none transition font-mono"
+              class="w-full bg-[#0A0C10] border border-[#232A36] focus:border-amber-400 rounded px-3.5 py-2.5 text-sm text-white outline-none transition font-mono"
             >
           </div>
 
-          <div class="pt-4 flex items-center justify-between border-t border-[#1d2740]">
+          <div class="pt-4 flex items-center justify-between border-t border-[#232A36]">
             <button 
               type="button" 
               onclick="prevRegStep(2)"
-              class="bg-[#182138] hover:bg-[#202b48] border border-[#2b3a5c] text-slate-300 font-bold text-xs px-5 py-2.5 rounded-lg flex items-center gap-2 transition cursor-pointer"
+              class="bg-[#171C26] hover:bg-[#1E2532] border border-[#323C4E] text-slate-200 font-semibold text-xs px-5 py-2.5 rounded flex items-center gap-2 transition cursor-pointer"
             >
-              <span>⬅️</span> <span>Назад: Данные пилота</span>
+              <span>←</span> <span>Назад</span>
             </button>
             <button 
               type="button" 
               onclick="nextRegStep(2)"
-              class="theme-btn-primary font-black text-xs sm:text-sm px-8 py-3 rounded-lg shadow-xl uppercase tracking-wide flex items-center gap-2 transition cursor-pointer"
+              class="theme-btn-primary font-bold text-xs sm:text-sm px-7 py-2.5 rounded uppercase tracking-wider flex items-center gap-2 transition cursor-pointer"
             >
-              <span>Далее: Оплата и регламент</span> <span>➔</span>
+              <span>Далее: Оплата и регламент</span> <span>→</span>
             </button>
           </div>
         </div>
 
         <!-- ================= PAGE 3 ================= -->
         <div id="regStepPage3" class="space-y-5 hidden">
-          <div class="flex items-center justify-between pb-2 border-b border-[#1b253e]">
-            <h3 class="text-xs sm:text-sm font-black uppercase text-amber-400 tracking-wider flex items-center gap-2">
-              <span>💳</span> СТРАНИЦА 3: ОПЛАТА И РЕГЛАМЕНТ
+          <div class="flex items-center justify-between pb-3 border-b border-[#232A36]">
+            <h3 class="text-sm font-bold uppercase text-amber-400 tracking-wider">
+              03 · ОПЛАТА И РЕГЛАМЕНТ
             </h3>
-            <span class="text-xs text-slate-400 font-semibold bg-[#162035] px-2.5 py-0.5 rounded border border-[#233152]">Шаг 3 из 3</span>
+            <span class="text-xs text-slate-400 font-mono bg-[#0A0C10] px-2.5 py-0.5 rounded border border-[#232A36]">ШАГ 03 / 03</span>
           </div>
 
-          <!-- ================= REFACTORED CLEAR PAYMENT SECTION ================= -->
+          <!-- ================= CLEAN TELEMETRY PAYMENT SECTION ================= -->
           <div class="space-y-4">
 
-            <!-- 1. Calculation & Fee Summary Banner -->
-            <div id="step3FeeSummaryBanner" class="p-5 rounded-2xl border border-amber-500/40 bg-gradient-to-r from-amber-950/40 via-[#182035] to-[#121829] shadow-xl">
+            <!-- 1. Calculation & Fee Summary Strip (High Contrast) -->
+            <div id="step3FeeSummaryBanner" class="p-4 sm:p-5 rounded border border-[#232A36] bg-[#0D1016]" style="border-left: 3px solid #F59E0B;">
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div class="flex items-center gap-3.5">
-                  <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-500 to-yellow-600 flex items-center justify-center text-2xl shadow-lg  shrink-0 text-slate-950 font-black">
-                    💳
-                  </div>
-                  <div>
-                    <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Сумма взноса к оплате:</div>
-                    <div class="flex flex-wrap items-baseline gap-2 mt-0.5">
-                      <span id="displayTotalFeeCalculated" class="text-2xl sm:text-3xl font-black text-amber-400 font-mono tracking-tight">200 ₽</span>
-                      <span id="displayFeeBreakdownText" class="text-xs text-slate-300 font-medium"></span>
-                    </div>
+                <div>
+                  <div class="text-xs font-mono font-semibold uppercase tracking-wider text-slate-400">Стартовый взнос</div>
+                  <div class="flex flex-wrap items-baseline gap-2.5 mt-1">
+                    <span id="displayTotalFeeCalculated" class="text-3xl font-black text-amber-400 font-mono tracking-tight">200 ₽</span>
+                    <span id="displayFeeBreakdownText" class="text-xs text-slate-400"></span>
                   </div>
                 </div>
 
-                <!-- Recipient info badge -->
-                <div class="bg-[#0b101d] border border-[#233152] rounded-xl px-4 py-2 text-left sm:text-right shrink-0">
-                  <div class="text-xs uppercase font-bold text-slate-400">Получатель взноса:</div>
-                  <div id="displayRecipientBadge" class="text-xs font-bold text-white mt-0.5">Слизов Тимофей Олегович</div>
+                <!-- Recipient info -->
+                <div class="text-left sm:text-right shrink-0">
+                  <div class="text-xs font-mono uppercase tracking-wider text-slate-400">Получатель</div>
+                  <div id="displayRecipientBadge" class="text-sm font-semibold text-white mt-0.5">Слизов Тимофей Олегович</div>
                 </div>
               </div>
             </div>
 
-            <!-- 2. Choose Payment Method (2 Wide, Clean Cards) -->
+            <!-- 2. Choose Payment Method -->
             <div class="space-y-2.5">
-              <div class="text-xs font-black uppercase tracking-wider text-slate-300 flex items-center gap-2">
-                <span>👉</span> <span>ВЫБЕРИТЕ УДОБНЫЙ ВАРИАНТ ОПЛАТЫ:</span>
+              <div class="text-xs font-mono font-semibold uppercase tracking-wider text-slate-400">
+                Способ оплаты
               </div>
 
-              <div id="step3PaymentCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div id="step3PaymentCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 <!-- Method 1: SBP / T-Bank -->
-                <div id="step3SbpCard" class="p-5 rounded-2xl bg-[#0c1222] border border-amber-500/30 hover:border-amber-500/60 transition flex flex-col justify-between space-y-4 shadow-md">
+                <div id="step3SbpCard" class="p-4 rounded bg-[#0D1016] border border-[#232A36] hover:border-[#323C4E] transition flex flex-col justify-between space-y-4">
                   <div>
                     <div class="flex items-center justify-between gap-2">
-                      <div class="flex items-center gap-2">
-                        <span class="text-xl">💳</span>
-                        <h4 class="text-sm font-black uppercase text-amber-400 tracking-wide">Т-Банк / СБП</h4>
-                      </div>
-                      <span class="text-xs font-mono font-bold bg-amber-950/80 text-amber-300 border border-amber-500/40 px-2 py-0.5 rounded">
+                      <h4 class="text-sm font-bold uppercase text-white tracking-wide">Т-Банк / СБП</h4>
+                      <span class="text-xs font-mono bg-[#171C26] text-slate-300 border border-[#323C4E] px-2 py-0.5 rounded">
                         Карты РФ
                       </span>
                     </div>
-                    <p class="text-xs text-slate-300 mt-2.5 leading-relaxed">
-                      Быстрый перевод без комиссии по QR-коду СБП через мобильное приложение любого банка РФ (Т-Банк, Сбер, ВТБ, Альфа и др.).
+                    <p class="text-xs text-slate-400 mt-2 leading-relaxed">
+                      Перевод без комиссии по QR-коду СБП через мобильное приложение любого банка РФ.
                     </p>
-                    <p class="text-xs text-amber-400/90 mt-2 flex items-center gap-1.5 font-medium">
-                      <span>⚠️</span> <span>Оплата по ссылке банка работает только при выключенном VPN</span>
+                    <p class="text-xs text-amber-400 bg-amber-950/30 border-l-2 border-amber-500 px-2.5 py-1.5 rounded mt-2.5">
+                      Ссылка банка работает только при выключенном VPN.
                     </p>
                   </div>
 
                   <button 
                     type="button" 
                     onclick="openPaymentModal('sbp')" 
-                    class="w-full bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-400 hover:to-yellow-400 text-slate-950 font-black text-xs py-3 px-4 rounded-xl uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg  transition cursor-pointer"
+                    class="theme-btn-primary w-full font-bold text-xs py-2.5 px-4 rounded uppercase tracking-wider flex items-center justify-center gap-1.5 transition cursor-pointer"
                   >
-                    <span>📲</span> <span>ОПЛАТИТЬ ЧЕРЕЗ СБП (QR)</span> <span>↗</span>
+                    <span>Оплатить через СБП (QR)</span> <span>↗</span>
                   </button>
                 </div>
 
                 <!-- Method 2: Boosty -->
-                <div id="step3BoostyCard" class="p-5 rounded-2xl bg-[#0c1222] border border-orange-500/30 hover:border-orange-500/60 transition flex flex-col justify-between space-y-4 shadow-md">
+                <div id="step3BoostyCard" class="p-4 rounded bg-[#0D1016] border border-[#232A36] hover:border-[#323C4E] transition flex flex-col justify-between space-y-4">
                   <div>
                     <div class="flex items-center justify-between gap-2">
-                      <div class="flex items-center gap-2">
-                        <span class="text-xl">🧡</span>
-                        <h4 class="text-sm font-black uppercase text-orange-400 tracking-wide">Boosty.to</h4>
-                      </div>
-                      <span class="text-xs font-mono font-bold bg-orange-950/80 text-orange-300 border border-orange-500/40 px-2 py-0.5 rounded">
+                      <h4 class="text-sm font-bold uppercase text-white tracking-wide">Boosty.to</h4>
+                      <span class="text-xs font-mono bg-[#171C26] text-slate-300 border border-[#323C4E] px-2 py-0.5 rounded">
                         Все карты мира
                       </span>
                     </div>
-                    <p class="text-xs text-slate-300 mt-2.5 leading-relaxed">
-                      Для зарубежных карт (Visa, Mastercard), стран СНГ и донатов. Принимает оплату из любой точки мира через сервис Boosty.
+                    <p class="text-xs text-slate-400 mt-2 leading-relaxed">
+                      Для зарубежных карт (Visa, Mastercard) и стран СНГ. Оплата из любой точки мира.
                     </p>
                   </div>
 
                   <button 
                     type="button" 
                     onclick="openPaymentModal('boosty')" 
-                    class="w-full bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-400 hover:to-amber-400 text-slate-950 font-black text-xs py-3 px-4 rounded-xl uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg shadow-orange-500/20 transition cursor-pointer"
+                    class="w-full bg-[#171C26] hover:bg-[#1E2532] border border-amber-500/40 text-amber-400 font-bold text-xs py-2.5 px-4 rounded uppercase tracking-wider flex items-center justify-center gap-1.5 transition cursor-pointer"
                   >
-                    <span>🧡</span> <span>ОПЛАТИТЬ ЧЕРЕЗ BOOSTY</span> <span>↗</span>
+                    <span>Оплатить через Boosty</span> <span>↗</span>
                   </button>
                 </div>
 
                 <!-- Method 3: DonationAlerts -->
-                <div id="step3DonationAlertsCard" class="p-5 rounded-2xl bg-[#0c1222] border border-amber-500/35 hover:border-amber-400/70 transition flex flex-col justify-between space-y-4 shadow-md" style="display:none; border-color: rgba(245, 158, 11, 0.45);">
+                <div id="step3DonationAlertsCard" class="p-4 rounded bg-[#0D1016] border border-[#232A36] hover:border-[#323C4E] transition flex flex-col justify-between space-y-4" style="display:none;">
                   <div>
                     <div class="flex items-center justify-between gap-2">
-                      <div class="flex items-center gap-2">
-                        <span class="text-xl">🔔</span>
-                        <h4 class="text-sm font-black uppercase text-amber-400 tracking-wide">DonationAlerts</h4>
-                      </div>
-                      <span class="text-xs font-mono font-bold bg-amber-950/80 text-amber-300 border border-amber-500/40 px-2 py-0.5 rounded">
+                      <h4 class="text-sm font-bold uppercase text-white tracking-wide">DonationAlerts</h4>
+                      <span class="text-xs font-mono bg-[#171C26] text-slate-300 border border-[#323C4E] px-2 py-0.5 rounded">
                         РФ / СНГ / Мир
                       </span>
                     </div>
-                    <p class="text-xs text-slate-300 mt-2.5 leading-relaxed">
-                      Быстрая оплата стартового взноса через DonationAlerts банковской картой, СБП или электронным кошельком.
+                    <p class="text-xs text-slate-400 mt-2 leading-relaxed">
+                      Оплата стартового взноса через DonationAlerts банковской картой, СБП или электронным кошельком.
                     </p>
                   </div>
 
                   <button 
                     type="button" 
                     onclick="openPaymentModal('donationalerts')" 
-                    style="background: linear-gradient(90deg, #f59e0b 0%, #f97316 100%); color: #020617;"
-                    class="w-full font-black text-xs py-3 px-4 rounded-xl uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg transition cursor-pointer"
+                    class="w-full bg-[#171C26] hover:bg-[#1E2532] border border-amber-500/40 text-amber-400 font-bold text-xs py-2.5 px-4 rounded uppercase tracking-wider flex items-center justify-center gap-1.5 transition cursor-pointer"
                   >
-                    <span>🔔</span> <span>ОПЛАТИТЬ ЧЕРЕЗ DONATIONALERTS</span> <span>↗</span>
+                    <span>Оплатить через DonationAlerts</span> <span>↗</span>
                   </button>
                 </div>
               </div>
             </div>
 
             <!-- 3. Receipt Upload Section -->
-            <div class="p-5 rounded-2xl border border-[#233152] bg-[#0c1222] space-y-3 shadow-md">
+            <div class="space-y-2">
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-                <label class="text-xs font-bold uppercase text-slate-200 flex items-center gap-1.5">
-                  <span>📎</span>
-                  <span>Ссылка на чек об оплате (PDF / Скриншот)</span>
-                  <span id="receiptRequiredStar" class="text-rose-400 hidden">*</span>
+                <label class="text-xs font-mono font-semibold uppercase tracking-wider text-slate-300">
+                  Ссылка на чек об оплате (PDF / скриншот)
+                  <span id="receiptRequiredStar" class="text-amber-400 hidden">*</span>
                 </label>
-                <span class="text-xs text-slate-400">Google Диск, Яндекс.Диск или фотохостинг</span>
+                <span class="text-xs text-slate-500">Google Диск, Яндекс.Диск, Imgur</span>
               </div>
 
               <input 
                 type="url" 
                 id="regPaymentProof" 
-                placeholder="https://drive.google.com/... или https://disk.yandex.ru/... или https://ibb.co/..."
-                class="w-full bg-[#080d19] border border-[#26375c] focus:border-amber-400 rounded-xl px-4 py-3 text-xs text-white outline-none transition font-mono"
+                placeholder="https://drive.google.com/... или https://disk.yandex.ru/..."
+                class="w-full bg-[#0D1016] border border-[#232A36] focus:border-amber-400 rounded px-3.5 py-2.5 text-sm text-white outline-none transition font-mono"
               >
 
-              <div class="flex items-start gap-2 text-xs text-amber-300/90 bg-amber-950/30 border border-amber-500/20 p-2.5 rounded-xl leading-relaxed">
-                <span>💡</span>
-                <div>
-                  <b>Инструкция:</b> После совершения платежа сохраните квитанцию (PDF) или сделайте скриншот, загрузите файл в любое облако или фотохостинг и вставьте прямую ссылку в это поле. Судьи проверяют чек перед допуском к квалификации.
-                </div>
-              </div>
+              <p class="text-xs text-slate-500 leading-relaxed">
+                Загрузите квитанцию или скриншот в облако и вставьте прямую ссылку. Судьи проверят чек до квалификации.
+              </p>
             </div>
 
           </div>
 
           <!-- Regulations & Offer with Mandatory Checkbox -->
-          <div class="p-5 rounded-xl border border-cyan-500/30 bg-[#12192e] space-y-4">
+          <div class="p-4 rounded border border-[#232A36] bg-[#0D1016] space-y-3">
             <div class="flex items-center justify-between">
-              <span class="text-xs font-black uppercase text-cyan-300 flex items-center gap-2">
-                <span>⚖️</span> РЕГЛАМЕНТ ТУРНИРА И ПУБЛИЧНАЯ ОФЕРТА
+              <span class="text-xs font-mono font-semibold uppercase tracking-wider text-slate-300">
+                Регламент турнира и оферта
               </span>
               <button 
                 type="button" 
                 onclick="openRegulationsModal()" 
-                class="text-xs text-cyan-400 hover:text-cyan-300 hover:underline flex items-center gap-1 font-bold cursor-pointer"
+                class="text-xs text-amber-400 hover:underline font-semibold cursor-pointer"
               >
-                <span>📄</span> Читать регламент
+                Читать регламент ↗
               </button>
             </div>
 
-            <div id="step3RegulationsPreview" class="text-xs text-slate-300 bg-[#0c1120] p-3.5 rounded-lg border border-[#1d2740] leading-relaxed max-h-32 overflow-y-auto whitespace-pre-line">
+            <div id="step3RegulationsPreview" class="text-xs text-slate-400 bg-[#0A0C10] p-3 rounded border border-[#232A36] leading-relaxed max-h-28 overflow-y-auto whitespace-pre-line">
               Подавая заявку на участие в соревнованиях, пилот подтверждает полное ознакомление и согласие с официальным Регламентом соревнований, дисциплинарным кодексом, правилами судейства квалификации и парных заездов, а также условиями публичной оферты.
             </div>
 
             <!-- Mandatory Checkbox -->
-            <div class="flex items-start gap-3 p-3.5 rounded-lg bg-[#0e1424] border border-[#233152] hover:border-cyan-500/50 transition">
+            <label for="regTermsConsent" class="flex items-start gap-3 p-3 rounded bg-[#12161E] border border-[#232A36] hover:border-[#323C4E] transition cursor-pointer select-none">
               <input 
                 type="checkbox" 
                 id="regTermsConsent" 
                 required 
-                class="w-5 h-5 mt-0.5 rounded border-[#2b3a5c] text-cyan-500 focus:ring-cyan-400 cursor-pointer"
+                class="w-4 h-4 mt-0.5 accent-amber-500 cursor-pointer shrink-0"
               >
-              <label for="regTermsConsent" class="text-xs text-white font-bold leading-snug cursor-pointer select-none">
-                Я ознакомлен(а) и безоговорочно согласен(на) с Регламентом соревнований и условиями участия (публичная оферта) <span class="text-rose-400">*</span>
-              </label>
-            </div>
+              <span class="text-xs text-slate-200 font-medium leading-snug">
+                Я ознакомлен(а) и согласен(на) с Регламентом соревнований и условиями участия (публичная оферта) <span class="text-amber-400">*</span>
+              </span>
+            </label>
           </div>
 
-          <div class="pt-4 flex items-center justify-between border-t border-[#1d2740]">
+          <div class="pt-4 flex items-center justify-between border-t border-[#232A36]">
             <button 
               type="button" 
               onclick="prevRegStep(3)"
-              class="bg-[#182138] hover:bg-[#202b48] border border-[#2b3a5c] text-slate-300 font-bold text-xs px-5 py-2.5 rounded-lg flex items-center gap-2 transition cursor-pointer"
+              class="bg-[#171C26] hover:bg-[#1E2532] border border-[#323C4E] text-slate-200 font-semibold text-xs px-5 py-2.5 rounded flex items-center gap-2 transition cursor-pointer"
             >
-              <span>⬅️</span> <span>Назад: Выбор авто</span>
+              <span>←</span> <span>Назад</span>
             </button>
 
             <button 
               type="submit" 
               id="submitRegBtn"
-              class="theme-btn-primary font-black text-sm px-10 py-3.5 rounded-lg shadow-xl uppercase tracking-wide flex items-center gap-2 transition cursor-pointer"
+              class="theme-btn-primary font-bold text-xs sm:text-sm px-8 py-3 rounded uppercase tracking-wider flex items-center gap-2 transition cursor-pointer"
             >
-              <span>🚀</span> <span>ОТПРАВИТЬ ЗАЯВКУ НА ЭТАП</span>
+              <span>Отправить заявку на этап</span>
             </button>
           </div>
+        </div>
         </div>
 
       </form>
