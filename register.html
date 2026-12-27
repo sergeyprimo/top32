@@ -790,12 +790,12 @@
             alt="QR код СБП Т-Банк" 
             class="w-full h-auto rounded"
           >
-          <span class="text-xs text-slate-700 font-bold block mt-1">Т-Банк / СБП (Карты РФ)</span>
+          <span id="displayModalQrBankLabel" class="text-xs text-slate-700 font-bold block mt-1">Т-Банк / СБП (Карты РФ)</span>
         </div>
 
         <!-- Direct Link -->
         <div>
-          <label class="block text-xs font-semibold text-slate-400 mb-1">
+          <label id="displayModalDirectLinkLabel" class="block text-xs font-semibold text-slate-400 mb-1">
             Прямая ссылка для оплаты (Т-Банк / СБП):
           </label>
           <div class="flex items-center gap-2">
@@ -2858,6 +2858,10 @@
       if (sbpCardTitle) sbpCardTitle.textContent = bankTitle;
       const sbpTabBtn = document.getElementById('payTabBtn_sbp');
       if (sbpTabBtn) sbpTabBtn.innerHTML = '<span>' + bankTitle + '</span>';
+      const qrBankLbl = document.getElementById('displayModalQrBankLabel');
+      if (qrBankLbl) qrBankLbl.textContent = bankTitle + ' (Карты РФ)';
+      const dirBankLbl = document.getElementById('displayModalDirectLinkLabel');
+      if (dirBankLbl) dirBankLbl.textContent = 'Прямая ссылка для оплаты (' + bankTitle + '):';
       const livBadge = document.getElementById('displayLiveryFeeBadge');
       const livFeeNum = (s.chargeLivery === false) ? 0 : (Number(s.liveryFee) || 0);
       if (livBadge) {
