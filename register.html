@@ -301,7 +301,7 @@
               >
                 <input type="radio" name="carSourceType" id="radioCarFd" value="fd" class="mt-1 w-4 h-4 accent-amber-500 cursor-pointer">
                 <div>
-                  <div class="font-bold text-xs sm:text-sm text-white uppercase tracking-wide">
+                  <div id="displayFdPackCardTitle" class="font-bold text-xs sm:text-sm text-white uppercase tracking-wide">
                     Машина из пака Formula Drift
                   </div>
                   <p class="text-xs text-slate-400 mt-1 leading-relaxed">
@@ -391,7 +391,7 @@
           <div id="sectionFdSelection" class="space-y-3 p-4 rounded border border-[#232A36] bg-[#0D1016] hidden">
             <div class="flex items-center justify-between">
               <label class="block text-xs font-mono font-semibold uppercase tracking-wider text-slate-300">
-                Выберите модель из пака Formula Drift <span class="text-amber-400">*</span>
+                <span id="displayFdPackSelectLabel">Выберите модель из пака Formula Drift</span> <span class="text-amber-400">*</span>
               </label>
               <span id="fdCarsCountBadge" class="text-xs bg-[#171C26] text-slate-300 border border-[#323C4E] px-2 py-0.5 rounded font-mono font-semibold">
                 0 авто
@@ -1466,42 +1466,55 @@
               <input type="checkbox" id="adminOptAllowFd" class="w-5 h-5 text-rose-500 rounded accent-rose-500 cursor-pointer">
             </label>
 
-            <!-- Formula Drift Cars List Editor -->
+            <!-- Custom Car Pack Editor (per-organizer pack name + models with photos) -->
             <div class="p-4 bg-[#0c1222] border border-rose-500/30 rounded-2xl space-y-3 md:col-span-2">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <div class="text-xs font-black text-rose-300 uppercase flex items-center gap-2">
-                    <span>🏁</span> <span>Список моделей пака Formula Drift (с фото)</span>
+                    <span>Пак автомобилей турнира (с фото)</span>
                     <span id="adminFdCarsCount" class="text-xs font-mono bg-rose-950/80 text-rose-300 border border-rose-500/40 px-2 py-0.5 rounded">0 авто</span>
                   </div>
-                  <div class="text-xs text-slate-400 mt-0.5">Укажите название модели и картинку (по ссылке или загрузите файл с ПК). После правок нажмите «Сохранить».</div>
+                  <div class="text-xs text-slate-400 mt-0.5">У каждого турнира свой пак: задайте название пака, добавьте модели и загрузите фото. После правок нажмите «Сохранить в облако».</div>
                 </div>
                 <button type="button" onclick="resetFdCarsToDefault()" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-[#161e34] hover:bg-[#1f2b4a] text-slate-300 border border-[#2b3d66] transition cursor-pointer">
                   ↺ Базовый список FD
                 </button>
               </div>
 
-              <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+              <div>
+                <label class="block text-xs font-bold text-slate-300 uppercase mb-1">Название пака машин (видно пилотам на Шаге 2):</label>
+                <input
+                  type="text"
+                  id="adminFdPackTitle"
+                  value="Formula Drift"
+                  placeholder="Например: Formula Drift, Race Crew Pack, Winter Drift Pack"
+                  class="w-full bg-[#080d19] border border-[#212f4d] focus:border-amber-400 rounded-xl px-3.5 py-2 text-xs text-white font-bold outline-none"
+                >
+              </div>
+
+              <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
                 <input
                   type="text"
                   id="adminFdQuickAddInput"
-                  placeholder="Название: FD Nissan Silvia S15 James Deane"
+                  placeholder="Название модели (например: BMW E46 HGK)"
                   onkeydown="if(event.key==='Enter'){event.preventDefault();addFdCarFromInput();}"
-                  class="sm:col-span-5 bg-[#080d19] border border-[#212f4d] focus:border-rose-400 rounded-xl px-3.5 py-2.5 text-xs text-white outline-none"
+                  style="flex:2 1 220px;"
+                  class="bg-[#080d19] border border-[#212f4d] focus:border-rose-400 rounded-xl px-3.5 py-2.5 text-xs text-white outline-none"
                 >
                 <input
                   type="text"
                   id="adminFdQuickImgInput"
-                  placeholder="URL картинки (необязательно) или 📷 с ПК"
+                  placeholder="URL фото (или загрузите с ПК)"
                   onkeydown="if(event.key==='Enter'){event.preventDefault();addFdCarFromInput();}"
-                  class="sm:col-span-4 bg-[#080d19] border border-[#212f4d] focus:border-rose-400 rounded-xl px-3.5 py-2.5 text-xs text-slate-200 font-mono outline-none"
+                  style="flex:1.5 1 180px;"
+                  class="bg-[#080d19] border border-[#212f4d] focus:border-rose-400 rounded-xl px-3.5 py-2.5 text-xs text-slate-200 font-mono outline-none"
                 >
                 <input type="file" id="adminFdQuickFileInput" accept="image/*" class="hidden" onchange="handleFdQuickFileUpload(this)">
                 <input type="file" id="adminFdRowFileInput" accept="image/*" class="hidden" onchange="handleFdRowFileUpload(this)">
-                <button type="button" onclick="document.getElementById('adminFdQuickFileInput').click()" title="Выбрать картинку машины с компьютера" class="sm:col-span-1 px-2.5 py-2.5 rounded-xl bg-[#161e34] hover:bg-[#1f2b4a] text-cyan-300 border border-[#2b3d66] font-bold text-xs transition cursor-pointer flex items-center justify-center">
-                  📷
+                <button type="button" onclick="document.getElementById('adminFdQuickFileInput').click()" title="Выбрать картинку машины с компьютера" class="px-3.5 py-2.5 rounded-xl bg-[#161e34] hover:bg-[#1f2b4a] text-slate-200 border border-[#2b3d66] font-bold text-xs transition cursor-pointer whitespace-nowrap">
+                  Загрузить фото
                 </button>
-                <button type="button" onclick="addFdCarFromInput()" class="sm:col-span-2 px-3 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-black text-xs uppercase tracking-wide transition cursor-pointer">
+                <button type="button" onclick="addFdCarFromInput()" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-black text-xs uppercase tracking-wide transition cursor-pointer whitespace-nowrap">
                   + Добавить
                 </button>
               </div>
@@ -2325,6 +2338,7 @@
       setVal('adminTargetSheetName', s.targetSheetName || '');
       setVal('adminAccentColor', s.accentColor || '#F59E0B');
       setVal('adminOrgLogoUrl', s.orgLogoUrl || '');
+      setVal('adminFdPackTitle', s.fdPackTitle || 'Formula Drift');
       renderEventProfileSelector();
       setChk('adminOptAllowCarNumber', s.allowCarNumber !== false);
       setChk('adminOptAllowVdc', s.allowVdc !== false);
@@ -2626,6 +2640,7 @@
         targetSheetName: getVal('adminTargetSheetName', ''),
         accentColor: getVal('adminAccentColor', '#F59E0B'),
         orgLogoUrl: getVal('adminOrgLogoUrl', ''),
+        fdPackTitle: getVal('adminFdPackTitle', 'Formula Drift'),
         events: (function() {
           const cur = getAdminSettings();
           return (cur.events && typeof cur.events === 'object') ? Object.assign({}, cur.events) : {};
@@ -2692,6 +2707,13 @@
 
     function applyAdminSettingsToInterface() {
       const s = getAdminSettings();
+
+      // Apply per-organizer custom car pack title on Step 2
+      const packTitle = (s.fdPackTitle || 'Formula Drift').trim();
+      const fdCardTitleEl = document.getElementById('displayFdPackCardTitle');
+      const fdSelectLblEl = document.getElementById('displayFdPackSelectLabel');
+      if (fdCardTitleEl) fdCardTitleEl.textContent = 'Машина из пака ' + packTitle;
+      if (fdSelectLblEl) fdSelectLblEl.textContent = 'Выберите модель из пака ' + packTitle;
 
       // Apply per-organizer accent color & custom logo
       const accent = (s.accentColor || '#F59E0B').trim();
