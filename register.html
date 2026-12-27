@@ -1837,40 +1837,40 @@
 
   </div>
 
-  <!-- Success Notification Modal / Screen (Variant 3: Clean Centered Telemetry) -->
+  <!-- Success Notification Modal / Screen (Variant A: Telemetry Pass) -->
   <div id="successModal" class="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4 hidden">
-    <div class="bg-[#12161E] border border-[#232A36] rounded-md max-w-md w-full p-7 text-center space-y-5" style="border-top: 2px solid #10B981;">
-      <div class="w-11 h-11 rounded-full flex items-center justify-center mx-auto text-emerald-400" style="background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.35);">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+    <div class="reg-success-card">
+      <div class="reg-success-ring">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
       </div>
 
-      <div class="space-y-1.5">
-        <h3 class="text-2xl font-bold text-white uppercase tracking-wide">Заявка принята</h3>
-        <p id="successMessageText" class="text-xs sm:text-sm text-slate-400 leading-relaxed max-w-xs mx-auto">
-          Данные переданы организаторам. Ожидайте допуска перед началом квалификации.
-        </p>
-      </div>
+      <h3 class="reg-success-title">Заявка принята</h3>
+      <p id="successMessageText" class="reg-success-sub">
+        Данные переданы организаторам. Ожидайте допуска перед началом квалификации.
+      </p>
 
-      <div class="py-3.5 border-t border-b border-[#232A36] text-center space-y-2.5">
+      <div class="reg-success-info">
         <div>
-          <div class="font-mono text-[10px] uppercase tracking-wider text-slate-500">Пилот</div>
-          <div id="successPilotName" class="text-sm font-semibold text-white mt-0.5"></div>
+          <div class="reg-success-k">Пилот</div>
+          <div id="successPilotName" class="reg-success-v"></div>
         </div>
         <div id="successCarNumberRow">
-          <div class="font-mono text-[10px] uppercase tracking-wider text-slate-500">Номер</div>
-          <div id="successCarNumber" class="text-sm font-mono font-bold text-amber-400 mt-0.5"></div>
+          <div class="reg-success-sep"></div>
+          <div class="reg-success-k" style="margin-top:12px;">Номер</div>
+          <div id="successCarNumber" class="reg-success-v accent"></div>
         </div>
+        <div class="reg-success-sep"></div>
         <div>
-          <div class="font-mono text-[10px] uppercase tracking-wider text-slate-500">Автомобиль</div>
-          <div id="successCarModel" class="text-base font-bold text-amber-400 uppercase tracking-wide mt-0.5"></div>
+          <div class="reg-success-k">Автомобиль</div>
+          <div id="successCarModel" class="reg-success-v accent"></div>
         </div>
       </div>
 
-      <div class="space-y-2 pt-1">
-        <a id="successTelegramBtn" href="https://t.me/sergey_primo" target="_blank" rel="noopener noreferrer" onclick="var f=document.getElementById('footerTelegramChannelLink');if(f&&f.href)this.href=f.href;" class="theme-btn-primary w-full py-2.5 px-4 rounded text-xs sm:text-sm font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 transition">
+      <div class="reg-success-btns">
+        <a id="successTelegramBtn" href="https://t.me/sergey_primo" target="_blank" rel="noopener noreferrer" onclick="var f=document.getElementById('footerTelegramChannelLink');if(f&&f.href)this.href=f.href;" class="theme-btn-primary reg-success-cta">
           <span>Перейти в Telegram-канал</span> <span>↗</span>
         </a>
-        <button type="button" onclick="closeSuccessModal()" class="w-full bg-[#171C26] hover:bg-[#1E2532] border border-[#323C4E] text-slate-200 font-semibold text-xs py-2.5 px-4 rounded transition cursor-pointer">
+        <button type="button" onclick="closeSuccessModal()" class="reg-success-close">
           Закрыть
         </button>
       </div>
@@ -2759,11 +2759,15 @@
       const copyEl = document.getElementById('footerCopyrightText');
       if (copyEl) copyEl.textContent = `© 2026 ${s.tournamentTitle || 'DRIFT BANDA'}`;
 
-      // Official Telegram Channel in footer
+      // Official Telegram Channel in footer & success modal (per-organizer)
       const tgLink = document.getElementById('footerTelegramChannelLink');
       const tgText = document.getElementById('footerTelegramChannelText');
-      if (tgLink) tgLink.href = s.telegramChannelUrl || 'https://t.me/driftbandakdf';
-      if (tgText) tgText.textContent = s.telegramChannelText || '@driftbandakdf';
+      const successTgBtn = document.getElementById('successTelegramBtn');
+      const tgUrl = (s.telegramChannelUrl || '').trim() || 'https://t.me/driftbandakdf';
+      const tgLabel = (s.telegramChannelText || '').trim() || '@driftbandakdf';
+      if (tgLink) tgLink.href = tgUrl;
+      if (tgText) tgText.textContent = tgLabel;
+      if (successTgBtn) successTgBtn.href = tgUrl;
 
       // Car number field toggle
       const carNumWrapper = document.getElementById('fieldWrapperCarNumber');
@@ -4611,7 +4615,9 @@
         targetSpreadsheetId: '',
         targetSheetName: title,
         accentColor: '#F59E0B',
-        orgLogoUrl: ''
+        orgLogoUrl: '',
+        telegramChannelUrl: '',
+        telegramChannelText: ''
       };
       localStorage.setItem('AC_REG_SETTINGS', JSON.stringify(rootObj));
       activeEventSlug = slug;

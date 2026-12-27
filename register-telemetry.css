@@ -380,6 +380,135 @@ input:focus, select:focus, textarea:focus {
   color: var(--org-accent-ink, #0A0C10) !important;
 }
 
+/* Variant A: Telemetry Pass Success Modal (independent of static tailwind.css) */
+.reg-success-card {
+  background: #12161E !important;
+  border: 1px solid #232A36 !important;
+  border-top: 3px solid var(--org-accent, #F59E0B) !important;
+  border-radius: 8px !important;
+  padding: 32px 28px !important;
+  width: 100% !important;
+  max-width: 420px !important;
+  text-align: center !important;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65) !important;
+}
+
+.reg-success-ring {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  background: rgba(16, 185, 129, 0.14);
+  border: 1px solid rgba(16, 185, 129, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #10B981;
+}
+
+.reg-success-title {
+  font-family: var(--font-display, 'Oswald', sans-serif) !important;
+  font-size: 28px !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.03em !important;
+  color: #F1F5F9 !important;
+  line-height: 1.15 !important;
+}
+
+.reg-success-sub {
+  font-size: 13.5px !important;
+  color: #94A3B8 !important;
+  margin: 8px auto 0 !important;
+  max-width: 310px !important;
+  line-height: 1.5 !important;
+}
+
+.reg-success-info {
+  margin: 22px 0 !important;
+  background: #0B0E14 !important;
+  border: 1px solid #232A36 !important;
+  border-radius: 6px !important;
+  padding: 16px 18px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+}
+
+.reg-success-sep {
+  height: 1px;
+  background: #232A36;
+  width: 100%;
+}
+
+.reg-success-k {
+  font-family: var(--font-mono, 'JetBrains Mono', monospace) !important;
+  font-size: 10.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  color: #64748B !important;
+  margin-bottom: 3px !important;
+}
+
+.reg-success-v {
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  color: #F1F5F9 !important;
+}
+
+.reg-success-v.accent {
+  font-family: var(--font-display, 'Oswald', sans-serif) !important;
+  font-size: 18px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.03em !important;
+  text-transform: uppercase !important;
+  color: var(--org-accent, #F59E0B) !important;
+}
+
+.reg-success-btns {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+}
+
+.reg-success-cta {
+  height: 44px !important;
+  padding: 0 20px !important;
+  width: 100% !important;
+  border-radius: 5px !important;
+  font-family: var(--font-display, 'Oswald', sans-serif) !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.05em !important;
+  text-transform: uppercase !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 7px !important;
+  text-decoration: none !important;
+}
+
+.reg-success-close {
+  height: 40px !important;
+  padding: 0 18px !important;
+  width: 100% !important;
+  background: #181E29 !important;
+  color: #F1F5F9 !important;
+  border: 1px solid #333E50 !important;
+  border-radius: 5px !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.reg-success-close:hover {
+  border-color: #94A3B8 !important;
+}
+
 #adminPreviewModeBanner button {
   background: #0A0C10 !important;
   color: #CBD5E1 !important;
