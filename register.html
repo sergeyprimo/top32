@@ -2206,10 +2206,6 @@
           if (parsed.telegramChannelText === '@drift_banda') {
             parsed.telegramChannelText = '@driftbandakdf';
           }
-          // Обычные пользователи и мобильные устройства никогда не должны открывать регистрацию из старого кэша
-          if (currentUserRole !== 'admin') {
-            parsed.registrationClosed = DEFAULT_ADMIN_SETTINGS.registrationClosed;
-          }
           return Object.assign({}, DEFAULT_ADMIN_SETTINGS, parsed);
         }
       } catch(e) {}
