@@ -310,6 +310,25 @@ input:focus, select:focus, textarea:focus {
   color: var(--org-accent, #F59E0B) !important;
 }
 
+/* Apply per-organizer accent color across stepper, headings & badges */
+#pilotRegistrationFormCard .text-amber-400,
+#pilotRegistrationFormCard .text-amber-300,
+#displayStageBadge {
+  color: var(--org-accent, #F59E0B) !important;
+}
+
+#displayStageBadge {
+  border-color: var(--org-accent, #F59E0B) !important;
+}
+
+#stepBadge1.bg-amber-500,
+#stepBadge2.bg-amber-500,
+#stepBadge3.bg-amber-500 {
+  background-color: var(--org-accent, #F59E0B) !important;
+  border-color: var(--org-accent, #F59E0B) !important;
+  color: var(--org-accent-ink, #0A0C10) !important;
+}
+
 #adminPreviewModeBanner button {
   background: #0A0C10 !important;
   color: #CBD5E1 !important;
