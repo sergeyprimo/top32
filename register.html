@@ -2378,16 +2378,18 @@
       let ghSettings = null;
       let sheetSettings = null;
 
-      // 1. Быстрая загрузка глобальных настроек турнира из settings.json (raw GitHub / Local)
+      // 1. Быстрая загрузка глобальных настроек турнира из same-origin settings.json (с фолбэком на raw GitHub)
       try {
-        const sUrl = isGh
-          ? ('https://raw.githubusercontent.com/sergeyprimo/top32/main/settings.json?_t=' + Date.now())
-          : ('settings.json?_t=' + Date.now());
-        let sResp = await fetch(sUrl, { cache: 'no-store' });
-        if (!sResp.ok && isGh) {
+        let sResp = null;
+        try {
           sResp = await fetch('settings.json?_t=' + Date.now(), { cache: 'no-store' });
+        } catch (e1) {}
+        if ((!sResp || !sResp.ok) && isGh) {
+          try {
+            sResp = await fetch('https://raw.githubusercontent.com/sergeyprimo/top32/main/settings.json?_t=' + Date.now(), { cache: 'no-store' });
+          } catch (e2) {}
         }
-        if (sResp.ok) {
+        if (sResp && sResp.ok) {
           const sJson = await sResp.json();
           if (sJson && typeof sJson === 'object') {
             ghSettings = sJson;
