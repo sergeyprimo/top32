@@ -1009,6 +1009,7 @@
 
         <button 
           type="button" 
+          id="judgeAuthSubmitBtn"
           onclick="handleJudgeLogin()" 
           class="w-full bg-gradient-to-r from-purple-600 via-indigo-600 to-blue-600 hover:from-purple-500 hover:to-blue-500 text-white font-black text-xs py-2.5 rounded-lg uppercase tracking-wide transition shadow-lg  cursor-pointer"
         >
@@ -1974,6 +1975,7 @@
       const val = (input ? input.value : '').trim();
       const err = document.getElementById('judgeAuthError');
       const errText = document.getElementById('judgeAuthErrorText');
+      const submitBtn = document.getElementById('judgeAuthSubmitBtn');
 
       if (!val || val.length < 4) {
         if (err) {
@@ -1984,57 +1986,75 @@
         return;
       }
 
-      const savedWebhook = (getTournamentSettings().gsheetWebhook || '').trim();
-      const webhook = (!savedWebhook || savedWebhook.includes('KIUkLI1V'))
-        ? (window.GOOGLE_SHEET_WEBHOOK_URL || '').trim()
-        : savedWebhook;
-      let serverVerified = false;
-      let serverRejected = false;
-      let serverErrorMsg = '';
-
-      if (webhook) {
-        try {
-          const res = await fetch(webhook, {
-            method: 'POST',
-            redirect: 'follow',
-            credentials: 'omit',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify({ action: 'verify_admin', adminSecret: val })
-          });
-          const text = await res.text();
-          let data = null;
-          try { data = JSON.parse(text); } catch (pe) { serverErrorMsg = 'Скрипт вернул не JSON (HTTP ' + res.status + ')'; }
-          if (data && data.ok === true) serverVerified = true;
-          else if (data && data.ok === false && data.error === 'unauthorized') serverRejected = true;
-          else if (data) serverErrorMsg = 'Неожиданный ответ скрипта: ' + text.slice(0, 80);
-        } catch (e) {
-          serverErrorMsg = 'Нет связи с Google Script (' + (e && e.message ? e.message : 'network error') + ')';
-        }
+      if (err) err.classList.add('hidden');
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Проверка ключа...';
       }
 
-      const adminPin = getAdminPin();
-      const judgePin = getJudgePin();
+      try {
+        const savedWebhook = (getTournamentSettings().gsheetWebhook || '').trim();
+        const webhook = (!savedWebhook || savedWebhook.includes('KIUkLI1V'))
+          ? (window.GOOGLE_SHEET_WEBHOOK_URL || '').trim()
+          : savedWebhook;
+        let serverVerified = false;
+        let serverRejected = false;
+        let serverErrorMsg = '';
 
-      if (serverVerified || (!serverRejected && adminPin && val === adminPin)) {
-        currentUserRole = 'admin';
-        sessionStorage.setItem('AC_REG_ADMIN_SECRET', val);
-        const btn = document.getElementById('headerAdminBtn');
-        if (btn) btn.style.display = 'flex';
-        if (err) err.classList.add('hidden');
-        closeJudgeAuthModal();
-        openJudgeSettingsModal('admin');
-      } else if (!serverRejected && judgePin && val === judgePin) {
-        currentUserRole = 'judge';
-        sessionStorage.setItem('AC_REG_ADMIN_SECRET', val);
-        if (err) err.classList.add('hidden');
-        closeJudgeAuthModal();
-        openJudgeSettingsModal('judge');
-      } else {
+        if (webhook) {
+          try {
+            const res = await fetch(webhook, {
+              method: 'POST',
+              redirect: 'follow',
+              credentials: 'omit',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify({ action: 'verify_admin', adminSecret: val })
+            });
+            const text = await res.text();
+            let data = null;
+            try { data = JSON.parse(text); } catch (pe) { serverErrorMsg = 'Скрипт вернул не JSON (HTTP ' + res.status + ')'; }
+            if (data && data.ok === true) serverVerified = true;
+            else if (data && data.ok === false && data.error === 'unauthorized') serverRejected = true;
+            else if (data) serverErrorMsg = 'Неожиданный ответ скрипта: ' + text.slice(0, 80);
+          } catch (e) {
+            serverErrorMsg = 'Нет связи с Google Script (' + (e && e.message ? e.message : 'network error') + ')';
+          }
+        }
+
+        const adminPin = getAdminPin();
+        const judgePin = getJudgePin();
+
+        if (serverVerified || (!serverRejected && adminPin && val === adminPin)) {
+          currentUserRole = 'admin';
+          sessionStorage.setItem('AC_REG_ADMIN_SECRET', val);
+          const btn = document.getElementById('headerAdminBtn');
+          if (btn) btn.style.display = 'flex';
+          if (err) err.classList.add('hidden');
+          closeJudgeAuthModal();
+          openJudgeSettingsModal('admin');
+        } else if (!serverRejected && judgePin && val === judgePin) {
+          currentUserRole = 'judge';
+          sessionStorage.setItem('AC_REG_ADMIN_SECRET', val);
+          if (err) err.classList.add('hidden');
+          closeJudgeAuthModal();
+          openJudgeSettingsModal('judge');
+        } else {
+          if (err) {
+            err.classList.remove('hidden');
+            if (errText) errText.textContent = serverErrorMsg || 'Неверный ключ доступа!';
+          }
+          highlightError(input);
+        }
+      } catch (fatalErr) {
         if (err) {
           err.classList.remove('hidden');
-          if (errText) errText.textContent = serverErrorMsg || 'Неверный ключ доступа!';
+          if (errText) errText.textContent = 'Ошибка входа: ' + (fatalErr && fatalErr.message ? fatalErr.message : fatalErr);
         }
-        highlightError(input);
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Войти в панель';
+        }
       }
     }
 
