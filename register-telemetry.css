@@ -542,3 +542,182 @@ body.reg-closed-fullscreen #registrationClosedPlate {
   max-width: 540px !important;
   border-top: 3px solid var(--org-accent, #F59E0B) !important;
 }
+
+/* ==========================================================================
+   VARIANT 1: CALM LINEAR MINIMALISM (PILOT SCREENS ONLY — ADMIN UNTOUCHED)
+   ========================================================================== */
+#registrationTitleCard,
+#pilotRegistrationFormCard,
+#registrationClosedPlate,
+#successModal {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+}
+
+#registrationTitleCard h2,
+#pilotRegistrationFormCard h2,
+#pilotRegistrationFormCard h3,
+#pilotRegistrationFormCard h4,
+#registrationClosedPlate h2,
+.reg-success-title {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  text-transform: none !important;
+  letter-spacing: -0.02em !important;
+  font-weight: 600 !important;
+}
+
+#registrationTitleCard h2 {
+  font-size: 24px !important;
+  color: #F3F4F6 !important;
+}
+
+#registrationDeadlineBanner {
+  border-color: rgba(255, 255, 255, 0.1) !important;
+  background: rgba(255, 255, 255, 0.03) !important;
+  color: #9CA3AF !important;
+  font-family: 'Inter', sans-serif !important;
+  border-radius: 6px !important;
+}
+
+#pilotRegistrationFormCard,
+#registrationClosedPlate,
+.reg-success-card {
+  background: #12151D !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+}
+
+/* Calm horizontal stepper (circular badges, no ALL-CAPS, no heavy boxes) */
+.reg-wizard-stepper {
+  background: transparent !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+.reg-step-tab {
+  border-right: none !important;
+  min-height: 48px !important;
+  padding: 12px 16px !important;
+}
+
+.reg-step-tab span {
+  font-family: 'Inter', sans-serif !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  font-weight: 500 !important;
+  font-size: 13.5px !important;
+}
+
+#stepBadge1, #stepBadge2, #stepBadge3 {
+  border-radius: 50% !important;
+  width: 22px !important;
+  height: 22px !important;
+  font-family: 'Inter', sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+}
+
+/* Hide redundant inner step header bars ("01 · ДАННЫЕ ПИЛОТА" & "ШАГ 01 / 03") */
+#regStepPage1 > div:first-child,
+#regStepPage2 > div:first-child,
+#regStepPage3 > div:first-child,
+#regStepPage1 > div:last-child > span {
+  display: none !important;
+}
+
+/* Calm sentence-case labels & inputs */
+#pilotRegistrationForm label {
+  font-family: 'Inter', sans-serif !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  color: #E5E7EB !important;
+}
+
+#pilotRegistrationForm input[type="text"],
+#pilotRegistrationForm input[type="url"],
+#pilotRegistrationForm input[type="number"],
+#pilotRegistrationForm select,
+#pilotRegistrationForm textarea {
+  background: #0E1117 !important;
+  border: 1px solid rgba(255, 255, 255, 0.09) !important;
+  border-radius: 8px !important;
+  height: 42px;
+  padding: 0 14px !important;
+  font-family: 'Inter', sans-serif !important;
+  font-size: 14px !important;
+  color: #F3F4F6 !important;
+}
+
+#pilotRegistrationForm input.font-mono,
+#pilotRegistrationForm input.font-mono-tech {
+  font-family: 'JetBrains Mono', monospace !important;
+  font-size: 13px !important;
+}
+
+#pilotRegistrationForm input:focus,
+#pilotRegistrationForm select:focus {
+  border-color: var(--org-accent, #F59E0B) !important;
+}
+
+/* Calm neutral hints (no distracting yellow text) */
+#pilotRegistrationForm p.text-amber-400\/90,
+#pilotRegistrationForm p.text-xs {
+  color: #6B7280 !important;
+  font-family: 'Inter', sans-serif !important;
+  font-size: 12.5px !important;
+}
+
+/* Calm primary & secondary buttons (normal case, 8px radius) */
+#pilotRegistrationForm .theme-btn-primary,
+#registrationClosedPlate .theme-btn-primary,
+.reg-success-cta {
+  border-radius: 8px !important;
+  font-family: 'Inter', sans-serif !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  font-weight: 600 !important;
+  font-size: 14px !important;
+}
+
+#pilotRegistrationForm button[onclick^="prevRegStep"],
+.reg-success-close {
+  border-radius: 8px !important;
+  background: transparent !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  color: #9CA3AF !important;
+  font-family: 'Inter', sans-serif !important;
+  font-weight: 500 !important;
+}
+
+#pilotRegistrationForm button[onclick^="prevRegStep"]:hover,
+.reg-success-close:hover {
+  color: #F3F4F6 !important;
+  border-color: rgba(255, 255, 255, 0.2) !important;
+}
+
+/* Step 2 & 3 inner surfaces */
+#sectionVdcSelection,
+#sectionFdSelection,
+#sectionCustomCarSelection,
+#liveryLinkCard,
+#step3FeeSummaryBanner,
+#step3SbpCard,
+#step3BoostyCard,
+#step3DonationAlertsCard {
+  background: #0E1117 !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 8px !important;
+}
+
+#step3FeeSummaryBanner {
+  border-left: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+#displayTotalFeeCalculated {
+  font-family: 'Inter', sans-serif !important;
+  font-size: 26px !important;
+  font-weight: 700 !important;
+  color: #F3F4F6 !important;
+}
