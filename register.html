@@ -1984,7 +1984,10 @@
         return;
       }
 
-      const webhook = (getTournamentSettings().gsheetWebhook || window.GOOGLE_SHEET_WEBHOOK_URL || '').trim();
+      const savedWebhook = (getTournamentSettings().gsheetWebhook || '').trim();
+      const webhook = (!savedWebhook || savedWebhook.includes('KIUkLI1V'))
+        ? (window.GOOGLE_SHEET_WEBHOOK_URL || '').trim()
+        : savedWebhook;
       let serverVerified = false;
       let serverRejected = false;
 
