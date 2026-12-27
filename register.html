@@ -3930,7 +3930,8 @@
       if (badge) badge.textContent = objs.length + ' авто';
       const prev = sel ? sel.value : '';
       if (sel) {
-        sel.innerHTML = '<option value="">-- Выберите автомобиль из пака Formula Drift --</option>';
+        const _pk = (getAdminSettings().fdPackTitle || 'турнира').trim();
+        sel.innerHTML = '<option value="">-- Выберите автомобиль из пака ' + _pk + ' --</option>';
         objs.forEach(c => {
           const opt = document.createElement('option');
           opt.value = c.name;
@@ -3975,7 +3976,7 @@
       } else if (carSource === 'fd') {
         const val = document.getElementById('regFdCarSelect')?.value;
         if (!val) {
-          alert('Выберите автомобиль из пака Formula Drift!');
+          alert('Выберите автомобиль из пака ' + ((getAdminSettings().fdPackTitle || 'турнира').trim()) + '!');
           document.getElementById('regFdCarSelect')?.focus();
           highlightError(document.getElementById('regFdCarSelect'));
           return false;
