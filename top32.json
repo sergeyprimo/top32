@@ -974,7 +974,7 @@
     "Судья 2 (Угол)",
     "Судья 3 (Стиль/Темп)"
   ],
-  "last_updated": 1798398600179,
+  "last_updated": 1798398615071,
   "obs_director": {
     "mode": "tree",
     "stage": "quali",
@@ -2514,26 +2514,6 @@
       {
         "name": "ГАЗДЕРЖИМ.РФ",
         "logo": ""
-      },
-      {
-        "name": "Oofkos.ru",
-        "logo": ""
-      },
-      {
-        "name": "Ваш Юрист",
-        "logo": ""
-      },
-      {
-        "name": "Ultimate Drift School",
-        "logo": ""
-      },
-      {
-        "name": "Dehuze",
-        "logo": ""
-      },
-      {
-        "name": "Yoklmn",
-        "logo": ""
       }
     ],
     "featuredStage": "quali",
@@ -2555,7 +2535,7 @@
     "showPilot": false,
     "showQr": false,
     "showTicker": false,
-    "lastUpdated": 1798398610701,
+    "lastUpdated": 1798398615071,
     "timerTargetTimestamp": 1798220949122,
     "timerRemainingOnPause": 1800,
     "qrLayout": "mini-side"
