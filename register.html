@@ -3550,6 +3550,8 @@
           const payload = {
             action: 'update_status',
             adminSecret: getAdminSecret(),
+            targetSpreadsheetId: (getAdminSettings().targetSpreadsheetId || '').trim(),
+            sheetName: (getAdminSettings().targetSheetName || getAdminSettings().tournamentTitle || 'Заявки').trim(),
             pilot_id: p.id,
             steam_guid: p.steam_guid,
             car_number: p.car_number,
@@ -3688,7 +3690,12 @@
             method: 'POST',
             mode: 'no-cors',
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify({ action: 'clear_all_pilots', adminSecret: getAdminSecret() })
+            body: JSON.stringify({
+              action: 'clear_all_pilots',
+              adminSecret: getAdminSecret(),
+              targetSpreadsheetId: (getAdminSettings().targetSpreadsheetId || '').trim(),
+              sheetName: (getAdminSettings().targetSheetName || getAdminSettings().tournamentTitle || 'Заявки').trim()
+            })
           });
           if (toast) {
             toast.className = 'p-3 rounded-xl text-xs font-bold bg-emerald-950/90 border border-emerald-500/50 text-emerald-300 flex items-center gap-2';
