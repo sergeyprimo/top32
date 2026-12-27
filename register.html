@@ -236,9 +236,12 @@
 
             <!-- Team -->
             <div id="fieldWrapperTeam" style="display: none;">
-              <label class="block text-xs font-mono font-semibold uppercase tracking-wider text-slate-400 mb-1.5">
-                Команда пилота
-              </label>
+              <div class="flex items-center justify-between mb-1.5">
+                <label class="block text-xs font-mono font-semibold uppercase tracking-wider text-slate-400">
+                  Команда пилота
+                </label>
+                <span id="displayTeamFeeBadge" class="hidden text-xs bg-[#171C26] border border-amber-500/40 text-amber-400 px-2 py-0.5 rounded font-mono font-bold"></span>
+              </div>
               <input 
                 type="text" 
                 id="regTeam" 
@@ -1620,6 +1623,26 @@
                   class="w-full bg-[#080d19] border border-[#212f4d] focus:border-amber-400 rounded-xl px-4 py-3 text-xs text-white outline-none font-mono"
                 >
               </div>
+
+              <div class="sm:col-span-2">
+                <div class="flex items-center justify-between mb-1.5">
+                  <label class="block text-xs font-bold text-slate-300 uppercase">Взнос за командный зачёт (₽):</label>
+                  <label class="flex items-center gap-1.5 cursor-pointer text-xs text-slate-300">
+                    <input type="checkbox" id="adminOptChargeTeam" onchange="document.getElementById('adminFeeTeam').disabled = !this.checked;" class="w-4 h-4 accent-amber-500 cursor-pointer">
+                    <span>Платный командный зачёт</span>
+                  </label>
+                </div>
+                <input 
+                  type="number" 
+                  id="adminFeeTeam" 
+                  value="0"
+                  min="0"
+                  disabled
+                  placeholder="0"
+                  class="w-full bg-[#080d19] border border-[#212f4d] focus:border-amber-400 rounded-xl px-4 py-3 text-xs text-white outline-none font-mono"
+                >
+                <p class="text-xs text-slate-400 mt-1">Если включено и пилот указал название команды на Шаге 1, сумма автоматически прибавится к стартовому взносу.</p>
+              </div>
             </div>
 
             <div>
@@ -2363,6 +2386,11 @@
       setChk('adminOptChargeLivery', chargeLiv);
       const livInp = document.getElementById('adminFeeLivery');
       if (livInp) livInp.disabled = !chargeLiv;
+      const chargeTm = (s.chargeTeam === true) && (Number(s.teamFee) > 0);
+      setChk('adminOptChargeTeam', chargeTm);
+      setVal('adminFeeTeam', chargeTm ? Number(s.teamFee) : 0);
+      const tmInp = document.getElementById('adminFeeTeam');
+      if (tmInp) tmInp.disabled = !chargeTm;
       renderEventProfileSelector();
       setChk('adminOptAllowCarNumber', s.allowCarNumber !== false);
       setChk('adminOptAllowVdc', s.allowVdc !== false);
@@ -2667,6 +2695,8 @@
         fdPackTitle: getVal('adminFdPackTitle', 'Formula Drift'),
         sbpBankName: getVal('adminSbpBankName', 'Т-Банк / СБП'),
         chargeLivery: getChk('adminOptChargeLivery'),
+        chargeTeam: getChk('adminOptChargeTeam'),
+        teamFee: getChk('adminOptChargeTeam') ? (parseInt(getVal('adminFeeTeam', '0'), 10) || 0) : 0,
         events: (function() {
           const cur = getAdminSettings();
           return (cur.events && typeof cur.events === 'object') ? Object.assign({}, cur.events) : {};
@@ -2751,6 +2781,16 @@
       const livFeeNum = (s.chargeLivery === false) ? 0 : (Number(s.liveryFee) || 0);
       if (livBadge) {
         livBadge.textContent = livFeeNum > 0 ? ('+' + livFeeNum + ' ₽') : 'Бесплатно';
+      }
+      const teamBadge = document.getElementById('displayTeamFeeBadge');
+      const teamFeeNum = (s.chargeTeam === true) ? (Number(s.teamFee) || 0) : 0;
+      if (teamBadge) {
+        if (teamFeeNum > 0) {
+          teamBadge.textContent = '+' + teamFeeNum + ' ₽ за команду';
+          teamBadge.classList.remove('hidden');
+        } else {
+          teamBadge.classList.add('hidden');
+        }
       }
 
       // Apply per-organizer accent color & custom logo
@@ -4118,19 +4158,24 @@
       const baseFee = s.baseFee || 150;
       const liveryFee = (s.chargeLivery === false) ? 0 : (Number(s.liveryFee) || 0);
       const isLiveryAllowed = (s.allowLivery !== false);
-      const hasLivery = isLiveryAllowed && !!(document.getElementById('regLiveryLink')?.value?.trim());
-      const total = baseFee + (hasLivery ? liveryFee : 0);
+      const hasLivery = isLiveryAllowed && liveryFee > 0 && !!(document.getElementById('regLiveryLink')?.value?.trim());
+
+      const teamFee = (s.chargeTeam === true) ? (Number(s.teamFee) || 0) : 0;
+      const rawTeam = (document.getElementById('regTeam')?.value || '').trim();
+      const teamLower = rawTeam.toLowerCase();
+      const hasTeam = (s.allowTeam !== false) && teamFee > 0 && !!rawTeam && teamLower !== 'личный' && teamLower !== 'личный зачет' && teamLower !== 'личный зачёт' && teamLower !== '-';
+
+      const total = baseFee + (hasLivery ? liveryFee : 0) + (hasTeam ? teamFee : 0);
 
       const totalEl = document.getElementById('displayTotalFeeCalculated');
       if (totalEl) totalEl.textContent = total + ' ₽';
 
       const breakdownEl = document.getElementById('displayFeeBreakdownText');
       if (breakdownEl) {
-        if (hasLivery) {
-          breakdownEl.textContent = `(Базовый ${baseFee} ₽ + Ливрея ${liveryFee} ₽)`;
-        } else {
-          breakdownEl.textContent = `(Базовый стартовый взнос)`;
-        }
+        const parts = [`Базовый ${baseFee} ₽`];
+        if (hasTeam) parts.push(`Команда ${teamFee} ₽`);
+        if (hasLivery) parts.push(`Ливрея ${liveryFee} ₽`);
+        breakdownEl.textContent = parts.length > 1 ? `(${parts.join(' + ')})` : `(Базовый стартовый взнос)`;
       }
 
       const recBadge = document.getElementById('displayRecipientBadge');
