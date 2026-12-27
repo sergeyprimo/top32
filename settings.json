@@ -29,10 +29,10 @@
   "adminPin": "",
   "judgePin": "",
   "regulationsText": "1. ОБЩИЕ ПОЛОЖЕНИЯ\nУчастие в соревнованиях является добровольным.\n\n2. ТЕХНИЧЕСКИЕ ТРЕБОВАНИЯ\nПилоты выступают на автомобилях VDC Public 5.0 или личных авто.\n\n3. СУДЕЙСТВО\nСудейство по системе RDS GP (2 попытки).\n\n4. ВЗНОС\nВзнос не подлежит возврату после утверждения сетки.",
-  "updatedAt": 1798376391805,
+  "updatedAt": 1798376442160,
   "events": {
     "race_crew_drift_cup_winter": {
-      "updatedAt": 1798376391805,
+      "updatedAt": 1798376442160,
       "tournamentTitle": "Race Crew Drift Cup Winter",
       "stageBadge": "ЭТАП 1",
       "telegramChannelUrl": "https://t.me/sergey_primo",
