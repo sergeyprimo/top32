@@ -2450,8 +2450,9 @@
         const localTs = Number(current.updatedAt) || 0;
         const cloudTs = Math.max(ghTs, shTs);
 
-        // ЗАЩИТА: если локальные настройки админа новее облака, НЕ перезатираем их старым облаком!
-        if (localTs > 0 && localTs > cloudTs) {
+        // Для обычных пилотов серверный settings.json всегда главнее локального кэша!
+        const isActiveAdmin = !!sessionStorage.getItem('AC_REG_ADMIN_SECRET');
+        if (isActiveAdmin && localTs > 0 && localTs > cloudTs) {
           applyAdminSettingsToInterface();
           return;
         }
