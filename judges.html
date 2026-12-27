@@ -3839,6 +3839,10 @@
         <label class="title-label">🟣 Ссылка на стрим Twitch:</label>
         <input type="text" id="streamUrlInput" placeholder="https://twitch.tv/sergeyprimo" oninput="updateStreamUrl(this.value)">
       </div>
+      <div class="title-field-group" style="flex: 2; min-width: 260px;">
+        <label class="title-label">Ссылка на регистрацию (кнопка в зрительской сетке):</label>
+        <input type="text" id="registrationUrlInput" placeholder="https://sergeyprimo.github.io/top32/register.html?event=..." oninput="updateRegistrationUrl(this.value)">
+      </div>
     </div>
 
     <!-- Dedicated Tournament Sponsors & Partners Card in Main Admin Settings -->
@@ -8813,6 +8817,8 @@ function applyQualiPreset(type) {
       if (pInput) pInput.value = tourneyData.public_url || '';
       var sInput = document.getElementById('streamUrlInput');
       if (sInput) sInput.value = tourneyData.stream_url || 'https://twitch.tv/sergeyprimo';
+      var rInput = document.getElementById('registrationUrlInput');
+      if (rInput) rInput.value = tourneyData.registration_url || '';
       var btnStream = document.getElementById('btnJudgeTwitchStream');
       if (btnStream) btnStream.href = tourneyData.stream_url || 'https://twitch.tv/sergeyprimo';
       var backupInp = document.getElementById('backupSheetWebhookInput');
@@ -8830,6 +8836,12 @@ function applyQualiPreset(type) {
       if (btnStream) btnStream.href = url;
       var mInp = document.getElementById('judgeModalStreamUrlInput');
       if (mInp && mInp.value !== val) mInp.value = val;
+      debouncedSave();
+    }
+
+    function updateRegistrationUrl(val) {
+      if (!tourneyData) return;
+      tourneyData.registration_url = (val || '').trim();
       debouncedSave();
     }
 

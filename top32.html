@@ -75,7 +75,7 @@
         </button>
       </nav>
       <div class="stage-nav-controls">
-        <a href="register.html" target="_blank" rel="noopener noreferrer" class="carousel-btn" title="Открыть регистрацию пилотов на этап" style="text-decoration:none; background:rgba(245,158,11,0.12); border-color:rgba(245,158,11,0.45); color:#F59E0B; font-weight:800;">
+        <a id="viewerRegisterBtn" href="register.html" target="_blank" rel="noopener noreferrer" class="carousel-btn" title="Открыть регистрацию пилотов на этап" style="text-decoration:none; background:rgba(245,158,11,0.12); border-color:rgba(245,158,11,0.45); color:#F59E0B; font-weight:800;">
           <span>Регистрация ↗</span>
         </a>
         <button type="button" class="carousel-btn" id="btnFullscreenViewer" onclick="toggleViewerFullscreen()" title="Открыть сетку на весь экран" style="background:rgba(245,158,11,0.14); border-color:#F59E0B; color:#F59E0B; font-weight:800;">
@@ -2905,6 +2905,11 @@ if (!window.AC_TOP32_DATA) {
 
       // Update Stream URLs & Banner from data
       var streamUrl = (data && data.stream_url) ? data.stream_url : 'https://twitch.tv/sergeyprimo';
+      var regBtn = document.getElementById('viewerRegisterBtn');
+      if (regBtn) {
+        var rUrl = (data && data.registration_url && data.registration_url.trim()) ? data.registration_url.trim() : 'register.html';
+        regBtn.href = rUrl;
+      }
       var btnStream = document.getElementById('btnTwitchStream');
       if (btnStream) {
         btnStream.href = streamUrl;
