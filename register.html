@@ -2273,6 +2273,9 @@
           if (parsed.telegramChannelText === '@drift_banda') {
             parsed.telegramChannelText = '@driftbandakdf';
           }
+          if (activeEventSlug !== 'default' && parsed.events && parsed.events[activeEventSlug]) {
+            return Object.assign({}, DEFAULT_ADMIN_SETTINGS, parsed, parsed.events[activeEventSlug], { events: parsed.events });
+          }
           return Object.assign({}, DEFAULT_ADMIN_SETTINGS, parsed);
         }
       } catch(e) {}
@@ -2464,13 +2467,11 @@
       } catch (e) {}
 
       if (ghSettings && Object.keys(ghSettings).length > 0) {
-        const current = getAdminSettings();
-        let activeCloud = ghSettings;
-        if (activeEventSlug !== 'default' && ghSettings.events && ghSettings.events[activeEventSlug]) {
-          activeCloud = Object.assign({}, ghSettings, ghSettings.events[activeEventSlug], { events: ghSettings.events });
-        }
-        const merged = Object.assign({}, DEFAULT_ADMIN_SETTINGS, current, activeCloud);
-        localStorage.setItem('AC_REG_SETTINGS', JSON.stringify(merged));
+        const rawLocal = localStorage.getItem('AC_REG_SETTINGS');
+        let localRoot = {};
+        try { if (rawLocal) localRoot = JSON.parse(rawLocal) || {}; } catch (e) {}
+        const mergedRoot = Object.assign({}, DEFAULT_ADMIN_SETTINGS, localRoot, ghSettings);
+        localStorage.setItem('AC_REG_SETTINGS', JSON.stringify(mergedRoot));
         applyAdminSettingsToInterface();
       }
       return;
@@ -2603,14 +2604,23 @@
         })()
       };
 
+      let payloadToSave = s;
       if (activeEventSlug !== 'default') {
+        let rootObj = Object.assign({}, DEFAULT_ADMIN_SETTINGS);
+        try {
+          const rawRoot = localStorage.getItem('AC_REG_SETTINGS');
+          if (rawRoot) rootObj = Object.assign(rootObj, JSON.parse(rawRoot));
+        } catch (e) {}
+        if (!rootObj.events || typeof rootObj.events !== 'object') rootObj.events = {};
         const eventCopy = Object.assign({}, s);
         delete eventCopy.events;
-        s.events[activeEventSlug] = eventCopy;
+        rootObj.events[activeEventSlug] = eventCopy;
+        rootObj.updatedAt = Date.now();
+        payloadToSave = rootObj;
       }
 
       // 1. Сохраняем в локальное хранилище браузера администратора (с меткой updatedAt)
-      localStorage.setItem('AC_REG_SETTINGS', JSON.stringify(s));
+      localStorage.setItem('AC_REG_SETTINGS', JSON.stringify(payloadToSave));
       if (webhook) {
         localStorage.setItem('AC_REG_GOOGLE_SHEET_URL', webhook);
       }
@@ -2634,7 +2644,7 @@
       }
 
       try {
-        await pushRegSettingsToCloud(s);
+        await pushRegSettingsToCloud(payloadToSave);
         if (notif) {
           notif.className = 'text-xs text-emerald-400 font-bold flex items-center gap-1.5 bg-emerald-950/80 border border-emerald-500/40 px-3 py-1.5 rounded-lg shadow-sm';
           notif.innerHTML = '<span>✅</span> <span>Настройки надёжно сохранены (не слетят после F5)!</span>';
@@ -4516,13 +4526,7 @@
     }
 
     function switchAdminEventProfile(slug) {
-      const s = getAdminSettings();
-      const events = (s.events && typeof s.events === 'object') ? s.events : {};
       activeEventSlug = slug || 'default';
-      if (activeEventSlug !== 'default' && events[activeEventSlug]) {
-        const merged = Object.assign({}, s, events[activeEventSlug], { events });
-        localStorage.setItem('AC_REG_SETTINGS', JSON.stringify(merged));
-      }
       loadAdminSettingsIntoForm();
       applyAdminSettingsToInterface();
       renderEventProfileSelector();
@@ -4534,31 +4538,38 @@
       const slug = rawSlug.trim().toLowerCase().replace(/[^a-z0-9_-]/g, '_');
       if (!slug || slug === 'default') return alert('Некорректный код турнира.');
       const title = prompt('Введите название турнира (например: Vedro Drift Cup):', rawSlug.trim()) || rawSlug.trim();
-      const s = getAdminSettings();
-      if (!s.events || typeof s.events !== 'object') s.events = {};
-      s.events[slug] = {
+      let rootObj = Object.assign({}, DEFAULT_ADMIN_SETTINGS);
+      try {
+        const rawRoot = localStorage.getItem('AC_REG_SETTINGS');
+        if (rawRoot) rootObj = Object.assign(rootObj, JSON.parse(rawRoot));
+      } catch (e) {}
+      if (!rootObj.events || typeof rootObj.events !== 'object') rootObj.events = {};
+      rootObj.events[slug] = {
         tournamentTitle: title,
         stageBadge: 'ЭТАП 1',
         registrationClosed: false,
         targetSpreadsheetId: '',
         targetSheetName: title
       };
+      localStorage.setItem('AC_REG_SETTINGS', JSON.stringify(rootObj));
       activeEventSlug = slug;
-      const merged = Object.assign({}, s, s.events[slug], { events: s.events });
-      localStorage.setItem('AC_REG_SETTINGS', JSON.stringify(merged));
       loadAdminSettingsIntoForm();
       applyAdminSettingsToInterface();
       renderEventProfileSelector();
-      alert('Турнир «' + title + '» создан! Укажите ID таблицы организатора во вкладке Google Таблица и нажмите «Сохранить настройки».');
+      alert('Турнир «' + title + '» создан! Настройте его поля и нажмите «Сохранить настройки».');
     }
 
     function deleteCurrentEventProfile() {
       if (activeEventSlug === 'default') return;
       if (!confirm('Удалить профиль турнира «' + activeEventSlug + '»?')) return;
-      const s = getAdminSettings();
-      if (s.events && s.events[activeEventSlug]) {
-        delete s.events[activeEventSlug];
-        localStorage.setItem('AC_REG_SETTINGS', JSON.stringify(s));
+      let rootObj = Object.assign({}, DEFAULT_ADMIN_SETTINGS);
+      try {
+        const rawRoot = localStorage.getItem('AC_REG_SETTINGS');
+        if (rawRoot) rootObj = Object.assign(rootObj, JSON.parse(rawRoot));
+      } catch (e) {}
+      if (rootObj.events && rootObj.events[activeEventSlug]) {
+        delete rootObj.events[activeEventSlug];
+        localStorage.setItem('AC_REG_SETTINGS', JSON.stringify(rootObj));
       }
       activeEventSlug = 'default';
       loadAdminSettingsIntoForm();
