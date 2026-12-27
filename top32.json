@@ -2516,10 +2516,6 @@
         "logo": ""
       },
       {
-        "name": "DXNKOR",
-        "logo": ""
-      },
-      {
         "name": "Oofkos.ru",
         "logo": ""
       },
@@ -2559,7 +2555,7 @@
     "showPilot": false,
     "showQr": false,
     "showTicker": false,
-    "lastUpdated": 1798397429634,
+    "lastUpdated": 1798398610701,
     "timerTargetTimestamp": 1798220949122,
     "timerRemainingOnPause": 1800,
     "qrLayout": "mini-side"
