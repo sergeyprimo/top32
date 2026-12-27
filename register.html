@@ -3048,7 +3048,7 @@
       }
     }
 
-    function toggleRegistrationStatus() {
+    async function toggleRegistrationStatus() {
       if (currentUserRole !== 'admin') {
         alert('Управление приёмом заявок доступно только главному администратору!');
         return;
@@ -3057,8 +3057,8 @@
       const willClose = !s.registrationClosed;
 
       const confirmMsg = willClose 
-        ? 'Вы уверены, что хотите ЗАКРЫТЬ регистрацию пилотов?\n\n• Форма подачи заявки будет скрыта для всех пользователей.\n• Вместо неё появится табличка «РЕГИСТРАЦИЯ ОКОНЧЕНА».\n• Все уже поданные заявки и настройки сохраняются в неизменном виде.'
-        : 'Открыть регистрацию пилотов снова?\n\n• Форма подачи заявки снова станет активна на сайте для всех пилотов.';
+        ? 'Вы уверены, что хотите ЗАКРЫТЬ регистрацию пилотов для этого турнира?\n\n• Форма подачи заявки будет скрыта для участников.\n• Остальные турниры не затронутся.'
+        : 'Открыть регистрацию пилотов для этого турнира снова?';
 
       if (!confirm(confirmMsg)) return;
 
@@ -3084,7 +3084,7 @@
       updateRegistrationToggleButtons(willClose);
 
       // Сразу сохраняем статус регистрации в облако (GitHub settings.json)
-      pushRegSettingsToCloud(rootObj);
+      await pushRegSettingsToCloud(rootObj);
     }
 
     function saveAdminNewPin() {
@@ -4682,6 +4682,7 @@
       activeEventSlug = slug || 'default';
       loadAdminSettingsIntoForm();
       applyAdminSettingsToInterface();
+      updateRegistrationToggleButtons(!!getAdminSettings().registrationClosed);
       renderEventProfileSelector();
     }
 
