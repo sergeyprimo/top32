@@ -145,3 +145,43 @@ textarea:focus {
   border-color: var(--accent-brand) !important;
   outline: none !important;
 }
+
+
+/* ==========================================================================
+   PIT WALL TELEMETRY HARDENING — REMOVE REMAINING AI-SLOP SURFACES & PILLS
+   ========================================================================== */
+.rds-card,
+#registrationClosedPlate,
+#registrationFormCard {
+  background: var(--bg-surface, #12161E) !important;
+  background-image: none !important;
+  border-color: var(--border-hairline, #232A36) !important;
+  border-radius: 6px !important;
+  box-shadow: none !important;
+}
+
+.theme-btn-primary {
+  background: #F59E0B !important;
+  background-image: none !important;
+  color: #0A0C10 !important;
+  border: 1px solid #F59E0B !important;
+  border-radius: 4px !important;
+  box-shadow: none !important;
+}
+
+.theme-btn-primary:hover {
+  background: #FBBF24 !important;
+}
+
+/* Remove blue-purple Tailwind dark tints across inputs and modals */
+input, select, textarea {
+  background-color: #0A0C10 !important;
+  border-color: #232A36 !important;
+  border-radius: 4px !important;
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: #F59E0B !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
