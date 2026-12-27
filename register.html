@@ -3059,19 +3059,29 @@
 
       if (!confirm(confirmMsg)) return;
 
-      // Меняем ТОЛЬКО статус регистрации — все остальные параметры остаются нетронутыми!
-      s.registrationClosed = willClose;
-      s.updatedAt = Date.now();
-      localStorage.setItem('AC_REG_SETTINGS', JSON.stringify(s));
+      // Меняем ТОЛЬКО статус регистрации активного турнира (независимо от других организаторов)
+      let rootObj = Object.assign({}, DEFAULT_ADMIN_SETTINGS);
+      try {
+        const rawRoot = localStorage.getItem('AC_REG_SETTINGS');
+        if (rawRoot) rootObj = Object.assign(rootObj, JSON.parse(rawRoot));
+      } catch (e) {}
+
+      if (activeEventSlug !== 'default') {
+        if (!rootObj.events || typeof rootObj.events !== 'object') rootObj.events = {};
+        if (!rootObj.events[activeEventSlug]) rootObj.events[activeEventSlug] = {};
+        rootObj.events[activeEventSlug].registrationClosed = willClose;
+        rootObj.events[activeEventSlug].updatedAt = Date.now();
+      } else {
+        rootObj.registrationClosed = willClose;
+      }
+      rootObj.updatedAt = Date.now();
+      localStorage.setItem('AC_REG_SETTINGS', JSON.stringify(rootObj));
 
       applyAdminSettingsToInterface();
       updateRegistrationToggleButtons(willClose);
 
-      // Обновляем DEFAULT_ADMIN_SETTINGS на лету для текущей сессии
-      DEFAULT_ADMIN_SETTINGS.registrationClosed = willClose;
-
-      // Сразу сохраняем статус регистрации в облако (Google Таблица + GitHub settings.json)
-      pushRegSettingsToCloud(s);
+      // Сразу сохраняем статус регистрации в облако (GitHub settings.json)
+      pushRegSettingsToCloud(rootObj);
     }
 
     function saveAdminNewPin() {
