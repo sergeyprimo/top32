@@ -2378,7 +2378,7 @@
       let ghSettings = null;
       let sheetSettings = null;
 
-      // 1. Быстрая загрузка глобальных настроек турнира из same-origin settings.json (с фолбэком на raw GitHub)
+      // 1. Быстрая загрузка глобальных настроек турнира из same-origin settings.json (единый источник истины)
       try {
         let sResp = null;
         try {
@@ -2396,6 +2396,15 @@
           }
         }
       } catch (e) {}
+
+      if (ghSettings && Object.keys(ghSettings).length > 0) {
+        const current = getAdminSettings();
+        const merged = Object.assign({}, DEFAULT_ADMIN_SETTINGS, current, ghSettings);
+        localStorage.setItem('AC_REG_SETTINGS', JSON.stringify(merged));
+        applyAdminSettingsToInterface();
+      }
+      return;
+      // (legacy gviz fallback disabled)
 
       // 2. Загрузка настроек из Google Таблицы (вкладка "Настройки") с многострочным CSV-парсером
       const gvizUrl = 'https://docs.google.com/spreadsheets/d/' + sheetId + '/gviz/tq?tqx=out:csv&sheet=' + encodeURIComponent('Настройки') + '&headers=0&_t=' + Date.now();
