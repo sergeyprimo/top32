@@ -1085,6 +1085,12 @@
         <button type="button" onclick="createNewEventProfile()" class="text-xs px-2.5 py-1.5 rounded font-bold bg-[#171C26] hover:bg-amber-500 text-amber-400 hover:text-[#0A0C10] border border-amber-500/40 transition cursor-pointer">
           + Новый турнир
         </button>
+        <button type="button" onclick="renameCurrentEventProfile()" class="text-xs px-2.5 py-1.5 rounded font-bold bg-[#171C26] hover:bg-[#1E2532] text-slate-200 border border-[#323C4E] transition cursor-pointer" title="Переименовать выбранный турнир">
+          Переименовать
+        </button>
+        <button type="button" onclick="toggleAllEventsRegistration(true)" class="text-xs px-2.5 py-1.5 rounded font-bold bg-[#171C26] hover:bg-rose-600 text-rose-300 hover:text-white border border-rose-500/40 transition cursor-pointer" title="Закрыть регистрацию сразу на всех турнирах">
+          Закрыть все
+        </button>
         <button type="button" id="btnDeleteEventProfile" onclick="deleteCurrentEventProfile()" class="hidden text-xs px-2.5 py-1.5 rounded font-bold bg-[#171C26] hover:bg-rose-600 text-rose-400 hover:text-white border border-rose-500/40 transition cursor-pointer">
           Удалить
         </button>
@@ -3142,6 +3148,7 @@
 
       applyAdminSettingsToInterface();
       updateRegistrationToggleButtons(willClose);
+      renderEventProfileSelector();
 
       // Сразу сохраняем статус регистрации в облако (GitHub settings.json)
       await pushRegSettingsToCloud(rootObj);
@@ -4757,22 +4764,78 @@
     })();
 
     // ===== MULTI-TOURNAMENT PROFILE MANAGER =====
+    function getRawRootSettings() {
+      let rootObj = Object.assign({}, DEFAULT_ADMIN_SETTINGS);
+      try {
+        const rawRoot = localStorage.getItem('AC_REG_SETTINGS');
+        if (rawRoot) rootObj = Object.assign(rootObj, JSON.parse(rawRoot));
+      } catch (e) {}
+      return rootObj;
+    }
+
     function renderEventProfileSelector() {
       const sel = document.getElementById('adminEventProfileSelect');
       const delBtn = document.getElementById('btnDeleteEventProfile');
       const urlPrev = document.getElementById('adminActiveEventUrlPreview');
       if (!sel) return;
-      const s = getAdminSettings();
-      const events = (s.events && typeof s.events === 'object') ? s.events : {};
-      const opts = ['<option value="default">Основной турнир (' + (s.tournamentTitle || 'по умолчанию') + ')</option>'];
+      const root = getRawRootSettings();
+      const events = (root.events && typeof root.events === 'object') ? root.events : {};
+      const defState = root.registrationClosed ? 'ЗАКРЫТ' : 'ОТКРЫТ';
+      const opts = ['<option value="default">[' + defState + '] ' + (root.tournamentTitle || 'Основной турнир') + ' (основной)</option>'];
       Object.keys(events).forEach(slug => {
         const ev = events[slug] || {};
-        opts.push('<option value="' + slug + '">' + (ev.tournamentTitle || slug) + ' (?event=' + slug + ')</option>');
+        const evState = ev.registrationClosed ? 'ЗАКРЫТ' : 'ОТКРЫТ';
+        opts.push('<option value="' + slug + '">[' + evState + '] ' + (ev.tournamentTitle || slug) + ' (?event=' + slug + ')</option>');
       });
       sel.innerHTML = opts.join('');
       sel.value = (activeEventSlug !== 'default' && events[activeEventSlug]) ? activeEventSlug : 'default';
       if (delBtn) delBtn.classList.toggle('hidden', sel.value === 'default');
       if (urlPrev) urlPrev.textContent = getCleanPilotEventUrl(sel.value);
+    }
+
+    async function renameCurrentEventProfile() {
+      const cur = getAdminSettings();
+      const newTitle = prompt('Введите новое название турнира / этапа:', cur.tournamentTitle || '');
+      if (!newTitle || !newTitle.trim()) return;
+      const cleanTitle = newTitle.trim();
+      const root = getRawRootSettings();
+      if (activeEventSlug !== 'default') {
+        if (!root.events) root.events = {};
+        if (!root.events[activeEventSlug]) root.events[activeEventSlug] = {};
+        root.events[activeEventSlug].tournamentTitle = cleanTitle;
+        root.events[activeEventSlug].updatedAt = Date.now();
+      } else {
+        root.tournamentTitle = cleanTitle;
+      }
+      root.updatedAt = Date.now();
+      localStorage.setItem('AC_REG_SETTINGS', JSON.stringify(root));
+      loadAdminSettingsIntoForm();
+      applyAdminSettingsToInterface();
+      renderEventProfileSelector();
+      await pushRegSettingsToCloud(root);
+    }
+
+    async function toggleAllEventsRegistration(closeAll) {
+      const msg = closeAll
+        ? 'Закрыть регистрацию сразу на ВСЕХ турнирах?'
+        : 'Открыть регистрацию сразу на ВСЕХ турнирах?';
+      if (!confirm(msg)) return;
+      const root = getRawRootSettings();
+      root.registrationClosed = !!closeAll;
+      if (root.events && typeof root.events === 'object') {
+        Object.keys(root.events).forEach(slug => {
+          if (root.events[slug]) {
+            root.events[slug].registrationClosed = !!closeAll;
+            root.events[slug].updatedAt = Date.now();
+          }
+        });
+      }
+      root.updatedAt = Date.now();
+      localStorage.setItem('AC_REG_SETTINGS', JSON.stringify(root));
+      applyAdminSettingsToInterface();
+      updateRegistrationToggleButtons(!!closeAll);
+      renderEventProfileSelector();
+      await pushRegSettingsToCloud(root);
     }
 
     function switchAdminEventProfile(slug) {
