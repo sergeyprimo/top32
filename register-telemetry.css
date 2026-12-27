@@ -219,12 +219,63 @@ input:focus, select:focus, textarea:focus {
 }
 
 @media (max-width: 600px) {
+  /* Crisp mobile header — prevent awkward 2-line badge & button wrapping */
+  header > div {
+    padding: 10px 12px !important;
+    gap: 8px !important;
+    flex-wrap: wrap !important;
+  }
+  #headerCustomOrgLogo {
+    height: 26px !important;
+    max-width: 110px !important;
+  }
+  #displayTournamentTitle {
+    font-size: 13px !important;
+    line-height: 1.2 !important;
+  }
+  #displayStageBadge {
+    white-space: nowrap !important;
+    font-size: 10px !important;
+    padding: 2px 6px !important;
+  }
+  header a[href*="top32"] {
+    white-space: nowrap !important;
+    padding: 5px 10px !important;
+    font-size: 11px !important;
+  }
+
+  /* Centered 3-column mobile stepper */
   .reg-step-tab {
-    padding: 10px 10px !important;
-    gap: 6px !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    text-align: center !important;
+    padding: 10px 6px !important;
+    gap: 5px !important;
+    min-height: 60px !important;
   }
   .reg-step-tab span {
-    font-size: 11px !important;
+    font-size: 10px !important;
+    line-height: 1.15 !important;
+  }
+
+  /* Tighter card padding & thumb-friendly full-width CTA on mobile */
+  #pilotRegistrationForm > div:last-child {
+    padding: 18px 14px !important;
+  }
+  #regStepPage1 > div:last-child,
+  #regStepPage2 > div:last-child,
+  #regStepPage3 > div:last-child {
+    flex-direction: column-reverse !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+  }
+  #pilotRegistrationForm .theme-btn-primary,
+  #pilotRegistrationForm button[onclick^="prevRegStep"] {
+    width: 100% !important;
+    justify-content: center !important;
+  }
+  #regStepPage1 > div:last-child > span {
+    text-align: center !important;
   }
 }
 

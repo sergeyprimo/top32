@@ -4609,7 +4609,9 @@
         stageBadge: 'ЭТАП 1',
         registrationClosed: false,
         targetSpreadsheetId: '',
-        targetSheetName: title
+        targetSheetName: title,
+        accentColor: '#F59E0B',
+        orgLogoUrl: ''
       };
       localStorage.setItem('AC_REG_SETTINGS', JSON.stringify(rootObj));
       activeEventSlug = slug;
@@ -4635,6 +4637,7 @@
           const dataUrl = canvas.toDataURL('image/png');
           const field = document.getElementById('adminOrgLogoUrl');
           if (field) field.value = dataUrl;
+          input.value = '';
         };
         img.src = ev.target.result;
       };
