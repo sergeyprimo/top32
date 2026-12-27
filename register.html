@@ -462,7 +462,7 @@
               <label class="text-xs font-mono font-semibold text-slate-200 uppercase tracking-wider">
                 Ссылка на ливрею / скин (необязательно)
               </label>
-              <span class="text-xs bg-[#171C26] border border-amber-500/40 text-amber-400 px-2 py-0.5 rounded font-mono font-bold">
+              <span id="displayLiveryFeeBadge" class="text-xs bg-[#171C26] border border-amber-500/40 text-amber-400 px-2 py-0.5 rounded font-mono font-bold">
                 +100 ₽
               </span>
             </div>
@@ -537,7 +537,7 @@
                 <div id="step3SbpCard" class="p-4 rounded bg-[#0D1016] border border-[#232A36] hover:border-[#323C4E] transition flex flex-col justify-between space-y-4">
                   <div>
                     <div class="flex items-center justify-between gap-2">
-                      <h4 class="text-sm font-bold uppercase text-white tracking-wide">Т-Банк / СБП</h4>
+                      <h4 id="displaySbpCardTitle" class="text-sm font-bold uppercase text-white tracking-wide">Т-Банк / СБП</h4>
                       <span class="text-xs font-mono bg-[#171C26] text-slate-300 border border-[#323C4E] px-2 py-0.5 rounded">
                         Карты РФ
                       </span>
@@ -1605,11 +1605,18 @@
               </div>
 
               <div>
-                <label class="block text-xs font-bold text-slate-300 uppercase mb-1.5">Доплата за ливрею (₽):</label>
+                <div class="flex items-center justify-between mb-1.5">
+                  <label class="block text-xs font-bold text-slate-300 uppercase">Доплата за ливрею (₽):</label>
+                  <label class="flex items-center gap-1.5 cursor-pointer text-xs text-slate-300">
+                    <input type="checkbox" id="adminOptChargeLivery" checked onchange="document.getElementById('adminFeeLivery').disabled = !this.checked;" class="w-4 h-4 accent-amber-500 cursor-pointer">
+                    <span>Платная ливрея</span>
+                  </label>
+                </div>
                 <input 
                   type="number" 
                   id="adminFeeLivery" 
                   value="100"
+                  min="0"
                   class="w-full bg-[#080d19] border border-[#212f4d] focus:border-amber-400 rounded-xl px-4 py-3 text-xs text-white outline-none font-mono"
                 >
               </div>
@@ -1625,16 +1632,28 @@
               >
             </div>
 
-            <!-- T-Bank / SBP Payment Settings -->
+            <!-- Bank / SBP Payment Settings -->
             <div class="pt-3 border-t border-[#1e2a47] space-y-4">
               <div class="flex items-center justify-between">
                 <h4 class="text-xs font-black uppercase text-amber-400 tracking-wider flex items-center gap-2">
-                  <span>💳</span> Настройки оплаты через Т-Банк / СБП
+                  <span>Настройки оплаты через Банк / СБП</span>
                 </h4>
                 <label class="flex items-center gap-2 cursor-pointer">
-                  <span class="text-xs font-bold text-slate-300">Включить Т-Банк / СБП</span>
+                  <span class="text-xs font-bold text-slate-300">Включить СБП</span>
                   <input type="checkbox" id="adminOptAllowSbp" checked class="w-4 h-4 text-amber-500 rounded accent-amber-500 cursor-pointer">
                 </label>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-300 uppercase mb-1.5">Банк для оплаты (отображается пилотам):</label>
+                <select id="adminSbpBankName" class="w-full bg-[#080d19] border border-[#212f4d] focus:border-amber-400 rounded-xl px-4 py-3 text-xs text-white outline-none font-bold cursor-pointer">
+                  <option value="Т-Банк / СБП">Т-Банк / СБП</option>
+                  <option value="Озон Банк / СБП">Озон Банк / СБП</option>
+                  <option value="Сбербанк / СБП">Сбербанк / СБП</option>
+                  <option value="ВТБ / СБП">ВТБ / СБП</option>
+                  <option value="Альфа-Банк / СБП">Альфа-Банк / СБП</option>
+                  <option value="СБП (любой банк РФ)">СБП (любой банк РФ)</option>
+                </select>
               </div>
 
               <div>
@@ -2339,6 +2358,11 @@
       setVal('adminAccentColor', s.accentColor || '#F59E0B');
       setVal('adminOrgLogoUrl', s.orgLogoUrl || '');
       setVal('adminFdPackTitle', s.fdPackTitle || 'Formula Drift');
+      setVal('adminSbpBankName', s.sbpBankName || 'Т-Банк / СБП');
+      const chargeLiv = (s.chargeLivery !== false) && (Number(s.liveryFee) > 0);
+      setChk('adminOptChargeLivery', chargeLiv);
+      const livInp = document.getElementById('adminFeeLivery');
+      if (livInp) livInp.disabled = !chargeLiv;
       renderEventProfileSelector();
       setChk('adminOptAllowCarNumber', s.allowCarNumber !== false);
       setChk('adminOptAllowVdc', s.allowVdc !== false);
@@ -2614,7 +2638,7 @@
         allowTeam: getChk('adminOptAllowTeam'),
         requireReceipt: getChk('adminOptRequireReceipt'),
         baseFee: parseInt(getVal('adminFeeBase', '200'), 10) || 200,
-        liveryFee: parseInt(getVal('adminFeeLivery', '100'), 10) || 100,
+        liveryFee: getChk('adminOptChargeLivery') ? (parseInt(getVal('adminFeeLivery', '0'), 10) || 0) : 0,
         recipientName: getVal('adminRecipientName', 'Слизов Тимофей Олегович'),
         allowSbp: getChk('adminOptAllowSbp'),
         paymentUrl: getVal('adminPaymentUrl', 'https://www.tbank.ru/cf/8PJrKHvdUcq'),
@@ -2641,6 +2665,8 @@
         accentColor: getVal('adminAccentColor', '#F59E0B'),
         orgLogoUrl: getVal('adminOrgLogoUrl', ''),
         fdPackTitle: getVal('adminFdPackTitle', 'Formula Drift'),
+        sbpBankName: getVal('adminSbpBankName', 'Т-Банк / СБП'),
+        chargeLivery: getChk('adminOptChargeLivery'),
         events: (function() {
           const cur = getAdminSettings();
           return (cur.events && typeof cur.events === 'object') ? Object.assign({}, cur.events) : {};
@@ -2714,6 +2740,18 @@
       const fdSelectLblEl = document.getElementById('displayFdPackSelectLabel');
       if (fdCardTitleEl) fdCardTitleEl.textContent = 'Машина из пака ' + packTitle;
       if (fdSelectLblEl) fdSelectLblEl.textContent = 'Выберите модель из пака ' + packTitle;
+
+      // Apply per-organizer SBP bank name & livery fee badge
+      const bankTitle = (s.sbpBankName || 'Т-Банк / СБП').trim();
+      const sbpCardTitle = document.getElementById('displaySbpCardTitle');
+      if (sbpCardTitle) sbpCardTitle.textContent = bankTitle;
+      const sbpTabBtn = document.getElementById('payTabBtn_sbp');
+      if (sbpTabBtn) sbpTabBtn.innerHTML = '<span>' + bankTitle + '</span>';
+      const livBadge = document.getElementById('displayLiveryFeeBadge');
+      const livFeeNum = (s.chargeLivery === false) ? 0 : (Number(s.liveryFee) || 0);
+      if (livBadge) {
+        livBadge.textContent = livFeeNum > 0 ? ('+' + livFeeNum + ' ₽') : 'Бесплатно';
+      }
 
       // Apply per-organizer accent color & custom logo
       const accent = (s.accentColor || '#F59E0B').trim();
