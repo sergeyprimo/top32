@@ -1070,6 +1070,25 @@
       </div>
     </header>
 
+    <!-- Multi-Tournament Switcher Bar -->
+    <div id="adminEventSwitcherBar" class="bg-[#0D1016] border-b border-[#232A36] px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+      <div class="flex items-center gap-2.5 flex-wrap">
+        <span class="font-mono text-xs uppercase tracking-wider text-slate-400">Активный турнир:</span>
+        <select id="adminEventProfileSelect" onchange="switchAdminEventProfile(this.value)" class="bg-[#12161E] border border-[#323C4E] focus:border-amber-400 rounded px-3 py-1.5 text-xs font-bold text-white outline-none cursor-pointer">
+          <option value="default">Основной турнир (по умолчанию)</option>
+        </select>
+        <button type="button" onclick="createNewEventProfile()" class="text-xs px-2.5 py-1.5 rounded font-bold bg-[#171C26] hover:bg-amber-500 text-amber-400 hover:text-[#0A0C10] border border-amber-500/40 transition cursor-pointer">
+          + Новый турнир
+        </button>
+        <button type="button" id="btnDeleteEventProfile" onclick="deleteCurrentEventProfile()" class="hidden text-xs px-2.5 py-1.5 rounded font-bold bg-[#171C26] hover:bg-rose-600 text-rose-400 hover:text-white border border-rose-500/40 transition cursor-pointer">
+          Удалить
+        </button>
+      </div>
+      <div class="font-mono text-xs text-slate-400">
+        URL: <span id="adminActiveEventUrlPreview" class="text-amber-400 select-all">register.html</span>
+      </div>
+    </div>
+
     <!-- Navigation Tabs Bar -->
     <nav class="bg-[#0a0f1d] border-b border-[#18233b] px-4 sm:px-8 flex items-center gap-1 sm:gap-2 overflow-x-auto shrink-0 z-10">
       <button type="button" onclick="switchAdminTab('pilots')" id="admTabBtn_pilots" class="py-3 px-4 text-xs font-black border-b-2 border-amber-400 text-amber-400 flex items-center gap-2 whitespace-nowrap transition cursor-pointer">
@@ -1233,6 +1252,29 @@
                 placeholder="https://docs.google.com/spreadsheets/d/.../edit"
                 class="w-full bg-[#080d19] border border-[#212f4d] focus:border-amber-400 rounded-xl px-4 py-3 text-xs text-white outline-none font-mono transition"
               >
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-[#232A36]">
+              <div>
+                <label class="block text-xs font-bold text-amber-400 uppercase mb-1.5">Отдельная Google Таблица организатора (ID или ссылка):</label>
+                <input 
+                  type="text" 
+                  id="adminTargetSpreadsheetId" 
+                  placeholder="Пусто = главная таблица, либо ссылка /d/.../edit"
+                  class="w-full bg-[#080d19] border border-[#212f4d] focus:border-amber-400 rounded-xl px-4 py-3 text-xs text-white outline-none font-mono transition"
+                >
+                <p class="text-xs text-slate-400 mt-1">Дайте вашему Google-аккаунту права «Редактор» в таблице организатора — скрипт сам будет писать туда.</p>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-300 uppercase mb-1.5">Название листа (вкладки) в таблице:</label>
+                <input 
+                  type="text" 
+                  id="adminTargetSheetName" 
+                  placeholder="Например: Заявки или Vedro Cup #1"
+                  class="w-full bg-[#080d19] border border-[#212f4d] focus:border-amber-400 rounded-xl px-4 py-3 text-xs text-white outline-none font-mono transition"
+                >
+                <p class="text-xs text-slate-400 mt-1">Если листа ещё нет, скрипт создаст его автоматически с шапкой колонок A–I.</p>
+              </div>
             </div>
 
             <div class="flex flex-wrap gap-3 pt-2">
@@ -2079,10 +2121,17 @@
       }
     }
 
-    function copyPilotRegistrationLink(btn) {
-      const cleanUrl = (window.location.protocol === 'file:')
+    let activeEventSlug = (new URLSearchParams(window.location.search).get('event') || 'default').trim().toLowerCase() || 'default';
+
+    function getCleanPilotEventUrl(slug) {
+      const base = (window.location.protocol === 'file:')
         ? 'https://sergeyprimo.github.io/top32/register.html'
         : (window.location.origin + window.location.pathname);
+      return (slug && slug !== 'default') ? (base + '?event=' + encodeURIComponent(slug)) : base;
+    }
+
+    function copyPilotRegistrationLink(btn) {
+      const cleanUrl = getCleanPilotEventUrl(activeEventSlug);
       const done = () => {
         if (!btn) return;
         const orig = btn.innerHTML;
@@ -2245,6 +2294,9 @@
 
       setVal('adminGsheetWebhook', webhook);
       setVal('adminGsheetViewUrl', s.gsheetViewUrl || '');
+      setVal('adminTargetSpreadsheetId', s.targetSpreadsheetId || '');
+      setVal('adminTargetSheetName', s.targetSheetName || '');
+      renderEventProfileSelector();
       setChk('adminOptAllowCarNumber', s.allowCarNumber !== false);
       setChk('adminOptAllowVdc', s.allowVdc !== false);
       setChk('adminOptAllowFd', s.allowFd === true);
@@ -2413,7 +2465,11 @@
 
       if (ghSettings && Object.keys(ghSettings).length > 0) {
         const current = getAdminSettings();
-        const merged = Object.assign({}, DEFAULT_ADMIN_SETTINGS, current, ghSettings);
+        let activeCloud = ghSettings;
+        if (activeEventSlug !== 'default' && ghSettings.events && ghSettings.events[activeEventSlug]) {
+          activeCloud = Object.assign({}, ghSettings, ghSettings.events[activeEventSlug], { events: ghSettings.events });
+        }
+        const merged = Object.assign({}, DEFAULT_ADMIN_SETTINGS, current, activeCloud);
         localStorage.setItem('AC_REG_SETTINGS', JSON.stringify(merged));
         applyAdminSettingsToInterface();
       }
@@ -2538,8 +2594,20 @@
           return !!cur.registrationClosed;
         })(),
         registrationClosedMessage: getVal('adminRegistrationClosedMessage', DEFAULT_ADMIN_SETTINGS.registrationClosedMessage),
-        regulationsText: document.getElementById('adminRegulationsText')?.value || DEFAULT_ADMIN_SETTINGS.regulationsText
+        regulationsText: document.getElementById('adminRegulationsText')?.value || DEFAULT_ADMIN_SETTINGS.regulationsText,
+        targetSpreadsheetId: getVal('adminTargetSpreadsheetId', ''),
+        targetSheetName: getVal('adminTargetSheetName', ''),
+        events: (function() {
+          const cur = getAdminSettings();
+          return (cur.events && typeof cur.events === 'object') ? Object.assign({}, cur.events) : {};
+        })()
       };
+
+      if (activeEventSlug !== 'default') {
+        const eventCopy = Object.assign({}, s);
+        delete eventCopy.events;
+        s.events[activeEventSlug] = eventCopy;
+      }
 
       // 1. Сохраняем в локальное хранилище браузера администратора (с меткой updatedAt)
       localStorage.setItem('AC_REG_SETTINGS', JSON.stringify(s));
@@ -4174,7 +4242,10 @@
         discord_tag: discord,
         car_link: carLink,
         livery_link: liveryLink,
-        payment_receipt_link: paymentProof
+        payment_receipt_link: paymentProof,
+        targetSpreadsheetId: (getAdminSettings().targetSpreadsheetId || '').trim(),
+        sheetName: (getAdminSettings().targetSheetName || getAdminSettings().tournamentTitle || 'Заявки').trim(),
+        eventSlug: activeEventSlug
       };
 
       const btn = document.getElementById('submitRegBtn');
@@ -4424,6 +4495,76 @@
         }, true);
       }
     })();
+
+    // ===== MULTI-TOURNAMENT PROFILE MANAGER =====
+    function renderEventProfileSelector() {
+      const sel = document.getElementById('adminEventProfileSelect');
+      const delBtn = document.getElementById('btnDeleteEventProfile');
+      const urlPrev = document.getElementById('adminActiveEventUrlPreview');
+      if (!sel) return;
+      const s = getAdminSettings();
+      const events = (s.events && typeof s.events === 'object') ? s.events : {};
+      const opts = ['<option value="default">Основной турнир (' + (s.tournamentTitle || 'по умолчанию') + ')</option>'];
+      Object.keys(events).forEach(slug => {
+        const ev = events[slug] || {};
+        opts.push('<option value="' + slug + '">' + (ev.tournamentTitle || slug) + ' (?event=' + slug + ')</option>');
+      });
+      sel.innerHTML = opts.join('');
+      sel.value = (activeEventSlug !== 'default' && events[activeEventSlug]) ? activeEventSlug : 'default';
+      if (delBtn) delBtn.classList.toggle('hidden', sel.value === 'default');
+      if (urlPrev) urlPrev.textContent = getCleanPilotEventUrl(sel.value);
+    }
+
+    function switchAdminEventProfile(slug) {
+      const s = getAdminSettings();
+      const events = (s.events && typeof s.events === 'object') ? s.events : {};
+      activeEventSlug = slug || 'default';
+      if (activeEventSlug !== 'default' && events[activeEventSlug]) {
+        const merged = Object.assign({}, s, events[activeEventSlug], { events });
+        localStorage.setItem('AC_REG_SETTINGS', JSON.stringify(merged));
+      }
+      loadAdminSettingsIntoForm();
+      applyAdminSettingsToInterface();
+      renderEventProfileSelector();
+    }
+
+    function createNewEventProfile() {
+      const rawSlug = prompt('Введите короткий код турнира латиницей (например: vedro_cup или gazderzhim):');
+      if (!rawSlug) return;
+      const slug = rawSlug.trim().toLowerCase().replace(/[^a-z0-9_-]/g, '_');
+      if (!slug || slug === 'default') return alert('Некорректный код турнира.');
+      const title = prompt('Введите название турнира (например: Vedro Drift Cup):', rawSlug.trim()) || rawSlug.trim();
+      const s = getAdminSettings();
+      if (!s.events || typeof s.events !== 'object') s.events = {};
+      s.events[slug] = {
+        tournamentTitle: title,
+        stageBadge: 'ЭТАП 1',
+        registrationClosed: false,
+        targetSpreadsheetId: '',
+        targetSheetName: title
+      };
+      activeEventSlug = slug;
+      const merged = Object.assign({}, s, s.events[slug], { events: s.events });
+      localStorage.setItem('AC_REG_SETTINGS', JSON.stringify(merged));
+      loadAdminSettingsIntoForm();
+      applyAdminSettingsToInterface();
+      renderEventProfileSelector();
+      alert('Турнир «' + title + '» создан! Укажите ID таблицы организатора во вкладке Google Таблица и нажмите «Сохранить настройки».');
+    }
+
+    function deleteCurrentEventProfile() {
+      if (activeEventSlug === 'default') return;
+      if (!confirm('Удалить профиль турнира «' + activeEventSlug + '»?')) return;
+      const s = getAdminSettings();
+      if (s.events && s.events[activeEventSlug]) {
+        delete s.events[activeEventSlug];
+        localStorage.setItem('AC_REG_SETTINGS', JSON.stringify(s));
+      }
+      activeEventSlug = 'default';
+      loadAdminSettingsIntoForm();
+      applyAdminSettingsToInterface();
+      renderEventProfileSelector();
+    }
   </script>
 </body>
 </html>
