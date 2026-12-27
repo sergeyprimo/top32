@@ -60,9 +60,10 @@
   <header class="border-b border-[#1c2642] bg-[#0c1224]/90 backdrop-blur-md sticky top-0 z-40">
     <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between">
       <div class="flex items-center gap-3">
-        <a href="https://xn--80afeefdk6a7a.xn--p1ai/" target="_blank" rel="noopener noreferrer" title="Перейти на сайт газдержим.рф" style="display:inline-flex; align-items:center; background:#F59E0B; color:#0A0C10; font-family:'Oswald',sans-serif; font-weight:800; font-size:14px; letter-spacing:0.04em; padding:5px 10px; border-radius:4px; text-decoration:none; white-space:nowrap;">
-          ГАЗДЕРЖИМ<span style="background:#0A0C10; color:#F59E0B; padding:1px 4px; border-radius:3px; margin-left:4px; font-size:12px;">.РФ</span>
+        <a id="headerDefaultBrandBadge" href="https://xn--80afeefdk6a7a.xn--p1ai/" target="_blank" rel="noopener noreferrer" title="Перейти на сайт газдержим.рф" style="display:inline-flex; align-items:center; background:var(--org-accent, #F59E0B); color:var(--org-accent-ink, #0A0C10); font-family:'Oswald',sans-serif; font-weight:800; font-size:14px; letter-spacing:0.04em; padding:5px 10px; border-radius:4px; text-decoration:none; white-space:nowrap;">
+          ГАЗДЕРЖИМ<span style="background:#0A0C10; color:var(--org-accent, #F59E0B); padding:1px 4px; border-radius:3px; margin-left:4px; font-size:12px;">.РФ</span>
         </a>
+        <img id="headerCustomOrgLogo" src="" alt="Логотип организатора" style="display:none; height:32px; max-width:140px; object-fit:contain; border-radius:4px;">
         <div>
           <div class="flex items-center gap-2">
             <h1 id="displayTournamentTitle" class="text-sm sm:text-base font-black uppercase tracking-tight text-white">
@@ -1378,6 +1379,30 @@
                   class="w-full bg-[#080d19] border border-[#212f4d] focus:border-purple-400 rounded-xl px-3.5 py-2.5 text-xs text-white outline-none font-bold"
                 >
               </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-300 uppercase mb-1">Акцентный цвет турнира:</label>
+                <div class="flex items-center gap-2">
+                  <input type="color" id="adminAccentColor" value="#F59E0B" class="h-10 w-12 rounded border border-[#232A36] bg-[#0A0C10] cursor-pointer p-0.5">
+                  <div class="flex items-center gap-1.5">
+                    <button type="button" onclick="document.getElementById('adminAccentColor').value='#F59E0B'" title="Янтарь (ГАЗДЕРЖИМ)" style="width:22px;height:22px;border-radius:3px;background:#F59E0B;border:1px solid #323C4E;cursor:pointer;"></button>
+                    <button type="button" onclick="document.getElementById('adminAccentColor').value='#EF4444'" title="Красный (Race Crew)" style="width:22px;height:22px;border-radius:3px;background:#EF4444;border:1px solid #323C4E;cursor:pointer;"></button>
+                    <button type="button" onclick="document.getElementById('adminAccentColor').value='#06B6D4'" title="Циан (Winter)" style="width:22px;height:22px;border-radius:3px;background:#06B6D4;border:1px solid #323C4E;cursor:pointer;"></button>
+                    <button type="button" onclick="document.getElementById('adminAccentColor').value='#10B981'" title="Изумруд" style="width:22px;height:22px;border-radius:3px;background:#10B981;border:1px solid #323C4E;cursor:pointer;"></button>
+                  </div>
+                </div>
+              </div>
+              <div class="sm:col-span-3">
+                <label class="block text-xs font-bold text-slate-300 uppercase mb-1">Логотип организатора (URL или загрузка PNG/JPG — пусто = ГАЗДЕРЖИМ.РФ):</label>
+                <div class="flex flex-wrap items-center gap-2">
+                  <input type="text" id="adminOrgLogoUrl" placeholder="https://... или загрузите файл справа" class="flex-1 bg-[#080d19] border border-[#212f4d] focus:border-amber-400 rounded-xl px-3.5 py-2 text-xs text-white font-mono outline-none">
+                  <label class="text-xs px-3 py-2 rounded bg-[#171C26] hover:bg-[#1E2532] border border-[#323C4E] text-slate-200 font-bold cursor-pointer">
+                    Загрузить файл
+                    <input type="file" accept="image/*" onchange="handleOrgLogoUpload(this)" class="hidden">
+                  </label>
+                  <button type="button" onclick="document.getElementById('adminOrgLogoUrl').value=''" class="text-xs px-2.5 py-2 rounded bg-[#171C26] hover:bg-rose-600 text-slate-400 hover:text-white border border-[#323C4E] cursor-pointer">Сброс</button>
+                </div>
+              </div>
+            </div>
 
               <div>
                 <label class="block text-xs font-bold text-slate-300 uppercase mb-1">Номер / название этапа:</label>
@@ -2299,6 +2324,8 @@
       setVal('adminGsheetViewUrl', s.gsheetViewUrl || '');
       setVal('adminTargetSpreadsheetId', s.targetSpreadsheetId || '');
       setVal('adminTargetSheetName', s.targetSheetName || '');
+      setVal('adminAccentColor', s.accentColor || '#F59E0B');
+      setVal('adminOrgLogoUrl', s.orgLogoUrl || '');
       renderEventProfileSelector();
       setChk('adminOptAllowCarNumber', s.allowCarNumber !== false);
       setChk('adminOptAllowVdc', s.allowVdc !== false);
@@ -2598,6 +2625,8 @@
         regulationsText: document.getElementById('adminRegulationsText')?.value || DEFAULT_ADMIN_SETTINGS.regulationsText,
         targetSpreadsheetId: getVal('adminTargetSpreadsheetId', ''),
         targetSheetName: getVal('adminTargetSheetName', ''),
+        accentColor: getVal('adminAccentColor', '#F59E0B'),
+        orgLogoUrl: getVal('adminOrgLogoUrl', ''),
         events: (function() {
           const cur = getAdminSettings();
           return (cur.events && typeof cur.events === 'object') ? Object.assign({}, cur.events) : {};
@@ -2664,6 +2693,22 @@
 
     function applyAdminSettingsToInterface() {
       const s = getAdminSettings();
+
+      // Apply per-organizer accent color & custom logo
+      const accent = (s.accentColor || '#F59E0B').trim();
+      const darkAccents = ['#EF4444', '#DC2626', '#2563EB', '#7C3AED', '#E11D48'];
+      const ink = darkAccents.includes(accent.toUpperCase()) ? '#FFFFFF' : '#0A0C10';
+      document.documentElement.style.setProperty('--org-accent', accent);
+      document.documentElement.style.setProperty('--org-accent-ink', ink);
+      const defBadge = document.getElementById('headerDefaultBrandBadge');
+      const customLogo = document.getElementById('headerCustomOrgLogo');
+      if (s.orgLogoUrl && s.orgLogoUrl.trim()) {
+        if (customLogo) { customLogo.src = s.orgLogoUrl.trim(); customLogo.style.display = 'block'; }
+        if (defBadge) defBadge.style.display = 'none';
+      } else {
+        if (customLogo) customLogo.style.display = 'none';
+        if (defBadge) defBadge.style.display = 'inline-flex';
+      }
 
       // Registration Open / Closed toggle state
       const isClosed = (s.registrationClosed === true || s.isRegistrationClosed === true);
@@ -4573,6 +4618,28 @@
       applyAdminSettingsToInterface();
       renderEventProfileSelector();
       alert('Турнир «' + title + '» создан! Настройте его поля и нажмите «Сохранить настройки».');
+    }
+
+    function handleOrgLogoUpload(input) {
+      const file = input && input.files && input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        const img = new Image();
+        img.onload = function() {
+          const maxH = 80;
+          const scale = img.height > maxH ? (maxH / img.height) : 1;
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+          const dataUrl = canvas.toDataURL('image/png');
+          const field = document.getElementById('adminOrgLogoUrl');
+          if (field) field.value = dataUrl;
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
     }
 
     function deleteCurrentEventProfile() {

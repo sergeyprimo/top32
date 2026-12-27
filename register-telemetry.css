@@ -163,16 +163,16 @@ textarea:focus {
 }
 
 .theme-btn-primary {
-  background: #F59E0B !important;
+  background: var(--org-accent, #F59E0B) !important;
   background-image: none !important;
-  color: #0A0C10 !important;
-  border: 1px solid #F59E0B !important;
+  color: var(--org-accent-ink, #0A0C10) !important;
+  border: 1px solid var(--org-accent, #F59E0B) !important;
   border-radius: 4px !important;
   box-shadow: none !important;
 }
 
 .theme-btn-primary:hover {
-  background: #FBBF24 !important;
+  filter: brightness(1.08);
 }
 
 /* Remove blue-purple Tailwind dark tints across inputs and modals */
@@ -191,7 +191,7 @@ input:focus, select:focus, textarea:focus {
 
 /* Form card & telemetry stepper hardening (Variant A: Broadcast Editorial) */
 #pilotRegistrationFormCard {
-  border-top: 2px solid #F59E0B !important;
+  border-top: 2px solid var(--org-accent, #F59E0B) !important;
   padding: 0 !important;
 }
 
@@ -239,7 +239,7 @@ input:focus, select:focus, textarea:focus {
 }
 
 #stepProgressTrack {
-  background: #F59E0B !important;
+  background: var(--org-accent, #F59E0B) !important;
   background-image: none !important;
 }
 
@@ -303,11 +303,11 @@ input:focus, select:focus, textarea:focus {
   background: #0D1016 !important;
   background-image: none !important;
   border: 1px solid #232A36 !important;
-  border-left: 3px solid #F59E0B !important;
+  border-left: 3px solid var(--org-accent, #F59E0B) !important;
 }
 
 #displayTotalFeeCalculated {
-  color: #F59E0B !important;
+  color: var(--org-accent, #F59E0B) !important;
 }
 
 #adminPreviewModeBanner button {
