@@ -1993,7 +1993,7 @@
       }
 
       try {
-        const savedWebhook = (getTournamentSettings().gsheetWebhook || '').trim();
+        const savedWebhook = (localStorage.getItem('AC_REG_GOOGLE_SHEET_URL') || '').trim();
         const webhook = (!savedWebhook || savedWebhook.includes('KIUkLI1V'))
           ? (window.GOOGLE_SHEET_WEBHOOK_URL || '').trim()
           : savedWebhook;
