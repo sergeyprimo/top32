@@ -2374,7 +2374,7 @@
       setChk('adminOptAllowTeam', s.allowTeam !== false);
       setChk('adminOptRequireReceipt', !!s.requireReceipt);
       setVal('adminFeeBase', s.baseFee || 150);
-      setVal('adminFeeLivery', s.liveryFee || 100);
+      setVal('adminFeeLivery', (s.chargeLivery === false) ? 0 : (s.liveryFee !== undefined ? s.liveryFee : 0));
       setVal('adminRecipientName', s.recipientName || 'Слизов Тимофей Олегович');
       setChk('adminOptAllowSbp', s.allowSbp !== false);
       setVal('adminPaymentUrl', s.paymentUrl || 'https://www.tbank.ru/cf/8PJrKHvdUcq');
@@ -4096,7 +4096,7 @@
     function updateFeeDisplay() {
       const s = getAdminSettings();
       const baseFee = s.baseFee || 150;
-      const liveryFee = s.liveryFee || 100;
+      const liveryFee = (s.chargeLivery === false) ? 0 : (Number(s.liveryFee) || 0);
       const isLiveryAllowed = (s.allowLivery !== false);
       const hasLivery = isLiveryAllowed && !!(document.getElementById('regLiveryLink')?.value?.trim());
       const total = baseFee + (hasLivery ? liveryFee : 0);
