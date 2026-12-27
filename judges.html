@@ -3840,6 +3840,10 @@
         <input type="text" id="streamUrlInput" placeholder="https://twitch.tv/sergeyprimo" oninput="updateStreamUrl(this.value)">
       </div>
       <div class="title-field-group" style="flex: 2; min-width: 260px;">
+        <label class="title-label">🔵 Ссылка на стрим VK Live:</label>
+        <input type="text" id="vkLiveUrlInput" placeholder="https://live.vkvideo.ru/..." oninput="updateVkLiveUrl(this.value)">
+      </div>
+      <div class="title-field-group" style="flex: 2; min-width: 260px;">
         <label class="title-label">Ссылка на регистрацию (кнопка в зрительской сетке):</label>
         <input type="text" id="registrationUrlInput" placeholder="https://sergeyprimo.github.io/top32/register.html?event=..." oninput="updateRegistrationUrl(this.value)">
       </div>
@@ -8819,6 +8823,8 @@ function applyQualiPreset(type) {
       if (sInput) sInput.value = tourneyData.stream_url || 'https://twitch.tv/sergeyprimo';
       var rInput = document.getElementById('registrationUrlInput');
       if (rInput) rInput.value = tourneyData.registration_url || '';
+      var vkInput = document.getElementById('vkLiveUrlInput');
+      if (vkInput) vkInput.value = tourneyData.vk_live_url || '';
       var btnStream = document.getElementById('btnJudgeTwitchStream');
       if (btnStream) btnStream.href = tourneyData.stream_url || 'https://twitch.tv/sergeyprimo';
       var backupInp = document.getElementById('backupSheetWebhookInput');
@@ -8842,6 +8848,12 @@ function applyQualiPreset(type) {
     function updateRegistrationUrl(val) {
       if (!tourneyData) return;
       tourneyData.registration_url = (val || '').trim();
+      debouncedSave();
+    }
+
+    function updateVkLiveUrl(val) {
+      if (!tourneyData) return;
+      tourneyData.vk_live_url = (val || '').trim();
       debouncedSave();
     }
 

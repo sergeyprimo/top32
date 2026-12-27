@@ -44,6 +44,11 @@
             <span class="twitch-label">Twitch</span>
           </span>
         </a>
+        <a class="twitch-stream-btn" id="btnVkLiveStream" href="#" target="_blank" rel="noopener noreferrer" title="Прямая трансляция турнира на VK Live" style="display:none; background:rgba(0,119,255,0.14); border-color:rgba(0,119,255,0.5); color:#60A5FA;">
+          <span class="twitch-stream-inner">
+            <span class="twitch-label" style="font-weight:800;">VK Live ↗</span>
+          </span>
+        </a>
         <div class="pilot-search-wrap">
           <svg class="pilot-search-icon ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
           <input type="text" id="pilotSearchInput" placeholder="Найти пилота..." oninput="searchPilot(this.value)" class="pilot-search-input" aria-label="Поиск пилота по фамилии, номеру или авто" title="Быстрый поиск пилота по фамилии, номеру или авто">
@@ -118,6 +123,10 @@
             <path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z"/>
           </svg>
           <span>Открыть Twitch</span>
+          <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+        </a>
+        <a href="#" target="_blank" rel="noopener noreferrer" class="stream-watch-cta" id="streamBannerVkBtn" title="Смотреть прямую трансляцию на VK Live" style="display:none; background:rgba(0,119,255,0.16); border-color:rgba(0,119,255,0.55); color:#60A5FA;">
+          <span>Открыть VK Live</span>
           <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
         </a>
         <button type="button" class="stream-banner-close" onclick="dismissStreamBanner()" aria-label="Скрыть баннер трансляции" title="Скрыть баннер">
@@ -2931,6 +2940,17 @@ if (!window.AC_TOP32_DATA) {
       var btnStream = document.getElementById('btnTwitchStream');
       if (btnStream) {
         btnStream.href = streamUrl;
+      }
+      var vkUrl = (data && data.vk_live_url && data.vk_live_url.trim()) ? data.vk_live_url.trim() : '';
+      var btnVk = document.getElementById('btnVkLiveStream');
+      if (btnVk) {
+        btnVk.href = vkUrl || '#';
+        btnVk.style.display = vkUrl ? '' : 'none';
+      }
+      var bannerVk = document.getElementById('streamBannerVkBtn');
+      if (bannerVk) {
+        bannerVk.href = vkUrl || '#';
+        bannerVk.style.display = vkUrl ? '' : 'none';
       }
       var bannerWatch = document.getElementById('streamBannerWatchBtn');
       if (bannerWatch) {
