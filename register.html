@@ -1052,6 +1052,9 @@
       </div>
 
       <div class="flex items-center gap-2 sm:gap-3">
+        <button type="button" id="btnCopyPilotRegLink" onclick="copyPilotRegistrationLink(this)" class="text-xs px-3 py-1.5 rounded font-bold flex items-center gap-1.5 transition cursor-pointer bg-[#12161E] text-amber-400 border border-amber-500/50 hover:bg-amber-500 hover:text-[#0A0C10]" title="Скопировать чистую ссылку на регистрацию для пилотов (без ?admin=1)">
+          <span>Ссылка для пилотов</span>
+        </button>
         <button type="button" id="btnAdminPreviewForm" onclick="enterAdminFormPreview()" class="text-xs px-3 py-1.5 rounded-lg font-black flex items-center gap-1.5 transition shadow-sm cursor-pointer bg-purple-950/80 text-purple-200 border border-purple-400/50 hover:bg-purple-800" title="Посмотреть форму регистрации (Шаги 1–3) без открытия приёма заявок для участников">
           <span>👁️</span> <span class="hidden sm:inline">Предпросмотр</span>
         </button>
@@ -2055,6 +2058,37 @@
           submitBtn.disabled = false;
           submitBtn.textContent = 'Войти в панель';
         }
+      }
+    }
+
+    function copyPilotRegistrationLink(btn) {
+      const cleanUrl = (window.location.protocol === 'file:')
+        ? 'https://sergeyprimo.github.io/top32/register.html'
+        : (window.location.origin + window.location.pathname);
+      const done = () => {
+        if (!btn) return;
+        const orig = btn.innerHTML;
+        btn.innerHTML = '<span>Скопировано ✓</span>';
+        setTimeout(() => { btn.innerHTML = orig; }, 2000);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(cleanUrl).then(done).catch(() => {
+          const ta = document.createElement('textarea');
+          ta.value = cleanUrl;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          ta.remove();
+          done();
+        });
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = cleanUrl;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+        done();
       }
     }
 
