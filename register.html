@@ -1771,25 +1771,43 @@
 
   </div>
 
-  <!-- Success Notification Modal / Screen -->
+  <!-- Success Notification Modal / Screen (Variant 3: Clean Centered Telemetry) -->
   <div id="successModal" class="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4 hidden">
-    <div class="bg-[#101628] border border-emerald-500/50 rounded-2xl max-w-md w-full p-6 text-center space-y-4 shadow-2xl">
-      <div class="w-16 h-16 rounded-full bg-emerald-500/20 border-2 border-emerald-400 flex items-center justify-center text-3xl mx-auto text-emerald-400">
-        🏁
-      </div>
-      <h3 class="text-lg font-black text-white uppercase">Заявка успешно принята!</h3>
-      <p id="successMessageText" class="text-xs text-slate-300 leading-relaxed">
-        Ваша заявка поступила организаторам соревнований и будет рассмотрена перед началом квалификации.
-      </p>
-      <div class="p-3 bg-[#0c1222] rounded-xl border border-[#1e2a47] text-left text-xs space-y-1.5">
-        <div class="text-slate-400">Пилот: <span id="successPilotName" class="font-bold text-white"></span></div>
-        <div id="successCarNumberRow" class="text-slate-400">Номер: <span id="successCarNumber" class="font-bold text-amber-400"></span></div>
-        <div class="text-slate-400">Автомобиль: <span id="successCarModel" class="font-bold text-cyan-300"></span></div>
+    <div class="bg-[#12161E] border border-[#232A36] rounded-md max-w-md w-full p-7 text-center space-y-5" style="border-top: 2px solid #10B981;">
+      <div class="w-11 h-11 rounded-full flex items-center justify-center mx-auto text-emerald-400" style="background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.35);">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
       </div>
 
-      <button type="button" onclick="closeSuccessModal()" class="w-full bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-slate-950 font-black text-xs py-3 rounded-xl uppercase tracking-wider transition shadow-lg  cursor-pointer">
-        Отлично, понятно!
-      </button>
+      <div class="space-y-1.5">
+        <h3 class="text-2xl font-bold text-white uppercase tracking-wide">Заявка принята</h3>
+        <p id="successMessageText" class="text-xs sm:text-sm text-slate-400 leading-relaxed max-w-xs mx-auto">
+          Данные переданы организаторам. Ожидайте допуска перед началом квалификации.
+        </p>
+      </div>
+
+      <div class="py-3.5 border-t border-b border-[#232A36] text-center space-y-2.5">
+        <div>
+          <div class="font-mono text-[10px] uppercase tracking-wider text-slate-500">Пилот</div>
+          <div id="successPilotName" class="text-sm font-semibold text-white mt-0.5"></div>
+        </div>
+        <div id="successCarNumberRow">
+          <div class="font-mono text-[10px] uppercase tracking-wider text-slate-500">Номер</div>
+          <div id="successCarNumber" class="text-sm font-mono font-bold text-amber-400 mt-0.5"></div>
+        </div>
+        <div>
+          <div class="font-mono text-[10px] uppercase tracking-wider text-slate-500">Автомобиль</div>
+          <div id="successCarModel" class="text-base font-bold text-amber-400 uppercase tracking-wide mt-0.5"></div>
+        </div>
+      </div>
+
+      <div class="space-y-2 pt-1">
+        <a id="successTelegramBtn" href="https://t.me/sergey_primo" target="_blank" rel="noopener noreferrer" onclick="var f=document.getElementById('footerTelegramChannelLink');if(f&&f.href)this.href=f.href;" class="theme-btn-primary w-full py-2.5 px-4 rounded text-xs sm:text-sm font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 transition">
+          <span>Перейти в Telegram-канал</span> <span>↗</span>
+        </a>
+        <button type="button" onclick="closeSuccessModal()" class="w-full bg-[#171C26] hover:bg-[#1E2532] border border-[#323C4E] text-slate-200 font-semibold text-xs py-2.5 px-4 rounded transition cursor-pointer">
+          Закрыть
+        </button>
+      </div>
     </div>
   </div>
 
