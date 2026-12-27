@@ -2789,6 +2789,7 @@
         closedTgLink.href = s.telegramChannelUrl || 'https://t.me/driftbandakdf';
       }
 
+      const isAdminUrlMode = (new URLSearchParams(window.location.search).get('admin') === '1');
       if (isClosed && !isAdminPreviewMode) {
         if (titleCard) titleCard.style.display = 'none';
         if (formCard) formCard.style.display = 'none';
@@ -2796,7 +2797,9 @@
           closedPlate.classList.remove('hidden');
           closedPlate.style.display = '';
         }
+        document.body.classList.toggle('reg-closed-fullscreen', !isAdminUrlMode);
       } else {
+        document.body.classList.remove('reg-closed-fullscreen');
         if (titleCard) titleCard.style.display = '';
         if (formCard) formCard.style.display = '';
         if (closedPlate) {
