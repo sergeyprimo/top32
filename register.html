@@ -53,6 +53,7 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="telemetry-tokens.css">
   <link rel="stylesheet" href="register-telemetry.css">
+  <script src="supabase-sync.js"></script>
 </head>
 <body class="min-h-screen bg-[#080d1a] text-slate-100 flex flex-col justify-between selection:bg-amber-500 selection:text-black">
 
@@ -2523,6 +2524,13 @@
         );
       }
       tasks.push(pushSettingsToGitHub(s));
+      if (window.DriftSupabase && typeof window.DriftSupabase.set === 'function') {
+        tasks.push(
+          window.DriftSupabase.set('reg_settings', s).catch(function(err) {
+            console.warn('Supabase reg_settings push warning:', err);
+          })
+        );
+      }
       await Promise.all(tasks);
     }
 
@@ -2539,30 +2547,42 @@
       let ghSettings = null;
       let sheetSettings = null;
 
-      // 1. Быстрая загрузка глобальных настроек турнира из same-origin settings.json (единый источник истины)
-      try {
-        let sResp = null;
+      // 1. Мгновенная загрузка из Supabase Realtime (< 0.2s) + фолбэк на same-origin settings.json
+      let sbSettings = null;
+      const loadFromSb = (window.DriftSupabase && typeof window.DriftSupabase.get === 'function')
+        ? window.DriftSupabase.get('reg_settings').then(r => { if (r && r.data && typeof r.data === 'object') sbSettings = r.data; }).catch(() => {})
+        : Promise.resolve();
+      const loadFromGh = (async () => {
         try {
-          sResp = await fetch('settings.json?_t=' + Date.now(), { cache: 'no-store' });
-        } catch (e1) {}
-        if ((!sResp || !sResp.ok) && isGh) {
+          let sResp = null;
           try {
-            sResp = await fetch('https://raw.githubusercontent.com/sergeyprimo/top32/main/settings.json?_t=' + Date.now(), { cache: 'no-store' });
-          } catch (e2) {}
-        }
-        if (sResp && sResp.ok) {
-          const sJson = await sResp.json();
-          if (sJson && typeof sJson === 'object') {
-            ghSettings = sJson;
+            sResp = await fetch('settings.json?_t=' + Date.now(), { cache: 'no-store' });
+          } catch (e1) {}
+          if ((!sResp || !sResp.ok) && isGh) {
+            try {
+              sResp = await fetch('https://raw.githubusercontent.com/sergeyprimo/top32/main/settings.json?_t=' + Date.now(), { cache: 'no-store' });
+            } catch (e2) {}
           }
-        }
-      } catch (e) {}
+          if (sResp && sResp.ok) {
+            const sJson = await sResp.json();
+            if (sJson && typeof sJson === 'object') {
+              ghSettings = sJson;
+            }
+          }
+        } catch (e) {}
+      })();
 
-      if (ghSettings && Object.keys(ghSettings).length > 0) {
+      await Promise.all([loadFromSb, loadFromGh]);
+
+      const sbTs = (sbSettings && Number(sbSettings.updatedAt)) || 0;
+      const ghTsFast = (ghSettings && Number(ghSettings.updatedAt)) || 0;
+      const bestSettings = (sbSettings && sbTs >= ghTsFast) ? sbSettings : (ghSettings || sbSettings);
+
+      if (bestSettings && Object.keys(bestSettings).length > 0) {
         const rawLocal = localStorage.getItem('AC_REG_SETTINGS');
         let localRoot = {};
         try { if (rawLocal) localRoot = JSON.parse(rawLocal) || {}; } catch (e) {}
-        const mergedRoot = Object.assign({}, DEFAULT_ADMIN_SETTINGS, localRoot, ghSettings);
+        const mergedRoot = Object.assign({}, DEFAULT_ADMIN_SETTINGS, localRoot, bestSettings);
         localStorage.setItem('AC_REG_SETTINGS', JSON.stringify(mergedRoot));
         applyAdminSettingsToInterface();
       }
@@ -4564,6 +4584,22 @@
           })
           .catch(function() {});
       } catch(e) {}
+      // 7. Supabase Realtime live subscription (< 0.3s sync without F5)
+      if (window.DriftSupabase && typeof window.DriftSupabase.subscribe === 'function') {
+        try {
+          window.DriftSupabase.subscribe('reg_settings', function(liveData) {
+            if (!liveData || typeof liveData !== 'object') return;
+            const adminModal = document.getElementById('judgeSettingsModal');
+            if (adminModal && !adminModal.classList.contains('hidden') && currentUserRole === 'admin') return;
+            const rawLocal = localStorage.getItem('AC_REG_SETTINGS');
+            let localRoot = {};
+            try { if (rawLocal) localRoot = JSON.parse(rawLocal) || {}; } catch (e) {}
+            const mergedRoot = Object.assign({}, DEFAULT_ADMIN_SETTINGS, localRoot, liveData);
+            localStorage.setItem('AC_REG_SETTINGS', JSON.stringify(mergedRoot));
+            applyAdminSettingsToInterface();
+          });
+        } catch (e) {}
+      }
     })();
 
     try {
@@ -4701,6 +4737,22 @@
           localStorage.setItem('AC_REG_LAST_SUBMIT_AT', String(Date.now()));
           localStorage.removeItem(DRAFT_KEY);
         }, true);
+      }
+      // 7. Supabase Realtime live subscription (< 0.3s sync without F5)
+      if (window.DriftSupabase && typeof window.DriftSupabase.subscribe === 'function') {
+        try {
+          window.DriftSupabase.subscribe('reg_settings', function(liveData) {
+            if (!liveData || typeof liveData !== 'object') return;
+            const adminModal = document.getElementById('judgeSettingsModal');
+            if (adminModal && !adminModal.classList.contains('hidden') && currentUserRole === 'admin') return;
+            const rawLocal = localStorage.getItem('AC_REG_SETTINGS');
+            let localRoot = {};
+            try { if (rawLocal) localRoot = JSON.parse(rawLocal) || {}; } catch (e) {}
+            const mergedRoot = Object.assign({}, DEFAULT_ADMIN_SETTINGS, localRoot, liveData);
+            localStorage.setItem('AC_REG_SETTINGS', JSON.stringify(mergedRoot));
+            applyAdminSettingsToInterface();
+          });
+        } catch (e) {}
       }
     })();
 
