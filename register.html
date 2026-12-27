@@ -3019,25 +3019,41 @@
         status.textContent = '⏳ Отправка тестовой заявки...';
       }
       try {
+        const targetSpreadsheetId = (document.getElementById('adminTargetSpreadsheetId')?.value || '').trim();
+        const sheetName = (document.getElementById('adminTargetSheetName')?.value || '').trim() || (document.getElementById('adminTournamentTitle')?.value || '').trim() || 'Заявки';
         const testPayload = {
+          action: 'register',
           full_name: 'Тестовый Пилот (Судейский тест)',
-          steam_guid: '76561198000000000',
+          steam_guid: '7656119' + String(Date.now()).slice(-10),
           car_number: '77',
           team: 'Test Team',
           car_model: 'VDC BMW E46 HGK Public 5.0',
           discord_tag: '@test_pilot',
           payment_receipt_link: 'https://test-check.ru/receipt.png',
-          status: 'Ожидает'
+          status: 'Ожидает',
+          targetSpreadsheetId: targetSpreadsheetId,
+          sheetName: sheetName
         };
-        await fetch(url, {
+        const res = await fetch(url, {
           method: 'POST',
-          mode: 'no-cors',
+          redirect: 'follow',
+          credentials: 'omit',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify(testPayload)
         });
+        const txt = await res.text();
+        let data = null;
+        try { data = JSON.parse(txt); } catch (e) {}
+        if (data && data.ok === false) {
+          if (status) {
+            status.className = 'text-xs p-2.5 rounded-lg bg-rose-950/80 border border-rose-500/40 text-rose-300 block font-semibold';
+            status.textContent = '❌ Google Script вернул ошибку: ' + (data.error || txt);
+          }
+          return;
+        }
         if (status) {
           status.className = 'text-xs p-2.5 rounded-lg bg-emerald-950/80 border border-emerald-500/40 text-emerald-300 block font-semibold';
-          status.textContent = '✅ Заявка отправлена! Проверьте строку в вашей Google Таблице.';
+          status.textContent = '✅ Заявка записана в лист «' + ((data && data.sheet) || sheetName) + '»! Проверьте Google Таблицу.';
         }
       } catch (err) {
         if (status) {
