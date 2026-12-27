@@ -1990,20 +1990,26 @@
         : savedWebhook;
       let serverVerified = false;
       let serverRejected = false;
+      let serverErrorMsg = '';
 
       if (webhook) {
         try {
           const res = await fetch(webhook, {
             method: 'POST',
+            redirect: 'follow',
+            credentials: 'omit',
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
             body: JSON.stringify({ action: 'verify_admin', adminSecret: val })
           });
-          if (res.ok) {
-            const data = await res.json().catch(() => null);
-            if (data && data.ok === true) serverVerified = true;
-            else if (data && data.ok === false && data.error === 'unauthorized') serverRejected = true;
-          }
-        } catch (e) { /* fallback to local admin PIN if script not yet updated */ }
+          const text = await res.text();
+          let data = null;
+          try { data = JSON.parse(text); } catch (pe) { serverErrorMsg = 'Скрипт вернул не JSON (HTTP ' + res.status + ')'; }
+          if (data && data.ok === true) serverVerified = true;
+          else if (data && data.ok === false && data.error === 'unauthorized') serverRejected = true;
+          else if (data) serverErrorMsg = 'Неожиданный ответ скрипта: ' + text.slice(0, 80);
+        } catch (e) {
+          serverErrorMsg = 'Нет связи с Google Script (' + (e && e.message ? e.message : 'network error') + ')';
+        }
       }
 
       const adminPin = getAdminPin();
@@ -2026,7 +2032,7 @@
       } else {
         if (err) {
           err.classList.remove('hidden');
-          if (errText) errText.textContent = 'Неверный ключ доступа!';
+          if (errText) errText.textContent = serverErrorMsg || 'Неверный ключ доступа!';
         }
         highlightError(input);
       }
