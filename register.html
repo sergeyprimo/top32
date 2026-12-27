@@ -82,7 +82,7 @@
         <a href="https://sergeyprimo.github.io/top32/" onclick="if(window.location.protocol==='file:'){this.href='top32.html';}" class="text-xs bg-[#12161E] hover:bg-[#1A202C] border border-[#232A36] text-[#F3F5F8] px-3 py-1.5 rounded font-bold flex items-center gap-1.5 transition" title="Открыть зрительскую сетку заездов ТОП-32">
           <span>Сетка ТОП-32</span>
         </a>
-        <button type="button" onclick="openJudgeAuthModal()" class="text-xs bg-[#12161E] hover:bg-[#1A202C] border border-[#333D4E] text-[#94A3B8] hover:text-white px-3 py-1.5 rounded font-bold flex items-center gap-1.5 transition cursor-pointer" title="Настройки регистрации (доступ по паролю)">
+        <button type="button" id="headerAdminBtn" onclick="openJudgeAuthModal()" style="display: none;" class="text-xs bg-[#12161E] hover:bg-[#1A202C] border border-[#333D4E] text-[#94A3B8] hover:text-white px-3 py-1.5 rounded font-bold flex items-center gap-1.5 transition cursor-pointer" title="Настройки регистрации (доступ по ключу)">
           <span>Админ</span>
         </button>
       </div>
@@ -1921,18 +1921,22 @@
       allowDonationAlerts: false,
       requireConsent: true,
       gsheetWebhook: "https://script.google.com/macros/s/AKfycbw59buttRaWAbh6Vr86ecP0rse3Eg3UVA2WbzxwjFeDgS7Q7SGp6raSYWPVKIUkLI1V/exec",
-      gsheetViewUrl: "https://docs.google.com/spreadsheets/d/18MzACup3xJOxFxOrceMZekuFm2nAISroVrrO2-UYfCE/edit?usp=sharing",
-      adminPin: "7777",
-      judgePin: "5555",
+      gsheetViewUrl: "",
+      adminPin: "",
+      judgePin: "",
       regulationsText: "1. ОБЩИЕ ПОЛОЖЕНИЯ\nУчастие в соревнованиях является добровольным.\n\n2. ТЕХНИЧЕСКИЕ ТРЕБОВАНИЯ\nПилоты выступают на автомобилях VDC Public 5.0 или личных авто.\n\n3. СУДЕЙСТВО\nСудейство по системе RDS GP (2 попытки).\n\n4. ВЗНОС\nВзнос не подлежит возврату после утверждения сетки."
     };
 
+    function getAdminSecret() {
+      return (sessionStorage.getItem('AC_REG_ADMIN_SECRET') || '').trim();
+    }
+
     function getAdminPin() {
-      return (localStorage.getItem('AC_REG_ADMIN_PIN') || localStorage.getItem('AC_MASTER_JUDGE_PIN') || '7777').trim();
+      return (localStorage.getItem('AC_REG_ADMIN_PIN') || localStorage.getItem('AC_MASTER_JUDGE_PIN') || '').trim();
     }
 
     function getJudgePin() {
-      return (localStorage.getItem('AC_REG_JUDGE_PIN') || '5555').trim();
+      return (localStorage.getItem('AC_REG_JUDGE_PIN') || '').trim();
     }
 
     function openJudgeAuthModal() {
@@ -1940,7 +1944,7 @@
       const input = document.getElementById('judgeAuthPinInput');
       const err = document.getElementById('judgeAuthError');
       const pinNotice = document.getElementById('displayJudgeDefaultPin');
-      if (pinNotice) pinNotice.textContent = getJudgePin();
+      if (pinNotice) pinNotice.textContent = '••••';
       if (err) err.classList.add('hidden');
       if (input) input.value = '';
       if (modal) {
@@ -1965,29 +1969,61 @@
       }
     }
 
-    function handleJudgeLogin() {
+    async function handleJudgeLogin() {
       const input = document.getElementById('judgeAuthPinInput');
       const val = (input ? input.value : '').trim();
       const err = document.getElementById('judgeAuthError');
       const errText = document.getElementById('judgeAuthErrorText');
 
+      if (!val || val.length < 4) {
+        if (err) {
+          err.classList.remove('hidden');
+          if (errText) errText.textContent = 'Введите ключ администратора!';
+        }
+        highlightError(input);
+        return;
+      }
+
+      const webhook = (getTournamentSettings().gsheetWebhook || window.GOOGLE_SHEET_WEBHOOK_URL || '').trim();
+      let serverVerified = false;
+      let serverRejected = false;
+
+      if (webhook) {
+        try {
+          const res = await fetch(webhook, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ action: 'verify_admin', adminSecret: val })
+          });
+          if (res.ok) {
+            const data = await res.json().catch(() => null);
+            if (data && data.ok === true) serverVerified = true;
+            else if (data && data.ok === false && data.error === 'unauthorized') serverRejected = true;
+          }
+        } catch (e) { /* fallback to local admin PIN if script not yet updated */ }
+      }
+
       const adminPin = getAdminPin();
       const judgePin = getJudgePin();
 
-      if (val === '7777' || val === adminPin) {
+      if (serverVerified || (!serverRejected && adminPin && val === adminPin)) {
         currentUserRole = 'admin';
+        sessionStorage.setItem('AC_REG_ADMIN_SECRET', val);
+        const btn = document.getElementById('headerAdminBtn');
+        if (btn) btn.style.display = 'flex';
         if (err) err.classList.add('hidden');
         closeJudgeAuthModal();
         openJudgeSettingsModal('admin');
-      } else if (val === judgePin || val === '5555') {
+      } else if (!serverRejected && judgePin && val === judgePin) {
         currentUserRole = 'judge';
+        sessionStorage.setItem('AC_REG_ADMIN_SECRET', val);
         if (err) err.classList.add('hidden');
         closeJudgeAuthModal();
         openJudgeSettingsModal('judge');
       } else {
         if (err) {
           err.classList.remove('hidden');
-          if (errText) errText.textContent = 'Неверный пароль доступа!';
+          if (errText) errText.textContent = 'Неверный ключ доступа!';
         }
         highlightError(input);
       }
@@ -2258,7 +2294,7 @@
             method: 'POST',
             mode: 'no-cors',
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify({ action: 'save_settings', settings: s })
+            body: JSON.stringify({ action: 'save_settings', adminSecret: getAdminSecret(), settings: s })
           }).catch(err => console.warn('Google Sheet settings push warning:', err))
         );
       }
@@ -3222,6 +3258,7 @@
         try {
           const payload = {
             action: 'update_status',
+            adminSecret: getAdminSecret(),
             pilot_id: p.id,
             steam_guid: p.steam_guid,
             car_number: p.car_number,
@@ -3360,7 +3397,7 @@
             method: 'POST',
             mode: 'no-cors',
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify({ action: 'clear_all_pilots' })
+            body: JSON.stringify({ action: 'clear_all_pilots', adminSecret: getAdminSecret() })
           });
           if (toast) {
             toast.className = 'p-3 rounded-xl text-xs font-bold bg-emerald-950/90 border border-emerald-500/50 text-emerald-300 flex items-center gap-2';
@@ -4197,5 +4234,107 @@
       </div>
     </div>
   </div>
+  <script>
+    // ===== SECURITY & UX ENHANCEMENTS (Draft Autosave, Live Validation, Hidden Admin Entry) =====
+    (function initRegSecurityAndUx() {
+      const DRAFT_KEY = 'AC_REG_FORM_DRAFT_V1';
+      const DRAFT_FIELDS = [
+        'regFullName', 'regDiscord', 'regSteamGuid', 'regCarNumber', 'regTeam',
+        'regCarSelect', 'regFdCarSelect', 'regCarLink', 'regCustomCarName',
+        'regLiveryLink', 'regPaymentProof'
+      ];
+
+      // 1. Show Admin button ONLY when ?admin=1 is in URL or already authenticated in session
+      const params = new URLSearchParams(window.location.search);
+      const isAdminUrl = params.get('admin') === '1';
+      const adminBtn = document.getElementById('headerAdminBtn');
+      if (adminBtn && (isAdminUrl || sessionStorage.getItem('AC_REG_ADMIN_SECRET'))) {
+        adminBtn.style.display = 'flex';
+      }
+      if (isAdminUrl && !sessionStorage.getItem('AC_REG_ADMIN_SECRET')) {
+        setTimeout(() => { if (typeof openJudgeAuthModal === 'function') openJudgeAuthModal(); }, 250);
+      }
+
+      // 2. Restore saved draft from localStorage
+      try {
+        const raw = localStorage.getItem(DRAFT_KEY);
+        if (raw) {
+          const draft = JSON.parse(raw);
+          DRAFT_FIELDS.forEach(id => {
+            const el = document.getElementById(id);
+            if (el && typeof draft[id] === 'string' && draft[id] && !el.value) {
+              el.value = draft[id];
+            }
+          });
+        }
+      } catch (e) {}
+
+      // 3. Autosave draft on input/change
+      function saveDraft() {
+        try {
+          const data = {};
+          DRAFT_FIELDS.forEach(id => {
+            const el = document.getElementById(id);
+            if (el) data[id] = el.value;
+          });
+          localStorage.setItem(DRAFT_KEY, JSON.stringify(data));
+        } catch (e) {}
+      }
+      DRAFT_FIELDS.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.addEventListener('input', saveDraft);
+          el.addEventListener('change', saveDraft);
+        }
+      });
+
+      // 4. Live validation for SteamID64
+      const steamInput = document.getElementById('regSteamGuid');
+      if (steamInput) {
+        const validateSteam = () => {
+          const v = steamInput.value.trim();
+          if (/^7656119\d{10}$/.test(v)) {
+            steamInput.style.borderColor = '#10B981';
+          } else if (v.length > 0) {
+            steamInput.style.borderColor = '#F59E0B';
+          } else {
+            steamInput.style.borderColor = '';
+          }
+        };
+        steamInput.addEventListener('input', validateSteam);
+        validateSteam();
+      }
+
+      // 5. Auto-prepend '@' for Telegram handle on blur
+      const tgInput = document.getElementById('regDiscord');
+      if (tgInput) {
+        tgInput.addEventListener('blur', () => {
+          const v = tgInput.value.trim();
+          if (v && !v.startsWith('@') && !v.startsWith('http') && !v.includes('t.me/')) {
+            tgInput.value = '@' + v;
+            saveDraft();
+          }
+        });
+      }
+
+      // 6. Anti-spam cooldown (60s) & clear draft on submit
+      const form = document.getElementById('pilotRegistrationForm');
+      if (form) {
+        form.addEventListener('submit', (e) => {
+          const lastAt = Number(localStorage.getItem('AC_REG_LAST_SUBMIT_AT') || '0');
+          const diff = Date.now() - lastAt;
+          if (diff < 60000 && !sessionStorage.getItem('AC_REG_ADMIN_SECRET')) {
+            e.preventDefault();
+            e.stopImmediatePropagation();
+            const sec = Math.ceil((60000 - diff) / 1000);
+            alert('Заявка уже отправлена. Повторная отправка возможна через ' + sec + ' сек.');
+            return false;
+          }
+          localStorage.setItem('AC_REG_LAST_SUBMIT_AT', String(Date.now()));
+          localStorage.removeItem(DRAFT_KEY);
+        }, true);
+      }
+    })();
+  </script>
 </body>
 </html>
