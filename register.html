@@ -1215,7 +1215,7 @@
               <input 
                 type="url" 
                 id="adminGsheetWebhook" 
-                value="https://script.google.com/macros/s/AKfycbw59buttRaWAbh6Vr86ecP0rse3Eg3UVA2WbzxwjFeDgS7Q7SGp6raSYWPVKIUkLI1V/exec"
+                value="https://script.google.com/macros/s/AKfycby-gBjr9EER-4fgJj0KYsqv1ABYfu_0cOA-d4VmtJr6EB__GsNlq4T3s364VW95kIHp/exec"
                 placeholder="https://script.google.com/macros/s/.../exec"
                 class="w-full bg-[#080d19] border border-[#212f4d] focus:border-amber-400 rounded-xl px-4 py-3 text-xs text-white outline-none font-mono transition"
               >
@@ -1808,7 +1808,7 @@
 
   <script>
     // Official tournament Google Apps Script Webhook (24/7 cloud sync)
-    window.GOOGLE_SHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbw59buttRaWAbh6Vr86ecP0rse3Eg3UVA2WbzxwjFeDgS7Q7SGp6raSYWPVKIUkLI1V/exec";
+    window.GOOGLE_SHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycby-gBjr9EER-4fgJj0KYsqv1ABYfu_0cOA-d4VmtJr6EB__GsNlq4T3s364VW95kIHp/exec";
     
     // Google Sheet Config Functions
     function openConfigModal() {
@@ -1920,7 +1920,7 @@
       donationAlertsUrl: "",
       allowDonationAlerts: false,
       requireConsent: true,
-      gsheetWebhook: "https://script.google.com/macros/s/AKfycbw59buttRaWAbh6Vr86ecP0rse3Eg3UVA2WbzxwjFeDgS7Q7SGp6raSYWPVKIUkLI1V/exec",
+      gsheetWebhook: "https://script.google.com/macros/s/AKfycby-gBjr9EER-4fgJj0KYsqv1ABYfu_0cOA-d4VmtJr6EB__GsNlq4T3s364VW95kIHp/exec",
       gsheetViewUrl: "",
       adminPin: "",
       judgePin: "",
@@ -2157,7 +2157,7 @@
       const s = getAdminSettings();
       const area = document.getElementById('gsheetScriptCodeArea');
       if (area) area.value = GSHEET_RAW_CODE;
-      const webhook = s.gsheetWebhook || window.GOOGLE_SHEET_WEBHOOK_URL || localStorage.getItem('AC_REG_GOOGLE_SHEET_URL') || 'https://script.google.com/macros/s/AKfycbw59buttRaWAbh6Vr86ecP0rse3Eg3UVA2WbzxwjFeDgS7Q7SGp6raSYWPVKIUkLI1V/exec';
+      const webhook = s.gsheetWebhook || window.GOOGLE_SHEET_WEBHOOK_URL || localStorage.getItem('AC_REG_GOOGLE_SHEET_URL') || 'https://script.google.com/macros/s/AKfycby-gBjr9EER-4fgJj0KYsqv1ABYfu_0cOA-d4VmtJr6EB__GsNlq4T3s364VW95kIHp/exec';
       const setVal = (id, val) => { const el = document.getElementById(id); if (el) el.value = val; };
       const setChk = (id, val) => { const el = document.getElementById(id); if (el) el.checked = !!val; };
 
@@ -2410,7 +2410,7 @@
       const getVal = (id, def = '') => (document.getElementById(id)?.value || def).trim();
       const getChk = (id) => !!document.getElementById(id)?.checked;
 
-      const webhook = getVal('adminGsheetWebhook') || window.GOOGLE_SHEET_WEBHOOK_URL || 'https://script.google.com/macros/s/AKfycbw59buttRaWAbh6Vr86ecP0rse3Eg3UVA2WbzxwjFeDgS7Q7SGp6raSYWPVKIUkLI1V/exec';
+      const webhook = getVal('adminGsheetWebhook') || window.GOOGLE_SHEET_WEBHOOK_URL || 'https://script.google.com/macros/s/AKfycby-gBjr9EER-4fgJj0KYsqv1ABYfu_0cOA-d4VmtJr6EB__GsNlq4T3s364VW95kIHp/exec';
       const s = {
         updatedAt: Date.now(),
         tournamentTitle: getVal('adminTournamentTitle', 'DRIFT BANDA'),
@@ -2838,7 +2838,7 @@
     }
 
     async function testAdminGsheetSend() {
-      const url = (document.getElementById('adminGsheetWebhook')?.value || '').trim() || window.GOOGLE_SHEET_WEBHOOK_URL || 'https://script.google.com/macros/s/AKfycbw59buttRaWAbh6Vr86ecP0rse3Eg3UVA2WbzxwjFeDgS7Q7SGp6raSYWPVKIUkLI1V/exec';
+      const url = (document.getElementById('adminGsheetWebhook')?.value || '').trim() || window.GOOGLE_SHEET_WEBHOOK_URL || 'https://script.google.com/macros/s/AKfycby-gBjr9EER-4fgJj0KYsqv1ABYfu_0cOA-d4VmtJr6EB__GsNlq4T3s364VW95kIHp/exec';
       const status = document.getElementById('adminGsheetStatusMsg');
       if (!url) {
         if (status) {
@@ -2906,7 +2906,7 @@
       if (btn) btn.disabled = true;
 
       const s = getAdminSettings();
-      const webhookUrl = (document.getElementById('adminGsheetWebhook')?.value || '').trim() || s.gsheetWebhook || window.GOOGLE_SHEET_WEBHOOK_URL || 'https://script.google.com/macros/s/AKfycbw59buttRaWAbh6Vr86ecP0rse3Eg3UVA2WbzxwjFeDgS7Q7SGp6raSYWPVKIUkLI1V/exec';
+      const webhookUrl = (document.getElementById('adminGsheetWebhook')?.value || '').trim() || s.gsheetWebhook || window.GOOGLE_SHEET_WEBHOOK_URL || 'https://script.google.com/macros/s/AKfycby-gBjr9EER-4fgJj0KYsqv1ABYfu_0cOA-d4VmtJr6EB__GsNlq4T3s364VW95kIHp/exec';
 
       try {
         const fetchUrl = webhookUrl + (webhookUrl.indexOf('?') === -1 ? '?action=get_pilots&t=' : '&action=get_pilots&t=') + Date.now();
@@ -3252,7 +3252,7 @@
 
       // Sync status to Google Sheets Webhook
       const s = getAdminSettings();
-      const webhookUrl = s.gsheetWebhook || window.GOOGLE_SHEET_WEBHOOK_URL || localStorage.getItem('AC_REG_GOOGLE_SHEET_URL') || 'https://script.google.com/macros/s/AKfycbw59buttRaWAbh6Vr86ecP0rse3Eg3UVA2WbzxwjFeDgS7Q7SGp6raSYWPVKIUkLI1V/exec';
+      const webhookUrl = s.gsheetWebhook || window.GOOGLE_SHEET_WEBHOOK_URL || localStorage.getItem('AC_REG_GOOGLE_SHEET_URL') || 'https://script.google.com/macros/s/AKfycby-gBjr9EER-4fgJj0KYsqv1ABYfu_0cOA-d4VmtJr6EB__GsNlq4T3s364VW95kIHp/exec';
 
       if (webhookUrl) {
         try {
@@ -3389,7 +3389,7 @@
 
       // 2. Clear Google Sheet via Webhook
       const s = getAdminSettings();
-      const webhookUrl = s.gsheetWebhook || window.GOOGLE_SHEET_WEBHOOK_URL || localStorage.getItem('AC_REG_GOOGLE_SHEET_URL') || 'https://script.google.com/macros/s/AKfycbw59buttRaWAbh6Vr86ecP0rse3Eg3UVA2WbzxwjFeDgS7Q7SGp6raSYWPVKIUkLI1V/exec';
+      const webhookUrl = s.gsheetWebhook || window.GOOGLE_SHEET_WEBHOOK_URL || localStorage.getItem('AC_REG_GOOGLE_SHEET_URL') || 'https://script.google.com/macros/s/AKfycby-gBjr9EER-4fgJj0KYsqv1ABYfu_0cOA-d4VmtJr6EB__GsNlq4T3s364VW95kIHp/exec';
 
       if (webhookUrl) {
         try {
