@@ -2662,3 +2662,11 @@ body.embed-mode .page-shell {
 .hero-judges-pills {
   display: none !important;
 }
+
+/* Upgrade 3: Crisp LIVE Battle Card Highlight */
+.battle-card.is-live,
+.match-card.live,
+.match-card.is-live {
+  border-color: #F59E0B !important;
+  box-shadow: inset 0 2px 0 0 #F59E0B !important;
+}

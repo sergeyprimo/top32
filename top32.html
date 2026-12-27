@@ -75,6 +75,9 @@
         </button>
       </nav>
       <div class="stage-nav-controls">
+        <a href="register.html" target="_blank" rel="noopener noreferrer" class="carousel-btn" title="Открыть регистрацию пилотов на этап" style="text-decoration:none; background:rgba(245,158,11,0.12); border-color:rgba(245,158,11,0.45); color:#F59E0B; font-weight:800;">
+          <span>Регистрация ↗</span>
+        </a>
         <button type="button" class="carousel-btn" id="btnFullscreenViewer" onclick="toggleViewerFullscreen()" title="Открыть сетку на весь экран" style="background:rgba(245,158,11,0.14); border-color:#F59E0B; color:#F59E0B; font-weight:800;">
           <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
           <span id="btnFullscreenLabel">На весь экран</span>
@@ -4334,6 +4337,27 @@ if (!window.AC_TOP32_DATA) {
       var topNLabel = (curChamp.team_top_n >= 99) ? 'Все пилоты команды' : ('Топ-' + (curChamp.team_top_n || 2) + ' пилота команды на этапе');
       var dropLabel = dropN > 0 ? (' • Вычет ' + dropN + ' худшего этапа') : '';
       var html = switcherHtml;
+      // TOP-3 Podium Cards for Personal Standings
+      if (pilots.length >= 1 && !qFilter) {
+        var top3 = pilots.slice(0, 3);
+        var maxPts = Math.max(1, top3[0].total || 1);
+        var podColors = ['#F59E0B', '#CBD5E1', '#D97706'];
+        var podBgs = ['rgba(245,158,11,0.14)', 'rgba(203,213,225,0.12)', 'rgba(217,119,6,0.14)'];
+        html += '<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px;">' +
+          top3.map(function(p, idx) {
+            var pct = Math.max(8, Math.round(((p.total || 0) / maxPts) * 100));
+            return '<div style="background:#12161E; border:1px solid #232A36; border-top:3px solid ' + podColors[idx] + '; border-radius:6px; padding:14px 16px;">' +
+              '<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">' +
+                '<span style="font-family:\'JetBrains Mono\',monospace; font-size:11px; font-weight:700; padding:2px 7px; border-radius:3px; background:' + podBgs[idx] + '; color:' + podColors[idx] + ';">' + (idx + 1) + ' МЕСТО</span>' +
+                '<span style="font-family:\'Oswald\',sans-serif; font-size:22px; font-weight:700; color:#F1F5F9;">' + p.total + ' <span style="font-family:\'JetBrains Mono\',monospace; font-size:10px; color:#64748B;">ОЧК</span></span>' +
+              '</div>' +
+              '<div style="font-family:\'Oswald\',sans-serif; font-size:17px; font-weight:600; text-transform:uppercase; color:#F1F5F9; letter-spacing:0.03em;">' + p.name.replace(/</g, '&lt;') + '</div>' +
+              '<div style="font-size:12px; color:#94A3B8; margin-top:2px;">' + (p.team ? p.team.replace(/</g, '&lt;') : 'Личный зачёт') + '</div>' +
+              '<div style="height:4px; background:#0A0C10; border-radius:2px; margin-top:10px; overflow:hidden;"><div style="height:100%; width:' + pct + '%; background:' + podColors[idx] + ';"></div></div>' +
+            '</div>';
+          }).join('') +
+        '</div>';
+      }
       if (teams.length) {
         html += '<div style="background:#12161E; border:1px solid #232A36; border-radius:6px; overflow:hidden;">' +
           '<div style="padding:12px 16px; background:#0A0C10; border-bottom:1px solid #232A36; display:flex; justify-content:space-between; align-items:center;"><strong style="color:#F59E0B; font-size:15px; letter-spacing:0.05em;">КОМАНДНЫЙ ЗАЧЁТ • ' + seasonTitle.toUpperCase() + '</strong><span style="font-size:12px; color:#94A3B8;">' + topNLabel + dropLabel + '</span></div>' +
