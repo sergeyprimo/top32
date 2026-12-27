@@ -29,7 +29,7 @@
   "adminPin": "",
   "judgePin": "",
   "regulationsText": "1. ОБЩИЕ ПОЛОЖЕНИЯ\nУчастие в соревнованиях является добровольным.\n\n2. ТЕХНИЧЕСКИЕ ТРЕБОВАНИЯ\nПилоты выступают на автомобилях RCDC WINTER 2027 или Личные Машины по регламенту организации\n\n3. СУДЕЙСТВО\nСудейство по системе траектория, угол, стиль\n\n4. ВЗНОС\nВзнос не подлежит возврату после утверждения сетки.",
-  "updatedAt": 1798398389346,
+  "updatedAt": 1798398536796,
   "targetSpreadsheetId": "https://docs.google.com/spreadsheets/d/1rfna1xr7EHGRRVK845_N-XyVRnbfaTHA3993UeaAlFg/edit?gid=0#gid=0",
   "targetSheetName": "RCDC Зима 1 этап",
   "accentColor": "#ef4444",
@@ -39,7 +39,7 @@
   "chargeLivery": false,
   "events": {
     "race_crew_drift_cup_winter": {
-      "updatedAt": 1798398112424,
+      "updatedAt": 1798398536796,
       "tournamentTitle": "Race Crew Drift Cup Winter",
       "stageBadge": "ЭТАП 1",
       "telegramChannelUrl": "https://t.me/Virtual_Drift_Challenge",
@@ -65,7 +65,7 @@
       "donationAlertsUrl": "https://www.donationalerts.com/r/sergey_primo",
       "allowDonationAlerts": false,
       "requireConsent": true,
-      "registrationClosed": false,
+      "registrationClosed": true,
       "registrationClosedMessage": "Приём заявок на данный этап чемпионата официально закрыт администрацией. Все поданные заявки находятся на проверке судейской коллегией.",
       "regulationsText": "1. ОБЩИЕ ПОЛОЖЕНИЯ\nУчастие в соревнованиях является добровольным.\n\n2. ТЕХНИЧЕСКИЕ ТРЕБОВАНИЯ\nПилоты выступают на автомобилях RCDC WINTER 2027 или Личные Машины по регламенту организации\n\n3. СУДЕЙСТВО\nСудейство по системе траектория, угол, стиль\n\n4. ВЗНОС\nВзнос не подлежит возврату после утверждения сетки.",
       "targetSpreadsheetId": "https://docs.google.com/spreadsheets/d/1rfna1xr7EHGRRVK845_N-XyVRnbfaTHA3993UeaAlFg/edit?gid=0#gid=0",
