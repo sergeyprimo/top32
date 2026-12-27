@@ -4264,11 +4264,19 @@
 
       updateFeeDisplay();
       switchPaymentMethod(method);
-      document.getElementById('paymentModal')?.classList.remove('hidden');
+      const pm = document.getElementById('paymentModal');
+      if (pm) {
+        pm.classList.remove('hidden');
+        pm.style.display = 'flex';
+      }
     }
 
     function closePaymentModal() {
-      document.getElementById('paymentModal')?.classList.add('hidden');
+      const pm = document.getElementById('paymentModal');
+      if (pm) {
+        pm.classList.add('hidden');
+        pm.style.display = 'none';
+      }
     }
 
     function copyLink(elementId = 'paymentLinkInput') {
