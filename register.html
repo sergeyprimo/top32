@@ -256,6 +256,7 @@
                 placeholder="Например: FailCrew (или Личный зачёт)"
                 class="w-full bg-[#0D1016] border border-[#232A36] focus:border-amber-400 rounded px-3.5 py-2.5 text-sm text-white outline-none transition"
               >
+              <p class="text-xs text-slate-500 mt-1">Максимум 4 человека в команде.</p>
             </div>
           </div>
 
@@ -2861,7 +2862,7 @@
       const teamFeeNum = (s.chargeTeam === true) ? (Number(s.teamFee) || 0) : 0;
       if (teamBadge) {
         if (teamFeeNum > 0) {
-          teamBadge.textContent = '+' + teamFeeNum + ' ₽ за команду';
+          teamBadge.textContent = '+' + teamFeeNum + ' ₽ за команду (макс. 4 чел.)';
           teamBadge.classList.remove('hidden');
         } else {
           teamBadge.classList.add('hidden');
