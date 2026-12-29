@@ -15,13 +15,34 @@
       "organizer": "Race Crew Drift Cup",
       "drop_worst": 0,
       "team_top_n": 2,
+      "points_quali": {
+        "q1": 25,
+        "q2": 21,
+        "q3": 19,
+        "q4": 17,
+        "q5_8": 12,
+        "q9_12": 9,
+        "q13_16": 7,
+        "q17_24": 4,
+        "q25_32": 2
+      },
       "points_scale": "standard",
       "quali_limits": {
         "line": 40,
         "angle": 30,
         "style": 30
       },
-      "pilot_registry": {}
+      "pilot_registry": {},
+      "points_bracket": {
+        "p1": 210,
+        "p2": 185,
+        "p3": 160,
+        "p4": 140,
+        "top8": 110,
+        "top16": 80,
+        "top32": 40
+      },
+      "team_include_quali": false
     }
   ],
   "active_championship_id": "champ_1798143737670"
