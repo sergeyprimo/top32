@@ -1524,7 +1524,20 @@
               </div>
 
               <div>
-                <label class="block text-xs font-bold text-slate-300 uppercase mb-1">Название пака машин (видно пилотам на Шаге 2):</label>
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                  <label class="block text-xs font-bold text-slate-300 uppercase">Название пака машин (видно пилотам на Шаге 2):</label>
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <select id="adminSavedCarPacksSelect" onchange="applySavedCarPack(this.value)" class="bg-[#080d19] border border-[#212f4d] rounded-lg px-2.5 py-1 text-xs text-slate-200 outline-none cursor-pointer">
+                      <option value="">— Выбрать сохранённый пак —</option>
+                    </select>
+                    <button type="button" onclick="createNewEmptyCarPack()" class="text-xs px-2.5 py-1 rounded-lg bg-[#171C26] hover:bg-amber-500 text-amber-400 hover:text-[#0A0C10] border border-amber-500/40 font-bold cursor-pointer">
+                      + Новый пак
+                    </button>
+                    <button type="button" onclick="saveCurrentAsCarPack()" class="text-xs px-2.5 py-1 rounded-lg bg-[#171C26] hover:bg-[#1E2532] text-slate-200 border border-[#323C4E] font-bold cursor-pointer">
+                      Сохранить пак
+                    </button>
+                  </div>
+                </div>
                 <input
                   type="text"
                   id="adminFdPackTitle"
@@ -2431,6 +2444,7 @@
       setVal('adminFeeTeam', chargeTm ? Number(s.teamFee) : 0);
       const tmInp = document.getElementById('adminFeeTeam');
       if (tmInp) tmInp.disabled = !chargeTm;
+      renderSavedCarPacksSelect();
       renderEventProfileSelector();
       setChk('adminOptAllowCarNumber', s.allowCarNumber !== false);
       setChk('adminOptAllowVdc', s.allowVdc !== false);
@@ -5009,6 +5023,56 @@
         img.src = ev.target.result;
       };
       reader.readAsDataURL(file);
+    }
+
+    function renderSavedCarPacksSelect() {
+      const sel = document.getElementById('adminSavedCarPacksSelect');
+      if (!sel) return;
+      const root = getRawRootSettings();
+      const packs = (root.carPacks && typeof root.carPacks === 'object') ? root.carPacks : {};
+      const opts = ['<option value="">— Выбрать сохранённый пак —</option>'];
+      Object.keys(packs).forEach(name => {
+        const cnt = parseFdCarsArray(packs[name]).length;
+        opts.push('<option value="' + name.replace(/"/g, '&quot;') + '">' + name.replace(/</g, '&lt;') + ' (' + cnt + ' авто)</option>');
+      });
+      sel.innerHTML = opts.join('');
+    }
+
+    function createNewEmptyCarPack() {
+      const name = prompt('Введите название нового пака машин (например: Winter Zhiguli 2027):');
+      if (!name || !name.trim()) return;
+      const titleInp = document.getElementById('adminFdPackTitle');
+      if (titleInp) titleInp.value = name.trim();
+      const ta = document.getElementById('adminFdCarsTextarea');
+      if (ta) ta.value = '';
+      if (typeof renderAdminFdCarsVisualList === 'function') renderAdminFdCarsVisualList();
+      if (typeof updateAdminFdCarsCount === 'function') updateAdminFdCarsCount();
+    }
+
+    async function saveCurrentAsCarPack() {
+      const packName = (document.getElementById('adminFdPackTitle')?.value || '').trim();
+      if (!packName) return alert('Сначала укажите название пака машин!');
+      const carsData = serializeFdCarsTextarea();
+      const root = getRawRootSettings();
+      if (!root.carPacks || typeof root.carPacks !== 'object') root.carPacks = {};
+      root.carPacks[packName] = carsData;
+      root.updatedAt = Date.now();
+      localStorage.setItem('AC_REG_SETTINGS', JSON.stringify(root));
+      renderSavedCarPacksSelect();
+      await pushRegSettingsToCloud(root);
+      alert('Пак «' + packName + '» сохранён в библиотеку! Теперь его можно выбирать для любого турнира.');
+    }
+
+    function applySavedCarPack(packName) {
+      if (!packName) return;
+      const root = getRawRootSettings();
+      if (!root.carPacks || typeof root.carPacks[packName] === 'undefined') return;
+      const titleInp = document.getElementById('adminFdPackTitle');
+      if (titleInp) titleInp.value = packName;
+      const ta = document.getElementById('adminFdCarsTextarea');
+      if (ta) ta.value = parseFdCarsArray(root.carPacks[packName]).join('\n');
+      if (typeof renderAdminFdCarsVisualList === 'function') renderAdminFdCarsVisualList();
+      if (typeof updateAdminFdCarsCount === 'function') updateAdminFdCarsCount();
     }
 
     function deleteCurrentEventProfile() {
