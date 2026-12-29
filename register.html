@@ -2451,7 +2451,9 @@
               chargeCustomCar: evObj.chargeCustomCar === true,
               customCarFee: evObj.chargeCustomCar === true ? (Number(evObj.customCarFee) || 0) : 0,
               chargeTeam: evObj.chargeTeam === true,
-              teamFee: evObj.chargeTeam === true ? (Number(evObj.teamFee) || 0) : 0
+              teamFee: evObj.chargeTeam === true ? (Number(evObj.teamFee) || 0) : 0,
+              carFolderFormat: evObj.carFolderFormat || 'марка_модель_имя_фамилия',
+              carFolderExample: evObj.carFolderExample || 'toyota_supra_a80_ivan_ivanov'
             };
             return Object.assign({}, DEFAULT_ADMIN_SETTINGS, parsed, evObj, isolatedDefaults, { events: parsed.events });
           }
