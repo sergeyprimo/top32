@@ -448,11 +448,11 @@
               <p class="text-slate-400">
                 Архив должен содержать папку для <code class="text-amber-300 font-mono">content/cars/...</code> строго в формате:
               </p>
-              <div class="p-2 rounded bg-[#0A0C10] border border-[#232A36] text-xs font-mono text-amber-300 select-all font-bold">
+              <div id="displayCarFolderFormat" class="p-2 rounded bg-[#0A0C10] border border-[#232A36] text-xs font-mono text-amber-300 select-all font-bold">
                 марка_модель_имя_фамилия
               </div>
               <div class="text-xs text-slate-300">
-                Пример: <code class="text-emerald-400 font-mono font-bold select-all">toyota_supra_a80_ivan_ivanov</code> · Доступ по ссылке должен быть открыт.
+                Пример: <code id="displayCarFolderExample" class="text-emerald-400 font-mono font-bold select-all">toyota_supra_a80_ivan_ivanov</code> · Доступ по ссылке должен быть открыт.
               </div>
             </div>
 
@@ -1716,6 +1716,25 @@
                 >
                 <p class="text-xs text-slate-400 mt-1">Если включено и пилот выбрал «Своя личная машина» на Шаге 2, сумма автоматически прибавится к стартовому взносу.</p>
               </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-300 uppercase mb-1.5">Формат названия папки личного авто:</label>
+                <input
+                  type="text"
+                  id="adminCarFolderFormat"
+                  placeholder="марка_модель_имя_фамилия"
+                  class="w-full bg-[#080d19] border border-[#212f4d] focus:border-amber-400 rounded-xl px-4 py-2.5 text-xs text-white font-mono outline-none"
+                >
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-300 uppercase mb-1.5">Пример названия папки личного авто:</label>
+                <input
+                  type="text"
+                  id="adminCarFolderExample"
+                  placeholder="toyota_supra_a80_ivan_ivanov"
+                  class="w-full bg-[#080d19] border border-[#212f4d] focus:border-amber-400 rounded-xl px-4 py-2.5 text-xs text-white font-mono outline-none"
+                >
+              </div>
             </div>
 
             <div>
@@ -2477,6 +2496,8 @@
       setVal('adminFeeCustomCar', chargeCust ? Number(s.customCarFee) : 0);
       const custInp = document.getElementById('adminFeeCustomCar');
       if (custInp) custInp.disabled = !chargeCust;
+      setVal('adminCarFolderFormat', s.carFolderFormat || 'марка_модель_имя_фамилия');
+      setVal('adminCarFolderExample', s.carFolderExample || 'toyota_supra_a80_ivan_ivanov');
       renderSavedCarPacksSelect();
       renderEventProfileSelector();
       setChk('adminOptAllowCarNumber', s.allowCarNumber !== false);
@@ -2818,6 +2839,8 @@
         teamFee: getChk('adminOptChargeTeam') ? (parseInt(getVal('adminFeeTeam', '0'), 10) || 0) : 0,
         chargeCustomCar: getChk('adminOptChargeCustomCar'),
         customCarFee: getChk('adminOptChargeCustomCar') ? (parseInt(getVal('adminFeeCustomCar', '0'), 10) || 0) : 0,
+        carFolderFormat: getVal('adminCarFolderFormat', 'марка_модель_имя_фамилия'),
+        carFolderExample: getVal('adminCarFolderExample', 'toyota_supra_a80_ivan_ivanov'),
         events: (function() {
           const cur = getAdminSettings();
           return (cur.events && typeof cur.events === 'object') ? Object.assign({}, cur.events) : {};
@@ -2927,6 +2950,14 @@
           custCarBadge.classList.add('hidden');
         }
       }
+      const fmtEl = document.getElementById('displayCarFolderFormat');
+      const exEl = document.getElementById('displayCarFolderExample');
+      const custNameInp = document.getElementById('regCustomCarName');
+      const folderFmt = (s.carFolderFormat || 'марка_модель_имя_фамилия').trim();
+      const folderEx = (s.carFolderExample || 'toyota_supra_a80_ivan_ivanov').trim();
+      if (fmtEl) fmtEl.textContent = folderFmt;
+      if (exEl) exEl.textContent = folderEx;
+      if (custNameInp) custNameInp.placeholder = 'Пример: ' + folderEx;
 
       // Apply per-organizer accent color & custom logo
       const accent = (s.accentColor || '#F59E0B').trim();
