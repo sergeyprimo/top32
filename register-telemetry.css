@@ -721,3 +721,8 @@ body.reg-closed-fullscreen #registrationClosedPlate {
   font-weight: 700 !important;
   color: #F3F4F6 !important;
 }
+
+/* Permanently hide livery/skin link card across all registrations */
+#liveryLinkCard {
+  display: none !important;
+}
