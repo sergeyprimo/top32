@@ -2427,7 +2427,14 @@
             parsed.telegramChannelText = '@driftbandakdf';
           }
           if (activeEventSlug !== 'default' && parsed.events && parsed.events[activeEventSlug]) {
-            return Object.assign({}, DEFAULT_ADMIN_SETTINGS, parsed, parsed.events[activeEventSlug], { events: parsed.events });
+            const evObj = parsed.events[activeEventSlug];
+            const isolatedDefaults = {
+              chargeCustomCar: evObj.chargeCustomCar === true,
+              customCarFee: evObj.chargeCustomCar === true ? (Number(evObj.customCarFee) || 0) : 0,
+              chargeTeam: evObj.chargeTeam === true,
+              teamFee: evObj.chargeTeam === true ? (Number(evObj.teamFee) || 0) : 0
+            };
+            return Object.assign({}, DEFAULT_ADMIN_SETTINGS, parsed, evObj, isolatedDefaults, { events: parsed.events });
           }
           return Object.assign({}, DEFAULT_ADMIN_SETTINGS, parsed);
         }
