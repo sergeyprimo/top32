@@ -21120,8 +21120,37 @@ async function saveData() {
       return 0;
     }
 
+    function getActiveChampScoringConfig() {
+      var ac = (typeof getActiveChampionship === 'function') ? getActiveChampionship() : {};
+      var defB = { p1: 210, p2: 185, p3: 160, p4: 140, top8: 110, top16: 80, top32: 40 };
+      var defQ = { q1: 25, q2: 21, q3: 19, q4: 17, q5_8: 12, q9_12: 9, q13_16: 7, q17_24: 4, q25_32: 2 };
+      return {
+        bracket: Object.assign({}, defB, (ac && ac.points_bracket) || {}),
+        quali: Object.assign({}, defQ, (ac && ac.points_quali) || {}),
+        team_include_quali: (ac && ac.team_include_quali === false) ? false : true,
+        team_top_n: parseInt((ac && ac.team_top_n) || seasonData.team_top_n, 10) || 2
+      };
+    }
+
+    function _calcChampQualiPts(rank, qCfg) {
+      if (!rank || rank < 1) return 0;
+      if (rank === 1) return Number(qCfg.q1) || 0;
+      if (rank === 2) return Number(qCfg.q2) || 0;
+      if (rank === 3) return Number(qCfg.q3) || 0;
+      if (rank === 4) return Number(qCfg.q4) || 0;
+      if (rank <= 8) return Number(qCfg.q5_8) || 0;
+      if (rank <= 12) return Number(qCfg.q9_12) || 0;
+      if (rank <= 16) return Number(qCfg.q13_16) || 0;
+      if (rank <= 24) return Number(qCfg.q17_24) || 0;
+      if (rank <= 32) return Number(qCfg.q25_32) || 0;
+      return 0;
+    }
+
     function calculateCurrentStageRdsPoints() {
       var d = (typeof tourneyData !== 'undefined' && tourneyData) ? tourneyData : {};
+      var cfg = getActiveChampScoringConfig();
+      var bp = cfg.bracket;
+      var qp = cfg.quali;
       var qList = (d.qualification || []).filter(function(p) {
         return p && p.name && p.name.trim() && p.name !== 'ОЖИДАНИЕ ПИЛОТА';
       });
@@ -21135,7 +21164,7 @@ async function saveData() {
       sortedQ.forEach(function(p, idx) {
         var key = p.name.trim().toLowerCase();
         var best = parseFloat(p.best) || Math.max(parseFloat(p.run1) || 0, parseFloat(p.run2) || 0);
-        var qPts = (best > 0) ? _rdsQualiPts(idx + 1) : 0;
+        var qPts = (best > 0) ? _calcChampQualiPts(idx + 1, qp) : 0;
         pilotMap[key] = {
           name: p.name.trim(),
           team: (p.team || '').trim(),
@@ -21159,31 +21188,31 @@ async function saveData() {
 
       (d.battles || []).forEach(function(m) {
         if (!m) return;
-        if (m.lead && m.lead.name) assignBattlePts(m.lead.name, 40, true);
-        if (m.chase && m.chase.name) assignBattlePts(m.chase.name, 40, true);
+        if (m.lead && m.lead.name) assignBattlePts(m.lead.name, Number(bp.top32) || 0, true);
+        if (m.chase && m.chase.name) assignBattlePts(m.chase.name, Number(bp.top32) || 0, true);
       });
       (d.battles_top16 || []).forEach(function(m) {
         if (!m) return;
-        if (m.lead && m.lead.name) assignBattlePts(m.lead.name, 80);
-        if (m.chase && m.chase.name) assignBattlePts(m.chase.name, 80);
+        if (m.lead && m.lead.name) assignBattlePts(m.lead.name, Number(bp.top16) || 0);
+        if (m.chase && m.chase.name) assignBattlePts(m.chase.name, Number(bp.top16) || 0);
       });
       (d.battles_top8 || []).forEach(function(m) {
         if (!m) return;
-        if (m.lead && m.lead.name) assignBattlePts(m.lead.name, 110);
-        if (m.chase && m.chase.name) assignBattlePts(m.chase.name, 110);
+        if (m.lead && m.lead.name) assignBattlePts(m.lead.name, Number(bp.top8) || 0);
+        if (m.chase && m.chase.name) assignBattlePts(m.chase.name, Number(bp.top8) || 0);
       });
       var b4 = d.battles_top4 || [];
       if (b4[3] && b4[3].winner) {
         var w3 = b4[3].winner === 'lead' ? b4[3].lead : b4[3].chase;
         var l4 = b4[3].winner === 'lead' ? b4[3].chase : b4[3].lead;
-        if (w3 && w3.name) assignBattlePts(w3.name, 160);
-        if (l4 && l4.name) assignBattlePts(l4.name, 140);
+        if (w3 && w3.name) assignBattlePts(w3.name, Number(bp.p3) || 0);
+        if (l4 && l4.name) assignBattlePts(l4.name, Number(bp.p4) || 0);
       }
       if (b4[2] && b4[2].winner) {
         var w1 = b4[2].winner === 'lead' ? b4[2].lead : b4[2].chase;
         var l2 = b4[2].winner === 'lead' ? b4[2].chase : b4[2].lead;
-        if (w1 && w1.name) assignBattlePts(w1.name, 210);
-        if (l2 && l2.name) assignBattlePts(l2.name, 185);
+        if (w1 && w1.name) assignBattlePts(w1.name, Number(bp.p1) || 0);
+        if (l2 && l2.name) assignBattlePts(l2.name, Number(bp.p2) || 0);
       }
 
       var pilotsOut = Object.keys(pilotMap).map(function(k) {
@@ -21192,7 +21221,7 @@ async function saveData() {
         return item;
       }).sort(function(a, b) { return b.total_pts - a.total_pts; });
 
-      var topN = parseInt(seasonData.team_top_n, 10) || 2;
+      var topN = cfg.team_top_n;
       var teamGroups = {};
       pilotsOut.forEach(function(p) {
         if (!p.team) return;
@@ -21200,13 +21229,49 @@ async function saveData() {
         teamGroups[p.team].push(p);
       });
       var teamsOut = Object.keys(teamGroups).map(function(tName) {
-        var arr = teamGroups[tName].slice().sort(function(a, b) { return b.total_pts - a.total_pts; });
+        var getP = function(x) { return cfg.team_include_quali ? x.total_pts : x.battle_pts; };
+        var arr = teamGroups[tName].slice().sort(function(a, b) { return getP(b) - getP(a); });
         var counted = arr.slice(0, topN);
-        var sum = counted.reduce(function(acc, x) { return acc + x.total_pts; }, 0);
-        return { team: tName, pts: sum, pilots: counted.map(function(x) { return x.name + ' (' + x.total_pts + ')'; }) };
+        var sum = counted.reduce(function(acc, x) { return acc + getP(x); }, 0);
+        return { team: tName, pts: sum, pilots: counted.map(function(x) { return x.name + ' (' + getP(x) + ')'; }) };
       }).sort(function(a, b) { return b.pts - a.pts; });
 
       return { pilots: pilotsOut, teams: teamsOut };
+    }
+
+    function applyChampPointsPreset(preset) {
+      var ac = getActiveChampionship();
+      if (preset === 'rds') {
+        ac.points_bracket = { p1: 210, p2: 185, p3: 160, p4: 140, top8: 110, top16: 80, top32: 40 };
+        ac.points_quali = { q1: 25, q2: 21, q3: 19, q4: 17, q5_8: 12, q9_12: 9, q13_16: 7, q17_24: 4, q25_32: 2 };
+      } else if (preset === 'fd') {
+        ac.points_bracket = { p1: 100, p2: 88, p3: 76, p4: 64, top8: 52, top16: 32, top32: 16 };
+        ac.points_quali = { q1: 0, q2: 0, q3: 0, q4: 0, q5_8: 0, q9_12: 0, q13_16: 0, q17_24: 0, q25_32: 0 };
+      } else if (preset === 'no_quali') {
+        ac.points_quali = { q1: 0, q2: 0, q3: 0, q4: 0, q5_8: 0, q9_12: 0, q13_16: 0, q17_24: 0, q25_32: 0 };
+      }
+      syncActiveChampToRoot();
+      saveSeasonData(true);
+      renderSeasonChampBody();
+    }
+
+    function saveActiveChampPointsConfig() {
+      var ac = getActiveChampionship();
+      var num = function(id) { var el = document.getElementById(id); return el ? (parseInt(el.value, 10) || 0) : 0; };
+      ac.points_bracket = {
+        p1: num('scPtsB_p1'), p2: num('scPtsB_p2'), p3: num('scPtsB_p3'), p4: num('scPtsB_p4'),
+        top8: num('scPtsB_top8'), top16: num('scPtsB_top16'), top32: num('scPtsB_top32')
+      };
+      ac.points_quali = {
+        q1: num('scPtsQ_q1'), q2: num('scPtsQ_q2'), q3: num('scPtsQ_q3'), q4: num('scPtsQ_q4'),
+        q5_8: num('scPtsQ_q5_8'), q9_12: num('scPtsQ_q9_12'), q13_16: num('scPtsQ_q13_16'),
+        q17_24: num('scPtsQ_q17_24'), q25_32: num('scPtsQ_q25_32')
+      };
+      var chk = document.getElementById('scTeamIncludeQuali');
+      ac.team_include_quali = chk ? !!chk.checked : true;
+      syncActiveChampToRoot();
+      saveSeasonData(true);
+      alert('Шкала очков для «' + (ac.name || 'чемпионата') + '» сохранена!');
     }
 
     function addSeasonTeam() {
@@ -21618,14 +21683,21 @@ async function saveData() {
       if (_seasonActiveTab === 'rules') {
         var ac = getActiveChampionship();
         var lim = ac.quali_limits || { line: 40, angle: 30, style: 30 };
+        var scCfg = getActiveChampScoringConfig();
+        var bp = scCfg.bracket;
+        var qp = scCfg.quali;
+        var numInp = function(id, label, val) {
+          return '<label style="display:flex; flex-direction:column; gap:3px; font-size:11px; color:#94A3B8;"><span>' + label + '</span><input type="number" id="' + id + '" value="' + val + '" min="0" style="width:100%; background:#12161E; color:#F3F5F8; border:1px solid #333D4E; border-radius:4px; padding:5px 7px; font-family:\'JetBrains Mono\',monospace; font-size:12px; font-weight:700;"></label>';
+        };
         body.innerHTML = switcherHtml +
           '<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:14px;">' +
             '<div style="background:#0A0C10; border:1px solid #232A36; border-radius:6px; padding:14px;">' +
               '<div style="font-size:12px; font-weight:800; color:#F59E0B; margin-bottom:10px;">ПРОФИЛЬ РЕГЛАМЕНТА ЧЕМПИОНАТА</div>' +
               '<div style="display:flex; flex-direction:column; gap:10px; font-size:12px;">' +
-                '<label style="display:flex; justify-content:space-between; align-items:center;"><span>Пилотов в командный зачёт:</span><select onchange="getActiveChampionship().team_top_n=parseInt(this.value,10); syncActiveChampToRoot(); saveSeasonData(true);" style="background:#12161E; color:#F3F5F8; border:1px solid #333D4E; border-radius:4px; padding:5px 8px;"><option value="2"' + (ac.team_top_n===2?' selected':'') + '>Топ-2 пилота</option><option value="3"' + (ac.team_top_n===3?' selected':'') + '>Топ-3 пилота</option><option value="99"' + (ac.team_top_n>=99?' selected':'') + '>Все пилоты</option></select></label>' +
+                '<label style="display:flex; justify-content:space-between; align-items:center;"><span>Пилотов в командный зачёт:</span><select onchange="getActiveChampionship().team_top_n=parseInt(this.value,10); syncActiveChampToRoot(); saveSeasonData(true);" style="background:#12161E; color:#F3F5F8; border:1px solid #333D4E; border-radius:4px; padding:5px 8px;"><option value="1"' + (ac.team_top_n===1?' selected':'') + '>Топ-1 пилот</option><option value="2"' + ((ac.team_top_n===2||!ac.team_top_n)?' selected':'') + '>Топ-2 пилота</option><option value="3"' + (ac.team_top_n===3?' selected':'') + '>Топ-3 пилота</option><option value="99"' + (ac.team_top_n>=99?' selected':'') + '>Все пилоты</option></select></label>' +
                 '<label style="display:flex; justify-content:space-between; align-items:center;"><span>Дроп худшего этапа:</span><select onchange="getActiveChampionship().drop_worst=parseInt(this.value,10); syncActiveChampToRoot(); saveSeasonData(true);" style="background:#12161E; color:#F3F5F8; border:1px solid #333D4E; border-radius:4px; padding:5px 8px;"><option value="0"' + (!ac.drop_worst?' selected':'') + '>Нет (все этапы)</option><option value="1"' + (ac.drop_worst===1?' selected':'') + '>Вычесть 1 худший этап</option></select></label>' +
                 '<label style="display:flex; justify-content:space-between; align-items:center;"><span>Лимиты квалификации (Т/У/С):</span><select onchange="setActiveChampQualiLimits(this.value)" style="background:#12161E; color:#F3F5F8; border:1px solid #333D4E; border-radius:4px; padding:5px 8px;"><option value="40,30,30"' + (lim.line===40?' selected':'') + '>40 / 30 / 30</option><option value="60,20,20"' + (lim.line===60?' selected':'') + '>60 / 20 / 20</option><option value="35,35,30"' + (lim.line===35?' selected':'') + '>35 / 35 / 30</option></select></label>' +
+                '<label style="display:flex; align-items:center; gap:8px; cursor:pointer; padding-top:4px;"><input type="checkbox" id="scTeamIncludeQuali"' + (scCfg.team_include_quali?' checked':'') + ' style="accent-color:#F59E0B; width:15px; height:15px;"><span>Учитывать очки квалификации в командном зачёте</span></label>' +
               '</div>' +
             '</div>' +
             '<div style="background:#0A0C10; border:1px solid #232A36; border-radius:6px; padding:14px;">' +
@@ -21636,6 +21708,27 @@ async function saveData() {
                 '<button type="button" onclick="startNewStageWizard(false)" style="background:#1E2430; color:#F87171; border:1px solid rgba(248,113,113,0.4); border-radius:4px; padding:8px 14px; font-size:12px; font-weight:800; cursor:pointer;">Полностью чистый этап (очистить всё)</button>' +
               '</div>' +
             '</div>' +
+          '</div>' +
+          '<div style="margin-top:14px; background:#0A0C10; border:1px solid #232A36; border-radius:6px; padding:14px;">' +
+            '<div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px;">' +
+              '<div style="font-size:12px; font-weight:800; color:#F59E0B;">ШКАЛА ОЧКОВ ЧЕМПИОНАТА (СВОЯ ДЛЯ КАЖДОГО ОРГАНИЗАТОРА)</div>' +
+              '<div style="display:flex; flex-wrap:wrap; gap:6px;">' +
+                '<button type="button" onclick="applyChampPointsPreset(\'rds\')" style="background:#171C26; color:#CBD5E1; border:1px solid #333D4E; border-radius:4px; padding:4px 9px; font-size:11px; font-weight:700; cursor:pointer;">Пресет RDS GP</button>' +
+                '<button type="button" onclick="applyChampPointsPreset(\'fd\')" style="background:#171C26; color:#CBD5E1; border:1px solid #333D4E; border-radius:4px; padding:4px 9px; font-size:11px; font-weight:700; cursor:pointer;">Пресет Formula Drift</button>' +
+                '<button type="button" onclick="applyChampPointsPreset(\'no_quali\')" style="background:#171C26; color:#CBD5E1; border:1px solid #333D4E; border-radius:4px; padding:4px 9px; font-size:11px; font-weight:700; cursor:pointer;">Без очков за квалу</button>' +
+              '</div>' +
+            '</div>' +
+            '<div style="font-size:11px; font-weight:700; color:#CBD5E1; text-transform:uppercase; margin-bottom:6px;">Парные заезды (Сетка ТОП-32 → Финал)</div>' +
+            '<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(95px, 1fr)); gap:8px; margin-bottom:14px;">' +
+              numInp('scPtsB_p1', '1 место', bp.p1) + numInp('scPtsB_p2', '2 место', bp.p2) + numInp('scPtsB_p3', '3 место', bp.p3) + numInp('scPtsB_p4', '4 место', bp.p4) +
+              numInp('scPtsB_top8', 'ТОП-8', bp.top8) + numInp('scPtsB_top16', 'ТОП-16', bp.top16) + numInp('scPtsB_top32', 'ТОП-32', bp.top32) +
+            '</div>' +
+            '<div style="font-size:11px; font-weight:700; color:#CBD5E1; text-transform:uppercase; margin-bottom:6px;">Квалификация (0 = не начислять)</div>' +
+            '<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(85px, 1fr)); gap:8px; margin-bottom:14px;">' +
+              numInp('scPtsQ_q1', '1 место', qp.q1) + numInp('scPtsQ_q2', '2 место', qp.q2) + numInp('scPtsQ_q3', '3 место', qp.q3) + numInp('scPtsQ_q4', '4 место', qp.q4) +
+              numInp('scPtsQ_q5_8', '5–8', qp.q5_8) + numInp('scPtsQ_q9_12', '9–12', qp.q9_12) + numInp('scPtsQ_q13_16', '13–16', qp.q13_16) + numInp('scPtsQ_q17_24', '17–24', qp.q17_24) + numInp('scPtsQ_q25_32', '25–32', qp.q25_32) +
+            '</div>' +
+            '<button type="button" onclick="saveActiveChampPointsConfig()" style="background:#F59E0B; color:#0A0C10; border:none; border-radius:4px; padding:8px 18px; font-size:12px; font-weight:900; cursor:pointer;">Сохранить шкалу очков чемпионата</button>' +
           '</div>';
         return;
       }
