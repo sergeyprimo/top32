@@ -330,8 +330,9 @@
               >
                 <input type="radio" name="carSourceType" id="radioCarCustom" value="custom" class="mt-1 w-4 h-4 accent-amber-500 cursor-pointer">
                 <div>
-                  <div class="font-bold text-xs sm:text-sm text-white uppercase tracking-wide">
-                    Своя личная машина (по ссылке)
+                  <div class="font-bold text-xs sm:text-sm text-white uppercase tracking-wide flex items-center gap-2 flex-wrap">
+                    <span>Своя личная машина (по ссылке)</span>
+                    <span id="displayCustomCarFeeBadge" class="hidden text-xs bg-[#171C26] border border-amber-500/40 text-amber-400 px-2 py-0.5 rounded font-mono font-bold"></span>
                   </div>
                   <p class="text-xs text-slate-400 mt-1 leading-relaxed">
                     Ссылка на архив (Google Диск, Яндекс.Диск или Mega).
@@ -448,10 +449,10 @@
                 Архив должен содержать папку для <code class="text-amber-300 font-mono">content/cars/...</code> строго в формате:
               </p>
               <div class="p-2 rounded bg-[#0A0C10] border border-[#232A36] text-xs font-mono text-amber-300 select-all font-bold">
-                db_марка_модель_имя_фамилия
+                марка_модель_имя_фамилия
               </div>
               <div class="text-xs text-slate-300">
-                Пример: <code class="text-emerald-400 font-mono font-bold select-all">db_toyota_supra_a80_ivan_ivanov</code> · Доступ по ссылке должен быть открыт.
+                Пример: <code class="text-emerald-400 font-mono font-bold select-all">toyota_supra_a80_ivan_ivanov</code> · Доступ по ссылке должен быть открыт.
               </div>
             </div>
 
@@ -462,7 +463,7 @@
               <input 
                 type="text" 
                 id="regCustomCarName" 
-                placeholder="Пример: db_toyota_supra_a80_ivan_ivanov"
+                placeholder="Пример: toyota_supra_a80_ivan_ivanov"
                 class="w-full bg-[#0A0C10] border border-[#232A36] focus:border-amber-400 rounded px-3.5 py-2.5 text-sm text-white font-mono-tech outline-none transition"
               >
             </div>
@@ -1695,6 +1696,26 @@
                 >
                 <p class="text-xs text-slate-400 mt-1">Если включено и пилот указал название команды на Шаге 1, сумма автоматически прибавится к стартовому взносу.</p>
               </div>
+
+              <div class="sm:col-span-2">
+                <div class="flex items-center justify-between mb-1.5">
+                  <label class="block text-xs font-bold text-slate-300 uppercase">Доплата за личную машину (₽):</label>
+                  <label class="flex items-center gap-1.5 cursor-pointer text-xs text-slate-300">
+                    <input type="checkbox" id="adminOptChargeCustomCar" onchange="document.getElementById('adminFeeCustomCar').disabled = !this.checked;" class="w-4 h-4 accent-amber-500 cursor-pointer">
+                    <span>Платная личная машина</span>
+                  </label>
+                </div>
+                <input 
+                  type="number" 
+                  id="adminFeeCustomCar" 
+                  value="0"
+                  min="0"
+                  disabled
+                  placeholder="0"
+                  class="w-full bg-[#080d19] border border-[#212f4d] focus:border-amber-400 rounded-xl px-4 py-3 text-xs text-white outline-none font-mono"
+                >
+                <p class="text-xs text-slate-400 mt-1">Если включено и пилот выбрал «Своя личная машина» на Шаге 2, сумма автоматически прибавится к стартовому взносу.</p>
+              </div>
             </div>
 
             <div>
@@ -2444,6 +2465,11 @@
       setVal('adminFeeTeam', chargeTm ? Number(s.teamFee) : 0);
       const tmInp = document.getElementById('adminFeeTeam');
       if (tmInp) tmInp.disabled = !chargeTm;
+      const chargeCust = (s.chargeCustomCar === true) && (Number(s.customCarFee) > 0);
+      setChk('adminOptChargeCustomCar', chargeCust);
+      setVal('adminFeeCustomCar', chargeCust ? Number(s.customCarFee) : 0);
+      const custInp = document.getElementById('adminFeeCustomCar');
+      if (custInp) custInp.disabled = !chargeCust;
       renderSavedCarPacksSelect();
       renderEventProfileSelector();
       setChk('adminOptAllowCarNumber', s.allowCarNumber !== false);
@@ -2783,6 +2809,8 @@
         chargeLivery: getChk('adminOptChargeLivery'),
         chargeTeam: getChk('adminOptChargeTeam'),
         teamFee: getChk('adminOptChargeTeam') ? (parseInt(getVal('adminFeeTeam', '0'), 10) || 0) : 0,
+        chargeCustomCar: getChk('adminOptChargeCustomCar'),
+        customCarFee: getChk('adminOptChargeCustomCar') ? (parseInt(getVal('adminFeeCustomCar', '0'), 10) || 0) : 0,
         events: (function() {
           const cur = getAdminSettings();
           return (cur.events && typeof cur.events === 'object') ? Object.assign({}, cur.events) : {};
@@ -2880,6 +2908,16 @@
           teamBadge.classList.remove('hidden');
         } else {
           teamBadge.classList.add('hidden');
+        }
+      }
+      const custCarBadge = document.getElementById('displayCustomCarFeeBadge');
+      const custCarFeeNum = (s.chargeCustomCar === true) ? (Number(s.customCarFee) || 0) : 0;
+      if (custCarBadge) {
+        if (custCarFeeNum > 0) {
+          custCarBadge.textContent = '+' + custCarFeeNum + ' ₽';
+          custCarBadge.classList.remove('hidden');
+        } else {
+          custCarBadge.classList.add('hidden');
         }
       }
 
@@ -4286,7 +4324,11 @@
       const teamLower = rawTeam.toLowerCase();
       const hasTeam = (s.allowTeam !== false) && teamFee > 0 && !!rawTeam && teamLower !== 'личный' && teamLower !== 'личный зачет' && teamLower !== 'личный зачёт' && teamLower !== '-';
 
-      const total = baseFee + (hasLivery ? liveryFee : 0) + (hasTeam ? teamFee : 0);
+      const customCarFee = (s.chargeCustomCar === true) ? (Number(s.customCarFee) || 0) : 0;
+      const isCustomSelected = !!(document.getElementById('radioCarCustom')?.checked);
+      const hasCustomCarFee = (s.allowCustomCar !== false) && customCarFee > 0 && isCustomSelected;
+
+      const total = baseFee + (hasLivery ? liveryFee : 0) + (hasTeam ? teamFee : 0) + (hasCustomCarFee ? customCarFee : 0);
 
       const totalEl = document.getElementById('displayTotalFeeCalculated');
       if (totalEl) totalEl.textContent = total + ' ₽';
@@ -4295,6 +4337,7 @@
       if (breakdownEl) {
         const parts = [`Базовый ${baseFee} ₽`];
         if (hasTeam) parts.push(`Команда ${teamFee} ₽`);
+        if (hasCustomCarFee) parts.push(`Личное авто ${customCarFee} ₽`);
         if (hasLivery) parts.push(`Ливрея ${liveryFee} ₽`);
         breakdownEl.textContent = parts.length > 1 ? `(${parts.join(' + ')})` : `(Базовый стартовый взнос)`;
       }
