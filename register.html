@@ -5064,8 +5064,18 @@
       await pushRegSettingsToCloud(root);
     }
 
+    function syncUrlWithActiveEvent(slug) {
+      try {
+        const u = new URL(window.location.href);
+        if (!slug || slug === 'default') u.searchParams.delete('event');
+        else u.searchParams.set('event', slug);
+        window.history.replaceState({}, '', u.toString());
+      } catch (e) {}
+    }
+
     function switchAdminEventProfile(slug) {
       activeEventSlug = slug || 'default';
+      syncUrlWithActiveEvent(activeEventSlug);
       loadAdminSettingsIntoForm();
       applyAdminSettingsToInterface();
       updateRegistrationToggleButtons(!!getAdminSettings().registrationClosed);
