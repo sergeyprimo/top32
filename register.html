@@ -2448,6 +2448,9 @@
           if (activeEventSlug !== 'default' && parsed.events && parsed.events[activeEventSlug]) {
             const evObj = parsed.events[activeEventSlug];
             const isolatedDefaults = {
+              registrationClosed: !!evObj.registrationClosed,
+              registrationDeadline: typeof evObj.registrationDeadline === 'string' ? evObj.registrationDeadline : '',
+              stageBadge: typeof evObj.stageBadge === 'string' ? evObj.stageBadge : 'ЭТАП 1',
               chargeCustomCar: evObj.chargeCustomCar === true,
               customCarFee: evObj.chargeCustomCar === true ? (Number(evObj.customCarFee) || 0) : 0,
               chargeTeam: evObj.chargeTeam === true,
@@ -2634,15 +2637,20 @@
           }).catch(err => console.warn('Google Sheet settings push warning:', err))
         );
       }
-      tasks.push(pushSettingsToGitHub(s));
+      const ghPromise = pushSettingsToGitHub(s);
+      tasks.push(ghPromise);
+      let sbPromise = Promise.resolve(false);
       if (window.DriftSupabase && typeof window.DriftSupabase.set === 'function') {
-        tasks.push(
-          window.DriftSupabase.set('reg_settings', s).catch(function(err) {
-            console.warn('Supabase reg_settings push warning:', err);
-          })
-        );
+        sbPromise = window.DriftSupabase.set('reg_settings', s).catch(function(err) {
+          console.warn('Supabase reg_settings push warning:', err);
+          return false;
+        });
+        tasks.push(sbPromise);
       }
       await Promise.all(tasks);
+      const ghOk = await ghPromise;
+      const sbOk = await sbPromise;
+      return { ghOk: !!ghOk, sbOk: !!sbOk };
     }
 
         // Безопасная загрузка настроек турнира (с защитой по updatedAt от перезаписи свежих правок)
@@ -2896,10 +2904,15 @@
       }
 
       try {
-        await pushRegSettingsToCloud(payloadToSave);
+        const res = await pushRegSettingsToCloud(payloadToSave);
         if (notif) {
-          notif.className = 'text-xs text-emerald-400 font-bold flex items-center gap-1.5 bg-emerald-950/80 border border-emerald-500/40 px-3 py-1.5 rounded-lg shadow-sm';
-          notif.innerHTML = '<span>✅</span> <span>Настройки надёжно сохранены (не слетят после F5)!</span>';
+          if (res && res.ghOk) {
+            notif.className = 'text-xs text-emerald-400 font-bold flex items-center gap-1.5 bg-emerald-950/80 border border-emerald-500/40 px-3 py-1.5 rounded-lg shadow-sm';
+            notif.innerHTML = '<span>✅</span> <span>Настройки надёжно сохранены в облако (GitHub)!</span>';
+          } else {
+            notif.className = 'text-xs text-amber-300 font-bold flex items-center gap-1.5 bg-amber-950/90 border border-amber-500/50 px-3 py-1.5 rounded-lg shadow-sm';
+            notif.innerHTML = '<span>⚠️</span> <span>Сохранено локально, но НЕ записано на GitHub (проверьте GitHub Token)!</span>';
+          }
         }
       } catch (cloudErr) {
         console.warn('Cloud settings save warning:', cloudErr);
