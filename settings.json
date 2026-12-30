@@ -29,7 +29,7 @@
   "adminPin": "",
   "judgePin": "",
   "regulationsText": "1. ОБЩИЕ ПОЛОЖЕНИЯ\nУчастие в соревнованиях является добровольным.\n\n2. ТЕХНИЧЕСКИЕ ТРЕБОВАНИЯ\nПилоты выступают на автомобилях DBVP или Личные Машины по регламенту организации\n\n3. СУДЕЙСТВО\nСудейство по системе траектория, угол, стиль\n\n4. ВЗНОС\nВзнос не подлежит возврату после утверждения сетки.",
-  "updatedAt": 1798651520620,
+  "updatedAt": 1798651560536,
   "registrationDeadline": "2027-01-03T11:00",
   "regulationsUrl": "",
   "targetSpreadsheetId": "https://docs.google.com/spreadsheets/d/18MzACup3xJOxFxOrceMZekuFm2nAISroVrrO2-UYfCE/edit?gid=1500451411#gid=1500451411",
@@ -93,9 +93,9 @@
       "carFolderExample": "rcdcw_марка_модель_имя_фамилия"
     },
     "drift_banda_winter_2_____": {
-      "updatedAt": 1798651520619,
+      "updatedAt": 1798651560535,
       "tournamentTitle": "Drift Banda Winter 2 этап",
-      "stageBadge": "ЭТАП 1",
+      "stageBadge": "ЭТАП 2",
       "telegramChannelUrl": "https://t.me/driftbandakdf",
       "telegramChannelText": "@driftbandakdf",
       "gsheetWebhook": "https://script.google.com/macros/s/AKfycby-gBjr9EER-4fgJj0KYsqv1ABYfu_0cOA-d4VmtJr6EB__GsNlq4T3s364VW95kIHp/exec",
