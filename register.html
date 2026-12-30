@@ -2658,21 +2658,23 @@
       let ghSettings = null;
       let sheetSettings = null;
 
-      // 1. Мгновенная загрузка из Supabase Realtime (< 0.2s) + фолбэк на same-origin settings.json
+      // 1. Мгновенная загрузка из Supabase Realtime (< 0.2s) + raw.githubusercontent.com + фолбэк на same-origin settings.json
       let sbSettings = null;
       const loadFromSb = (window.DriftSupabase && typeof window.DriftSupabase.get === 'function')
-        ? window.DriftSupabase.get('reg_settings').then(r => { if (r && r.data && typeof r.data === 'object') sbSettings = r.data; }).catch(() => {})
+        ? window.DriftSupabase.get('reg_settings').then(r => { if (r && typeof r === 'object') sbSettings = r; }).catch(() => {})
         : Promise.resolve();
       const loadFromGh = (async () => {
         try {
           let sResp = null;
-          try {
-            sResp = await fetch('settings.json?_t=' + Date.now(), { cache: 'no-store' });
-          } catch (e1) {}
-          if ((!sResp || !sResp.ok) && isGh) {
+          if (isGh) {
             try {
               sResp = await fetch('https://raw.githubusercontent.com/sergeyprimo/top32/main/settings.json?_t=' + Date.now(), { cache: 'no-store' });
-            } catch (e2) {}
+            } catch (e0) {}
+          }
+          if (!sResp || !sResp.ok) {
+            try {
+              sResp = await fetch('settings.json?_t=' + Date.now(), { cache: 'no-store' });
+            } catch (e1) {}
           }
           if (sResp && sResp.ok) {
             const sJson = await sResp.json();
@@ -2681,27 +2683,25 @@
             }
           }
         } catch (e) {}
-        // 8. Auto-check registration deadline (MSK UTC+3) every 15 seconds
-      setInterval(function() {
-        const s = getAdminSettings();
-        if (s && s.registrationDeadline) {
-          const raw = String(s.registrationDeadline).trim();
-          const ts = new Date(/[zZ]|[+\-]\d{2}:\d{2}$/.test(raw) ? raw : (raw + '+03:00')).getTime();
-          if (!isNaN(ts) && Date.now() >= ts) applyAdminSettingsToInterface();
-        }
-      }, 15000);
-    })();
+      })();
 
       await Promise.all([loadFromSb, loadFromGh]);
 
       const sbTs = (sbSettings && Number(sbSettings.updatedAt)) || 0;
       const ghTsFast = (ghSettings && Number(ghSettings.updatedAt)) || 0;
       const bestSettings = (sbSettings && sbTs >= ghTsFast) ? sbSettings : (ghSettings || sbSettings);
+      const bestTs = Math.max(sbTs, ghTsFast);
 
       if (bestSettings && Object.keys(bestSettings).length > 0) {
         const rawLocal = localStorage.getItem('AC_REG_SETTINGS');
         let localRoot = {};
         try { if (rawLocal) localRoot = JSON.parse(rawLocal) || {}; } catch (e) {}
+        const localTs = Number(localRoot.updatedAt) || 0;
+        // Не перезаписываем свежие локальные правки устаревшим кэшем GitHub Pages
+        if (localTs > 0 && bestTs > 0 && localTs > bestTs) {
+          applyAdminSettingsToInterface();
+          return;
+        }
         const mergedRoot = Object.assign({}, DEFAULT_ADMIN_SETTINGS, localRoot, bestSettings);
         localStorage.setItem('AC_REG_SETTINGS', JSON.stringify(mergedRoot));
         applyAdminSettingsToInterface();
@@ -2846,6 +2846,13 @@
         events: (function() {
           const cur = getAdminSettings();
           return (cur.events && typeof cur.events === 'object') ? Object.assign({}, cur.events) : {};
+        })(),
+        carPacks: (function() {
+          try {
+            const rawRoot = localStorage.getItem('AC_REG_SETTINGS');
+            const parsed = rawRoot ? JSON.parse(rawRoot) : null;
+            return (parsed && parsed.carPacks && typeof parsed.carPacks === 'object') ? Object.assign({}, parsed.carPacks) : {};
+          } catch (e) { return {}; }
         })()
       };
 
